@@ -34,7 +34,7 @@ interface Dependencies {
   serverId(): string;
   paseoHome: string;
   worktreesRoot?: string;
-  workspaceRegistry: Pick<WorkspaceRegistry, "list" | "get">;
+  workspaceRegistry: Pick<WorkspaceRegistry, "listAll" | "get">;
   projectRegistry: Pick<ProjectRegistry, "list" | "get">;
   workspaceGitService: Pick<WorkspaceGitService, "listWorktrees" | "resolveRepoRoot">;
   workspaceProvisioning: Pick<
@@ -91,7 +91,7 @@ export function createOttoWorkspaceLifecycle(deps: Dependencies) {
 
   async function moveChoices(workspaceId: string) {
     const [workspaces, projects] = await Promise.all([
-      workspaceRegistry.list(),
+      workspaceRegistry.listAll(),
       projectRegistry.list(),
     ]);
     const active = new Map(
@@ -133,7 +133,7 @@ export function createOttoWorkspaceLifecycle(deps: Dependencies) {
       force: true,
       reason: "reattach-worktree",
     });
-    const records = await workspaceRegistry.list();
+    const records = await workspaceRegistry.listAll();
     return { repoRoot, projectRoot: project.rootPath, worktrees, records };
   }
 

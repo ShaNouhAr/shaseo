@@ -46,16 +46,23 @@ export async function resolveHostProfile(
   const effort = resolveEffortOption({ requested, thinkingOptions: model?.thinkingOptions ?? [] });
   return { ...selected, profile: { ...profile, thinkingOptionId: effort.optionId } };
 }
+// Paseo 0.18 stores a profile's provider options as `options` (older records: `featureValues`)
+// and a session's as `providerOptions`.
+function profileOptions(profile: AgentProfile | undefined): Record<string, unknown> | undefined {
+  return profile?.options ?? profile?.featureValues;
+}
+
 export function profileConfig(
   profile: AgentProfile | undefined,
   model: string | null | undefined,
-  features: AgentSessionConfig["featureValues"],
+  options: AgentSessionConfig["providerOptions"],
 ): Partial<AgentSessionConfig> {
+  const fromProfile = profileOptions(profile);
   return {
     ...(model !== undefined ? { model: model ?? undefined } : {}),
     ...(profile?.modeId ? { modeId: profile.modeId } : {}),
     ...(profile?.thinkingOptionId ? { thinkingOptionId: profile.thinkingOptionId } : {}),
-    ...(profile?.featureValues ? { featureValues: { ...features, ...profile.featureValues } } : {}),
+    ...(fromProfile ? { providerOptions: { ...options, ...fromProfile } } : {}),
   };
 }
 
@@ -66,10 +73,10 @@ export function applyCreationProfile(
 ): AgentSessionConfig {
   return {
     ...config,
-    ...profileConfig(profile, profile.model ?? config.model, config.featureValues),
+    ...profileConfig(profile, profile.model ?? config.model, config.providerOptions),
     modeId: config.modeId ?? profile.modeId,
     thinkingOptionId: config.thinkingOptionId ?? profile.thinkingOptionId,
-    featureValues: { ...profile.featureValues, ...config.featureValues },
+    providerOptions: { ...profileOptions(profile), ...config.providerOptions },
     ottoProfile: binding,
   };
 }
@@ -101,8 +108,8 @@ function liveChanges(
   if (mode && mode !== config.modeId) changes.push(() => port.setMode(mode));
   const effort = profile?.thinkingOptionId;
   if (effort && effort !== config.thinkingOptionId) changes.push(() => port.setThinking(effort));
-  for (const [key, value] of Object.entries(profile?.featureValues ?? {})) {
-    if (value !== config.featureValues?.[key]) changes.push(() => port.setFeature(key, value));
+  for (const [key, value] of Object.entries(profileOptions(profile) ?? {})) {
+    if (value !== config.providerOptions?.[key]) changes.push(() => port.setFeature(key, value));
   }
   return changes;
 }
@@ -126,7 +133,7 @@ export async function selectProfile(
     (config.ottoProfile?.id !== binding?.id && (await port.refreshMemory?.(binding)))
   ) {
     await port.resume(
-      { ...profileConfig(profile, model, config.featureValues), ottoProfile: binding },
+      { ...profileConfig(profile, model, config.providerOptions), ottoProfile: binding },
       label,
     );
     return null;

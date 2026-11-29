@@ -61,7 +61,12 @@ export interface ScheduleStorePort {
     target: ScheduleTarget,
     options: ScheduleUpsert,
   ): Promise<StoredSchedule>;
-  delete(id: string, mutation?: ScheduleMutation): Promise<void>;
+  // Same order as Paseo 0.18's ScheduleStore: a last-moment check, then Otto's mutation guard.
+  delete(
+    id: string,
+    assertDeletable?: (schedule: StoredSchedule | null) => void,
+    mutation?: ScheduleMutation,
+  ): Promise<void>;
 }
 export interface ScheduleSettlement {
   result?: ScheduleExecutionResult;

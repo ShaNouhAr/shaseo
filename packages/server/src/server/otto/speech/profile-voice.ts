@@ -1,6 +1,6 @@
 import type { SpeechTtsSelection } from "@getpaseo/plugin/otto/speech";
 import { LocalTtsModelIdSchema } from "../../speech/providers/local/models.js";
-import { localTtsVoices } from "./model-catalog.js";
+import { localTtsVoices, type SpeechTtsModelId } from "./model-catalog.js";
 export const openaiVoiceNames: readonly string[] = [
   "alloy",
   "ash",
@@ -31,6 +31,7 @@ export function utteranceVoice(
   const available =
     host.provider === "openai"
       ? openaiVoiceNames.includes(selection.voice)
-      : local.success && localTtsVoices(local.data).includes(selection.voice);
+      : // FORK(speech-off): Paseo 0.18 widened its local model ids; Otto voices know their own.
+        local.success && localTtsVoices(local.data as SpeechTtsModelId).includes(selection.voice);
   return available ? { ...host, voice: selection.voice } : host;
 }

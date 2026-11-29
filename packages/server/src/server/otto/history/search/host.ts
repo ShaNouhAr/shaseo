@@ -17,13 +17,13 @@ export function isSearchableRecord(record: StoredAgentRecord): boolean {
 }
 
 export async function listSearchChats(ports: {
-  storage: Pick<AgentStorage, "list">;
-  workspaces: Pick<WorkspaceRegistry, "list">;
+  storage: Pick<AgentStorage, "listAll">;
+  workspaces: Pick<WorkspaceRegistry, "listAll">;
   projects: Pick<ProjectRegistry, "list">;
 }): Promise<SearchChat[]> {
   const [records, workspaces, projects] = await Promise.all([
-    ports.storage.list(),
-    ports.workspaces.list(),
+    ports.storage.listAll(),
+    ports.workspaces.listAll(),
     ports.projects.list(),
   ]);
   const workspaceById = new Map(workspaces.map((workspace) => [workspace.workspaceId, workspace]));

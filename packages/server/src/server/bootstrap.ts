@@ -1,4 +1,5 @@
 import { initialRoster } from "@getpaseo/protocol/otto/starter-roster"; // OTTO(agent-teams)
+import { createSpeechService } from "./speech/speech-runtime.js"; // FORK(speech-off)
 import { activityPluginId } from "@getpaseo/protocol/otto/activity"; // OTTO(activity)
 import { ActivityStore } from "./otto/activity/store.js"; // OTTO(activity)
 import { metadataRoster } from "./otto/agent-profiles/author.js"; // OTTO(agent-teams)
@@ -109,13 +110,11 @@ import { formatAttachmentContentDisposition } from "./file-download/content-disp
 import type { OpenAiSpeechProviderConfig } from "./speech/providers/openai/config.js";
 import type { LocalSpeechProviderConfig } from "./speech/providers/local/config.js";
 import type { RequestedSpeechProviders } from "./speech/speech-types.js";
-import { ManagedSpeechRuntime } from "./otto/speech/managed-runtime.js"; // OTTO(speech): one shared runtime, replacement waits for active sessions.
 import { invokeOttoBuiltin, type OttoBuiltinRoute } from "./otto/plugin-rpc.js"; // OTTO(feature-host)
 import { TerminalHost } from "./otto/terminal/host.js"; // OTTO(terminal)
 import { EditorHost } from "./otto/editor/service.js"; // OTTO(editor)
 import { TerminalEditorHost } from "./otto/editor/terminal.js"; // OTTO(editor)
 import { releaseArchivedEditorWorkspace } from "./otto/editor/workspace-lifecycle.js"; // OTTO(editor)
-import { SpeechHost } from "./otto/speech/host.js"; // OTTO(speech)
 import { createSpeechSettingsOwner } from "./speech/speech-settings.js";
 import { AgentManager } from "./agent/agent-manager.js";
 import { AgentStorage } from "./agent/agent-storage.js";
@@ -676,11 +675,12 @@ export async function createPaseoDaemon(
   const elapsed = () => `${(performance.now() - bootstrapStart).toFixed(0)}ms`;
   const daemonVersion = config.daemonVersion ?? resolveDaemonVersion(import.meta.url);
   const initialMutableConfig = createInitialMutableDaemonConfig(config);
-  // OTTO(speech): the wrapper composes Paseo's service, never a parallel engine.
-  const speechService = new ManagedSpeechRuntime(
-    { openai: config.openai, speech: config.speech },
+  // FORK(speech-off): Paseo's speech service as shipped; Otto's speech host is not composed.
+  const speechService = createSpeechService({
     logger,
-  );
+    openaiConfig: config.openai,
+    speechConfig: config.speech,
+  });
   logger.info({ elapsed: elapsed() }, "Speech service created");
   const daemonConfigStore = new DaemonConfigStore(config.paseoHome, initialMutableConfig, logger, {
     relayEnabledMutable: config.relayEnabledMutable ?? true,
@@ -744,7 +744,13 @@ export async function createPaseoDaemon(
     () => serverId,
     () => terminalManager,
   ); // OTTO(terminal): inert until an explicit settings/action request.
-  let ottoSpeech: SpeechHost | null = null; // OTTO(speech): authenticated host settings and playback, composed before listening.
+  // FORK(speech-off): Otto's speech host is not composed in the fork, so its built-in stays
+  // unavailable and clients hide Otto speech surfaces.
+  const ottoSpeech = null as {
+    invoke(method: string, input: unknown, clientId?: string): Promise<unknown> | undefined;
+    releaseClient(clientId: string): void;
+    close(): void;
+  } | null;
   const ottoEditor = new EditorHost(config.paseoHome, () => serverId, logger); // OTTO(editor): no reads or server launches during construction.
   const ottoTerminalEditor = new TerminalEditorHost(
     () => serverId,
@@ -797,6 +803,9 @@ export async function createPaseoDaemon(
       usageAgents: {
         hasAgent: (id) => agentManager.getAgent(id) !== null,
         usageSession: (id) => agentManager.usageSession(id),
+        resolveLaunch: (provider) => providerSnapshotManager.resolveUsageLaunch(provider),
+        isProviderActive: (provider, options) =>
+          providerSnapshotManager.isProviderActiveForUsage(provider, options),
       },
       managedSources: new ManagedPluginSources(config.paseoHome, {
         registries: config.pluginRegistries,
@@ -834,9 +843,6 @@ export async function createPaseoDaemon(
             .catch((error) => logger.warn({ err: error }, "Knowledge observation cleanup failed")); // OTTO(knowledge)
         },
       },
-      resolveLaunch: (provider) => providerSnapshotManager.resolveUsageLaunch(provider),
-      isProviderActive: (provider, options) =>
-        providerSnapshotManager.isProviderActiveForUsage(provider, options),
     },
   );
 
@@ -850,7 +856,7 @@ export async function createPaseoDaemon(
         if (!workspaceRegistry) throw new Error("The owning workspace registry is unavailable.");
         return bitbucketProjectForCwd(
           cwd,
-          await workspaceRegistry.list(),
+          await workspaceRegistry.listAll(),
           await projectRegistry.list(),
         );
       },
@@ -1261,7 +1267,8 @@ export async function createPaseoDaemon(
     store: ottoGitFetchSettings,
     hostId: serverId,
     workspace: (id) => workspaceRegistry.get(id),
-    policy: (value) => workspaceGitService.ottoFetchControl.setPolicy(value),
+    // OTTO(git-fetch): the cadence preference is stored; Paseo 0.18's scheduler owns the timing.
+    policy: () => {},
     fetch: (cwd) => workspaceGitService.fetchWorkspace(cwd),
     setBase: async (cwd, input) => {
       // OTTO(diff-base): reuse the existing snapshot owner and push subscriptions.
@@ -1420,6 +1427,7 @@ export async function createPaseoDaemon(
     agentManager,
     providerSnapshotManager,
     readDaemonConfig: () => metadataRoster(daemonConfigStore.get()),
+    logger, // OTTO(knowledge): Paseo 0.18 structured generation logs its provider fallbacks.
   }); // OTTO(knowledge): wire only after both sides of the host/agent dependency exist.
   const syncPluginProviders = () => {
     agentManager.updateProviderRegistry(
@@ -2306,7 +2314,6 @@ export async function createPaseoDaemon(
     logger.info({ route: agentMcpRoute, enabled: mcpEnabled }, "Agent MCP route mounted");
   }
 
-  ottoSpeech = SpeechHost.forDaemon(config, serverId, speechService, logger); // OTTO(speech)
   logger.info({ elapsed: elapsed() }, "Bootstrap complete, ready to start listening");
 
   const start = async () => {

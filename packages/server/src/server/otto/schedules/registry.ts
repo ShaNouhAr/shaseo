@@ -691,13 +691,24 @@ export class ScheduleRegistry implements ScheduleStorePort {
       nameTargetIdentityKey(record.name, record.target) === identity
     );
   }
-  async delete(id: string, mutation?: ScheduleMutation): Promise<void> {
+  async delete(
+    id: string,
+    assertDeletable?: (schedule: StoredSchedule | null) => void,
+    mutation?: ScheduleMutation,
+  ): Promise<void> {
     await this.serial(id, async () => {
       const found = await this.locate(id, mutation, true);
-      if (!found) return;
+      if (!found) {
+        assertDeletable?.(null);
+        return;
+      }
       const current = await this.read(found.origin, id);
-      if (!current) return;
+      if (!current) {
+        assertDeletable?.(null);
+        return;
+      }
       assertScheduleMutation(current.schedule, mutation);
+      assertDeletable?.(current.schedule);
       if (
         this.ports.executionHeld?.(id) ||
         current.schedule.runs.some((run) => run.status === "running")

@@ -611,7 +611,7 @@ export class ScheduleService {
 
   async delete(id: string, mutation?: ScheduleMutation): Promise<void> {
     // OTTO(schedules)
-    await this.store.delete(id, mutation);
+    await this.store.delete(id, undefined, mutation); // OTTO(schedules)
   }
 
   private syncHeartbeat(schedule: StoredSchedule, change: "write" | "delete"): void {

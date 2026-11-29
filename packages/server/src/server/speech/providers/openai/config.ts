@@ -56,11 +56,6 @@ function resolveTts(
   if (!apiKey) return undefined;
   const baseUrl = firstString(config?.baseUrl, env.OPENAI_TTS_BASE_URL, env.OPENAI_BASE_URL);
   return {
-    // OTTO(speech): keep the existing host selection and environment precedence.
-    ttsSpeed: firstDefined<string | number>([
-      env.TTS_SPEED,
-      pickIfOpenAi(providers.voiceTts, persisted.features?.voiceMode?.tts?.speed),
-    ]),
     apiKey,
     ...(baseUrl ? { baseUrl } : {}),
     model: firstString(env.TTS_MODEL, config?.model) ?? DEFAULT_OPENAI_TTS_MODEL,

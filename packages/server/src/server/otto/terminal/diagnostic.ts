@@ -77,11 +77,12 @@ async function probePty(manager: TerminalManager): Promise<TerminalCheck[]> {
     let resized = false;
     const deadline = Date.now() + 3000;
     while (Date.now() < deadline) {
-      const snapshot = await manager.getTerminalState(id);
+      // Paseo 0.18 exposes the screen as captured text and the PTY size on the session.
+      const snapshot = await manager.captureTerminal(id, { stripAnsi: true }).catch(() => null);
       if (snapshot) {
-        const state = snapshot.state;
-        const text = state.grid.map((row) => row.map((cell) => cell.char).join("")).join("\n");
-        resized ||= state.rows === 32 && state.cols === 100;
+        const text = snapshot.lines.join("\n");
+        const size = session.getSize();
+        resized ||= size.rows === 32 && size.cols === 100;
         if (text.includes("OTTO_ALT")) alternate = text;
         if (text.includes("OTTO_DONE")) {
           restored = text;

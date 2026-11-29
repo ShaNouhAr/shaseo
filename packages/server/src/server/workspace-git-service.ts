@@ -1,7 +1,6 @@
 import { createHash } from "node:crypto";
 import { forgeStatusErrorMessage } from "./otto/forge-error.js"; // OTTO(forge-errors): actionable PR lookup failures.
 import { readFile, stat } from "node:fs/promises";
-import { GitFetchControl } from "./otto/workspace-git/control.js"; // OTTO(git-fetch): control the existing fetch owner and cadence.
 import type { GitFetchPreferences } from "@getpaseo/plugin/otto/workspace-git"; // OTTO(git-fetch)
 import { basename, dirname, join, resolve } from "node:path";
 import { LRUCache } from "lru-cache";
@@ -715,7 +714,8 @@ function resolveWorkspaceGitServiceDeps(
 }
 
 export class WorkspaceGitServiceImpl implements WorkspaceGitService {
-  readonly ottoFetchControl: GitFetchControl<RepoGitTarget>; // OTTO(git-fetch): no second timer or metadata cache.
+  // OTTO(git-fetch): manual fetches of unobserved checkouts share one run per common Git directory.
+  private readonly ottoManualFetches = new Map<string, Promise<WorkspaceGitFetchResult>>();
   private readonly logger: pino.Logger;
   private readonly paseoHome: string;
   private readonly worktreesRoot: string | undefined;
@@ -782,32 +782,6 @@ export class WorkspaceGitServiceImpl implements WorkspaceGitService {
     this.deps = resolveWorkspaceGitServiceDeps(
       this.fileObserver.subscribe.bind(this.fileObserver),
       options.deps,
-    );
-    // OTTO(git-fetch): only already-observed repositories with origin are admitted.
-    this.ottoFetchControl = new GitFetchControl(
-      {
-        active: (target) =>
-          !this.disposed &&
-          this.repoTargets.get(target.repoGitRoot) === target &&
-          Array.from(target.workspaceKeys).some((key) => {
-            const workspace = this.workspaceTargets.get(key);
-            return workspace !== undefined && this.isActiveObservedWorkspaceTarget(workspace);
-          }),
-        // OTTO(git-fetch): background cadence now belongs to Paseo's fetch scheduler; this
-        // control only de-duplicates manual fetches of unobserved checkouts.
-        run: (target) =>
-          this.deps.runGitFetch(
-            target.cwd,
-            { onRefSnapshot: () => {} },
-            createRunGitCommand("otto-manual-fetch"),
-          ),
-        report: (error, target) =>
-          this.logger.warn(
-            { err: error, repoGitRoot: target.repoGitRoot },
-            "Git fetch did not complete",
-          ),
-      },
-      options.ottoFetchPolicy,
     );
     this.forgeResolver =
       this.deps.forgeResolver ??
@@ -1250,7 +1224,6 @@ export class WorkspaceGitServiceImpl implements WorkspaceGitService {
   dispose(): Promise<void> {
     if (this.disposePromise) return this.disposePromise;
     this.disposed = true;
-    this.ottoFetchControl.dispose(); // OTTO(git-fetch): revoke queued callbacks before disposing observations.
     this.disposeController.abort(new WorkspaceGitServiceDisposedError());
     this.workspaceRefreshLimit.clearQueue();
     this.workspaceObservationSetupLimit.clearQueue();
@@ -4189,13 +4162,14 @@ export class WorkspaceGitServiceImpl implements WorkspaceGitService {
       await this.runRepoFetch(target);
       return;
     }
-    const result = await this.ottoFetchControl.single(commonRoot, () =>
-      this.deps.runGitFetch(
-        directory,
-        { onRefSnapshot: () => {} },
-        createRunGitCommand("otto-manual-fetch"),
-      ),
-    );
+    let pending = this.ottoManualFetches.get(commonRoot);
+    if (!pending) {
+      pending = this.deps
+        .runGitFetch(directory, { onRefSnapshot: () => {} }, createRunGitCommand("otto-manual-fetch"))
+        .finally(() => this.ottoManualFetches.delete(commonRoot));
+      this.ottoManualFetches.set(commonRoot, pending);
+    }
+    const result = await pending;
     await this.getSnapshot(directory, {
       force: true,
       includeForge: false,
@@ -4382,22 +4356,14 @@ export class WorkspaceGitServiceImpl implements WorkspaceGitService {
       { repoGitRoot: target.repoGitRoot, cwd: target.cwd },
       "Running background git fetch",
     );
-  }
 
-  private async performRepoFetch(
-    target: RepoGitTarget,
-    cwd: string,
-  ): Promise<WorkspaceGitFetchResult> {
-    target.fetchInFlight = true;
-    this.logger.debug({ repoGitRoot: target.repoGitRoot, cwd }, "Running background git fetch");
-
-    let result: WorkspaceGitFetchResult;
+    let result: WorkspaceGitFetchResult | null = null;
     let thrownError: unknown = null;
     const eventsBeforeFetchSnapshot: FileChange[] = [];
     try {
       try {
         result = await this.deps.runGitFetch(
-          cwd,
+          target.cwd,
           {
             onRefSnapshot: (phase) => {
               const events = target.bufferedFetchMetadataEvents.splice(0);
@@ -4710,7 +4676,6 @@ export class WorkspaceGitServiceImpl implements WorkspaceGitService {
 
   private closeRepoTarget(target: RepoGitTarget): void {
     target.closed = true;
-    this.ottoFetchControl.forget(target); // OTTO(git-fetch): release policy membership with Paseo's target.
     this.stopRepoFetchSchedule(target);
     if (target.fallbackPollTimer) {
       clearTimeout(target.fallbackPollTimer);

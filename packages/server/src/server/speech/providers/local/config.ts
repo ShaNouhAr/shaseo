@@ -1,6 +1,4 @@
 import path from "node:path";
-// OTTO(speech-models): model-specific default speaker identities are stable.
-import { localTtsLayout } from "../../../otto/speech/model-catalog.js";
 
 import { z } from "zod";
 

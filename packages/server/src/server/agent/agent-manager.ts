@@ -668,6 +668,19 @@ type ActiveManagedAgent =
 
 type LiveManagedAgent = ActiveManagedAgent;
 type AgentLabelPatch = Record<string, string | null>;
+
+// OTTO(agent-teams): label patches applied in memory (removed from Paseo 0.18's helpers).
+function applyLabelPatch(
+  labels: Record<string, string>,
+  patch: AgentLabelPatch,
+): Record<string, string> {
+  const nextLabels = { ...labels };
+  for (const [key, value] of Object.entries(patch)) {
+    if (value === null) delete nextLabels[key];
+    else nextLabels[key] = value;
+  }
+  return nextLabels;
+}
 type AgentMetadata = Record<string, JsonValue>;
 
 /**
@@ -2187,7 +2200,7 @@ export class AgentManager {
   private reloadAgentSessionInternal(
     agentId: string,
     overrides?: Partial<AgentSessionConfig>,
-    options?: { rehydrateFromDisk?: boolean },
+    options?: { rehydrateFromDisk?: boolean; profileLabels?: Record<string, string> }, // OTTO(agent-teams)
   ): Promise<ManagedAgent> {
     return this.launchAgent(agentId, () => this.reopenAgentSession(agentId, overrides, options));
   }
@@ -2858,7 +2871,7 @@ export class AgentManager {
         setModel: (model) => this.setAgentModel(agentId, model),
         setMode: (mode) => this.setAgentMode(agentId, mode),
         setThinking: (effort) => this.setAgentThinkingOption(agentId, effort),
-        setFeature: (key, value) => this.setAgentFeature(agentId, key, value),
+        setFeature: (key, value) => this.setAgentOptions(agentId, { [key]: value }), // OTTO(agent-teams): Paseo 0.18 option patch
         writeBinding: async (binding, label) => {
           agent.config.ottoProfile = binding;
           await this.writeLabels(agentId, { "otto.profile": label });
@@ -2947,6 +2960,7 @@ export class AgentManager {
   async setAgentOptions(agentId: string, requested: ProviderOptionsPatch): Promise<void> {
     return this.runLifecycleMutation(agentId, () =>
       this.withLiveInteractiveSessionUnlocked(agentId, async (agent) => {
+        assertWorkflowConfigurationChange(agent); // OTTO(workflows): options may widen native tool authority.
         const patch = this.convertLegacyOptions(agent.provider, requested);
         let ended: ProviderOptionsPatch = {};
         let sent: ProviderOptionsPatch = {};
@@ -2985,7 +2999,6 @@ export class AgentManager {
       }),
     );
   }
-    assertWorkflowConfigurationChange(agent); // OTTO(workflows): features may widen native tool authority.
 
   /** The config as the opened session left it: its own difference from the options it was given. */
   private withOpenedOptions(input: {

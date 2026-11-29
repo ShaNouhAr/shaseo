@@ -89,7 +89,6 @@ export class SherpaOnnxTTS implements TextToSpeechProvider {
   private readonly logger: pino.Logger;
   private synthesisQueue: Promise<void> = Promise.resolve();
   private closed = false;
-  private readonly preset: SherpaTtsPreset; // OTTO(speech-models)
 
   constructor(
     config: SherpaTtsConfig,
@@ -100,12 +99,8 @@ export class SherpaOnnxTTS implements TextToSpeechProvider {
     > = loadSherpaOnnxNode,
   ) {
     this.logger = logger.child({ module: "speech", provider: "local", component: "tts" });
-    // OTTO(speech-models): validate before allocating a native model handle.
-    this.preset = config.preset;
-    const request = localTtsRequest(config.preset, config.speakerId, config.speed);
-    this.speakerId = request.speakerId;
-    this.speed = request.speed;
-    const layout = localTtsLayout(config.preset);
+    this.speakerId = config.speakerId ?? 0;
+    this.speed = config.speed ?? 1.0;
 
     const sherpa = loadNative();
     if (typeof sherpa.OfflineTts !== "function") {
@@ -138,12 +133,7 @@ export class SherpaOnnxTTS implements TextToSpeechProvider {
     );
   }
 
-  // OTTO(speech-models): a shared native handle accepts per-request voice/speed;
-  // selecting another voice must not allocate another copy of the model.
-  async synthesizeSpeech(
-    text: string,
-    options?: { speakerId?: number; speed?: number },
-  ): Promise<SpeechStreamResult> {
+  async synthesizeSpeech(text: string): Promise<SpeechStreamResult> {
     const trimmed = text.trim();
     if (!trimmed) {
       throw new Error("Cannot synthesize empty text");
@@ -151,12 +141,7 @@ export class SherpaOnnxTTS implements TextToSpeechProvider {
 
     // The native handle is not reentrant. Keep prefetch off the worker event loop
     // while allowing only one generation at a time on this model.
-    const request = localTtsRequest(
-      this.preset,
-      options?.speakerId ?? this.speakerId,
-      options?.speed ?? this.speed,
-    ); // OTTO(speech-models)
-    const result = this.synthesisQueue.then(() => this.generateSpeech(trimmed, request));
+    const result = this.synthesisQueue.then(() => this.generateSpeech(trimmed));
     this.synthesisQueue = result.then(
       () => undefined,
       () => undefined,
@@ -164,17 +149,14 @@ export class SherpaOnnxTTS implements TextToSpeechProvider {
     return result;
   }
 
-  private async generateSpeech(
-    text: string,
-    request: { speakerId: number; speed: number },
-  ): Promise<SpeechStreamResult> {
+  private async generateSpeech(text: string): Promise<SpeechStreamResult> {
     if (this.closed) {
       throw new Error("TTS provider closed");
     }
     const audio = await this.tts.generateAsync({
       text,
-      sid: request.speakerId, // OTTO(speech-models)
-      speed: request.speed, // OTTO(speech-models)
+      sid: this.speakerId,
+      speed: this.speed,
       // Electron rejects native external-backed typed arrays. Request a copied buffer
       // from sherpa itself instead of trying to clone after generate() returns.
       enableExternalBuffer: false,

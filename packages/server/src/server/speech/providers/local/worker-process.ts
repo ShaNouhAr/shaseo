@@ -19,7 +19,7 @@ import type {
 } from "./worker-protocol.js";
 import { bufferToWorkerBytes, workerBytesToBuffer } from "./worker-bytes.js";
 
-process.title = "Otto Voice"; // OTTO(identity)
+process.title = "Paseo Voice";
 
 type LocalSttEngine = SherpaOfflineRecognizerEngine;
 
@@ -65,8 +65,12 @@ function sttEngineKey(config: LocalSpeechWorkerConfig, modelId: LocalSttModelId)
 }
 
 function ttsKey(config: LocalSpeechWorkerConfig): string {
-  // OTTO(speech-models): share model weights across voices and speed choices.
-  return JSON.stringify([config.modelsDir, config.voiceTtsModel]);
+  return [
+    config.modelsDir,
+    config.voiceTtsModel,
+    config.voiceTtsSpeakerId ?? 0,
+    config.voiceTtsSpeed ?? 1,
+  ].join(":");
 }
 
 function getSttEngine(
@@ -120,7 +124,8 @@ function getTtsProvider(config: LocalSpeechWorkerConfig): SherpaOnnxTTS {
       modelId: ttsModelId(config),
       modelDir,
       engine: getLocalTtsEngine(ttsModelId(config)),
-      // OTTO(speech-models): voice/speed belong to the request, not the handle.
+      speakerId: config.voiceTtsSpeakerId,
+      speed: config.voiceTtsSpeed,
     },
     logger,
   );
@@ -272,12 +277,7 @@ function handleSessionRequest(message: LocalSpeechWorkerSessionRequest): void {
 
 async function handleRequest(message: LocalSpeechWorkerRequest): Promise<void> {
   if (message.type === "tts.synthesize") {
-    // OTTO(speech-models): capture each request's voice rather than the cached
-    // handle's first voice. Undefined selections resolve to that model's default.
-    const result = await getTtsProvider(message.config).synthesizeSpeech(message.text, {
-      speakerId: message.config.voiceTtsSpeakerId,
-      speed: message.config.voiceTtsSpeed,
-    });
+    const result = await getTtsProvider(message.config).synthesizeSpeech(message.text);
     const chunks: Buffer[] = [];
     for await (const chunk of result.stream) {
       chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));

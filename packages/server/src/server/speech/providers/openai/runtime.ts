@@ -110,9 +110,7 @@ function createOpenAiStt(params: {
   return new OpenAISTT({ apiKey: params.apiKey, ...sttConfig }, params.logger);
 }
 
-export function createOpenAiTts(
-  // OTTO(profile-voice): host-owned credential and endpoint.
-
+function createOpenAiTts(
   apiKey: string,
   openaiConfig: OpenAiSpeechProviderConfig | undefined,
   logger: Logger,

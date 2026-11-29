@@ -17,6 +17,10 @@ import {
   type HostBrowserTab,
 } from "@getpaseo/plugin/otto/host-browser";
 import { BrowserToolsBroker } from "../../../browser-tools/broker.js";
+import type { BrowserAutomationExecuteResponse } from "@getpaseo/protocol/browser-automation/rpc-schemas";
+
+/** The raw host reply; Paseo 0.18's broker adds the browser-host identity for tools. */
+type HostBrowserResponse = BrowserAutomationExecuteResponse["payload"];
 import {
   browserToolsFailure,
   BrowserToolsRequestError,
@@ -77,9 +81,7 @@ export class HostBrowserService<P extends HostCapturePage> {
     const { cwd: _cwd, ...publicTab } = tab;
     return publicTab;
   }
-  private async request(
-    request: BrowserAutomationExecuteRequest,
-  ): Promise<BrowserToolsResponsePayload> {
+  private async request(request: BrowserAutomationExecuteRequest): Promise<HostBrowserResponse> {
     const dialogs: BrowserAutomationDialogEvent[] = [];
     try {
       if (!request.workspaceId) throw new Error("Host Browser requires the caller's workspace.");
@@ -103,7 +105,8 @@ export class HostBrowserService<P extends HostCapturePage> {
             ? error.message
             : "Host Browser could not complete this action. Check its runtime and workspace, then make a new explicit attempt.",
       });
-      return dialogs.length ? { ...failure, dialogs } : failure;
+      const hostFailure = failure as HostBrowserResponse; // codes here are host codes only
+      return dialogs.length ? { ...hostFailure, dialogs } : hostFailure;
     }
   }
   private async command(

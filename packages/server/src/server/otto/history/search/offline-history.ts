@@ -68,13 +68,13 @@ async function readStableJsonLines(path: string, signal: AbortSignal) {
   }
 }
 
-function claudeRows(entries: Record<string, unknown>[]): AgentTimelineRow[] {
+async function claudeRows(entries: Record<string, unknown>[]): Promise<AgentTimelineRow[]> {
   const rows: AgentTimelineRow[] = [];
   for (const entry of entries) {
     if (entry.isSidechain || (entry.type !== "user" && entry.type !== "assistant")) continue;
     const message = record(entry.message);
     if (!message) continue;
-    const items = convertClaudeHistoryEntry({ ...entry, message }, (content) => {
+    const items = await convertClaudeHistoryEntry({ ...entry, message }, (content) => {
       if (entry.type !== "assistant") return [];
       if (typeof content === "string") return [{ type: "assistant_message", text: content }];
       return content.flatMap((block) =>
@@ -180,7 +180,9 @@ export function createOfflineHistoryReader(
       const entries = await readStableJsonLines(path, signal);
       if (!entries?.length) return null;
       const rows =
-        handle.provider === "claude" ? claudeRows(entries) : branchRows(entries, handle.sessionId);
+        handle.provider === "claude"
+          ? await claudeRows(entries)
+          : branchRows(entries, handle.sessionId);
       const confirmed = await storage.get(chat.id);
       signal.throwIfAborted();
       if (!unchangedRecord(current, confirmed)) return null;

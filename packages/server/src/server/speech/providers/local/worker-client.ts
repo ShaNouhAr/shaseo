@@ -170,8 +170,7 @@ function buildWorkerExitMessage(params: {
       : "";
   const stderr = params.stderrTail
     ? ` Last stderr: ${truncateStart(params.stderrTail, USER_ERROR_STDERR_MAX_CHARS)}`
-    : // OTTO(identity)
-      " Check daemon.log and macOS DiagnosticReports for Otto Voice crash details.";
+    : " Check daemon.log and macOS DiagnosticReports for Paseo Voice crash details.";
   return `Local speech worker exited (${formatExitStatus(params.code, params.signal)})${pending}.${stderr}`;
 }
 
@@ -200,17 +199,10 @@ export class LocalSpeechWorkerClient {
     this.forkWorker = options.forkWorker ?? forkLocalSpeechWorker;
   }
 
-  // OTTO(speech-models): previews and read-aloud use the existing worker and IPC.
-  async synthesizeSpeech(
-    text: string,
-    overrides?: Pick<
-      Partial<LocalSpeechWorkerConfig>,
-      "voiceTtsModel" | "voiceTtsSpeakerId" | "voiceTtsSpeed"
-    >,
-  ): Promise<SpeechStreamResult> {
+  async synthesizeSpeech(text: string): Promise<SpeechStreamResult> {
     const result = await this.sendRequest<LocalSpeechTtsResult>({
       type: "tts.synthesize",
-      config: { ...this.config, ...overrides }, // OTTO(speech-models)
+      config: this.config,
       text,
     });
     return {
@@ -606,15 +598,8 @@ export class LocalSpeechWorkerClient {
 export class WorkerBackedTextToSpeechProvider implements TextToSpeechProvider {
   constructor(private readonly client: LocalSpeechWorkerClient) {}
 
-  // OTTO(speech-models): previews borrow this same worker instead of loading a second model stack.
-  synthesizeSpeech(
-    text: string,
-    overrides?: Pick<
-      Partial<LocalSpeechWorkerConfig>,
-      "voiceTtsModel" | "voiceTtsSpeakerId" | "voiceTtsSpeed"
-    >,
-  ): Promise<SpeechStreamResult> {
-    return this.client.synthesizeSpeech(text, overrides);
+  synthesizeSpeech(text: string): Promise<SpeechStreamResult> {
+    return this.client.synthesizeSpeech(text);
   }
 }
 

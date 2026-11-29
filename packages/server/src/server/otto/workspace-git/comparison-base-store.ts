@@ -1,7 +1,7 @@
-import { dirname, join } from "node:path";
-import { lstatSync, readFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { lstatSync, readFileSync, statSync } from "node:fs";
 import { z } from "zod";
-import { getPaseoWorktreeMetadataPath } from "../../../utils/worktree-metadata.js";
+import { OTTO_WORKTREE_METADATA_DIRECTORY } from "@getpaseo/protocol/otto/identity";
 import { writePrivateFileAtomicSync } from "../../private-files.js";
 
 // Keep Otto 0.9's branch-keyed record: a plain checkout shares its gitdir across branches.
@@ -14,8 +14,21 @@ const Document = z
     ),
   })
   .passthrough();
+// Paseo 0.18 resolves the worktree metadata path asynchronously; this store stays synchronous,
+// so it reads the Git directory itself (a directory, or a linked worktree's "gitdir:" file).
+function gitDir(root: string): string {
+  const dotGit = join(root, ".git");
+  try {
+    if (statSync(dotGit).isDirectory()) return dotGit;
+    const match = /^gitdir:\s*(.+)$/m.exec(readFileSync(dotGit, "utf8"));
+    if (match) return resolve(root, match[1]!.trim());
+  } catch {
+    // Not a Git checkout: fall back to the conventional location.
+  }
+  return dotGit;
+}
 function file(root: string) {
-  return join(dirname(getPaseoWorktreeMetadataPath(root)), "diff-base.json");
+  return join(gitDir(root), OTTO_WORKTREE_METADATA_DIRECTORY, "diff-base.json");
 }
 function read(root: string) {
   const target = file(root);

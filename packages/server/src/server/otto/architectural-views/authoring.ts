@@ -128,7 +128,7 @@ export function createViewAuthoring(ports: {
           labels: { [VIEW_AUTHORING_LABEL]: JSON.stringify(binding) },
           provisionalTitle: draft.title,
           firstAgentContext: { prompt, attachments: [] },
-          buildSessionConfig: async (config) => ({ sessionConfig: config }),
+          background: false, // Paseo 0.18: explicit foreground session; it builds the config itself.
         },
       );
       return { draft, agentId };

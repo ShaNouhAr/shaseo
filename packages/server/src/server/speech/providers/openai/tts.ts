@@ -1,6 +1,6 @@
 import type pino from "pino";
 import { OpenAI } from "openai";
-import { nodeSpeechStream } from "../../../otto/speech/api-stream.js"; // OTTO(speech): one standards-based HTTP stream adapter.
+import { Readable } from "node:stream";
 import type { SpeechStreamResult, TextToSpeechProvider } from "../../speech-provider.js";
 
 export type { SpeechStreamResult };
@@ -11,7 +11,6 @@ export interface TTSConfig {
   model?: "tts-1" | "tts-1-hd" | (string & {});
   voice?: "alloy" | "echo" | "fable" | "onyx" | "nova" | "shimmer" | (string & {});
   responseFormat?: "mp3" | "opus" | "aac" | "flac" | "wav" | "pcm";
-  speed?: number; // OTTO(speech): preserve speaking speed through the existing API.
 }
 
 export class OpenAITTS implements TextToSpeechProvider {
@@ -42,10 +41,7 @@ export class OpenAITTS implements TextToSpeechProvider {
     return this.config;
   }
 
-  public async synthesizeSpeech(
-    text: string,
-    options?: { signal?: AbortSignal },
-  ): Promise<SpeechStreamResult> {
+  public async synthesizeSpeech(text: string): Promise<SpeechStreamResult> {
     if (!text || text.trim().length === 0) {
       throw new Error("Cannot synthesize empty text");
     }
@@ -53,25 +49,23 @@ export class OpenAITTS implements TextToSpeechProvider {
     const startTime = Date.now();
 
     try {
-      // OTTO(speech): read-aloud content is private, including in debug logs.
-      this.logger.debug({ textLength: text.length }, "Synthesizing speech");
+      this.logger.debug(
+        { textLength: text.length, preview: text.substring(0, 50) },
+        "Synthesizing speech",
+      );
 
-      const response = await this.openaiClient.audio.speech.create(
-        {
-          model: this.config.model!,
-          voice: this.config.voice!,
-          input: text,
-          ...(this.config.speed !== undefined ? { speed: this.config.speed } : {}), // OTTO(speech)
-          response_format: this.config.responseFormat as
-            | "mp3"
-            | "opus"
-            | "aac"
-            | "flac"
-            | "wav"
-            | "pcm",
-        },
-        { signal: options?.signal },
-      ); // OTTO(speech): an explicit Stop cancels the cloud request.
+      const response = await this.openaiClient.audio.speech.create({
+        model: this.config.model!,
+        voice: this.config.voice!,
+        input: text,
+        response_format: this.config.responseFormat as
+          | "mp3"
+          | "opus"
+          | "aac"
+          | "flac"
+          | "wav"
+          | "pcm",
+      });
 
       // Prefetched speech can wait through playback of an earlier sentence. Consume
       // the response here so fetch cannot collect it and cancel its unread body.
