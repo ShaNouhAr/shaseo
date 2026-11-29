@@ -48,7 +48,7 @@ Useful read-only commands:
    contain `<<<<<<<`, `|||||||` or `>>>>>>>` lines.
 2. Run `node fork/sync-upstream.mjs continue`. It records the new Paseo base, syncs workspace versions,
    refreshes the lockfile, runs `npm ci`, the seam checks, the server and app typechecks and the
-   built-in plugin tests, commits the merge, fast-forwards `main` and builds the `otto-fork` image.
+   built-in plugin tests, commits the merge, fast-forwards `main` and builds the `shaseo` image.
 3. If a check fails: fix the code (typically an Otto/fork hook calling a Paseo API that changed), `git add`,
    and run `continue` again. Never weaken or delete a test to get green; if a test encodes behaviour that
    upstream deliberately changed, update it and say why.

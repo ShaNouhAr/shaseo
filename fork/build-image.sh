@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # FORK(build): builds the fork's daemon image from this checkout with Otto's own
 # docker/base/Dockerfile (server + bundled web UI, no agent CLIs).
-# Tags: otto-fork:<version>, otto-fork:<version>-<commit>, otto-fork:latest.
-# The Otto stack (/opt/stacks/otto/Dockerfile) builds FROM otto-fork:latest and adds the agents.
+# Tags: shaseo:<version>, shaseo:<version>-<commit>, shaseo:latest.
+# The Otto stack (/opt/stacks/otto/Dockerfile) builds FROM shaseo:latest and adds the agents.
 #
 # Usage: fork/build-image.sh [extra docker build args...]
 set -euo pipefail
@@ -15,7 +15,7 @@ fi
 
 version="$(node -p "require('./package.json').version")"
 rev="$(git rev-parse --short=9 HEAD)"
-image="${OTTO_FORK_IMAGE:-otto-fork}"
+image="${SHASEO_IMAGE:-shaseo}"
 
 echo "[fork-build] building ${image}:${version}-${rev}"
 docker build \

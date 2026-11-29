@@ -224,7 +224,10 @@ export const PASEO_TOOL_CATALOG = {
   },
   list_hosts: { label: "List hosts", completedLabel: "Listed hosts" },
   list_workspaces: { label: "List workspaces", completedLabel: "Listed workspaces" },
-  move_chat_to_workspace: { label: "Move chat to workspace" }, // OTTO(workspace-lifecycle)
+  move_chat_to_workspace: {
+    label: "Move chat to workspace",
+    completedLabel: "Moved chat to workspace",
+  }, // OTTO(workspace-lifecycle)
   rename_workspace: {
     label: "Rename workspace",
     completedLabel: "Renamed workspace",
@@ -387,12 +390,14 @@ export const PASEO_TOOL_CATALOG = {
   // OTTO(profile-memory): keep lesson text in the expandable detail.
   remember_lesson: {
     label: "Remember lesson",
+    completedLabel: "Remembered lesson",
     context: field("scope"),
     detail: { inputOrder: ["scope", "lesson"] },
   },
-  review_lessons: { label: "Review lessons" },
+  review_lessons: { label: "Review lessons", completedLabel: "Reviewed lessons" },
   revise_lesson: {
     label: "Revise lesson",
+    completedLabel: "Revised lesson",
     detail: { inputOrder: ["handle", "lesson", "scope", "forget"] },
   },
   inspect_provider: {
@@ -403,10 +408,10 @@ export const PASEO_TOOL_CATALOG = {
   },
 
   // OTTO(widgets, suggested-tasks): chat tools share the canonical timeline presentation.
-  widget_contract: { label: "Read widget contract" },
-  show_widget: { label: "Show widget", context: field("title") },
-  suggest_task: { label: "Suggest task", context: field("title") },
-  dismiss_task: { label: "Dismiss suggested task" },
+  widget_contract: { label: "Read widget contract", completedLabel: "Read widget contract" },
+  show_widget: { label: "Show widget", completedLabel: "Showed widget", context: field("title") },
+  suggest_task: { label: "Suggest task", completedLabel: "Suggested task", context: field("title") },
+  dismiss_task: { label: "Dismiss suggested task", completedLabel: "Dismissed suggested task" },
 
   // Browser
   browser_list_hosts: browser("List browser hosts", "Listed browser hosts"),

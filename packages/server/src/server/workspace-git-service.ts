@@ -4327,9 +4327,6 @@ export class WorkspaceGitServiceImpl implements WorkspaceGitService {
       target.fetchState = { kind: "idle", remoteUrl: null };
       return;
     }
-    if (result.error)
-      throw new Error("Git fetch did not finish successfully.", { cause: result.error });
-  }
 
     if (fetchError !== null && isGitFetchAuthError(fetchError)) {
       target.fetchState = { kind: "paused-auth", remoteUrl };

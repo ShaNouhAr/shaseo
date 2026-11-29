@@ -1,4 +1,4 @@
-# Fork Otto de ShaNouhAr
+# Shaseo : le fork Otto de ShaNouhAr
 
 Ce dépôt est Otto (Draek2077/otto-code, branche main = Otto 0.10, reconstruit sur un Paseo propre)
 fusionné avec la dernière version stable de Paseo (getpaseo/paseo), plus quelques ajouts propres au fork.
@@ -50,7 +50,7 @@ natif, plugin `antigravity-provider`).
 
 ## Mettre à jour
 
-Depuis `/opt/stacks/otto/fork`, sur `main` propre :
+Depuis `/opt/stacks/shaseo`, sur `main` propre :
 
     node fork/sync-upstream.mjs status      # quoi de neuf (code 10 = mise à jour dispo)
     node fork/sync-upstream.mjs paseo       # fusionne la dernière release stable de Paseo
@@ -63,7 +63,7 @@ versions des package.json), puis :
   écrit pour qu'un agent Otto le fasse), puis `node fork/sync-upstream.mjs continue` ;
 - sinon, ou après `continue` : enregistre la nouvelle base Paseo, aligne les versions, régénère le
   lockfile, lance `npm ci`, les contrôles de seams, les typechecks serveur et app, les tests des plugins
-  intégrés, committe la fusion, avance `main` et construit l'image `otto-fork`.
+  intégrés, committe la fusion, avance `main` et construit l'image `shaseo`.
 
 Options : `--no-checks`, `--no-build`, `--push` (pousse `main` sur `origin`). `abort` annule une mise à
 jour en cours.
@@ -74,14 +74,14 @@ ni site, ni paquets npm, ni applis mobiles.
 
 ## Image et déploiement
 
-`fork/build-image.sh` construit `otto-fork:<version>`, `otto-fork:<version>-<commit>` et
-`otto-fork:latest` avec le Dockerfile d'Otto (`docker/base/Dockerfile` : daemon + interface web, sans les
-CLI d'agents). La stack `/opt/stacks/otto` construit `otto-with-agents` à partir de `otto-fork:latest` et
+`fork/build-image.sh` construit `shaseo:<version>`, `shaseo:<version>-<commit>` et
+`shaseo:latest` avec le Dockerfile d'Otto (`docker/base/Dockerfile` : daemon + interface web, sans les
+CLI d'agents). La stack `/opt/stacks/otto` construit `otto-with-agents` à partir de `shaseo:latest` et
 ajoute les outils et les agents (Claude Code, Codex, OpenCode).
 
 Déployer : bouton « Mettre à jour » de la stack `otto` dans Dockge. Pas depuis un chat Otto : recréer
 le conteneur coupe le chat qui l'a lancé.
 
 Revenir en arrière : dans `/opt/stacks/otto/compose.yaml`, mettre `OTTO_TAG` sur une version précédente
-de `otto-fork` (`docker image ls otto-fork`), puis « Mettre à jour ». Pour revenir à l'Otto d'origine :
+de `shaseo` (`docker image ls shaseo`), puis « Mettre à jour ». Pour revenir à l'Otto d'origine :
 `FROM ghcr.io/draek2077/otto:0.9.35` dans le Dockerfile de la stack (sauvegardé à côté).
