@@ -466,6 +466,8 @@ function matchesStructuralSource(file: ParsedDiffFile, before: string, after: st
       return line.type === "remove" || newLines[newIndex++] === line.content;
     });
   });
+}
+
 function isDiffHighlightEligible(
   file: ParsedDiffFile,
   options: HighlightDiffWithFileContentOptions,

@@ -2632,6 +2632,7 @@ export async function createPaseoDaemon(
     }).catch((error) => {
       shutdownFlushTimedOut = true;
       logger.warn({ err: error }, "Agent shutdown tasks did not finish before provider shutdown");
+    });
     await ottoActivity.flush().catch(
       (error: unknown) => logger.warn({ err: error }, "Failed to flush Otto activity"), // OTTO(activity)
     );

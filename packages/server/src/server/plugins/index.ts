@@ -636,6 +636,8 @@ export class PluginService {
 
   releaseClient(clientId: string): void {
     this.dependencies.ottoRpc?.releaseClient(clientId); // OTTO(feature-host): drop stream demand on disconnect.
+  }
+
   subscribePluginRpc(pluginId: string, method: string, input: unknown): PluginRuntimeSubscription {
     return this.runtime.startSubscription(pluginId, method, input);
   }

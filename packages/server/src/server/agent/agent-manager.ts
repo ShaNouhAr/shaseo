@@ -1668,6 +1668,8 @@ export class AgentManager {
       throw new Error("This provider subagent is no longer stoppable.");
     }
     await session.ottoStopObservedSubagent(subagentId);
+  }
+
   listAgentBackgroundWork(agentId: string): AgentBackgroundWorkItem[] {
     const agent = this.agents.get(agentId);
     if (agent?.internal || (!agent && !this.backgroundWork.summary(agentId))) {
