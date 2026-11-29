@@ -80,8 +80,13 @@ function ensureWebSplashShimmerKeyframes() {
   webSplashShimmerRegistered = true;
 }
 
+const SHASEO_STATIC_LOGO = true; // FORK(branding)
+
 function LogoShimmer() {
   const { theme } = useUnistyles();
+
+  // FORK(branding): the Shaseo mark is a raster image; a shape mask cannot shimmer it.
+  if (SHASEO_STATIC_LOGO) return <PaseoLogo size={LOGO_SIZE} />;
 
   if (isWeb) {
     return <WebLogoShimmer color={theme.colors.foreground} />;

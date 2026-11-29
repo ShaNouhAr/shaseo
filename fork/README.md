@@ -44,6 +44,13 @@ Seams du fork :
   l'environnement : `AGY_OAUTH_CLIENT_ID` et `AGY_OAUTH_CLIENT_SECRET` (dans le `.env` de la stack, jamais
   dans le dépôt). Remplace l'ancien patch `patches/add-antigravity-usage.mjs` de la stack.
 
+- `FORK(branding)` : le logo Shaseo (le chat sur le terminal). Source unique
+  `fork/branding/shaseo-logo.png`, icônes régénérées par `node fork/branding/generate.mjs`
+  (favicons avec pastilles d'état, PWA, icône Apple, icônes Expo, notification Android, bureau) ;
+  le composant d'interface `PaseoLogo` et l'écran de démarrage affichent ce logo. Ces fichiers
+  sont des chemins figés de la synchro. Ne pas lancer `scripts/otto/generate-brand-assets.mjs`
+  (il remettrait le visage d'Otto).
+
 Ce qui n'est plus nécessaire grâce à Paseo 0.18 : le patch Fable 5.2 (Paseo connaît Fable 5.2 avec la
 CLI Claude >= 2.1.321) et, à terme, le relais `agy-acp-otto.mjs` (Paseo a un fournisseur Antigravity
 natif, plugin `antigravity-provider`).
