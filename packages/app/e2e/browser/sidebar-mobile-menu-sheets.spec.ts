@@ -15,6 +15,7 @@ async function closeMenuSheet(page: Page): Promise<void> {
 
 test("project and workspace kebabs open action sheets on compact layouts", async ({ page }) => {
   const seeded = await seedWorkspace({ repoPrefix: "sidebar-mobile-menu-sheet-" });
+  const secondProject = await seedWorkspace({ repoPrefix: "sidebar-mobile-menu-filter-" });
 
   try {
     await gotoAppShell(page);
@@ -22,17 +23,14 @@ test("project and workspace kebabs open action sheets on compact layouts", async
     await waitForSidebarHydration(page);
 
     await page.getByTestId("sidebar-display-preferences-menu").click();
-    // OTTO(fixture-contracts): MenuSheetSurface appends -content to its caller's testID.
-    const preferences = page.getByTestId("sidebar-display-preferences-content-content");
-    await expect(preferences).toBeVisible();
-    // OTTO(fixture-contracts): Host/Project/Label filter rows depend on the live
-    // catalog. Verify this sheet's required actions without assuming no other project exists.
-    await expect(preferences.getByTestId("sidebar-display-grouping")).toHaveText(/^Grouping/);
-    await expect(preferences.getByTestId("sidebar-display-title-source")).toHaveText(/^Title/);
-    await expect(preferences.getByTestId("sidebar-display-show")).toHaveText("Show");
-    await expect(
-      preferences.getByRole("menuitem", { name: "Show background", exact: true }),
-    ).toBeVisible();
+    await expect(page.getByRole("menuitem")).toHaveText([
+      /^Grouping/,
+      /^Sort/,
+      /^Title/,
+      "Show",
+      "Project",
+      "Show background",
+    ]);
     await closeMenuSheet(page);
 
     await page
@@ -58,6 +56,7 @@ test("project and workspace kebabs open action sheets on compact layouts", async
     });
     await expect(page.getByText("Workspace actions", { exact: true })).toBeVisible();
   } finally {
+    await secondProject.cleanup();
     await seeded.cleanup();
   }
 });

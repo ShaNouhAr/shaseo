@@ -16,6 +16,7 @@ import {
   toAgentConfigApply,
   type MaterializedAgentProfile,
 } from "./materialize-profile";
+import { selectApplicableProfiles } from "./applicable-profiles";
 import { buildAgentProfileTags } from "./profile-summary";
 import { useAgentProfiles } from "./use-agent-profiles";
 import { chatProfileLabels } from "@/otto/chat/identity/profile-binding"; // OTTO(chat-profile): only accepted Profile selections change persisted appearance.
@@ -88,10 +89,10 @@ export function useAgentProfilePicker(
     if (!isSupported || !profiles) {
       return [];
     }
-    const available = new Set(availableProviders);
-    const team = activeTeam(teams);
-    const visible = profiles.filter((p) => available.has(p.provider));
+    const visible = selectApplicableProfiles(profiles, availableProviders);
+    // OTTO(agent-teams): Team-aware choices on Otto hosts.
     if (!extended) return visible;
+    const team = activeTeam(teams);
     const chatters = chatterChoices(team, visible).choices;
     // A Paseo Profile with no Otto role metadata is still an explicit choice outside a Team.
     return team ? chatters : [...chatters, ...visible.filter((p) => p.roles === undefined)];
@@ -105,6 +106,8 @@ export function useAgentProfilePicker(
     [t],
   );
 
+  const systemPromptLabel = t("settings.host.agentProfiles.systemPromptLabel");
+
   const rows = useMemo<AgentProfilePickerRow[]>(
     () =>
       applicableProfiles.map((profile) => ({
@@ -114,11 +117,16 @@ export function useAgentProfilePicker(
         icon: profile.icon ?? "",
         color: profile.color ?? "",
         name: profile.name,
-        summary: buildAgentProfileTags({ profile, entries, formatFeatureCount })
+        summary: buildAgentProfileTags({
+          profile,
+          entries,
+          formatFeatureCount,
+          systemPromptLabel,
+        })
           .map((tag) => tag.label)
           .join(" · "),
       })),
-    [applicableProfiles, entries, formatFeatureCount],
+    [applicableProfiles, entries, formatFeatureCount, systemPromptLabel],
   );
 
   const persistSelection = useCallback(
@@ -130,9 +138,7 @@ export function useAgentProfilePicker(
           modelId: resolved.modelId,
           modeId: resolved.modeId,
           thinkingOptionId: resolved.thinkingOptionId,
-          ...(Object.keys(resolved.featureValues).length > 0
-            ? { featureValues: resolved.featureValues }
-            : {}),
+          ...(Object.keys(resolved.options).length > 0 ? { options: resolved.options } : {}),
         }),
       ).catch((error) => {
         console.warn("[useAgentProfilePicker] persist profile selection failed", error);

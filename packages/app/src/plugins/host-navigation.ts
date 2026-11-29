@@ -4,12 +4,14 @@ import { resolveWorkspaceMapKeyByIdentity } from "@/utils/workspace-identity";
 import { useMemo } from "react";
 import { navigateToWorkspace } from "@/stores/navigation-active-workspace-store";
 import { navigateToAgent } from "@/utils/navigate-to-agent";
+import { getHostRuntimeStore } from "@/runtime/host-runtime";
 // OTTO(kanban): reuse the app's Project Settings navigation.
 import { openProjectSettings } from "@/navigation/settings-navigation";
 
 import { getIsElectron } from "@/constants/platform";
 import { createWorkspaceBrowser } from "@/desktop/browser/store";
 import { createPluginHostNavigation } from "./host-navigation-model";
+import { useSidebarViewStore } from "@/stores/sidebar-view-store";
 
 export function usePluginHostNavigation(
   serverId: string,
@@ -18,11 +20,16 @@ export function usePluginHostNavigation(
     () =>
       createPluginHostNavigation(serverId, {
         browserAvailable: getIsElectron(),
+        isHostRegistered: (targetServerId) =>
+          getHostRuntimeStore()
+            .getHosts()
+            .some((host) => host.serverId === targetServerId),
         openAgent: navigateToAgent,
         openWorkspace: navigateToWorkspace,
         createBrowser: createWorkspaceBrowser,
         openProjectSettings: ({ serverId: hostId, projectId }) =>
           openProjectSettings(hostId, projectId),
+        focusHost: (targetServerId) => useSidebarViewStore.getState().focusHost(targetServerId),
         resolveWorkspace: ({ serverId: targetServerId, workspaceId }) =>
           resolveWorkspaceMapKeyByIdentity({
             workspaces: useSessionStore.getState().sessions[targetServerId]?.workspaces,

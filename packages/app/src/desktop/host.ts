@@ -1,6 +1,6 @@
 import { Platform } from "react-native";
 import { getElectronHost } from "@/desktop/electron/host";
-import type { BrowserKeyboardPolicy } from "@/desktop/browser/shortcuts";
+import type { BrowserKeyboardPolicy } from "@/keyboard";
 import type { BrowserFaviconLookup } from "@/otto/browser/favicon-cache"; // OTTO(browser-favicon)
 import type { WakeWordBridge } from "@/otto/speech/wake/bridge"; // OTTO(wake-word)
 import type { ZoomRecorderBridge } from "@/otto/zoom-recorder/bridge"; // OTTO(zoom-recorder)
@@ -83,7 +83,7 @@ export interface DesktopEditorOpenTargetInput {
 }
 
 export interface DesktopEditorBridge {
-  listTargets?: () => Promise<DesktopEditorTargetDescriptor[]>;
+  listTargets?: (input?: { workspacePath?: string }) => Promise<DesktopEditorTargetDescriptor[]>;
   openTarget?: (input: DesktopEditorOpenTargetInput) => Promise<void>;
 }
 
@@ -148,6 +148,42 @@ export interface DesktopAttachedBrowserRegistration {
   webContentsId: number;
 }
 
+export type DesktopBrowserProxyTarget =
+  | {
+      type: "directTcp";
+      endpoint: string;
+      useTls?: boolean;
+    }
+  | {
+      type: "remoteSsh";
+      host: string;
+      sshPort?: number;
+      daemonPort?: number;
+    }
+  | {
+      type: "relay";
+      serverId: string;
+      relayEndpoint: string;
+      useTls?: boolean;
+      daemonPublicKeyB64: string;
+      minimumSecurityMode?: "protected";
+    };
+
+export type DesktopBrowserProxyStatus = "idle" | "connecting" | "ready" | "reconnecting" | "error";
+
+export interface DesktopBrowserProxyStatusSnapshot {
+  serverId: string;
+  partition: string;
+  status: DesktopBrowserProxyStatus;
+  error: string | null;
+  socksPort: number | null;
+}
+
+export interface DesktopBrowserProxyTicketRequestEvent {
+  requestId: string;
+  serverId: string;
+}
+
 export interface DesktopBrowserBridge {
   resolveFavicon?: (input: BrowserFaviconLookup) => Promise<string | null>; // OTTO(browser-favicon): bounded main-owned image resolution.
   setShortcutPolicy?: (input: BrowserKeyboardPolicy) => Promise<void>;
@@ -160,7 +196,23 @@ export interface DesktopBrowserBridge {
   }) => Promise<void>;
   focus?: (browserId: string) => Promise<boolean>;
   openDevTools?: (browserId: string) => Promise<unknown>;
-  clearProfile?: (legacyBrowserIds: string[]) => Promise<void>;
+  clearProfile?: (legacyBrowserIds: string[], hostServerIds?: string[]) => Promise<void>;
+  ensureHostProxy?: (input: {
+    serverId: string;
+    target: DesktopBrowserProxyTarget;
+    forceReconnect?: boolean;
+  }) => Promise<DesktopBrowserProxyStatusSnapshot>;
+  updateHostProxyTarget?: (input: {
+    serverId: string;
+    target: DesktopBrowserProxyTarget;
+  }) => Promise<void>;
+  getHostProxyStatus?: (serverId: string) => Promise<DesktopBrowserProxyStatusSnapshot | null>;
+  releaseHostProxy?: (serverId: string) => Promise<void>;
+  deliverProxyTicket?: (input: {
+    requestId: string;
+    ticket?: string;
+    error?: string;
+  }) => Promise<void>;
   executeAutomationCommand?: (
     request: BrowserAutomationExecuteRequest,
   ) => Promise<BrowserAutomationExecuteResponse["payload"]>;
@@ -185,6 +237,8 @@ export interface DesktopHostBridge {
   visualizerWindow?: { getSnapshot(): boolean; subscribe(listener: () => void): () => void };
   platform?: string;
   windowChromeMode?: string;
+  browserHostLabel?: string;
+  browserHostInstanceId?: string;
   invoke?: DesktopInvokeBridge["invoke"];
   getPendingOpenProject?: () => Promise<string | null>;
   agentNavigation?: DesktopAgentNavigationBridge;

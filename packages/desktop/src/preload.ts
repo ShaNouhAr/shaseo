@@ -1,5 +1,9 @@
 import { contextBridge, ipcRenderer, webUtils } from "electron";
 import type { BrowserKeyboardPolicy } from "./features/browser-keyboard/index.js";
+import type {
+  BrowserProxyStatusSnapshot,
+  BrowserProxyTarget,
+} from "./features/browser-proxy/index.js";
 import type { DesktopWindowChromeMode } from "./window/chrome.js";
 import type { BrowserFaviconRequest } from "./otto/browser/favicon.js"; // OTTO(browser-favicon): type-only; keep the sandbox import boundary.
 
@@ -13,6 +17,10 @@ import type { BrowserFaviconRequest } from "./otto/browser/favicon.js"; // OTTO(
 const PASEO_BROWSER_PROFILE_PARTITION = "persist:otto-browser";
 
 type EventHandler = (payload: unknown) => void;
+
+function readArgValue(prefix: string): string | undefined {
+  return process.argv.find((argument) => argument.startsWith(prefix))?.slice(prefix.length);
+}
 
 function readWindowChromeMode(): DesktopWindowChromeMode {
   const prefix = "--paseo-window-chrome-mode=";
@@ -73,6 +81,8 @@ contextBridge.exposeInMainWorld("paseoDesktop", {
   },
   platform: process.platform,
   windowChromeMode: readWindowChromeMode(),
+  browserHostLabel: readArgValue("--paseo-browser-host-label="),
+  browserHostInstanceId: readArgValue("--paseo-browser-host-instance-id="),
   invoke: (command: string, args?: Record<string, unknown>) =>
     ipcRenderer.invoke("paseo:invoke", command, args),
   getPendingOpenProject: () =>
@@ -136,7 +146,8 @@ contextBridge.exposeInMainWorld("paseoDesktop", {
     openUrl: (url: string) => ipcRenderer.invoke("paseo:opener:openUrl", url),
   },
   editor: {
-    listTargets: () => ipcRenderer.invoke("paseo:editor:listTargets"),
+    listTargets: (input?: { workspacePath?: string }) =>
+      ipcRenderer.invoke("paseo:editor:listTargets", input),
     openTarget: (input: {
       editorId: string;
       workspacePath: string;
@@ -169,8 +180,28 @@ contextBridge.exposeInMainWorld("paseoDesktop", {
     focus: (browserId: string) => ipcRenderer.invoke("paseo:browser:focus", browserId),
     openDevTools: (browserId: string) =>
       ipcRenderer.invoke("paseo:browser:open-devtools", browserId),
-    clearProfile: (legacyBrowserIds: string[]) =>
-      ipcRenderer.invoke("paseo:browser:clear-profile", legacyBrowserIds),
+    clearProfile: (legacyBrowserIds: string[], hostServerIds?: string[]) =>
+      ipcRenderer.invoke("paseo:browser:clear-profile", legacyBrowserIds, hostServerIds),
+    ensureHostProxy: (input: {
+      serverId: string;
+      target: BrowserProxyTarget;
+      forceReconnect?: boolean;
+    }) =>
+      ipcRenderer.invoke(
+        "paseo:browser-proxy:ensure-host",
+        input,
+      ) as Promise<BrowserProxyStatusSnapshot>,
+    updateHostProxyTarget: (input: { serverId: string; target: BrowserProxyTarget }) =>
+      ipcRenderer.invoke("paseo:browser-proxy:update-target", input),
+    getHostProxyStatus: (serverId: string) =>
+      ipcRenderer.invoke(
+        "paseo:browser-proxy:get-status",
+        serverId,
+      ) as Promise<BrowserProxyStatusSnapshot | null>,
+    releaseHostProxy: (serverId: string) =>
+      ipcRenderer.invoke("paseo:browser-proxy:release-host", serverId),
+    deliverProxyTicket: (input: { requestId: string; ticket?: string; error?: string }) =>
+      ipcRenderer.invoke("paseo:browser-proxy:deliver-ticket", input),
     executeAutomationCommand: (request: Record<string, unknown>) =>
       ipcRenderer.invoke("paseo:browser:execute-automation-command", request),
     captureElement: (

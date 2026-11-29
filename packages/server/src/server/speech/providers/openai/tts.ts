@@ -73,10 +73,9 @@ export class OpenAITTS implements TextToSpeechProvider {
         { signal: options?.signal },
       ); // OTTO(speech): an explicit Stop cancels the cloud request.
 
-      // OTTO(speech): expose a real Node stream for shared playback lifetimes,
-      // cancellation and first-chunk delivery; do not buffer the response body.
-      if (!response.body) throw new Error("Speech response did not contain audio.");
-      const audioStream = nodeSpeechStream(response.body);
+      // Prefetched speech can wait through playback of an earlier sentence. Consume
+      // the response here so fetch cannot collect it and cancel its unread body.
+      const audioStream = Readable.from([Buffer.from(await response.arrayBuffer())]);
 
       const duration = Date.now() - startTime;
       this.logger.debug({ duration }, "Speech synthesis stream ready");

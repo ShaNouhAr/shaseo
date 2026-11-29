@@ -9,7 +9,8 @@ export interface WorkspaceDraftTabSetup {
   modeId: string | null;
   model: string | null;
   thinkingOptionId: string | null;
-  featureValues: Record<string, unknown>;
+  providerOptions: Record<string, unknown>;
+  systemPrompt?: string | null;
 }
 
 export interface WorkspaceWorkingDiffTabTarget {

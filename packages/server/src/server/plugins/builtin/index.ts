@@ -3,20 +3,28 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 // OTTO(providers): keep the fork's bundled provider list outside upstream's registry.
 import { ottoBuiltinPlugins } from "../../otto/builtin-plugins.js";
+// FORK(builtin-plugins): the fork's own bundled plugins.
+import { forkBuiltinPlugins } from "../../fork/builtin-plugins.js";
 
 export const builtinPlugins = [
   ...ottoBuiltinPlugins,
+  ...forkBuiltinPlugins, // FORK(builtin-plugins)
   "antigravity-provider",
   "claude-usage-source",
   "codex-usage-source",
   "copilot-usage-source",
   "cursor-usage-source",
+  "fx-provider",
+  "goose-provider",
   "grok-usage-source",
+  "hermes-provider",
   "hoplite-provider",
   "kimi-usage-source",
   "minimax-usage-source",
   "muse-provider",
   "opencode-go-usage-source",
+  "openrouter-host-usage-source",
+  "worktree-include",
   "zai-usage-source",
 ] as const;
 

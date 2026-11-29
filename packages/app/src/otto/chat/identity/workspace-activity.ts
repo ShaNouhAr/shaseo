@@ -24,6 +24,7 @@ function activityStatus(agent: Agent): SidebarStateBucket {
   else if (status === "running") status = "idle";
   return deriveSidebarStateBucket({
     status,
+    backgroundWork: agent.backgroundWork, // Paseo v0.18: background work keeps a workspace active.
     pendingPermissionCount: agent.pendingPermissions.length,
     requiresAttention: agent.requiresAttention,
     attentionReason: agent.attentionReason,
@@ -60,7 +61,13 @@ export function buildWorkspaceAgentActivityIndex(
   const running = new Set<string>();
   for (const agent of agents.values()) {
     const parent = agent.parentAgentId ? agents.get(agent.parentAgentId) : undefined;
-    if (agent.archivedAt || !agent.workspaceId || !isWorkspaceRootAgent(agent, parent)) continue;
+    if (
+      agent.archivedAt ||
+      agent.background || // Paseo v0.18: background agents do not drive the workspace status.
+      !agent.workspaceId ||
+      !isWorkspaceRootAgent(agent, parent)
+    )
+      continue;
     const status = activityStatus(agent);
     if (status === "running") running.add(agent.workspaceId);
     const enteredAt = agent.attentionTimestamp ?? agent.updatedAt;

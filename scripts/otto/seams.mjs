@@ -17,7 +17,8 @@ const base = JSON.parse(readFileSync(path.join(here, "paseo-base.json"), "utf8")
 const registry = JSON.parse(readFileSync(path.join(here, "seams.json"), "utf8")).files;
 const CHECK = process.argv.includes("--check");
 const VERBOSE = process.argv.includes("--verbose");
-const MARKER = /OTTO\(([a-z0-9-]+)\)/g;
+// FORK(seams): the fork's own FORK(<seam>) markers satisfy the same rule (see fork/README.md).
+const MARKER = /(?:OTTO|FORK)\(([a-z0-9-]+)\)/g;
 
 const git = (...args) =>
   execFileSync("git", args, { cwd: root, encoding: "utf8", maxBuffer: 256 * 1024 * 1024 });

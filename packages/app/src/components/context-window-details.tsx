@@ -2,10 +2,12 @@
 import { Text, View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
 import { useTranslation } from "react-i18next";
+import type { AgentMetric } from "@getpaseo/protocol/agent-types";
 import { AgentUsage } from "@/usage";
 import { useAgentUsage } from "@/usage/queries";
 import { UsageDetailsPopup } from "@/otto/ui/usage-details-button";
 import { formatTokenCount } from "./context-window-meter.utils";
+import { MetricsList } from "./metrics-list";
 
 interface ContextWindowDetailsProps {
   serverId: string;
@@ -16,6 +18,8 @@ interface ContextWindowDetailsProps {
     maxTokens: number;
   } | null;
   sessionCost: string | null;
+  /** What the provider reports about the session. A reported cost replaces `sessionCost`. */
+  sessionMetrics: AgentMetric[];
   /** Whether this surface includes its own title. */
   showTitle: boolean;
   /** Whether the usage cards have a Refresh button; without one they show their freshness. */
@@ -23,20 +27,25 @@ interface ContextWindowDetailsProps {
 }
 
 /**
- * What the context window meter opens: how full the window is, then the usage of the agent's
- * account. The composer opens these details in its anchored usage popup.
+ * What the context window meter opens: how full the window is, what the provider reports about the
+ * session, then the usage of the agent's account. The composer opens these details in its anchored
+ * usage popup.
  */
 export function ContextWindowDetails({
   serverId,
   agentId,
   context,
   sessionCost,
+  sessionMetrics,
   showTitle,
   refreshable,
 }: ContextWindowDetailsProps) {
   const { t } = useTranslation();
   // OTTO(usage-popup): measuring the menu can remount its body. Keep one usage read per opening.
   const usage = useAgentUsage(serverId, agentId);
+  const providerReportsCost = sessionMetrics.some(
+    (metric) => metric.label.toLowerCase() === "cost",
+  );
   return (
     <UsageDetailsPopup>
       <View style={styles.summary}>
@@ -56,10 +65,11 @@ export function ContextWindowDetails({
         ) : (
           <Text style={styles.detail}>{t("contextWindow.noData")}</Text>
         )}
-        {sessionCost ? (
+        {sessionCost && !providerReportsCost ? (
           <Text style={styles.detail}>{t("contextWindow.sessionCost", { cost: sessionCost })}</Text>
         ) : null}
       </View>
+      {sessionMetrics.length > 0 ? <MetricsList metrics={sessionMetrics} /> : null}
       <AgentUsage serverId={serverId} agentId={agentId} refreshable={refreshable} view={usage} />
     </UsageDetailsPopup>
   );

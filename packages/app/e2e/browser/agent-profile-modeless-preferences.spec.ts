@@ -63,7 +63,7 @@ async function readProviderFeaturePreferences(page: Page, provider: string): Pro
       const raw = localStorage.getItem(preferencesKey);
       if (!raw) return null;
       const preferences = JSON.parse(raw) as FormPreferences;
-      return preferences.providerPreferences?.[providerId]?.featureValues ?? null;
+      return preferences.providerPreferences?.[providerId]?.options ?? null;
     },
     { preferencesKey: CREATE_AGENT_PREFERENCES_KEY, providerId: provider },
   );
@@ -146,7 +146,7 @@ test.describe("Agent profiles repair modeless provider preferences", () => {
         provider: featureProviderId,
         model: featureModelId,
         modeId: "bypassPermissions",
-        featureValues: { fast_mode: true },
+        options: { fast_mode: true },
       },
     ]);
     const provider = await seedModelProvider({
@@ -180,9 +180,10 @@ test.describe("Agent profiles repair modeless provider preferences", () => {
 
       const createAgentRequest = await createAgentRecorder.waitForRequest();
       expect(createAgentRequest).toMatchObject({
-        // OTTO(agent-teams): the host applies its Profile at creation, even during catalog hydration.
-        config: { provider: featureProviderId, model: featureModelId },
-        labels: { "otto.selectProfile": "agent_profile_feature_transition" },
+        config: {
+          provider: featureProviderId,
+          providerOptions: { fast_mode: true },
+        },
       });
     } finally {
       await workspace.cleanup();

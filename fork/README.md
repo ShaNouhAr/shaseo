@@ -1,0 +1,87 @@
+# Fork Otto de ShaNouhAr
+
+Ce dépôt est Otto (Draek2077/otto-code, branche main = Otto 0.10, reconstruit sur un Paseo propre)
+fusionné avec la dernière version stable de Paseo (getpaseo/paseo), plus quelques ajouts propres au fork.
+Le but : garder les fonctions d'Otto, suivre Paseo à chaque release, sans jamais rester bloqué sur une
+vieille base.
+
+## Organisation
+
+- Branche `main` : le fork, c'est elle qui est construite et déployée.
+- Remote `paseo` : https://github.com/getpaseo/paseo. Ses tags sont rangés sous
+  `refs/upstream-tags/paseo/*` (ils portent les mêmes noms que les vieux tags Otto v0.9.x mais pas les
+  mêmes commits, d'où l'espace séparé). Seuls les tags stables vX.Y.Z sont suivis.
+- Remote `otto` : https://github.com/Draek2077/otto-code (branche main), pour récupérer ce que l'auteur
+  d'Otto ajoute encore.
+- Version du fork = version de Paseo sur laquelle il est basé (ex. 0.18.1). Comme ça, les montées de
+  version de Paseo fusionnent sans conflit. La base Paseo enregistrée est dans
+  `scripts/otto/paseo-base.json` et `OTTO_PASEO_BASE_VERSION` (`packages/protocol/src/otto/identity.ts`).
+- Identité inchangée : le produit reste « Otto », mêmes dossiers (`~/.otto`), port 6868, commande `otto`,
+  serveur MCP `otto`. Les données existantes restent utilisables.
+
+## Les trois couches de modifications
+
+1. Paseo : le code amont, à ne pas modifier sans balise.
+2. Otto : chaque modification d'un fichier Paseo porte un commentaire `OTTO(<seam>)`, le code Otto est
+   dans des fichiers à lui (`src/otto/`, `packages/otto-*`). Liste : `npm run otto:seams`.
+3. Le fork : nos propres modifications portent `FORK(<seam>)` et vivent autant que possible dans des
+   fichiers à nous (`fork/`, `packages/server/src/server/fork/`, `plugins/antigravity-usage-source/`).
+   Liste : `node fork/seams.mjs --verbose`. Toute nouvelle modif du fork doit suivre cette règle et être
+   ajoutée à la liste ci-dessous, sinon `node fork/seams.mjs --check` échoue.
+
+Seams du fork :
+
+- `FORK(sync)` : la mise à jour automatique (`fork/sync-upstream.mjs`, `fork/UPDATE-AGENT.md`).
+- `FORK(seams)` : l'inventaire des modifs du fork (`fork/seams.mjs`) ; le contrôle des seams d'Otto
+  (`scripts/otto/seams.mjs`) accepte aussi les balises FORK.
+- `FORK(build)` : construction de l'image Docker du fork (`fork/build-image.sh`).
+- `FORK(builtin-plugins)` : liste des plugins intégrés propres au fork
+  (`packages/server/src/server/fork/builtin-plugins.ts`, branchée dans
+  `packages/server/src/server/plugins/builtin/index.ts`).
+- `FORK(antigravity-usage)` : quota Antigravity (agy) dans le panneau d'usage
+  (`plugins/antigravity-usage-source/`). Lit la session `~/.gemini/antigravity-cli/antigravity-oauth-token`
+  sans jamais l'écrire. Pour rafraîchir un jeton expiré, il faut le client OAuth d'agy dans
+  l'environnement : `AGY_OAUTH_CLIENT_ID` et `AGY_OAUTH_CLIENT_SECRET` (dans le `.env` de la stack, jamais
+  dans le dépôt). Remplace l'ancien patch `patches/add-antigravity-usage.mjs` de la stack.
+
+Ce qui n'est plus nécessaire grâce à Paseo 0.18 : le patch Fable 5.2 (Paseo connaît Fable 5.2 avec la
+CLI Claude >= 2.1.321) et, à terme, le relais `agy-acp-otto.mjs` (Paseo a un fournisseur Antigravity
+natif, plugin `antigravity-provider`).
+
+## Mettre à jour
+
+Depuis `/opt/stacks/otto/fork`, sur `main` propre :
+
+    node fork/sync-upstream.mjs status      # quoi de neuf (code 10 = mise à jour dispo)
+    node fork/sync-upstream.mjs paseo       # fusionne la dernière release stable de Paseo
+    node fork/sync-upstream.mjs otto        # fusionne les nouveaux commits d'Otto
+
+Le script crée une branche `sync/...`, fusionne, règle seul le mécanique (chemins figés, lockfile,
+versions des package.json), puis :
+
+- s'il reste des conflits, il s'arrête (code 2) : on les résout en suivant `fork/UPDATE-AGENT.md` (c'est
+  écrit pour qu'un agent Otto le fasse), puis `node fork/sync-upstream.mjs continue` ;
+- sinon, ou après `continue` : enregistre la nouvelle base Paseo, aligne les versions, régénère le
+  lockfile, lance `npm ci`, les contrôles de seams, les typechecks serveur et app, les tests des plugins
+  intégrés, committe la fusion, avance `main` et construit l'image `otto-fork`.
+
+Options : `--no-checks`, `--no-build`, `--push` (pousse `main` sur `origin`). `abort` annule une mise à
+jour en cours.
+
+Chemins figés (jamais repris de l'amont, ils restent tels quels sur `main`) : site web, public-docs,
+fastlane, .github, nix/flake, READMEs, changelogs, scripts de release/publication npm. Le fork ne publie
+ni site, ni paquets npm, ni applis mobiles.
+
+## Image et déploiement
+
+`fork/build-image.sh` construit `otto-fork:<version>`, `otto-fork:<version>-<commit>` et
+`otto-fork:latest` avec le Dockerfile d'Otto (`docker/base/Dockerfile` : daemon + interface web, sans les
+CLI d'agents). La stack `/opt/stacks/otto` construit `otto-with-agents` à partir de `otto-fork:latest` et
+ajoute les outils et les agents (Claude Code, Codex, OpenCode).
+
+Déployer : bouton « Mettre à jour » de la stack `otto` dans Dockge. Pas depuis un chat Otto : recréer
+le conteneur coupe le chat qui l'a lancé.
+
+Revenir en arrière : dans `/opt/stacks/otto/compose.yaml`, mettre `OTTO_TAG` sur une version précédente
+de `otto-fork` (`docker image ls otto-fork`), puis « Mettre à jour ». Pour revenir à l'Otto d'origine :
+`FROM ghcr.io/draek2077/otto:0.9.35` dans le Dockerfile de la stack (sauvegardé à côté).

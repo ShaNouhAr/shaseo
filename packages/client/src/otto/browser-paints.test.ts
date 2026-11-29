@@ -2,6 +2,7 @@ import { expect, test, vi } from "vitest";
 import {
   encodeBrowserPaintFrame,
   encodeBrowserPaintEnd,
+  OTTO_BROWSER_FRAME_OPCODE,
 } from "@getpaseo/protocol/otto/browser-frames";
 import { BrowserPaintSubscriptions } from "./browser-paints.js";
 const ticket = "01234567-89ab-4cde-8fab-0123456789ab",
@@ -63,7 +64,7 @@ test("malformed paint is consumed without image delivery or breaking another tic
   const hub = new BrowserPaintSubscriptions(),
     observer = { paint: vi.fn(), closed: vi.fn() };
   hub.observe(ticket, observer);
-  hub.handle(new Uint8Array([0x20]));
+  hub.handle(new Uint8Array([OTTO_BROWSER_FRAME_OPCODE]));
   const invalid = paint(1);
   invalid[1] = 2;
   hub.handle(invalid);

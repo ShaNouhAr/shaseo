@@ -33,9 +33,12 @@ import { VisualizerScopedSheets } from "@/otto/visualizer/sheet-scope"; // OTTO(
 export function SheetHostScope({
   children,
   style,
+  enabled = true,
 }: {
   children: ReactNode;
   style?: StyleProp<ViewStyle>;
+  /** Disabled scopes keep their mounted children and use the enclosing host. */
+  enabled?: boolean;
 }) {
   const parent = useBottomSheetModalInternal();
   const hostName = `sheet-host-${useId()}`;
@@ -70,13 +73,21 @@ export function SheetHostScope({
   );
 
   return (
-    <BottomSheetModalInternalProvider value={value}>
-      <VisualizerScopedSheets>
+    <BottomSheetModalInternalProvider value={enabled ? value : parent}>
+      {/* OTTO(visualizer): a disabled scope keeps the enclosing scoped-sheet flag. */}
+      <VisualizerScopedSheets enabled={enabled}>
         <View style={[styles.scope, style]}>
           {children}
-          <View ref={hostRef} style={styles.host} pointerEvents="box-none" onLayout={handleLayout}>
-            <PortalHost name={hostName} />
-          </View>
+          {enabled ? (
+            <View
+              ref={hostRef}
+              style={styles.host}
+              pointerEvents="box-none"
+              onLayout={handleLayout}
+            >
+              <PortalHost name={hostName} />
+            </View>
+          ) : null}
         </View>
       </VisualizerScopedSheets>
     </BottomSheetModalInternalProvider>
@@ -89,6 +100,7 @@ const styles = StyleSheet.create({
     minHeight: 0,
   },
   host: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
+    zIndex: 1,
   },
 });

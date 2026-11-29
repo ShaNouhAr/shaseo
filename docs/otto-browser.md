@@ -24,8 +24,9 @@ guests.
 
 ## Host paint transport
 
-Host paint packets use application opcode `0x20` inside the existing encrypted
-Paseo connection. A fixed, versioned header binds each bounded JPEG to its viewer
+Host paint packets use application opcode `0xe0` inside the existing encrypted
+Paseo connection, outside the opcode blocks Paseo reserves (plugins own
+`0x20`-`0x2f`). A fixed, versioned header binds each bounded JPEG to its viewer
 ticket, sequence and viewport. Malformed frames, unknown tickets and old sequences
 never reach the image observer. The client drops viewer demand on disconnect.
 

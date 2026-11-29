@@ -1,10 +1,11 @@
 import { randomUUID } from "node:crypto";
-import { open, rm } from "node:fs/promises";
+import { rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { setInterval } from "node:timers/promises";
 import type { FileChange } from "./file-observer/index.js";
-import { waitForWatcherCanary } from "./otto/file-observation/liveness.js"; // OTTO(watcher-readiness): native stream startup can miss the initial create.
 
 export const WATCHER_LIVENESS_CANARY_TIMEOUT_MS = 10_000;
+const CANARY_CONTENTS = "paseo watcher liveness canary\n";
 
 export interface WatcherLivenessCanary {
   readonly path: string;
@@ -33,29 +34,51 @@ export function createWatcherLivenessCanary(
       return filtered;
     },
     async verify(signal) {
-      const file = await open(canaryPath, "wx");
+      await writeFile(canaryPath, CANARY_CONTENTS, { flag: "wx" });
+      // Native registration can return before macOS starts its FSEvents stream.
+      // Keep probing until an event round-trips instead of relying on the first write.
+      const pulses = new AbortController();
+      const pulsing = pulseCanary(canaryPath, pulses.signal);
+      let timeout: NodeJS.Timeout | null = null;
+      let removeAbortListener = () => {};
       try {
-        await file.writeFile("paseo watcher liveness canary\n");
-        // OTTO(watcher-readiness): keep the existing deadline and callback proof;
-        // only this temporary canary is re-signaled while startup is unverified.
-        await waitForWatcherCanary({
-          watchRoot,
-          timeoutMs,
-          reported,
-          signal,
-          // Keep the exclusively created handle: a replaced path must never
-          // redirect a readiness probe into another file.
-          touch: async () => {
-            await file.write("paseo watcher liveness canary\n", 0, "utf8");
-          },
+        const timeoutPromise = new Promise<never>((_resolve, reject) => {
+          timeout = setTimeout(() => {
+            reject(
+              new Error(
+                `Watcher for ${watchRoot} did not report its liveness canary within ${timeoutMs}ms`,
+              ),
+            );
+          }, timeoutMs);
         });
+        const abortPromise = new Promise<never>((_resolve, reject) => {
+          if (!signal) return;
+          const rejectForAbort = () => reject(signal.reason);
+          if (signal.aborted) {
+            rejectForAbort();
+            return;
+          }
+          signal.addEventListener("abort", rejectForAbort, { once: true });
+          removeAbortListener = () => signal.removeEventListener("abort", rejectForAbort);
+        });
+        await Promise.race([reported, timeoutPromise, abortPromise, pulsing]);
       } finally {
-        try {
-          await file.close();
-        } finally {
-          await rm(canaryPath, { force: true });
-        }
+        if (timeout) clearTimeout(timeout);
+        removeAbortListener();
+        pulses.abort();
+        await Promise.allSettled([pulsing]);
+        await rm(canaryPath, { force: true });
       }
     },
   };
+}
+
+async function pulseCanary(path: string, signal: AbortSignal): Promise<void> {
+  try {
+    for await (const _ of setInterval(100, undefined, { signal })) {
+      await writeFile(path, CANARY_CONTENTS);
+    }
+  } catch (error) {
+    if (!signal.aborted) throw error;
+  }
 }

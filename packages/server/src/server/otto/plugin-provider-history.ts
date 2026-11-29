@@ -18,22 +18,23 @@ const savedTimeline = z.object({
 // 2027-04-22 when upstream can replay authoritative plugin history after revert.
 // Paseo 0.12 otherwise replays its old event cache, resurrecting rewound rows and
 // both loading/completed versions of compaction rows. This format belongs to Otto.
-interface ProviderHistoryInput {
+// The snapshot type is the host mapper's own (Paseo 0.18 keeps only text snapshots).
+interface ProviderHistoryInput<Snapshot> {
   provider: string;
   persistence: ProviderPersistence | null;
   home?: string;
   mapItem: (
     item: ProviderTimelineItem,
-    snapshots: Map<string, ProviderTimelineItem>,
+    snapshots: Map<string, Snapshot>,
   ) => AgentTimelineItem | null;
 }
 
-export function ottoProviderHistory({
+export function ottoProviderHistory<Snapshot>({
   provider,
   persistence,
   mapItem,
   home,
-}: ProviderHistoryInput): AgentStreamEvent[] | null {
+}: ProviderHistoryInput<Snapshot>): AgentStreamEvent[] | null {
   let data = persistence?.data;
   if (
     data &&
@@ -59,7 +60,7 @@ export function ottoProviderHistory({
   )
     return null;
   const saved = savedTimeline.parse(data);
-  const snapshots = new Map<string, ProviderTimelineItem>();
+  const snapshots = new Map<string, Snapshot>();
   return saved.timeline.flatMap((raw): AgentStreamEvent[] => {
     const event = ProviderEventSchema.parse({
       type: "timeline.item",

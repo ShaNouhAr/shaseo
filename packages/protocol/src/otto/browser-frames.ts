@@ -1,5 +1,6 @@
-/** Application bytes inside Paseo's encrypted transport. Never sent without a negotiated Host Browser viewer. */
-export const OTTO_BROWSER_FRAME_OPCODE = 0x20;
+/** Application bytes inside Paseo's encrypted transport. Never sent without a negotiated Host Browser viewer.
+ * Outside Paseo's opcode blocks: terminal 0x0_, files 0x1_, plugins 0x20-0x2f, routing/chunking 0x3_, diffs 0x4_. */
+export const OTTO_BROWSER_FRAME_OPCODE = 0xe0;
 export const OTTO_BROWSER_FRAME_HEADER_BYTES = 32;
 export const OTTO_BROWSER_FRAME_MAX_JPEG_BYTES = 512 * 1024;
 const ticketPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
