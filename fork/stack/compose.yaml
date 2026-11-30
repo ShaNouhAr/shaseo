@@ -1,0 +1,92 @@
+# FORK(stack): compose.yaml of the Otto stack (/opt/stacks/otto) once it runs Shaseo.
+# Same container as the Otto 0.9 stack (name, hostname, volumes, ports, memory limits); differences:
+#   - the base image is shaseo:<tag>, built locally by fork/build-image.sh, hence `pull: false`
+#   - longer stop grace period, so the daemon releases its lock before Docker kills it
+#   - a lock left by a killed container is removed at start (nothing else can own this home)
+# .env must also hold AGY_OAUTH_CLIENT_ID / AGY_OAUTH_CLIENT_SECRET (Antigravity usage panel).
+services:
+  otto:
+    # Mise à jour : 1) dans /opt/stacks/shaseo, `node fork/sync-upstream.mjs paseo` (ou `fork/build-image.sh`)
+    # construit l'image shaseo:latest ; 2) bouton « Mettre à jour » de Dockge, qui reconstruit
+    # otto-with-agents à partir d'elle. Pour mettre à jour les agents, changer leur version ci-dessous.
+    # Ne PAS lancer la mise à jour depuis un chat Otto : recréer le conteneur coupe le chat en cours,
+    # et le `docker compose` qui l'a lancé avec (Otto risque de rester arrêté). Passer par Dockge.
+    build:
+      context: .
+      # shaseo:* n'existe que sur machinist : ne pas chercher l'image de base dans un registre
+      pull: false
+      args:
+        # Tag de l'image shaseo : `latest`, ou une version précise (`docker image ls shaseo`,
+        # ex. 0.18.1-d565c3f82) pour revenir en arrière
+        SHASEO_TAG: latest
+        CLAUDE_CODE_VERSION: 2.1.329
+        CODEX_VERSION: 0.171.0
+        OPENCODE_VERSION: 1.19.6
+    image: otto-with-agents
+    # Image construite en local, absente de tout registre : sans ça, le `docker compose pull`
+    # de Dockge échoue (pull access denied) et la mise à jour s'arrête avant de reconstruire.
+    pull_policy: build
+    container_name: otto
+    hostname: machinist
+    restart: unless-stopped
+    # Laisse au daemon le temps d'arrêter ses agents et de libérer son verrou (10 s par défaut)
+    stop_grace_period: 45s
+    # Garde-fou : la VM n'a pas de swap, un agent qui s'emballe ne doit pas la faire tomber
+    mem_limit: 8g
+    # Pas de core dumps : un crash node ecrivait ~3 Go par dump dans otto-home et a rempli le disque (2026-11-06)
+    ulimits:
+      core: 0
+    ports:
+      - "6868:6868"
+    working_dir: /home/otto
+    env_file:
+      - path: .env
+        required: true
+    environment:
+      TZ: Europe/Paris
+      # Heap V8 du daemon : 2 Go par defaut -> OOM en boucle en rechargeant une session Claude de 440 Mo (2026-11-06)
+      NODE_OPTIONS: "--max-old-space-size=6144"
+      OTTO_HOSTNAMES: ".lan,machinist"
+      # Tout tourne en root, home ancré sur otto-home (= /opt/stacks/otto/otto-home)
+      HOME: /home/otto
+      # Daemon en root (comme l'ancien OpenCode) pour pouvoir écrire dans /opt/stacks
+      IS_SANDBOX: "1"
+      # Voix/dictée désactivées : évite de re-télécharger ~1 Go de modèles (kokoro, parakeet)
+      OTTO_DICTATION_ENABLED: "false"
+      OTTO_VOICE_MODE_ENABLED: "false"
+    volumes:
+      - /opt/stacks:/opt/stacks
+      - ./otto-home:/home/otto
+      # Accès au Docker de l'hôte machinist : piloter les stacks/containers depuis Otto
+      - /var/run/docker.sock:/var/run/docker.sock
+      # Config + données OpenCode existantes (Zen gratuit, OpenRouter, NVIDIA, PC local)
+      - ./opencode/config:/home/otto/.config/opencode
+      - ./opencode/data:/home/otto/.local/share/opencode
+      # mêmes dossiers aussi sous /root (chemins en dur dans le plugin ssh-workspace et ha_api.py)
+      - ./opencode/config:/root/.config/opencode
+      - ./opencode/data:/root/.local/share/opencode
+      - ./opencode/gh:/home/otto/.config/gh
+      - ./opencode/ssh:/root/.ssh
+    # Au démarrage du conteneur aucun autre daemon ne peut tenir ce home : un verrou présent vient d'un
+    # conteneur tué (OOM, kill), et si son PID est repris par un autre processus le daemon refuse de partir.
+    entrypoint:
+      - /usr/bin/tini
+      - --
+      - sh
+      - -c
+      - rm -f /home/otto/.otto/otto.pid; exec node "$(cat /etc/otto-server-entry)"
+    networks:
+      - proxy
+    logging:
+      driver: json-file
+      options:
+        max-size: "25m"
+        max-file: "4"
+
+networks:
+  proxy:
+    external: true
+
+x-dockge:
+  urls:
+    - "http://192.168.42.52:6868"

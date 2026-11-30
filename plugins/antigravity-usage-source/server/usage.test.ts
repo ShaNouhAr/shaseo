@@ -10,15 +10,29 @@ const SUMMARY = {
     {
       displayName: "Gemini models",
       buckets: [
-        { bucketId: "gemini-weekly", window: "weekly", remainingFraction: 0.75 },
-        { bucketId: "gemini-5h", window: "5h", remainingFraction: 0.05, resetTime: "2026-11-29T20:00:00Z" },
+        {
+          bucketId: "gemini-weekly",
+          window: "weekly",
+          remainingFraction: 0.75,
+        },
+        {
+          bucketId: "gemini-5h",
+          window: "5h",
+          remainingFraction: 0.05,
+          resetTime: "2026-11-29T20:00:00Z",
+        },
       ],
     },
     {
       displayName: "Claude and GPT models",
       buckets: [
         { bucketId: "other-5h", window: "5h", remainingFraction: "1" },
-        { bucketId: "off", window: "daily", remainingFraction: 0, disabled: true },
+        {
+          bucketId: "off",
+          window: "daily",
+          remainingFraction: 0,
+          disabled: true,
+        },
       ],
     },
   ],
@@ -39,9 +53,36 @@ describe("antigravityWindowsFromSummary", () => {
       "Weekly · Gemini",
       "Session · Claude/GPT",
     ]);
-    expect(windows[0]).toMatchObject({ usedPct: 95, tone: "danger", summary: true, shortLabel: "5h" });
-    expect(windows[1]).toMatchObject({ usedPct: 25, remainingPct: 75, tone: "ok" });
+    expect(windows[0]).toMatchObject({
+      usedPct: 95,
+      tone: "danger",
+      summary: true,
+      shortLabel: "5h",
+    });
+    expect(windows[1]).toMatchObject({
+      usedPct: 25,
+      remainingPct: 75,
+      tone: "ok",
+    });
     expect(windows[2]).toMatchObject({ usedPct: 0 });
+  });
+
+  it("rounds percentages to one decimal", () => {
+    const [window] = antigravityWindowsFromSummary({
+      groups: [
+        {
+          displayName: "Gemini",
+          buckets: [
+            {
+              bucketId: "gemini-weekly",
+              window: "weekly",
+              remainingFraction: 0.01304,
+            },
+          ],
+        },
+      ],
+    });
+    expect(window).toMatchObject({ usedPct: 98.7, remainingPct: 1.3 });
   });
 
   it("ignores malformed payloads", () => {
@@ -67,12 +108,15 @@ describe("fetchUsage", () => {
   it("uses a still-valid access token without refreshing", async () => {
     writeFileSync(
       tokenPath,
-      JSON.stringify({ token: { access_token: "live", expiry: "2099-01-01T00:00:00Z" } }),
+      JSON.stringify({
+        token: { access_token: "live", expiry: "2099-01-01T00:00:00Z" },
+      }),
     );
     const fetchApi = vi.fn(async (url: RequestInfo | URL) => {
       const u = url.toString();
       if (u.endsWith(":retrieveUserQuotaSummary")) return json(SUMMARY);
-      if (u.endsWith(":loadCodeAssist")) return json({ currentTier: { name: "Antigravity Starter Quota" } });
+      if (u.endsWith(":loadCodeAssist"))
+        return json({ currentTier: { name: "Antigravity Starter Quota" } });
       throw new Error(`unexpected ${u}`);
     }) as unknown as typeof fetch;
     const report = await fetchUsage({ store: "file", locator: tokenPath }, fetchApi);
@@ -88,11 +132,16 @@ describe("fetchUsage", () => {
     delete process.env["AGY_OAUTH_CLIENT_SECRET"];
     writeFileSync(
       tokenPath,
-      JSON.stringify({ token: { refresh_token: "r", expiry: "2000-01-01T00:00:00Z" } }),
+      JSON.stringify({
+        token: { refresh_token: "r", expiry: "2000-01-01T00:00:00Z" },
+      }),
     );
     const fetchApi = vi.fn() as unknown as typeof fetch;
     const report = await fetchUsage({ store: "file", locator: tokenPath }, fetchApi);
-    expect(report).toMatchObject({ status: "unavailable", problem: { kind: "expired" } });
+    expect(report).toMatchObject({
+      status: "unavailable",
+      problem: { kind: "expired" },
+    });
     expect(fetchApi).not.toHaveBeenCalled();
   });
 
@@ -101,11 +150,14 @@ describe("fetchUsage", () => {
     process.env["AGY_OAUTH_CLIENT_SECRET"] = "secret";
     writeFileSync(
       tokenPath,
-      JSON.stringify({ token: { refresh_token: "r2", expiry: "2000-01-01T00:00:00Z" } }),
+      JSON.stringify({
+        token: { refresh_token: "r2", expiry: "2000-01-01T00:00:00Z" },
+      }),
     );
     const fetchApi = vi.fn(async (url: RequestInfo | URL) => {
       const u = url.toString();
-      if (u === "https://oauth2.googleapis.com/token") return json({ access_token: "fresh", expires_in: 3600 });
+      if (u === "https://oauth2.googleapis.com/token")
+        return json({ access_token: "fresh", expires_in: 3600 });
       if (u.endsWith(":retrieveUserQuotaSummary")) return json(SUMMARY);
       if (u.endsWith(":loadCodeAssist")) return json({}, 500);
       throw new Error(`unexpected ${u}`);

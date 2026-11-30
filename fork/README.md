@@ -35,6 +35,8 @@ Seams du fork :
 - `FORK(seams)` : l'inventaire des modifs du fork (`fork/seams.mjs`) ; le contrôle des seams d'Otto
   (`scripts/otto/seams.mjs`) accepte aussi les balises FORK.
 - `FORK(build)` : construction de l'image Docker du fork (`fork/build-image.sh`).
+- `FORK(stack)` : le Dockerfile et le compose de la stack `/opt/stacks/otto` quand elle tourne sur
+  Shaseo (`fork/stack/`).
 - `FORK(builtin-plugins)` : liste des plugins intégrés propres au fork
   (`packages/server/src/server/fork/builtin-plugins.ts`, branchée dans
   `packages/server/src/server/plugins/builtin/index.ts`).
@@ -87,14 +89,44 @@ ni site, ni paquets npm, ni applis mobiles.
 
 ## Image et déploiement
 
-`fork/build-image.sh` construit `shaseo:<version>`, `shaseo:<version>-<commit>` et
-`shaseo:latest` avec le Dockerfile d'Otto (`docker/base/Dockerfile` : daemon + interface web, sans les
-CLI d'agents). La stack `/opt/stacks/otto` construit `otto-with-agents` à partir de `shaseo:latest` et
-ajoute les outils et les agents (Claude Code, Codex, OpenCode).
+`fork/build-image.sh` construit `shaseo:<version>`, `shaseo:<version>-<commit>` et `shaseo:latest`
+(daemon + interface web, sans les CLI d'agents) en étapes bornées en mémoire, parce que machinist n'a
+pas de swap :
 
-Déployer : bouton « Mettre à jour » de la stack `otto` dans Dockge. Pas depuis un chat Otto : recréer
-le conteneur coupe le chat qui l'a lancé.
+1. `git archive HEAD` dans `/opt/stacks/.shaseo-build/src` (le commit, pas l'arbre de travail : committer
+   d'abord) ;
+2. la sonde .NET d'Otto, publiée dans un conteneur SDK .NET limité à 3 Go (réutilisée si inchangée) ;
+3. `npm ci` et les paquets npm (`publish-release-packages.mjs --pack-only`) dans un conteneur Node limité
+   à `SHASEO_BUILD_MEMORY` (6500m par défaut) ;
+4. l'image finale (`fork/docker/runtime.Dockerfile`, l'étage d'exécution de `docker/base/Dockerfile`), qui
+   installe ces paquets.
 
-Revenir en arrière : dans `/opt/stacks/otto/compose.yaml`, mettre `OTTO_TAG` sur une version précédente
-de `shaseo` (`docker image ls shaseo`), puis « Mettre à jour ». Pour revenir à l'Otto d'origine :
-`FROM ghcr.io/draek2077/otto:0.9.35` dans le Dockerfile de la stack (sauvegardé à côté).
+La stack `/opt/stacks/otto` construit ensuite `otto-with-agents` à partir de `shaseo:<tag>` et ajoute les
+outils et les agents (Claude Code, Codex, OpenCode). Ses fichiers pour Shaseo sont dans `fork/stack/`
+(`Dockerfile`, `compose.yaml`). Par rapport à la stack Otto 0.9 : plus de dossier `patches/` (Fable 5.2 est
+dans Paseo, le quota Antigravity est le plugin du fork), `pull: false` (l'image de base n'est dans aucun
+registre), arrêt plus long et verrou du daemon nettoyé au démarrage du conteneur.
+
+Déployer une mise à jour : construire l'image (`sync-upstream.mjs` le fait), puis bouton « Mettre à jour »
+de la stack `otto` dans Dockge. Pas depuis un chat Otto : recréer le conteneur coupe le chat qui l'a lancé.
+
+### Bascule depuis Otto 0.9 (une seule fois)
+
+1. Sauvegarder la stack : `Dockerfile` → `Dockerfile.otto-0.9`, `compose.yaml` → `compose.otto-0.9.yaml`,
+   et `otto-home/.otto` (le daemon garde aussi `config.json.otto-0.9.bak` et `otto-0.9-backup/`).
+2. Copier `fork/stack/Dockerfile` et `fork/stack/compose.yaml` dans `/opt/stacks/otto`.
+3. Ajouter `AGY_OAUTH_CLIENT_ID` et `AGY_OAUTH_CLIENT_SECRET` au `.env` de la stack (valeurs du client
+   OAuth d'agy, celles du patch `patches/antigravity-usage/antigravity.js`).
+4. « Mettre à jour » dans Dockge.
+
+Au premier démarrage, le daemon convertit `~/.otto/config.json` : ce que Paseo connaît reste dans
+`config.json`, le reste d'Otto part dans `otto-config.json` (rien n'est perdu, essai fait sur une copie le
+30/11/2026). Les fournisseurs OpenAI compatibles d'Otto 0.9 qui ont une liste de modèles fixe (`models`)
+ou un `order` restent inactifs tant qu'ils ne sont pas recréés dans les réglages du plugin « OpenAI
+Compatible API » (cas de `zen-proxy`).
+
+Revenir en arrière : `SHASEO_TAG` sur une image précédente (`docker image ls shaseo`) dans le compose, puis
+« Mettre à jour ». Pour revenir à Otto 0.9 : remettre `Dockerfile.otto-0.9` et `compose.otto-0.9.yaml`
+(image `ghcr.io/draek2077/otto:0.9.35`) et restaurer le `otto-home/.otto` sauvegardé à l'étape 1 : la
+conversion réécrit aussi `agents/` et `projects/` (copies d'origine dans
+`otto-0.9-backup/`), Otto 0.9 ne relirait pas tout seul les fichiers convertis.

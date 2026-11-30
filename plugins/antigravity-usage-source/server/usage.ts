@@ -65,7 +65,10 @@ const QuotaSummarySchema = z
     groups: z
       .array(
         z
-          .object({ displayName: z.string().optional(), buckets: z.array(BucketSchema).optional() })
+          .object({
+            displayName: z.string().optional(),
+            buckets: z.array(BucketSchema).optional(),
+          })
           .passthrough(),
       )
       .optional(),
@@ -147,7 +150,10 @@ async function accessToken(
   });
   if (!res.ok) return null;
   const body = z
-    .object({ access_token: z.string().optional(), expires_in: z.coerce.number().optional() })
+    .object({
+      access_token: z.string().optional(),
+      expires_in: z.coerce.number().optional(),
+    })
     .passthrough()
     .parse(await res.json());
   if (!body.access_token) return null;
@@ -200,6 +206,11 @@ function slug(value: string): string {
     .replace(/^_+|_+$/g, "");
 }
 
+/** One decimal: the quota API reports fractions such as 0.01304. */
+function roundPct(value: number): number {
+  return Math.round(value * 10) / 10;
+}
+
 function toneFromUsedPct(usedPct: number | null): UsageWindow["tone"] {
   if (usedPct === null) return "default";
   if (usedPct >= 90) return "danger";
@@ -221,24 +232,25 @@ export function antigravityWindowsFromSummary(payload: unknown): UsageWindow[] {
       if (bucket.disabled) continue;
       const fraction = Number(bucket.remainingFraction);
       const usedPct = Number.isFinite(fraction)
-        ? Math.max(0, Math.min(100, (1 - fraction) * 100))
+        ? roundPct(Math.max(0, Math.min(100, (1 - fraction) * 100)))
         : null;
       const key = (bucket.window ?? "").toLowerCase();
       const named = WINDOW_LABELS[key];
       const label =
         named?.label ??
         (bucket.displayName || bucket.bucketId || "Limit").replace(/\s+Limit Remaining$/i, "");
-      windows.push(
-        windowFromUsedPct({
-          id: `${slug(short)}_${slug(bucket.bucketId || bucket.window || String(windows.length))}`,
-          label: `${label} · ${short}`,
-          shortLabel: named?.shortLabel,
-          summary: key === "5h" && short === "Gemini",
-          utilizationPct: usedPct,
-          resetsAt: bucket.resetTime ?? null,
-          tone: toneFromUsedPct(usedPct),
-        }),
-      );
+      const window = windowFromUsedPct({
+        id: `${slug(short)}_${slug(bucket.bucketId || bucket.window || String(windows.length))}`,
+        label: `${label} · ${short}`,
+        shortLabel: named?.shortLabel,
+        summary: key === "5h" && short === "Gemini",
+        utilizationPct: usedPct,
+        resetsAt: bucket.resetTime ?? null,
+        tone: toneFromUsedPct(usedPct),
+      });
+      // 100 - 98.7 is 1.2999999999999972 in floating point: keep one decimal on both sides.
+      if (window.remainingPct != null) window.remainingPct = roundPct(window.remainingPct);
+      windows.push(window);
     }
   }
   return windows;
@@ -260,7 +272,9 @@ export async function fetchUsage(
     });
   }
   const [summaryRes, plan] = await Promise.all([
-    callApi(fetchApi, token, "retrieveUserQuotaSummary", { project: QUOTA_PROJECT }),
+    callApi(fetchApi, token, "retrieveUserQuotaSummary", {
+      project: QUOTA_PROJECT,
+    }),
     planLabel(fetchApi, token),
   ]);
   if (summaryRes.status === 401 || summaryRes.status === 403) {
@@ -269,7 +283,13 @@ export async function fetchUsage(
   if (!summaryRes.ok) throw new Error(`Antigravity quota API returned ${summaryRes.status}`);
   const windows = antigravityWindowsFromSummary(await summaryRes.json());
   if (windows.length === 0) return unavailable({ kind: "no_quota", detail: "No quota reported" });
-  return { status: "available", planLabel: plan, windows, balances: [], details: [] };
+  return {
+    status: "available",
+    planLabel: plan,
+    windows,
+    balances: [],
+    details: [],
+  };
 }
 
 export async function discover(): Promise<UsageAccount[]> {
