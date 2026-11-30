@@ -68,7 +68,8 @@ Seams du fork :
   depuis les releases de ShaNouhAr/shaseo. Son daemon local écoute sur le port 6869
   (`packages/desktop/src/fork/shaseo-desktop-environment.ts`) pour pouvoir tourner à côté d'une autre appli
   qui prend le 6868.
-- `FORK(desktop-build)` : construction de l'installeur Windows (`fork/desktop/build-windows.ps1`).
+- `FORK(desktop-build)` : construction de l'installeur Windows (`fork/desktop/build-windows.ps1`) et des
+  paquets Linux (`fork/desktop/build-linux.sh`).
 - `FORK(mobile-identity)` : identité de l'appli mobile (`packages/app/app.config.js`) : paquet
   `fr.shanouhar.shaseo`, sans services Google par défaut (pas de notifications push FCM).
 - `FORK(mobile-build)` : construction de l'APK Android (`fork/mobile/build-android.ps1`).
@@ -163,6 +164,19 @@ dans `C:\sb\src`, construit l'outil Zoom Recorder dans son venv et dépose dans 
 `Shaseo-Setup-<version>-x64.exe`, son `.blockmap` et `latest.yml`. Ces trois fichiers vont dans la release
 GitHub `v<version>` : l'appli installée y cherche ses mises à jour (pas de signature de code, Windows
 SmartScreen prévient au premier lancement). `-From <étape>` reprend un build interrompu.
+
+## Client Linux
+
+Sur une machine Linux ou une distro WSL avec git, Node 24, le SDK .NET 8, Python 3 (venv et sa
+bibliothèque partagée : `python3-venv` et `libpython3.11` sur Debian), `xz-utils` et `rpm` :
+
+    bash build-linux.sh --root ~/shaseo-build --ref main
+
+Le script clone le dépôt dans `<root>/src`, construit l'outil Zoom Recorder dans son venv et dépose dans
+`<root>/out` `Shaseo-x86_64.AppImage`, `Shaseo-<version>-amd64.deb` (Debian, Ubuntu, Zorin),
+`Shaseo-<version>-x86_64.rpm` (RHEL, Alma, Rocky, Fedora) et `latest-linux.yml`. Ces quatre fichiers vont
+dans la release GitHub `v<version>`, à côté de ceux de Windows. `--from <étape>` reprend un build
+interrompu.
 
 ## Client Android
 
