@@ -1,5 +1,7 @@
 // oxlint-disable-next-line import/no-unassigned-import -- OTTO(environment): map OTTO_* onto PASEO_* first.
 import "@getpaseo/protocol/otto/apply-environment";
+// oxlint-disable-next-line import/no-unassigned-import -- FORK(desktop-identity): own home and port, right after the OTTO_* mapping.
+import "./fork/shaseo-desktop-environment.js";
 import { applyOttoEnvironment } from "@getpaseo/protocol/otto/environment";
 import { protectConsoleStreams } from "./diagnostics/console-streams.js";
 protectConsoleStreams();
@@ -113,6 +115,7 @@ import {
   listPaseoBrowserProfileGuests,
   readHostBrowserProxyPartitions,
   readLegacyPaseoBrowserIds,
+  PASEO_BROWSER_PROFILE_PARTITION, // OTTO(browser-favicon)
 } from "./features/browser-profile.js";
 import {
   applyProxiedWebContentsPolicy,

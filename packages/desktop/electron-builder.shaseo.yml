@@ -1,0 +1,32 @@
+# FORK(desktop-identity): the Shaseo desktop app, installed next to Otto desktop rather than over it.
+# Extends Otto's electron-builder.yml and overrides only the identity, the update feed (releases of
+# ShaNouhAr/shaseo) and the Windows targets. Build: fork/desktop/build-windows.ps1.
+# The otto:// scheme and the in-app product name stay Otto's until the full rename.
+extends: ./electron-builder.yml
+appId: fr.shanouhar.shaseo.desktop
+productName: Shaseo
+executableName: Shaseo
+copyright: "Copyright © 2026 Draekz, ShaNouhAr. Licensed under AGPL-3.0-or-later."
+publish:
+  provider: github
+  owner: ShaNouhAr
+  repo: shaseo
+  releaseType: release
+win:
+  artifactName: "Shaseo-Setup-${version}-${arch}.${ext}"
+  target:
+    - target: nsis
+      arch:
+        - x64
+nsis:
+  shortcutName: Shaseo
+  uninstallDisplayName: Shaseo
+mac:
+  artifactName: "Shaseo-${version}-${arch}.${ext}"
+linux:
+  artifactName: "Shaseo-${version}-${arch}.${ext}"
+  maintainer: "ShaNouhAr <https://github.com/ShaNouhAr>"
+  vendor: "Shaseo"
+appImage:
+  executableArgs: ["--class=Shaseo"]
+  artifactName: "Shaseo-${arch}.${ext}"

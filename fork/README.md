@@ -56,6 +56,14 @@ Seams du fork :
 - `FORK(speech-off)` : la voix d'Otto n'est pas branchée côté serveur (le moteur vocal de Paseo
   tourne tel quel). Le module vocal d'Otto ne correspondait plus au modèle de configuration de
   Paseo 0.18 ; à reprendre si la voix est un jour utilisée.
+- `FORK(desktop-identity)` : l'appli de bureau s'appelle Shaseo et s'installe à côté d'Otto desktop
+  (`packages/desktop/electron-builder.shaseo.yml` : identifiant, nom, mises à jour depuis les releases
+  de ShaNouhAr/shaseo, installeur Windows x64). Son daemon local a son propre dossier `~/.shaseo` et son
+  port 6869 (`packages/desktop/src/fork/shaseo-desktop-environment.ts`), pour ne jamais convertir ni
+  verrouiller le `~/.otto` d'Otto desktop. Restent ceux d'Otto jusqu'au renommage : le schéma `otto://`,
+  la commande `otto` et le nom affiché dans l'appli.
+- `FORK(desktop-build)` : construction de l'installeur Windows (`fork/desktop/build-windows.ps1`, à
+  lancer sur une machine Windows ; voir « Client Windows » plus bas).
 - `FORK(typecheck)` : petites déclarations de types nécessaires à la vérification de l'app
   (`packages/app/src/types/fork-which.d.ts`).
 
@@ -136,3 +144,15 @@ Revenir en arrière : `SHASEO_TAG` sur une image précédente (`docker image ls 
 (image `ghcr.io/draek2077/otto:0.9.35`) et restaurer le `otto-home/.otto` sauvegardé à l'étape 1 : la
 conversion réécrit aussi `agents/` et `projects/` (copies d'origine dans
 `otto-0.9-backup/`), Otto 0.9 ne relirait pas tout seul les fichiers convertis.
+
+## Client Windows
+
+Sur une machine Windows avec git, le SDK .NET 8 et les outils C++ de Visual Studio (pc-shanouhar) :
+
+    powershell -NoProfile -ExecutionPolicy Bypass -File build-windows.ps1 -Root C:\sb -Ref main
+
+Le script télécharge Node 24 dans `C:\sb\node24` (le Node du système n'est pas touché), clone le dépôt
+dans `C:\sb\src` et dépose dans `C:\sb\out` l'installeur `Shaseo-Setup-<version>-x64.exe`, son
+`.blockmap` et `latest.yml`. Ces trois fichiers vont dans la release GitHub `v<version>` : l'appli
+installée y cherche ses mises à jour (pas de signature de code, Windows SmartScreen prévient au premier
+lancement).

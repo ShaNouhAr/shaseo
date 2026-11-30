@@ -403,6 +403,7 @@ function checks() {
   ]);
   runBoxed("npm", ["run", "typecheck", "--workspace=@getpaseo/cli"]);
   runBoxed("npm", ["run", "typecheck", "--workspace=@getpaseo/app"]);
+  runBoxed("npm", ["run", "typecheck", "--workspace=@getpaseo/desktop"]);
   runBoxed("npm", ["run", "test", "--workspace=@getpaseo/builtin-plugins", "--", "--maxWorkers=2"]);
 }
 
