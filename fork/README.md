@@ -42,6 +42,8 @@ Seams du fork :
   pour le sien, `packages/auth-service`).
 - `FORK(relay)` : pas de relais par défaut ; sans `SHASEO_RELAY_ENDPOINT` le relais reste éteint. Le
   relais auto-hébergé est dans `fork/relay/` (voir « Relais »).
+- `FORK(web-pages)` : l'appli web statique des liens d'appairage, publiée sur GitHub Pages
+  (`fork/web/publish-pages.sh`, chemin `/shaseo` via `SHASEO_WEB_BASE_URL` dans `app.config.js`).
 - `FORK(sync)` : la mise à jour automatique (`fork/sync-upstream.mjs`, `fork/UPDATE-AGENT.md`).
 - `FORK(seams)` : l'inventaire des modifs du fork (`fork/seams.mjs`) ; le contrôle des seams
   (`scripts/otto/seams.mjs`) accepte aussi les balises FORK.
