@@ -1,3 +1,25 @@
+<!-- FORK(branding): Shaseo header; the rest of this README is Otto's, kept as is. -->
+<p align="center">
+  <img src="fork/branding/shaseo-logo.png" width="96" height="96" alt="Shaseo logo">
+</p>
+
+<h1 align="center">Shaseo</h1>
+
+<p align="center">
+  Fork personnel d'<a href="https://github.com/Draek2077/otto-code">Otto</a>, maintenu à jour sur la
+  dernière version stable de <a href="https://github.com/getpaseo/paseo">Paseo</a>.
+</p>
+
+Shaseo = Otto 0.10 fusionné avec la dernière release de Paseo, plus quelques ajouts (quota Antigravity
+dans le panneau d'usage, logo, outillage de mise à jour). Chaque release de Paseo est refusionnée sans
+perdre les modifications d'Otto ni celles du fork : voir [`fork/README.md`](fork/README.md)
+(organisation, mise à jour, image Docker, déploiement). Le produit garde l'identité technique d'Otto
+(commande `otto`, `~/.otto`, port 6868). Licence AGPL-3.0, comme Otto et Paseo.
+
+La suite de ce fichier est le README d'Otto.
+
+---
+
 <!-- OTTO(identity): Otto distribution names; internal Paseo API identifiers stay upstream. -->
 <p align="center">
   <img src="packages/website/public/logo.svg" width="64" height="64" alt="Otto logo">
