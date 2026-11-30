@@ -1,6 +1,6 @@
 {
   "name": "otto-code",
-  "version": "0.18.1",
+  "version": "0.18.2",
   "private": true,
   "description": "Otto: an autonomous AI coding IDE for driving local AI coding agents from anywhere",
   "keywords": [
@@ -30,6 +30,7 @@
     "packages/auth-service",
     "packages/plugin",
     "packages/protocol",
+    "packages/workflows",
     "packages/client",
     "packages/server",
     "packages/app",
@@ -63,6 +64,8 @@
     "build:relay:clean": "npm run build:clean --workspace=@getpaseo/relay",
     "build:protocol": "npm run build --workspace=@getpaseo/protocol",
     "build:protocol:clean": "npm run build:clean --workspace=@getpaseo/protocol",
+    "build:workflows": "npm run build --workspace=@getpaseo/workflows",
+    "build:workflows:clean": "npm run build:clean --workspace=@getpaseo/workflows",
     "build:client": "npm run build --workspace=@getpaseo/client",
     "build:client:clean": "npm run build:protocol:clean && npm run build:clean --workspace=@getpaseo/client",
     "build:server-deps": "npm run build:brain && npm run build:client && concurrently --kill-others-on-fail --names highlight,plugin,relay --prefix-colors yellow,green,blue \"npm run build:highlight\" \"npm run build:plugin\" \"npm run build:relay\"",

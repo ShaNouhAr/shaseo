@@ -7,6 +7,7 @@ import { z } from "zod";
 // OTTO(store-continuity): preserve Otto-only fields on disk, outside Paseo's runtime records.
 import { normalizeOttoWorkspaceRecord, writeOttoRegistry } from "./otto/store-continuity.js";
 import { OttoProjectMetadata } from "./otto/project-metadata.js"; // OTTO(feature-host): preserve owned project fields under the registry queue.
+import { applyRecordPatch } from "./record-patch.js";
 import { areEquivalentPaths } from "../utils/path.js";
 import {
   generateProjectId,
@@ -994,6 +995,9 @@ export function createPersistedWorkspaceRecord(input: {
     archivedAt: input.archivedAt ?? null,
     autoArchivedChangeRequestUrl: input.autoArchivedChangeRequestUrl ?? null,
     pinnedAt: input.pinnedAt ?? null,
+    ...(input.metadata !== undefined
+      ? { metadata: applyRecordPatch<JsonValue>({}, input.metadata) }
+      : {}),
   });
 }
 

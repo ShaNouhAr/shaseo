@@ -4,7 +4,7 @@ import { OTTO_DEFAULT_HOME } from "@getpaseo/protocol/otto/identity";
 
 const JSON_OPTION_DESCRIPTION = "Output in JSON format";
 const DAEMON_HOST_OPTION_DESCRIPTION =
-  "Explicit daemon endpoint: host:port, TCP, socket, SSH, or pairing URL (default: local home)";
+  "Explicit daemon endpoint: host:port, TCP, socket, SSH, or pairing URL (default: local home). For TLS, use wss://host:port.";
 
 const localCommands = new WeakSet<Command>();
 

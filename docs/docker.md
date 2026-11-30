@@ -207,10 +207,9 @@ docker build \
   .
 ```
 
-The Docker workflow builds the image on pull requests and on `main` as a
-non-publishing check. Stable `vX.Y.Z` tag pushes publish
-`ghcr.io/draek2077/otto:X.Y.Z` and `ghcr.io/draek2077/otto:latest`. Beta tags
-publish only the exact prerelease tag, such as
+The Docker workflow builds the image on `main` as a non-publishing check.
+Stable `vX.Y.Z` tag pushes publish `ghcr.io/draek2077/otto:X.Y.Z` and
+`ghcr.io/draek2077/otto:latest`. Beta tags publish only the exact prerelease tag, such as
 `ghcr.io/draek2077/otto:0.1.102-beta.1`, and do not update `latest`.
 
 To replace a Docker image in place without rebuilding desktop, APK, or EAS

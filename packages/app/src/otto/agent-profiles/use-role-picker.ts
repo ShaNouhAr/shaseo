@@ -124,6 +124,8 @@ export function useRolePicker(
             teamName: team?.name,
             currentName: data.rows.find((r) => r.id === selected)?.name ?? selected,
             applyProfile: choose,
+            // The role configures the agent this form will launch, never a running one.
+            target: "draft" as const,
           }
         : null,
     [supported, data, team, selected, choose],

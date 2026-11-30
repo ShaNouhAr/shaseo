@@ -49,6 +49,8 @@ export interface AgentProfilePicker {
   teamName?: string;
   rows: AgentProfilePickerRow[];
   applyProfile: (profileId: string) => void;
+  /** What a picked profile configures: a running agent, or the draft of a new one. */
+  target: AgentProfileApplyTarget["kind"];
 }
 
 export interface UseAgentProfilePickerInput {
@@ -209,10 +211,11 @@ export function useAgentProfilePicker(
         ? {
             rows,
             applyProfile,
+            target: target.kind,
             teamName: activeTeam(teams)?.name,
             currentName: input.selectedProfileName,
           }
         : null,
-    [applyProfile, isSupported, profiles, rows, teams, input.selectedProfileName],
+    [applyProfile, isSupported, profiles, rows, target.kind, teams, input.selectedProfileName],
   );
 }

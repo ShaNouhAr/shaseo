@@ -326,32 +326,84 @@ function recordPaseoBase(state) {
   writeFileSync(path.join(root, identity), next);
 }
 
+// The checks run in their own container, never in the Otto container that hosts this repository
+// (8 GB for the daemon, its agents and whatever they run): an `npm ci` there once hit that limit
+// and its OOM killer could have picked the daemon. The repository is bind-mounted at the same path.
+const CHECK_IMAGE = "shaseo-checks:node24";
+const CHECK_MEMORY = process.env.SHASEO_CHECK_MEMORY ?? "5g";
+const CHECK_DOCKERFILE = `FROM node:24-bookworm-slim
+RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates python3 make g++ \\
+ && rm -rf /var/lib/apt/lists/*
+`;
+
+function ensureCheckImage() {
+  if (spawnSync("docker", ["image", "inspect", CHECK_IMAGE], { stdio: "ignore" }).status === 0)
+    return;
+  log(`building ${CHECK_IMAGE}`);
+  const result = spawnSync("docker", ["build", "-q", "-t", CHECK_IMAGE, "-"], {
+    input: CHECK_DOCKERFILE,
+    stdio: ["pipe", "inherit", "inherit"],
+  });
+  if (result.status !== 0) throw new Error(`could not build ${CHECK_IMAGE}`);
+}
+
+function runBoxed(cmd, cmdArgs) {
+  if (!root.startsWith("/opt/stacks/")) {
+    // Outside machinist's shared /opt/stacks the host path differs: run here, still bounded.
+    run(cmd, cmdArgs, { bounded: true });
+    return;
+  }
+  const cache = "/opt/stacks/.shaseo-build/npm-cache";
+  const env = {
+    ...BOUNDED_ENV,
+    ONNXRUNTIME_NODE_INSTALL: "skip",
+    ELECTRON_SKIP_BINARY_DOWNLOAD: "1",
+    PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1",
+    PUPPETEER_SKIP_DOWNLOAD: "1",
+    npm_config_cache: "/npm-cache",
+  };
+  run("docker", [
+    "run",
+    "--rm",
+    "--init",
+    `--memory=${CHECK_MEMORY}`,
+    `--memory-swap=${CHECK_MEMORY}`,
+    "--cpus=3",
+    "-v",
+    `${root}:${root}`,
+    "-v",
+    `${cache}:/npm-cache`,
+    "-w",
+    root,
+    ...Object.entries(env).flatMap(([key, value]) => ["-e", `${key}=${value}`]),
+    CHECK_IMAGE,
+    cmd,
+    ...cmdArgs,
+  ]);
+}
+
 function checks() {
-  const b = { bounded: true };
-  run("npm", ["ci", "--no-audit", "--no-fund"], b);
+  ensureCheckImage();
+  runBoxed("npm", ["ci", "--no-audit", "--no-fund"]);
   run("npm", ["run", "otto:seams:check"]);
   run("node", ["fork/seams.mjs", "--check"]);
-  run("npm", ["run", "build:server-deps"], b);
+  runBoxed("npm", ["run", "build:server-deps"]);
   // typecheck:server, one workspace at a time; the CLI reads the server's emitted declarations,
   // so the server is compiled (tsc, declarations only) before the CLI is checked.
   for (const workspace of ["relay", "protocol", "client", "builtin-plugins", "server"]) {
-    run("npm", ["run", "typecheck", `--workspace=@getpaseo/${workspace}`], b);
+    runBoxed("npm", ["run", "typecheck", `--workspace=@getpaseo/${workspace}`]);
   }
-  run(
-    "npx",
-    [
-      "tsc",
-      "-p",
-      "packages/server/tsconfig.server.json",
-      "--incremental",
-      "false",
-      "--emitDeclarationOnly",
-    ],
-    b,
-  );
-  run("npm", ["run", "typecheck", "--workspace=@getpaseo/cli"], b);
-  run("npm", ["run", "typecheck", "--workspace=@getpaseo/app"], b);
-  run("npm", ["run", "test", "--workspace=@getpaseo/builtin-plugins", "--", "--maxWorkers=2"], b);
+  runBoxed("npx", [
+    "tsc",
+    "-p",
+    "packages/server/tsconfig.server.json",
+    "--incremental",
+    "false",
+    "--emitDeclarationOnly",
+  ]);
+  runBoxed("npm", ["run", "typecheck", "--workspace=@getpaseo/cli"]);
+  runBoxed("npm", ["run", "typecheck", "--workspace=@getpaseo/app"]);
+  runBoxed("npm", ["run", "test", "--workspace=@getpaseo/builtin-plugins", "--", "--maxWorkers=2"]);
 }
 
 function finalize(state) {

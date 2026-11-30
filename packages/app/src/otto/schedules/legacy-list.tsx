@@ -80,13 +80,16 @@ export function LegacyScheduleList({
       ) : (
         <SchedulesTable rows={rows} onEditSchedule={edit} />
       )}
-      {query.hostErrors.map((error) => (
-        <Alert
-          key={error.serverId}
-          variant="error"
-          description={`Agent schedules are unavailable on ${error.serverName}. Reconnect and refresh.`}
-        />
-      ))}
+      {/* A host still connecting is not an error; only a failed request is reported. */}
+      {query.hostWarnings
+        .filter((warning) => warning.reason === "request-failed")
+        .map((error) => (
+          <Alert
+            key={error.serverId}
+            variant="error"
+            description={`Agent schedules are unavailable on ${error.serverName}. Reconnect and refresh.`}
+          />
+        ))}
       <ScheduleFormSheet
         key={form?.schedule?.id ?? "legacy-create"}
         serverId={form?.serverId}
