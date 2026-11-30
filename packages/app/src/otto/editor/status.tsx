@@ -3,7 +3,7 @@ import { Text, View, type LayoutChangeEvent } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
 import { getLanguageForFile } from "@getpaseo/highlight";
 import { useTranslation } from "react-i18next";
-import type { FileEditorSnapshot, FileLineSeparator } from "@/file-pane/editor/model";
+import type { FileEditorSnapshot, FileLineSeparator } from "@/file-panels/source/editor/model";
 import type { EditorSurface } from "./surface";
 import { editorStatusLayout } from "./status-layout";
 
@@ -57,7 +57,9 @@ export function EditorStatus({
     return total;
   }, [state.observation]);
   const eol = endings[snapshot.lineSeparator];
-  const size = snapshot.observedVersion.status === "ready" ? snapshot.observedVersion.size : null;
+  // Paseo 0.18's editor snapshot no longer carries the observed disk version; show the
+  // buffer's encoded size instead.
+  const size = useMemo(() => new TextEncoder().encode(snapshot.content).length, [snapshot.content]);
   // Retain Paseo's buffer count without recounting on cursor/diagnostic updates.
   const lines = useMemo(
     () => (snapshot.content.match(/\r\n|\r|\n/gu)?.length ?? 0) + 1,

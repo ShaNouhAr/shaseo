@@ -16,7 +16,7 @@ import type { EditingTextInputHandle } from "@/components/ui/text-input";
 import { FloatingSurface, FloatingScrollView } from "@/components/ui/floating";
 import { PressHighlight } from "@/components/ui/press-highlight";
 import { Button } from "@/components/ui/button";
-import { getOverlayRoot, useOverlayLayer, useWebOverlayRegistration } from "@/lib/overlay-root";
+import { getOverlayRoot, useOverlayLayer } from "@/lib/overlay-root";
 import { isWeb } from "@/constants/platform";
 import { BrowserHistoryModel } from "./history-model";
 
@@ -65,12 +65,16 @@ export function BrowserHistorySuggestions({
     },
     [model],
   );
-  const setScope = useWebOverlayRegistration({
-    active: visible,
-    layer,
-    onKeyDown: overlayKey,
-    manageFocus: false,
-  });
+  // Paseo 0.18 removed its web overlay registry; Escape dismissal is handled locally.
+  useEffect(() => {
+    if (!isWeb || !visible) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (overlayKey(event)) event.preventDefault();
+    };
+    document.addEventListener("keydown", onKeyDown, true);
+    return () => document.removeEventListener("keydown", onKeyDown, true);
+  }, [overlayKey, visible]);
+  const setScope = undefined;
   useEffect(() => {
     model.search(query);
   }, [model, query]);

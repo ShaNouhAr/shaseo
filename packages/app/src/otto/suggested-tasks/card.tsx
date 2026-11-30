@@ -188,7 +188,11 @@ function TaskModelPicker({
   const connected = useHostRuntimeIsConnected(host);
   const { entries, isLoading, refetchIfStale } = useProvidersSnapshot(host);
   const providers = useMemo(
-    () => buildSelectableProviderSelectorProviders(entries, connected),
+    () =>
+      buildSelectableProviderSelectorProviders(entries, {
+        isConnected: connected,
+        selectedProvider: null,
+      }),
     [entries, connected],
   );
   const select = useCallback(

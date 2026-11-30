@@ -27,7 +27,6 @@ interface PluginSidebarGroupBase {
   pluginId: string;
   contributionId: string;
   title: string;
-  icon?: string; // OTTO(sidebar-icons): settings use the contribution's feature icon.
 }
 
 /**
@@ -35,7 +34,11 @@ interface PluginSidebarGroupBase {
  * `addSidebarItem` row: the app draws it with its registered icon and it opens its sidebar route.
  */
 export type PluginSidebarGroup =
-  | (PluginSidebarGroupBase & { kind: "item"; targets: PluginSidebarTarget[] })
+  | (PluginSidebarGroupBase & {
+      kind: "item";
+      icon?: string; // OTTO(sidebar-icons): settings use the contribution's feature icon.
+      targets: PluginSidebarTarget[];
+    })
   | (PluginSidebarGroupBase & {
       kind: "legacy";
       icon: PluginIcon;

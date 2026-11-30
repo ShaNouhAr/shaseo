@@ -1,5 +1,10 @@
 import { createBrainStyles } from "../theme";
 import { createControlGeometry } from "@/components/ui/control-geometry";
+
+// Paseo 0.18 sizes controls per breakpoint ({ xs, md }); Brain styles are plain objects.
+function px(value: number | Record<"xs" | "md", number>): number {
+  return typeof value === "number" ? value : value.md;
+}
 export const useStyles = createBrainStyles((theme) => {
   const geometry = createControlGeometry(theme);
 
@@ -58,14 +63,14 @@ export const useStyles = createBrainStyles((theme) => {
     stepper: {
       flexDirection: "row",
       alignItems: "stretch",
-      minHeight: geometry.fieldControlSm.minHeight,
+      minHeight: px(geometry.fieldControlSm.minHeight),
       borderRadius: geometry.fieldControlSm.borderRadius,
       backgroundColor: theme.colors.surface2,
       overflow: "hidden",
       ...geometry.controlRest,
     },
     stepperButton: {
-      width: geometry.fieldControlSm.minHeight,
+      width: px(geometry.fieldControlSm.minHeight),
       alignItems: "center",
       justifyContent: "center",
     },
@@ -86,7 +91,7 @@ export const useStyles = createBrainStyles((theme) => {
     stepperValue: {
       fontFamily: theme.fontFamily.mono,
       fontSize: theme.fontSize.code,
-      lineHeight: geometry.fieldControlSm.minHeight,
+      lineHeight: px(geometry.fieldControlSm.minHeight),
       color: theme.colors.foreground,
       minWidth: 72,
       textAlign: "center",

@@ -500,7 +500,16 @@ function Directory(props: PluginScreenProps | PluginWorkspacePanelProps) {
     retained = useRetainedPanelActive(),
     visible = useAppVisible(),
     active = retained && visible && ("active" in props ? props.active === true : true);
-  const params = "params" in props ? props.params : {},
+  // Paseo 0.18 types workspace panel params as an empty interface; these are the
+  // fields Otto's Workflow navigation writes. The run reference is validated below.
+  const params: {
+      projectHostId?: string;
+      projectId?: string;
+      workspaceId?: string;
+      runId?: string;
+      location?: string;
+      storeKey?: string;
+    } = "params" in props ? props.params : {},
     hint = params.projectHostId === props.host.id,
     [project, setProject] = useState(hint ? (params.projectId ?? "") : "");
   const projects = useFetchQuery({

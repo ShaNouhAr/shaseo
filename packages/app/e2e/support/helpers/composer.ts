@@ -530,6 +530,7 @@ export async function expectNoCollapsedVisibleComposer(page: Page): Promise<void
     return Reflect.get(window, "__composerGeometryFrames") as {
       input: number;
       root: number;
+      minimumInput: number; // OTTO(composer-geometry)
     }[];
   });
   expect(frames.length).toBeGreaterThan(0);

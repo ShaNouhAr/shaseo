@@ -1,7 +1,11 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { View } from "react-native";
 import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
-import type { LiveFileModel } from "@/file-pane/live-file/model";
+/** The part of the editor's live file model this button reads (Paseo 0.12 shape). */
+interface LiveFileModel {
+  subscribe(listener: () => void): () => void;
+  getSnapshot(): { observation?: { status: string } | null };
+}
 import { createMissingSourceFile } from "./create-file";
 import { useRetainedPanelActive } from "@/components/retained-panel";
 import { useAppVisible } from "@/hooks/use-app-visible";

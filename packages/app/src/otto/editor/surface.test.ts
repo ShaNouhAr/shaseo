@@ -9,7 +9,9 @@ import {
   type EditorQueryResult,
   type EditorEditOutcome,
 } from "@getpaseo/plugin/otto/editor";
-import { FileEditorModel } from "@/file-pane/editor/model";
+import { FileEditorModel } from "@/file-panels/source/editor/model";
+import { FileHandle } from "@/file-panels/file/handle";
+import { InMemoryFileSession } from "@/file-panels/file/testing";
 import { EditorSurface } from "./surface";
 import type { EditorRpc } from "./client";
 
@@ -33,28 +35,11 @@ function result(action: EditorQueryResult["action"]): EditorQueryResult {
 }
 function fixture(route: (method: string, input: unknown) => Promise<unknown>) {
   vi.useFakeTimers();
-  const model = new FileEditorModel({
-    file: {
-      content: "const value = 1;",
-      hasBom: false,
-      version: {
-        status: "ready",
-        cwd: "/workspace",
-        path: "file.ts",
-        size: 16,
-        modifiedAt: "initial",
-        revision: "origin",
-      },
-    },
-    session: {
-      write: async (input) => ({
-        status: "written",
-        modifiedAt: "saved",
-        revision: "saved",
-        size: input.content.length,
-      }),
-    },
-  });
+  // Paseo 0.18 opens the editor from a file handle; an in-memory session stands in for the daemon.
+  const session = new InMemoryFileSession();
+  session.put("file.ts", "const value = 1;");
+  const handle = new FileHandle(session, { cwd: "/workspace", path: "file.ts" }, "/workspace/file.ts");
+  const model = new FileEditorModel({ file: handle.file });
   const navigate = vi.fn();
   const surface = new EditorSurface({
     hostId: "host",
@@ -91,7 +76,7 @@ describe("editor presentation lifecycle", () => {
       });
     } finally {
       f.close();
-      f.model.dispose();
+      f.model.dispose({ flush: false });
     }
   });
   it("keeps unsupported background diagnostics quiet while showing an explicit failed action", async () => {
@@ -115,7 +100,7 @@ describe("editor presentation lifecycle", () => {
       expect(f.surface.getSnapshot().error).toBe("No server supports this language.");
     } finally {
       f.close();
-      f.model.dispose();
+      f.model.dispose({ flush: false });
     }
   });
   it("sends unchanged source once and resynchronizes an expired lease only with the still-current draft", async () => {
@@ -144,7 +129,7 @@ describe("editor presentation lifecycle", () => {
       expect({ full, bound }).toEqual({ full: 3, bound: 2 });
     } finally {
       f.close();
-      f.model.dispose();
+      f.model.dispose({ flush: false });
     }
   });
   it("ignores a definition reply for text that has since changed", async () => {
@@ -169,7 +154,7 @@ describe("editor presentation lifecycle", () => {
       expect(f.model.getSnapshot().content).toBe("new draft");
     } finally {
       f.close();
-      f.model.dispose();
+      f.model.dispose({ flush: false });
     }
   });
   it("does not reload over a newer edit or adopt a hidden rename acknowledgment", async () => {
@@ -208,7 +193,7 @@ describe("editor presentation lifecycle", () => {
       });
       expect(f.surface.getSnapshot()).toMatchObject({ plan: null, outcome: null, busy: false });
     } finally {
-      f.model.dispose();
+      f.model.dispose({ flush: false });
     }
   });
   it("uses different observation identities after hide/reveal so old cleanup cannot release fresh demand", async () => {
@@ -242,7 +227,7 @@ describe("editor presentation lifecycle", () => {
       expect(released).toEqual([ids[0]]);
       closeAgain();
     } finally {
-      f.model.dispose();
+      f.model.dispose({ flush: false });
     }
   });
 });

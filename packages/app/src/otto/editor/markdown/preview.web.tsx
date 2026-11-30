@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ComponentProps } from "react";
-import { FileMarkdownPreview } from "@/file-pane/markdown-preview";
+import { FileMarkdownPreview } from "@/file-panels/markdown-preview";
 import { ToolbarButton } from "@/components/ui/pane-content-toolbar";
 import { MessageSquare, MessageSquarePlus } from "lucide-react-native";
 import { withUnistyles } from "react-native-unistyles";

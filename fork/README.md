@@ -51,6 +51,12 @@ Seams du fork :
   sont des chemins figés de la synchro. Ne pas lancer `scripts/otto/generate-brand-assets.mjs`
   (il remettrait le visage d'Otto).
 
+- `FORK(speech-off)` : la voix d'Otto n'est pas branchée côté serveur (le moteur vocal de Paseo
+  tourne tel quel). Le module vocal d'Otto ne correspondait plus au modèle de configuration de
+  Paseo 0.18 ; à reprendre si la voix est un jour utilisée.
+- `FORK(typecheck)` : petites déclarations de types nécessaires à la vérification de l'app
+  (`packages/app/src/types/fork-which.d.ts`).
+
 Ce qui n'est plus nécessaire grâce à Paseo 0.18 : le patch Fable 5.2 (Paseo connaît Fable 5.2 avec la
 CLI Claude >= 2.1.321) et, à terme, le relais `agy-acp-otto.mjs` (Paseo a un fournisseur Antigravity
 natif, plugin `antigravity-provider`).

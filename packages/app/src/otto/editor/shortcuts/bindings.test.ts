@@ -16,7 +16,7 @@ function match(scope: "other" | "code-editor" | "markdown-editor") {
       shiftKey: false,
       repeat: false,
     },
-    context: { isMac: false, isDesktop: true, focusScope: scope, commandCenterOpen: false },
+    context: { isMac: false, usesDesktopBindings: true, focusScope: scope, commandCenterOpen: false },
     chordState: { candidateIndices: [], step: 0, timeoutId: null },
     onChordReset() {},
   }).match?.action;
@@ -26,7 +26,7 @@ describe("editor shortcuts through the existing Settings registry", () => {
     expect(match("other")).toBe("sidebar.toggle.left");
     expect(match("code-editor")).toBe("editor.goToDefinition");
     expect(match("markdown-editor")).toBe("editor.markdown.bold");
-    const sections = buildKeyboardShortcutHelpSections({ isMac: false, isDesktop: true });
+    const sections = buildKeyboardShortcutHelpSections({ isMac: false, usesDesktopBindings: true });
     expect(
       sections.find((section) => section.id === "editor")?.rows.map((row) => row.id),
     ).toContain("editor-rename-symbol");

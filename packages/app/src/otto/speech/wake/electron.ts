@@ -106,7 +106,6 @@ export function createElectronWakeWordDetector(): WakeWordDetector {
             void audio(encodePcm(pcm)).catch(report);
           },
           onVolumeLevel: () => undefined,
-          onError: report,
         });
         engine = nextEngine;
         const wakeWord = getDesktopHost()?.wakeWord;

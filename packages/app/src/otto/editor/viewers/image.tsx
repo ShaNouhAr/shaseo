@@ -4,7 +4,13 @@ import Svg, { Defs, Pattern, Rect, SvgXml } from "react-native-svg";
 import { Buffer } from "buffer";
 import { StyleSheet, withUnistyles } from "react-native-unistyles";
 import type { Theme } from "@/styles/theme";
-import type { ExplorerFile } from "@/stores/session-store";
+/** The preview fields this viewer reads (Paseo 0.12's ExplorerFile, removed in 0.18). */
+interface ExplorerFile {
+  mimeType?: string;
+  encoding?: string | null;
+  content?: string | null;
+  size?: number;
+}
 import { ZoomableViewport } from "@/components/zoomable-viewport";
 import { ZoomableImage } from "@/components/zoomable-viewport/image";
 import { readImageDimensions } from "./image-dimensions";

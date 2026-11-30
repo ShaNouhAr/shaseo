@@ -143,7 +143,7 @@ export function useEditorRefine(surface: EditorSurface) {
         {error ? <Alert variant="error" description={error} /> : null}
         {!error && !result ? <Text style={styles.loading}>Reading documents…</Text> : null}
         {result ? (
-          <PluginRpcProvider invoke={invoke}>
+          <PluginRpcProvider invoke={invoke} subscribe={refuseSubscription}>
             <RefineReview
               key={JSON.stringify(files)}
               discovery={result}
@@ -272,3 +272,17 @@ function RefineReview({
 const styles = StyleSheet.create((theme) => ({
   loading: { color: theme.colors.foregroundMuted, padding: theme.spacing[3] },
 }));
+
+// Refine only calls RPC methods. Paseo 0.18's provider also needs a subscribe channel;
+// any subscription here is refused immediately.
+function refuseSubscription(
+  _method: string,
+  _input: unknown,
+  observer: { closed(error?: Error): void },
+) {
+  const error = new Error("Subscriptions are not available in Refine.");
+  queueMicrotask(() => observer.closed(error));
+  const ready = Promise.reject(error);
+  ready.catch(() => {});
+  return Object.assign(() => {}, { ready, release: async () => {} });
+}

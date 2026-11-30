@@ -4,7 +4,7 @@ import { search, searchKeymap } from "@codemirror/search";
 import { keymap } from "@codemirror/view";
 import { getCM, vim } from "@replit/codemirror-vim";
 import { getLanguageForFile, darkHighlightColors } from "@getpaseo/highlight";
-import { editorBaseExtensions, editorTheme } from "../../../file-pane/editor/extensions.web";
+import { editorBaseExtensions, editorTheme } from "../../../file-panels/source/editor/extensions.web";
 import type { CodePort, CodeCommand } from "../code/port";
 import { codeExtensions } from "../code/extensions";
 import { NativeEditorInput, type NativeEditorMessage, type NativeEditorConfig } from "./bridge";

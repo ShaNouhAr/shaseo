@@ -10,7 +10,7 @@ test("Settings preview follows the saved diff default and can compare without ch
   page,
 }) => {
   await page.setViewportSize({ width: 1200, height: 844 });
-  await page.goto(buildSettingsSectionRoute("editor"));
+  await page.goto(buildSettingsSectionRoute("chat")); // Paseo 0.18 groups the diff display under Chat
   const saved = page.getByTestId("otto-diff-presentation");
   await expect(saved).toContainText("Line");
   await page.getByTestId("diff-preview-toggle").click();

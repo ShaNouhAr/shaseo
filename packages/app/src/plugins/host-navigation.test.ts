@@ -167,6 +167,7 @@ describe("plugin host navigation", () => {
       browserAvailable: false,
       isHostRegistered: () => true,
       resolveWorkspace: () => null,
+      openProjectSettings: unavailable, // OTTO(kanban)
       openAgent: unavailable,
       openWorkspace: unavailable,
       createBrowser: unavailable,

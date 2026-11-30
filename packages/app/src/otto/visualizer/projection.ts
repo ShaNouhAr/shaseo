@@ -117,7 +117,7 @@ function otherToolText(detail: ToolCallDetail) {
     case "sub_agent":
       return {
         args: clip(detail.description ?? ""),
-        result: clip(detail.log),
+        result: clip(detail.log ?? ""),
         inputData: { description: clip(detail.description ?? "", 4000) },
       };
     case "plain_text":

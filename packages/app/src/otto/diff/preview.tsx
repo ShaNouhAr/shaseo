@@ -50,7 +50,6 @@ function PreviewRenderer({
         diffLines={lines}
         structuralSource={source}
         previewPresentation={presentation}
-        maxHeight={300}
       />
     </>
   );

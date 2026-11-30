@@ -128,7 +128,10 @@ export async function recordContextWindowFrames(
 }
 
 /** Every form factor opens the same anchored popup on click/tap. */
-export async function pressContextWindowMeter(page: Page, name = METER_NAME): Promise<Locator> {
+export async function pressContextWindowMeter(
+  page: Page,
+  name: string | RegExp = METER_NAME,
+): Promise<Locator> {
   await page.getByRole("button", { name, exact: true }).click({ timeout: 30_000 });
   const popup = contextWindowDetails(page);
   await expect(popup).toBeVisible();

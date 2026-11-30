@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { v4 as uuid } from "uuid";
-import type { FileEditorModel } from "@/file-pane/editor/model";
+import type { FileEditorModel } from "@/file-panels/source/editor/model";
 import { usePaneContext } from "@/panels/pane-context";
 import { useRetainedPanelActive } from "@/components/retained-panel";
 import { useAppVisible } from "@/hooks/use-app-visible";
@@ -60,8 +60,8 @@ export function useOttoEditor(input: Input) {
   documentVisible.current = retained && visible;
   active.current = input.active && retained && visible;
   const [surface] = useState(() => {
-    const version = input.model.getSnapshot().version;
-    const root = version.status === "ready" ? version.cwd : input.root;
+    // Paseo 0.18's editor snapshot has no resolved version cwd; the workspace root applies.
+    const root = input.root;
     const paths = resolveWorkspaceFilePaths({ path: input.file, workspaceRoot: root });
     return new EditorSurface({
       hostId: input.serverId,
