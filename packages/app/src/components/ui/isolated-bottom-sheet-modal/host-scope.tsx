@@ -75,7 +75,7 @@ export function SheetHostScope({
   return (
     <BottomSheetModalInternalProvider value={enabled ? value : parent}>
       {/* OTTO(visualizer): a disabled scope keeps the enclosing scoped-sheet flag. */}
-      <VisualizerScopedSheets enabled={enabled}>
+      <VisualizerScopedSheets>
         <View style={[styles.scope, style]}>
           {children}
           {enabled ? (

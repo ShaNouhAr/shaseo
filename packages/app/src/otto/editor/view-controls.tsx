@@ -56,7 +56,7 @@ export function EditorViewControls({
         </ToolbarButton>
       ) : null}
       <SegmentedControl
-        size="xs"
+        size="sm"
         value={mode}
         onValueChange={onChange}
         options={options}

@@ -102,7 +102,7 @@ function HistoryFeedback({ model }: { model: BrowserHistoryModel }) {
   if (state.visitError)
     return (
       <Alert size="sm" variant="error" description={state.visitError}>
-        <Button size="xs" variant="outline" onPress={retry}>
+        <Button size="sm" variant="outline" onPress={retry}>
           Retry saving history
         </Button>
       </Alert>

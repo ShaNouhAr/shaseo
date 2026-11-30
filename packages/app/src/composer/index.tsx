@@ -2154,6 +2154,12 @@ function ComposerContentImpl({
     ],
   );
 
+  // OTTO(prompt-suggestions): Paseo 0.18 no longer tracks here whether the draft has text.
+  const hasText = useSyncExternalStore(
+    textSource.subscribe,
+    () => textSource.getSnapshot().trim().length > 0,
+    () => textSource.getSnapshot().trim().length > 0,
+  );
   const hasSendableContent = hasText || selectedAttachments.length > 0;
 
   // OTTO(prompt-suggestions): predictions become ordinary editable drafts on acceptance.

@@ -24,7 +24,7 @@ export function useTerminalDirectory(input: {
       openExplorerSidebarView({
         isCompact,
         workspaceKey: buildWorkspaceTabPersistenceKey({ serverId, workspaceId }),
-        checkout: { serverId, cwd: root, isGit },
+        // Paseo 0.18 derives the explorer checkout from the workspace key.
         view: "files",
       });
     },

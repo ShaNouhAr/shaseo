@@ -125,11 +125,11 @@ function Action({
     <View>
       {state.error ? <Alert variant="error" description={state.error} /> : null}
       {state.blocked ? (
-        <Button size="xs" variant="outline" onPress={model.reload} disabled={state.busy}>
+        <Button size="sm" variant="outline" onPress={model.reload} disabled={state.busy}>
           Refresh discussion
         </Button>
       ) : (
-        <Button size="xs" variant="ghost" onPress={perform} disabled={state.busy}>
+        <Button size="sm" variant="ghost" onPress={perform} disabled={state.busy}>
           {state.busy ? "Updating…" : label}
         </Button>
       )}

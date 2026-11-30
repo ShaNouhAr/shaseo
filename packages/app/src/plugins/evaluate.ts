@@ -249,7 +249,7 @@ export function runPluginClientBundle(
       throw new Error(`Sidebar item ${normalizedId} is not a component`);
     }
     // OTTO(sidebar-icons): validate and retain feature-owned settings artwork.
-    if (contribution.icon !== undefined) resolvePluginIcon(contribution.icon);
+    if (contribution.icon !== undefined) parsePluginIcon(`Sidebar item ${normalizedId}`, contribution.icon);
     ids.add(normalizedId);
     return register(
       collector.sidebarItems[section],

@@ -35,6 +35,7 @@ export function createPluginHostNavigation(
     openWorkspace: ({ workspaceId, serverId: targetServerId, focusHost }) => {
       const route = owner.openWorkspace({ serverId: targetServerId ?? serverId, workspaceId });
       if (focusHost) focusRouteHost(route);
+    },
     openProjectSettings: ({ projectId, serverId: targetServerId }) => {
       if (!projectId.trim()) throw new Error("projectId is required.");
       owner.openProjectSettings({ serverId: targetServerId ?? serverId, projectId });

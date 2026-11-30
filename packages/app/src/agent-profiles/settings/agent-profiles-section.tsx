@@ -410,19 +410,6 @@ function useAgentProfileRosterActions({
       if (!profile) {
         return;
       }
-      if (memorySupported) {
-        try {
-          if (!client) throw new Error("Reconnect to this host first.");
-          const view = await client.profileMemory({ kind: "view", profileId: id });
-          if (view.entries.length) {
-            setRemoval({ profile, count: view.entries.length });
-            return;
-          }
-        } catch (error) {
-          Alert.alert("Cannot inspect Profile lessons", String(error));
-          return;
-        }
-      }
       const confirmAndRemove = async () => {
         const confirmed = await confirmDialog({
           title: t("settings.host.agentProfiles.removeConfirmTitle"),
@@ -992,7 +979,6 @@ export function AgentProfilesPage({
                 searchQuery={searchQuery}
                 useCompactRows={useCompactRows}
                 selectedProfileId={selectedProfileId}
-                lessonCount={counts?.[profile.id]}
                 entries={entries}
                 renderDraggableItem={renderDraggableItem}
                 onDragEnd={handleDragEnd}

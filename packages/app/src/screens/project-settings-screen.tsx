@@ -812,9 +812,7 @@ function ProjectConfigForm({
             title={t("settings.project.writeFailures.failedTitle")}
             description={t("settings.project.writeFailures.failedDescription")}
           >
-            <Button testID="write-failed-callout-action-0" onPress={handleSave} variant="outline">
-              {t("settings.project.actions.tryAgain")}
-            </Button>
+            {/* OTTO(settings): edits autosave, so a failed write offers Reload only. */}
             <Button testID="write-failed-callout-action-1" onPress={handleReload} variant="outline">
               {t("settings.project.actions.reload")}
             </Button>
@@ -822,20 +820,6 @@ function ProjectConfigForm({
         </View>
       ) : null}
 
-      <View style={styles.footer}>
-        <Button
-          testID="save-button"
-          accessibilityLabel={t("settings.project.actions.save")}
-          variant="default"
-          disabled={saveDisabled}
-          loading={saveMutation.isPending}
-          onPress={handleSave}
-        >
-          {saveMutation.isPending
-            ? t("settings.project.actions.saving")
-            : t("settings.project.actions.save")}
-        </Button>
-      </View>
 
       {editingScript ? (
         <ScriptEditModal

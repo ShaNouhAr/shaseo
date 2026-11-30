@@ -387,7 +387,7 @@ function useCommandCenterState(
   const currentWorkspaceId = activeWorkspace
     ? `workspace:${activeWorkspace.serverId}:${activeWorkspace.workspaceId}`
     : null;
-  const chatSearch = useChatSearch(open && scope !== "files", query); // OTTO(chat-search)
+  const chatSearch = useChatSearch(open && tab !== "files", query); // OTTO(chat-search)
   const chatSections = chatSearch.sections;
   const {
     entries: fileSearchEntries,

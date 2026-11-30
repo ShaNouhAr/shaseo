@@ -70,7 +70,7 @@ export function EditorSearchNote({
   }, [scope, id]);
   return (
     <>
-      <Button variant="ghost" size="xs" onPress={show}>
+      <Button variant="ghost" size="sm" onPress={show}>
         {note ? "Edit search note" : "Comment on result"}
       </Button>
       {note ? <Text numberOfLines={3}>{note.note}</Text> : null}

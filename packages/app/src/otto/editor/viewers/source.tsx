@@ -153,7 +153,7 @@ function VirtualizedSource({
   return (
     <View style={styles.root}>
       <View style={styles.controls}>
-        <Button size="xs" variant="ghost" onPress={toggle}>
+        <Button size="sm" variant="ghost" onPress={toggle}>
           {open ? "Close find" : "Find in source"}
         </Button>
       </View>
@@ -165,34 +165,34 @@ function VirtualizedSource({
             accessibilityLabel="Find in source"
           />
           <Button
-            size="xs"
+            size="sm"
             variant={draft.options.caseSensitive ? "secondary" : "ghost"}
             onPress={caseSensitive}
           >
             Match case
           </Button>
           <Button
-            size="xs"
+            size="sm"
             variant={draft.options.wholeWord ? "secondary" : "ghost"}
             onPress={wholeWord}
           >
             Whole word
           </Button>
-          <Button size="xs" variant={draft.options.regexp ? "secondary" : "ghost"} onPress={regexp}>
+          <Button size="sm" variant={draft.options.regexp ? "secondary" : "ghost"} onPress={regexp}>
             Regex
           </Button>
-          <Button size="xs" onPress={run}>
+          <Button size="sm" onPress={run}>
             Find
           </Button>
           <Button
-            size="xs"
+            size="sm"
             variant="ghost"
             disabled={!matches.length || form.stale}
             onPress={previous}
           >
             Previous
           </Button>
-          <Button size="xs" variant="ghost" disabled={!matches.length || form.stale} onPress={next}>
+          <Button size="sm" variant="ghost" disabled={!matches.length || form.stale} onPress={next}>
             Next
           </Button>
           <Text>

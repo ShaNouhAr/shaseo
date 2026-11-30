@@ -27,15 +27,18 @@ interface StoredConnectionLike {
 
 const PASEO_RELAY_CONNECTION_ID = `relay:wss:${DEFAULT_RELAY_ENDPOINT}`;
 
-function isRelayConnection(
-  connection: StoredConnectionLike,
-): connection is StoredConnectionLike & StoredRelayConnection {
-  return connection.type === "relay";
+// Paseo 0.18 keeps unreadable stored connections as `unknown`; only relay records are migrated.
+function isRelayConnection(connection: unknown): connection is StoredConnectionLike & StoredRelayConnection {
+  return (
+    typeof connection === "object" &&
+    connection !== null &&
+    (connection as { type?: unknown }).type === "relay"
+  );
 }
 
 /** Moves a stored host profile's Otto-relay connections to Paseo's relay. */
 export function migrateOttoLegacyRelayProfile<
-  T extends { connections: StoredConnectionLike[]; preferredConnectionId?: string | null },
+  T extends { connections: readonly unknown[]; preferredConnectionId?: string | null },
 >(record: T): T {
   let migratedPreferred = false;
   const connections = record.connections.map((connection) => {

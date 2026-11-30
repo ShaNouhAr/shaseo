@@ -180,7 +180,7 @@ export function BrowserHistorySuggestions({
           {state.searchError ? (
             <>
               <Text style={styles.error}>{state.searchError}</Text>
-              <Button size="xs" variant="outline" onPress={retry}>
+              <Button size="sm" variant="outline" onPress={retry}>
                 Retry history search
               </Button>
             </>

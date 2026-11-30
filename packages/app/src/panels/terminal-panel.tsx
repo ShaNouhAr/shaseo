@@ -86,12 +86,14 @@ function TerminalPanel() {
   const { isWorkspaceFocused, isPaneFocused } = usePaneFocus();
   const workspaceFields = useWorkspaceFields(serverId, workspaceId, (w) => ({
     workspaceDirectory: w.workspaceDirectory,
+    isGitCheckout: w.projectKind === "git", // OTTO(terminal-paths)
   }));
   const workspaceDirectory = workspaceFields?.workspaceDirectory || null;
   const openDirectory = useTerminalDirectory({
     serverId,
     workspaceId,
     root: workspaceDirectory,
+    isGit: workspaceFields?.isGitCheckout ?? false, // OTTO(terminal-paths)
   }); // OTTO(terminal-paths)
   const isCompact = useIsCompactFormFactor();
   const handleOpenFileExplorer = useCallback(() => {

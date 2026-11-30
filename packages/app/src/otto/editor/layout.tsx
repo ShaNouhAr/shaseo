@@ -87,7 +87,7 @@ function CodeResults({ surface }: { surface: EditorSurface }) {
     <View style={styles.results} testID="editor-code-results">
       <PaneContentToolbar>
         <Text style={styles.heading}>{panelTitles[state.panel]}</Text>
-        <Button variant="ghost" size="xs" onPress={close}>
+        <Button variant="ghost" size="sm" onPress={close}>
           Close
         </Button>
       </PaneContentToolbar>

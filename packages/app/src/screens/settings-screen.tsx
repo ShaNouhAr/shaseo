@@ -33,6 +33,7 @@ import {
   Sparkles,
   Mic,
   Blocks,
+  Code2, // OTTO(editor)
   PanelLeft,
   MessageSquare,
   ChevronRight,

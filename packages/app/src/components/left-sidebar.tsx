@@ -131,6 +131,8 @@ const FOOTER_ROW_PADDING = SPACING[2];
 
 // OTTO(workspace-chrome): development identity is rendered beside the workspace title.
 
+const DEV_BUILD_LABEL = process.env.EXPO_PUBLIC_PASEO_DEV_BUILD_LABEL?.trim() || null;
+
 interface SidebarSharedProps {
   theme: SidebarTheme;
   workspaceGroups: SidebarWorkspaceGroup[];
@@ -138,6 +140,7 @@ interface SidebarSharedProps {
   pinnedGroups: PinnedSidebarGroups;
   projects: SidebarProjectEntry[];
   hasProjectsBeforeFilter: boolean;
+  hasActiveProjectFilter: boolean;
   workspaceEntriesByKey: ReadonlyMap<string, SidebarWorkspaceEntry>;
   isInitialLoad: boolean;
   isRevalidating: boolean;
@@ -195,6 +198,7 @@ export const LeftSidebar = memo(function LeftSidebar({
   const {
     projects,
     hasProjectsBeforeFilter,
+    resolvedProjectFilters,
     workspaceEntriesByKey,
     isInitialLoad,
     isRevalidating,
@@ -266,6 +270,7 @@ export const LeftSidebar = memo(function LeftSidebar({
     pinnedGroups,
     projects,
     hasProjectsBeforeFilter,
+    hasActiveProjectFilter: resolvedProjectFilters.length > 0,
     workspaceEntriesByKey,
     isInitialLoad,
     isRevalidating,
@@ -592,6 +597,7 @@ function MobileSidebar({
   pinnedGroups,
   projects,
   hasProjectsBeforeFilter,
+  hasActiveProjectFilter,
   workspaceEntriesByKey,
   isInitialLoad,
   isRevalidating,
@@ -749,11 +755,13 @@ function SidebarNavScroll({ closeGestureRef, windowContent, children }: SidebarN
 }
 
 function DesktopSidebar({
+  theme,
   workspaceGroups,
   projectIconTargets,
   pinnedGroups,
   projects,
   hasProjectsBeforeFilter,
+  hasActiveProjectFilter,
   workspaceEntriesByKey,
   isInitialLoad,
   isRevalidating,

@@ -1,6 +1,4 @@
-import { createElement, type ComponentType } from "react";
-
-import { createElement, type ElementType } from "react";
+import { createElement, type ComponentType, type ElementType } from "react";
 import { lightHighlightColors } from "@getpaseo/highlight";
 import { lightTheme } from "../src/styles/theme";
 

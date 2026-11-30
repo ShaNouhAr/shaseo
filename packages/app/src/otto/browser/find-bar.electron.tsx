@@ -81,7 +81,7 @@ export function BrowserFindBar({
       <View style={styles.navigation}>
         <Button
           variant="ghost"
-          size="xs"
+          size="sm"
           leftIcon={ChevronUp}
           accessibilityLabel="Previous match"
           disabled={!state.query || !state.result.total}
@@ -89,7 +89,7 @@ export function BrowserFindBar({
         />
         <Button
           variant="ghost"
-          size="xs"
+          size="sm"
           leftIcon={ChevronDown}
           accessibilityLabel="Next match"
           disabled={!state.query || !state.result.total}
@@ -117,7 +117,7 @@ export function BrowserFindBar({
       </View>
       <Button
         variant="ghost"
-        size="xs"
+        size="sm"
         leftIcon={X}
         accessibilityLabel="Close find in page"
         onPress={onClose}
@@ -141,7 +141,7 @@ function FindOption({
   return (
     <Button
       variant="ghost"
-      size="xs"
+      size="sm"
       accessibilityRole="checkbox"
       accessibilityState={accessibilityState}
       leftIcon={options[name] ? Check : Square}

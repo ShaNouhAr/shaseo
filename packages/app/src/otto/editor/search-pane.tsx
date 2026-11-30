@@ -41,7 +41,7 @@ function MatchRow({
           {item.preview}
         </Text>
       </Button>
-      <Button variant="ghost" size="xs" onPress={plan}>
+      <Button variant="ghost" size="sm" onPress={plan}>
         Review file replacement
       </Button>
       <EditorSearchNote surface={surface} match={item} />
@@ -94,20 +94,20 @@ function SearchControls({
       />
       <View style={styles.row}>
         <Button
-          size="xs"
+          size="sm"
           variant={draft.options.caseSensitive ? "secondary" : "ghost"}
           onPress={caseSensitive}
         >
           Match case
         </Button>
         <Button
-          size="xs"
+          size="sm"
           variant={draft.options.wholeWord ? "secondary" : "ghost"}
           onPress={wholeWord}
         >
           Whole word
         </Button>
-        <Button size="xs" variant={draft.options.regexp ? "secondary" : "ghost"} onPress={regexp}>
+        <Button size="sm" variant={draft.options.regexp ? "secondary" : "ghost"} onPress={regexp}>
           Regex
         </Button>
       </View>
@@ -176,7 +176,7 @@ export function EditorSearchPane({ surface }: { surface: EditorSearchPort }) {
     <View style={styles.frame} testID="editor-project-search">
       <PaneContentToolbar>
         <Text style={styles.heading}>Search in files</Text>
-        <Button variant="ghost" size="xs" onPress={close}>
+        <Button variant="ghost" size="sm" onPress={close}>
           Close
         </Button>
       </PaneContentToolbar>

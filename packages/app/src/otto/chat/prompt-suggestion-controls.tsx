@@ -31,7 +31,7 @@ export function PromptSuggestionAction({
   return (
     <Button
       variant="ghost"
-      size="xs"
+      size="sm"
       leftIcon={Sparkles}
       accessibilityLabel="Use suggested prompt"
       accessibilityHint={suggestion}

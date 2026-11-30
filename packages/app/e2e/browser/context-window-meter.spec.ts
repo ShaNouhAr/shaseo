@@ -26,6 +26,8 @@ import {
   scriptAgentUsage,
   seedAgentWithContextWindow,
   usageCard,
+  hoverContextWindowMeter,
+  leaveContextWindowMeter,
 } from "../support/helpers/context-window";
 import { openAgentRoute, seedMockAgentWorkspace } from "../support/helpers/mock-agent";
 import { claudeAndCodexReports, expectUnpinnableRows } from "../support/helpers/usage-sidebar-item";

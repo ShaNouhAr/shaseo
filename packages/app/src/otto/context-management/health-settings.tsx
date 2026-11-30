@@ -29,7 +29,7 @@ export function ContextHealthSettings({ active }: { active: boolean }) {
       />
       {state.error ? (
         <Alert variant="error" description={state.error}>
-          <Button size="xs" variant="outline" onPress={reload} disabled={!active || state.pending}>
+          <Button size="sm" variant="outline" onPress={reload} disabled={!active || state.pending}>
             Reload warning preference
           </Button>
         </Alert>

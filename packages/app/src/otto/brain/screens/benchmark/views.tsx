@@ -862,7 +862,7 @@ function RunningBenchmarkRow({
       <View style={styles.runCellAction}>
         <Button
           variant="ghost"
-          size="xs"
+          size="sm"
           leftIcon={cancelIcon}
           onPress={onCancel}
           accessibilityLabel="Cancel benchmark"

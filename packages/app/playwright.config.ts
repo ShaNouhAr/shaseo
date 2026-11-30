@@ -30,7 +30,6 @@ export default defineConfig({
   // Playwright's shared transform cache without locking. A worker that reads an
   // entry mid-write loads an empty module and fails with "does not provide an
   // export named".
-  build: { external: ["**/packages/*/dist/**"] },
   retries: process.env.CI ? 1 : 0,
   reporter: [["list"]],
   use: {

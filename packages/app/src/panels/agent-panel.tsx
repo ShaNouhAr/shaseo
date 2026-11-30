@@ -365,19 +365,30 @@ export function AgentConversationPanel() {
 
   return (
     <RetainedChatContent>
-      <ArchitecturalChatBoundary
-        serverId={serverId}
-        workspaceId={workspaceId}
-        target={target}
-      >
-        <AgentPanelContent
+      {/* OTTO(architectural-views): only a real chat binds a view; drafts render as in Paseo. */}
+      {target.kind === "agent" ? (
+        <ArchitecturalChatBoundary
           serverId={serverId}
           workspaceId={workspaceId}
           agentId={target.agentId}
+        >
+          <AgentPanelContent
+            serverId={serverId}
+            workspaceId={workspaceId}
+            target={target}
+            isPaneFocused={isInteractive}
+            onOpenWorkspaceFile={openFileInWorkspace}
+          />
+        </ArchitecturalChatBoundary>
+      ) : (
+        <AgentPanelContent
+          serverId={serverId}
+          workspaceId={workspaceId}
+          target={target}
           isPaneFocused={isInteractive}
           onOpenWorkspaceFile={openFileInWorkspace}
         />
-      </ArchitecturalChatBoundary>
+      )}
     </RetainedChatContent>
   );
 }

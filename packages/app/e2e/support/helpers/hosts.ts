@@ -342,6 +342,8 @@ export async function addRetainedFixtureHostAndReload(input: {
   );
 
   await input.page.reload();
+}
+
 export async function disconnectAllHostsAndReload(page: Page): Promise<void> {
   await page.evaluate(
     ({ registryKey, nonceKey, disableSeedKey }) => {
