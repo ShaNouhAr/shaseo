@@ -80,6 +80,12 @@ versions des package.json), puis :
   lockfile, lance `npm ci`, les contrôles de seams, les typechecks serveur et app, les tests des plugins
   intégrés, committe la fusion, avance `main` et construit l'image `shaseo`.
 
+Les contrôles lourds (`npm ci`, compilations, typechecks, tests) tournent dans un conteneur à part,
+`shaseo-checks:node24`, limité à 5 Go (`SHASEO_CHECK_MEMORY`) : jamais dans le conteneur Otto, dont la
+limite de 8 Go est partagée avec le daemon et ses agents (un `npm ci` y a déjà déclenché l'OOM killer).
+Le dépôt y est monté au même chemin. Le hook pre-commit local est borné par `lefthook-local.yml` (non
+versionné).
+
 Options : `--no-checks`, `--no-build`, `--push` (pousse `main` sur `origin`). `abort` annule une mise à
 jour en cours.
 
