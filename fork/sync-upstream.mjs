@@ -19,7 +19,7 @@
 // fork/UPDATE-AGENT.md), 10 `status` found an update, 1 any other failure.
 // Everything specific to the fork is described in fork/README.md.
 
-import { execFileSync, spawnSync } from "node:child_process";
+import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -39,16 +39,37 @@ const option = (name) => {
   return index >= 0 ? args[index + 1] : undefined;
 };
 
+// The running Otto watches this repository (it is an Otto project) and its background
+// `git status` briefly holds .git/index.lock: a git command that meets it is retried.
+function sleepMs(ms) {
+  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+}
+
+function gitSpawn(gitArgs, { allowFail = false } = {}) {
+  for (let attempt = 1; ; attempt += 1) {
+    const result = spawnSync("git", gitArgs, {
+      cwd: root,
+      encoding: "utf8",
+      maxBuffer: 512 * 1024 * 1024,
+    });
+    const stderr = result.stderr ?? "";
+    if (result.status !== 0 && stderr.includes("index.lock") && attempt < 60) {
+      sleepMs(250);
+      continue;
+    }
+    if (result.status !== 0 && !allowFail) {
+      throw new Error(`git ${gitArgs.join(" ")} failed (exit ${result.status}):\n${stderr.trim()}`);
+    }
+    return result;
+  }
+}
+
 function git(...gitArgs) {
-  return execFileSync("git", gitArgs, {
-    cwd: root,
-    encoding: "utf8",
-    maxBuffer: 512 * 1024 * 1024,
-  }).trim();
+  return gitSpawn(gitArgs).stdout.trim();
 }
 
 function gitOk(...gitArgs) {
-  return spawnSync("git", gitArgs, { cwd: root, stdio: "ignore" }).status === 0;
+  return gitSpawn(gitArgs, { allowFail: true }).status === 0;
 }
 
 // machinist has no swap and once went down from parallel typechecks: every check is bounded.
@@ -141,10 +162,7 @@ function freezePaths() {
   for (const target of FROZEN_PATHS) {
     const inHead = gitOk("cat-file", "-e", `HEAD:${target}`);
     // Drop whatever the merge staged under this path, then restore main's exact version.
-    spawnSync("git", ["rm", "-r", "-q", "--cached", "--ignore-unmatch", "--", target], {
-      cwd: root,
-      stdio: "ignore",
-    });
+    gitSpawn(["rm", "-r", "-q", "--cached", "--ignore-unmatch", "--", target], { allowFail: true });
     rmSync(path.join(root, target), { recursive: true, force: true });
     if (inHead) {
       git("checkout", "HEAD", "--", target);
@@ -249,8 +267,8 @@ function startMerge(state) {
   log(`branch ${state.branch} from main, merging ${state.ref}`);
   git("checkout", "-q", "-b", state.branch, "main");
   writeFileSync(STATE_FILE, `${JSON.stringify(state, null, 2)}\n`);
-  const merge = spawnSync(
-    "git",
+  // A merge with conflicts exits non-zero too; gitSpawn only retries when the index was locked.
+  const merge = gitSpawn(
     [
       "-c",
       "merge.conflictStyle=zdiff3",
@@ -261,7 +279,7 @@ function startMerge(state) {
       "--no-commit",
       state.ref,
     ],
-    { cwd: root, encoding: "utf8" },
+    { allowFail: true },
   );
   if (merge.status !== 0 && !gitOk("rev-parse", "-q", "--verify", "MERGE_HEAD")) {
     throw new Error(`git merge failed:\n${merge.stdout}\n${merge.stderr}`);
