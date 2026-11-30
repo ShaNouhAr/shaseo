@@ -11,13 +11,19 @@ ENV HOME=/home/shaseo \
     SHASEO_LOG_FORMAT=json \
     SHASEO_LOG_LEVEL=info \
     SHASEO_HOST_BROWSER_EXECUTABLE=/usr/bin/chromium \
-    CLAUDE_CONFIG_DIR=/home/shaseo/.claude \
-    CODEX_HOME=/home/shaseo/.codex \
-    XDG_CONFIG_HOME=/home/shaseo/.config \
-    XDG_DATA_HOME=/home/shaseo/.local/share \
-    XDG_STATE_HOME=/home/shaseo/.local/state \
-    XDG_CACHE_HOME=/home/shaseo/.cache \
     ONNXRUNTIME_NODE_INSTALL=skip
+
+# FORK(identity): build-time only, deliberately NOT baked as ENV.
+# As ENV these would pin the provider homes to /home/shaseo and silently defeat
+# the entrypoint's "${VAR:=${HOME}/...}" derivation whenever HOME is overridden
+# (compose, k8s), sending Claude Code, Codex and OpenCode to an empty home.
+# Unset at runtime each tool already derives its own path from $HOME.
+ARG CLAUDE_CONFIG_DIR=/home/shaseo/.claude
+ARG CODEX_HOME=/home/shaseo/.codex
+ARG XDG_CONFIG_HOME=/home/shaseo/.config
+ARG XDG_DATA_HOME=/home/shaseo/.local/share
+ARG XDG_STATE_HOME=/home/shaseo/.local/state
+ARG XDG_CACHE_HOME=/home/shaseo/.cache
 
 RUN set -eux; \
     apt-get update; \
