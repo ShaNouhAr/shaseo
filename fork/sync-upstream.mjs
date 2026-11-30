@@ -51,9 +51,18 @@ function gitOk(...gitArgs) {
   return spawnSync("git", gitArgs, { cwd: root, stdio: "ignore" }).status === 0;
 }
 
-function run(cmd, cmdArgs, { allowFail = false } = {}) {
+// machinist has no swap and once went down from parallel typechecks: every check is bounded.
+// tsgo is a Go program (GOMEMLIMIT/GOMAXPROCS), tsc/vitest/npm are Node (heap cap).
+const BOUNDED_ENV = {
+  GOMEMLIMIT: "2GiB",
+  GOMAXPROCS: "2",
+  NODE_OPTIONS: "--max-old-space-size=3072",
+};
+
+function run(cmd, cmdArgs, { allowFail = false, bounded = false } = {}) {
   console.log(`\n$ ${cmd} ${cmdArgs.join(" ")}`);
-  const result = spawnSync(cmd, cmdArgs, { cwd: root, stdio: "inherit" });
+  const env = bounded ? { ...process.env, ...BOUNDED_ENV } : process.env;
+  const result = spawnSync(cmd, cmdArgs, { cwd: root, stdio: "inherit", env });
   if (result.status !== 0 && !allowFail) {
     throw new Error(`${cmd} ${cmdArgs.join(" ")} failed (exit ${result.status})`);
   }
@@ -185,7 +194,11 @@ function mergeJsonKvHunks(file, version) {
       let value;
       if (o.has(key) && t.has(key)) {
         value =
-          o.get(key) === b.get(key) ? t.get(key) : t.get(key) === b.get(key) ? o.get(key) : t.get(key);
+          o.get(key) === b.get(key)
+            ? t.get(key)
+            : t.get(key) === b.get(key)
+              ? o.get(key)
+              : t.get(key);
       } else if (o.has(key)) {
         value = b.has(key) && b.get(key) === o.get(key) ? undefined : o.get(key);
       } else {
@@ -296,13 +309,31 @@ function recordPaseoBase(state) {
 }
 
 function checks() {
-  run("npm", ["ci", "--no-audit", "--no-fund"]);
+  const b = { bounded: true };
+  run("npm", ["ci", "--no-audit", "--no-fund"], b);
   run("npm", ["run", "otto:seams:check"]);
   run("node", ["fork/seams.mjs", "--check"]);
-  run("npm", ["run", "build:server-deps"]);
-  run("npm", ["run", "typecheck:server"]);
-  run("npm", ["run", "typecheck", "--workspace=@getpaseo/app"]);
-  run("npm", ["run", "test", "--workspace=@getpaseo/builtin-plugins"]);
+  run("npm", ["run", "build:server-deps"], b);
+  // typecheck:server, one workspace at a time; the CLI reads the server's emitted declarations,
+  // so the server is compiled (tsc, declarations only) before the CLI is checked.
+  for (const workspace of ["relay", "protocol", "client", "builtin-plugins", "server"]) {
+    run("npm", ["run", "typecheck", `--workspace=@getpaseo/${workspace}`], b);
+  }
+  run(
+    "npx",
+    [
+      "tsc",
+      "-p",
+      "packages/server/tsconfig.server.json",
+      "--incremental",
+      "false",
+      "--emitDeclarationOnly",
+    ],
+    b,
+  );
+  run("npm", ["run", "typecheck", "--workspace=@getpaseo/cli"], b);
+  run("npm", ["run", "typecheck", "--workspace=@getpaseo/app"], b);
+  run("npm", ["run", "test", "--workspace=@getpaseo/builtin-plugins", "--", "--maxWorkers=2"], b);
 }
 
 function finalize(state) {
@@ -355,7 +386,8 @@ function status() {
   console.log(`Latest stable Paseo    : ${latest ?? "?"}`);
   console.log(`New Otto commits       : ${ottoNew}`);
   const paseoBehind = latest && compare(parseStable(latest), parseStable(`v${base.version}`)) > 0;
-  if (existsSync(STATE_FILE)) console.log(`Sync in progress       : ${readFileSync(STATE_FILE, "utf8")}`);
+  if (existsSync(STATE_FILE))
+    console.log(`Sync in progress       : ${readFileSync(STATE_FILE, "utf8")}`);
   process.exit(paseoBehind || ottoNew > 0 ? 10 : 0);
 }
 
