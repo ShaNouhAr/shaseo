@@ -1,3 +1,4 @@
+// OTTO(e2e): sidebar helpers follow Otto's sidebar actions.
 import { expect, type Page, type Locator } from "@playwright/test";
 import { getServerId } from "./server-id";
 import { projectEquivalenceViewKey } from "./project-view-key";

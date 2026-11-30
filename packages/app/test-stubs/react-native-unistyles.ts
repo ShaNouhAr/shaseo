@@ -1,3 +1,4 @@
+// OTTO(test-stubs): shared createElement import for Otto and Paseo stubs.
 import { createElement, type ComponentType, type ElementType } from "react";
 import { lightHighlightColors } from "@getpaseo/highlight";
 import { lightTheme } from "../src/styles/theme";

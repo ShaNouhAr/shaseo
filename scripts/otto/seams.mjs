@@ -15,6 +15,10 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "../..");
 const base = JSON.parse(readFileSync(path.join(here, "paseo-base.json"), "utf8"));
 const registry = JSON.parse(readFileSync(path.join(here, "seams.json"), "utf8")).files;
+// FORK(seams): paths the fork freezes at every upstream merge are intentionally not Paseo's.
+const { FROZEN_PATHS } = await import(path.join(root, "fork/frozen-paths.mjs"));
+const isForkFrozen = (file) =>
+  FROZEN_PATHS.some((frozen) => file === frozen || file.startsWith(`${frozen}/`));
 const CHECK = process.argv.includes("--check");
 const VERBOSE = process.argv.includes("--verbose");
 // FORK(seams): the fork's own FORK(<seam>) markers satisfy the same rule (see fork/README.md).
@@ -72,7 +76,7 @@ const seamCounts = new Map();
 const unmarked = [];
 let markedLines = 0;
 for (const file of modified) {
-  if (registry[file]) {
+  if (registry[file] || isForkFrozen(file)) { // FORK(seams)
     seamCounts.set("registry", (seamCounts.get("registry") ?? 0) + 1);
     continue;
   }
