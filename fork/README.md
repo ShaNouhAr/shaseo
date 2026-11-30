@@ -64,6 +64,11 @@ Seams du fork :
   la commande `otto` et le nom affiché dans l'appli.
 - `FORK(desktop-build)` : construction de l'installeur Windows (`fork/desktop/build-windows.ps1`, à
   lancer sur une machine Windows ; voir « Client Windows » plus bas).
+- `FORK(mobile-identity)` : variante `shaseo` de l'appli mobile (`packages/app/app.config.js`) : nom
+  Shaseo, paquet `fr.shanouhar.shaseo`, installée à côté d'Otto, sans services Google (pas de
+  notifications push FCM).
+- `FORK(mobile-build)` : construction de l'APK Android (`fork/mobile/build-android.ps1`, après le
+  script Windows ; voir « Client Android »).
 - `FORK(typecheck)` : petites déclarations de types nécessaires à la vérification de l'app
   (`packages/app/src/types/fork-which.d.ts`).
 
@@ -156,3 +161,14 @@ dans `C:\sb\src` et dépose dans `C:\sb\out` l'installeur `Shaseo-Setup-<version
 `.blockmap` et `latest.yml`. Ces trois fichiers vont dans la release GitHub `v<version>` : l'appli
 installée y cherche ses mises à jour (pas de signature de code, Windows SmartScreen prévient au premier
 lancement).
+
+## Client Android
+
+Sur la même machine Windows (JDK 17 et SDK Android), après `build-windows.ps1` :
+
+    powershell -NoProfile -ExecutionPolicy Bypass -File build-android.ps1 -Root C:\sb -Ref main
+
+Résultat : `C:\sb\out\Shaseo-<version>-arm64-v8a.apk`, signé avec la clé du fork
+(`C:\sb\keys\shaseo-release.jks` et son mot de passe dans `shaseo-release.properties`, créés au premier
+lancement). Toutes les mises à jour doivent être signées avec cette même clé : en garder une copie.
+L'APK s'installe à côté d'Otto (paquet différent) et se met à jour en installant le suivant par-dessus.

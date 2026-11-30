@@ -97,6 +97,12 @@ const variants = {
       fallbackRelativePath: "./.secrets/GoogleService-Info.debug.plist",
     }),
   },
+  // FORK(mobile-identity): the Shaseo app, installed next to Otto (own package id, sideloaded,
+  // no Google services: no FCM push). Build: fork/mobile/build-android.ps1 (APP_VARIANT=shaseo).
+  shaseo: {
+    name: "Shaseo",
+    packageId: "fr.shanouhar.shaseo",
+  },
 };
 
 const variant = variants[appVariant] ?? variants.production;
