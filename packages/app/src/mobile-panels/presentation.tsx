@@ -88,7 +88,7 @@ export function MobilePanelOverlay({
     overlayPointerEvents = isOpen ? "auto" : "none";
   }
 
-  return visualizerSidebarLayer(
+  const host = (
     <GestureDetector gesture={closeGesture} touchAction="pan-y">
       {/* Fabric needs an always-mounted native host to attach the close handler while the
           retained panel content is hidden. nativeID keeps that host registered. */}
@@ -122,8 +122,13 @@ export function MobilePanelOverlay({
           </Animated.View>
         </Animated.View>
       </Animated.View>
-    </GestureDetector>,
+    </GestureDetector>
   );
+  // OTTO(visualizer): only a transient overlay is lifted above the ambient PIP. A docked
+  // panel is part of the window layout; inside the fixed full-viewport layer it would lose
+  // its row's height (content-sized, pushing the sidebar footer off-screen) and its
+  // full-width, click-capturing host would cover the window controls.
+  return docked ? host : visualizerSidebarLayer(host);
 }
 
 // Reanimated owns only these static native styles and the derived transform.

@@ -83,3 +83,25 @@ it("keeps the docked sidebar's first row below the status bar without padding it
   await renderSidebar(false);
   expect(firstRowTop()).toBe(statusBarInsets.top);
 });
+
+function firstRow(): HTMLElement {
+  const row = document.querySelector<HTMLElement>('[data-testid="sidebar-first-row"]');
+  expect(row).not.toBeNull();
+  return row!;
+}
+
+// OTTO(visualizer): the docked sidebar is window layout, not a transient layer. Portaled
+// into the fixed overlay root it was content-sized (footer pushed off-screen) and its
+// full-width host captured the clicks meant for the desktop window controls.
+it("renders the docked sidebar inside the window layout, not the overlay root", async () => {
+  await renderSidebar(false);
+  const row = firstRow();
+  expect(container.contains(row)).toBe(true);
+  expect(document.getElementById("overlay-root")?.contains(row) ?? false).toBe(false);
+});
+
+it("lifts the overlay sidebar into the overlay root above the window layout", async () => {
+  usePanelStore.getState().showMobileAgentList();
+  await renderSidebar(true);
+  expect(document.getElementById("overlay-root")?.contains(firstRow())).toBe(true);
+});
