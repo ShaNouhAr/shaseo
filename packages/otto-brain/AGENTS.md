@@ -1,11 +1,11 @@
-# Otto Brain
+# Shaseo Brain
 
-Independent Otto-owned host package. Source workspace `@getpaseo/brain` publishes as
-`@otto-code/brain`; the standalone executable is `otto-brain`. Follow the root rules.
+Independent Shaseo-owned host package. Source workspace `@getpaseo/brain` publishes as
+`@shaseo/brain`; the standalone executable is `otto-brain`. Follow the root rules.
 
 Configuration and import boundaries must remain independent of Paseo. Imports and
 help must not resolve a home, modify files, open sockets or launch processes. Only
-explicit operations may resolve `$OTTO_HOME/otto-brain/`. Never exercise a real user
+explicit operations may resolve `$SHASEO_HOME/otto-brain/`. Never exercise a real user
 home or model in tests. Use isolated `.tmp/` fixtures and ephemeral loopback ports.
 
 The package provides configuration continuity, host transport, explicit llama.cpp

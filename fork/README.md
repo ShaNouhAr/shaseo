@@ -1,42 +1,52 @@
-# Shaseo : le fork Otto de ShaNouhAr
+# Shaseo : maintenance du fork
 
-Ce dépôt est Otto (Draek2077/otto-code, branche main = Otto 0.10, reconstruit sur un Paseo propre)
-fusionné avec la dernière version stable de Paseo (getpaseo/paseo), plus quelques ajouts propres au fork.
-Le but : garder les fonctions d'Otto, suivre Paseo à chaque release, sans jamais rester bloqué sur une
-vieille base.
+Shaseo est un espace de travail pour agents de code, auto-hébergé. Le code vient de deux projets
+amont : Paseo (getpaseo/paseo), suivi à chaque release stable, et une base intermédiaire reconstruite
+sur Paseo dont Shaseo a repris les fonctions (remote `otto`). Shaseo porte sa propre identité et
+n'utilise aucun service hébergé par un tiers.
 
 ## Organisation
 
-- Branche `main` : le fork, c'est elle qui est construite et déployée.
+- Branche `main` : c'est elle qui est construite, publiée (https://github.com/ShaNouhAr/shaseo) et
+  déployée.
 - Remote `paseo` : https://github.com/getpaseo/paseo. Ses tags sont rangés sous
-  `refs/upstream-tags/paseo/*` (ils portent les mêmes noms que les vieux tags Otto v0.9.x mais pas les
-  mêmes commits, d'où l'espace séparé). Seuls les tags stables vX.Y.Z sont suivis.
-- Remote `otto` : https://github.com/Draek2077/otto-code (branche main), pour récupérer ce que l'auteur
-  d'Otto ajoute encore.
-- Version du fork = version de Paseo sur laquelle il est basé (ex. 0.18.1). Comme ça, les montées de
-  version de Paseo fusionnent sans conflit. La base Paseo enregistrée est dans
-  `scripts/otto/paseo-base.json` et `OTTO_PASEO_BASE_VERSION` (`packages/protocol/src/otto/identity.ts`).
-- Identité inchangée : le produit reste « Otto », mêmes dossiers (`~/.otto`), port 6868, commande `otto`,
-  serveur MCP `otto`. Les données existantes restent utilisables.
+  `refs/upstream-tags/paseo/*` (ils portent les mêmes noms que d'anciens tags de l'autre remote, d'où
+  l'espace séparé). Seuls les tags stables vX.Y.Z sont suivis.
+- Remote `otto` : la base intermédiaire, au cas où elle publierait encore quelque chose.
+- Version de Shaseo = version de Paseo sur laquelle il est basé (ex. 0.18.2) : les montées de version de
+  Paseo fusionnent sans conflit. La base enregistrée est dans `scripts/otto/paseo-base.json` et
+  `OTTO_PASEO_BASE_VERSION` (`packages/protocol/src/otto/identity.ts`).
+- Identité : produit « Shaseo », commande `shaseo`, données `~/.shaseo`, dossier de projet `.shaseo/`,
+  fichier de projet `shaseo.json`, schéma `shaseo://`, serveur MCP `shaseo` (outils `mcp__shaseo__*`),
+  variables `SHASEO_*` (les anciennes `OTTO_*` restent lues), port 6868, identifiants
+  `fr.shanouhar.shaseo*`. Les valeurs vivent dans `packages/protocol/src/otto/identity.ts`.
+- Organisation interne inchangée : les modules hérités de la base intermédiaire gardent leurs dossiers
+  `otto/`, leurs noms de code et leurs balises `OTTO(<seam>)` (ce que voit un développeur, pas un
+  utilisateur). Ça garde les fusions lisibles.
 
 ## Les trois couches de modifications
 
 1. Paseo : le code amont, à ne pas modifier sans balise.
-2. Otto : chaque modification d'un fichier Paseo porte un commentaire `OTTO(<seam>)`, le code Otto est
-   dans des fichiers à lui (`src/otto/`, `packages/otto-*`). Liste : `npm run otto:seams`.
-3. Le fork : nos propres modifications portent `FORK(<seam>)` et vivent autant que possible dans des
-   fichiers à nous (`fork/`, `packages/server/src/server/fork/`, `plugins/antigravity-usage-source/`).
-   Liste : `node fork/seams.mjs --verbose`. Toute nouvelle modif du fork doit suivre cette règle et être
-   ajoutée à la liste ci-dessous, sinon `node fork/seams.mjs --check` échoue.
+2. La base intermédiaire : chaque modification d'un fichier Paseo porte un commentaire `OTTO(<seam>)`,
+   son code est dans des fichiers à lui (`src/otto/`, `packages/otto-*`). Liste : `npm run otto:seams`.
+3. Shaseo : ses propres modifications portent `FORK(<seam>)` et vivent autant que possible dans des
+   fichiers à lui (`fork/`, `packages/server/src/server/fork/`, `plugins/antigravity-usage-source/`).
+   Liste : `node fork/seams.mjs --verbose`. Toute nouvelle modif doit suivre cette règle et être ajoutée à
+   la liste ci-dessous, sinon `node fork/seams.mjs --check` échoue.
 
 Seams du fork :
 
+- `FORK(identity)` : l'identité Shaseo (valeurs de `identity.ts`, variables `SHASEO_*` dans
+  `packages/protocol/src/otto/environment.ts`, textes, docs, image Docker, NOTICE, README). Aucun service
+  hébergé par défaut : ni relais, ni service de connexion des connecteurs (`SHASEO_CONNECTOR_AUTH_URL`
+  pour le sien, `packages/auth-service`).
+- `FORK(relay)` : pas de relais par défaut ; sans `SHASEO_RELAY_ENDPOINT` le relais reste éteint. Le
+  relais auto-hébergé est dans `fork/relay/` (voir « Relais »).
 - `FORK(sync)` : la mise à jour automatique (`fork/sync-upstream.mjs`, `fork/UPDATE-AGENT.md`).
-- `FORK(seams)` : l'inventaire des modifs du fork (`fork/seams.mjs`) ; le contrôle des seams d'Otto
+- `FORK(seams)` : l'inventaire des modifs du fork (`fork/seams.mjs`) ; le contrôle des seams
   (`scripts/otto/seams.mjs`) accepte aussi les balises FORK.
-- `FORK(build)` : construction de l'image Docker du fork (`fork/build-image.sh`).
-- `FORK(stack)` : le Dockerfile et le compose de la stack `/opt/stacks/otto` quand elle tourne sur
-  Shaseo (`fork/stack/`).
+- `FORK(build)` : construction de l'image Docker (`fork/build-image.sh`).
+- `FORK(stack)` : un exemple de stack Docker (`fork/stack/`).
 - `FORK(builtin-plugins)` : liste des plugins intégrés propres au fork
   (`packages/server/src/server/fork/builtin-plugins.ts`, branchée dans
   `packages/server/src/server/plugins/builtin/index.ts`).
@@ -44,123 +54,113 @@ Seams du fork :
   (`plugins/antigravity-usage-source/`). Lit la session `~/.gemini/antigravity-cli/antigravity-oauth-token`
   sans jamais l'écrire. Pour rafraîchir un jeton expiré, il faut le client OAuth d'agy dans
   l'environnement : `AGY_OAUTH_CLIENT_ID` et `AGY_OAUTH_CLIENT_SECRET` (dans le `.env` de la stack, jamais
-  dans le dépôt). Remplace l'ancien patch `patches/add-antigravity-usage.mjs` de la stack.
-
+  dans le dépôt).
 - `FORK(branding)` : le logo Shaseo (le chat sur le terminal). Source unique
   `fork/branding/shaseo-logo.png`, icônes régénérées par `node fork/branding/generate.mjs`
   (favicons avec pastilles d'état, PWA, icône Apple, icônes Expo, notification Android, bureau) ;
-  le composant d'interface `PaseoLogo` et l'écran de démarrage affichent ce logo. Ces fichiers
-  sont des chemins figés de la synchro. Ne pas lancer `scripts/otto/generate-brand-assets.mjs`
-  (il remettrait le visage d'Otto).
-
-- `FORK(speech-off)` : la voix d'Otto n'est pas branchée côté serveur (le moteur vocal de Paseo
-  tourne tel quel). Le module vocal d'Otto ne correspondait plus au modèle de configuration de
-  Paseo 0.18 ; à reprendre si la voix est un jour utilisée.
-- `FORK(desktop-identity)` : l'appli de bureau s'appelle Shaseo et s'installe à côté d'Otto desktop
-  (`packages/desktop/electron-builder.shaseo.yml` : identifiant, nom, mises à jour depuis les releases
-  de ShaNouhAr/shaseo, installeur Windows x64). Son daemon local a son propre dossier `~/.shaseo` et son
-  port 6869 (`packages/desktop/src/fork/shaseo-desktop-environment.ts`), pour ne jamais convertir ni
-  verrouiller le `~/.otto` d'Otto desktop. Restent ceux d'Otto jusqu'au renommage : le schéma `otto://`,
-  la commande `otto` et le nom affiché dans l'appli.
-- `FORK(desktop-build)` : construction de l'installeur Windows (`fork/desktop/build-windows.ps1`, à
-  lancer sur une machine Windows ; voir « Client Windows » plus bas).
-- `FORK(mobile-identity)` : variante `shaseo` de l'appli mobile (`packages/app/app.config.js`) : nom
-  Shaseo, paquet `fr.shanouhar.shaseo`, installée à côté d'Otto, sans services Google (pas de
-  notifications push FCM).
-- `FORK(mobile-build)` : construction de l'APK Android (`fork/mobile/build-android.ps1`, après le
-  script Windows ; voir « Client Android »).
+  le composant d'interface `PaseoLogo` et l'écran de démarrage affichent ce logo. Ces fichiers sont des
+  chemins figés de la synchro. Ne pas lancer `scripts/otto/generate-brand-assets.mjs` (ancien logo).
+- `FORK(speech-off)` : le module vocal hérité n'est pas branché côté serveur (le moteur vocal de Paseo
+  tourne tel quel) ; à reprendre si la voix est un jour utilisée.
+- `FORK(desktop-identity)` : l'appli de bureau (`packages/desktop/electron-builder.yml`) : mises à jour
+  depuis les releases de ShaNouhAr/shaseo. Son daemon local écoute sur le port 6869
+  (`packages/desktop/src/fork/shaseo-desktop-environment.ts`) pour pouvoir tourner à côté d'une autre appli
+  qui prend le 6868.
+- `FORK(desktop-build)` : construction de l'installeur Windows (`fork/desktop/build-windows.ps1`).
+- `FORK(mobile-identity)` : identité de l'appli mobile (`packages/app/app.config.js`) : paquet
+  `fr.shanouhar.shaseo`, sans services Google par défaut (pas de notifications push FCM).
+- `FORK(mobile-build)` : construction de l'APK Android (`fork/mobile/build-android.ps1`).
 - `FORK(typecheck)` : petites déclarations de types nécessaires à la vérification de l'app
   (`packages/app/src/types/fork-which.d.ts`).
 
-Ce qui n'est plus nécessaire grâce à Paseo 0.18 : le patch Fable 5.2 (Paseo connaît Fable 5.2 avec la
-CLI Claude >= 2.1.321) et, à terme, le relais `agy-acp-otto.mjs` (Paseo a un fournisseur Antigravity
-natif, plugin `antigravity-provider`).
-
 ## Mettre à jour
 
-Depuis `/opt/stacks/shaseo`, sur `main` propre :
+Depuis le dépôt, sur `main` propre :
 
     node fork/sync-upstream.mjs status      # quoi de neuf (code 10 = mise à jour dispo)
     node fork/sync-upstream.mjs paseo       # fusionne la dernière release stable de Paseo
-    node fork/sync-upstream.mjs otto        # fusionne les nouveaux commits d'Otto
+    node fork/sync-upstream.mjs otto        # fusionne les nouveaux commits de la base intermédiaire
 
 Le script crée une branche `sync/...`, fusionne, règle seul le mécanique (chemins figés, lockfile,
 versions des package.json), puis :
 
-- s'il reste des conflits, il s'arrête (code 2) : on les résout en suivant `fork/UPDATE-AGENT.md` (c'est
-  écrit pour qu'un agent Otto le fasse), puis `node fork/sync-upstream.mjs continue` ;
+- s'il reste des conflits, il s'arrête (code 2) : on les résout en suivant `fork/UPDATE-AGENT.md` (écrit
+  pour qu'un agent le fasse), puis `node fork/sync-upstream.mjs continue` ;
 - sinon, ou après `continue` : enregistre la nouvelle base Paseo, aligne les versions, régénère le
-  lockfile, lance `npm ci`, les contrôles de seams, les typechecks serveur et app, les tests des plugins
-  intégrés, committe la fusion, avance `main` et construit l'image `shaseo`.
+  lockfile, lance `npm ci`, les contrôles de seams, les typechecks (serveur, CLI, app, desktop), les tests
+  des plugins intégrés, committe la fusion, avance `main` et construit l'image `shaseo`.
 
-Les contrôles lourds (`npm ci`, compilations, typechecks, tests) tournent dans un conteneur à part,
-`shaseo-checks:node24`, limité à 5 Go (`SHASEO_CHECK_MEMORY`) : jamais dans le conteneur Otto, dont la
-limite de 8 Go est partagée avec le daemon et ses agents (un `npm ci` y a déjà déclenché l'OOM killer).
-Le dépôt y est monté au même chemin. Le hook pre-commit local est borné par `lefthook-local.yml` (non
-versionné).
+Les contrôles lourds tournent dans un conteneur à part, `shaseo-checks:node24`, limité à 5 Go
+(`SHASEO_CHECK_MEMORY`) : jamais dans le conteneur du daemon, dont la limite mémoire est partagée avec les
+agents (un `npm ci` y a déjà déclenché l'OOM killer). Le dépôt y est monté au même chemin. Le hook
+pre-commit local est borné par `lefthook-local.yml` (non versionné).
 
 Options : `--no-checks`, `--no-build`, `--push` (pousse `main` sur `origin`). `abort` annule une mise à
 jour en cours.
 
-Chemins figés (jamais repris de l'amont, ils restent tels quels sur `main`) : site web, public-docs,
-fastlane, .github, nix/flake, READMEs, changelogs, scripts de release/publication npm. Le fork ne publie
-ni site, ni paquets npm, ni applis mobiles.
+Chemins figés (jamais repris de l'amont, ils restent tels quels sur `main`, supprimés compris) : site web,
+store, CI amont, nix/flake, READMEs, changelogs, scripts de release npm, icônes, connaissance de projet
+amont (`.otto/`). Shaseo ne publie ni site, ni paquets npm, ni applis dans les stores.
 
 ## Image et déploiement
 
 `fork/build-image.sh` construit `shaseo:<version>`, `shaseo:<version>-<commit>` et `shaseo:latest`
-(daemon + interface web, sans les CLI d'agents) en étapes bornées en mémoire, parce que machinist n'a
-pas de swap :
+(daemon + interface web, sans les CLI d'agents ; utilisateur `shaseo`, données `/home/shaseo/.shaseo`) en
+étapes bornées en mémoire :
 
 1. `git archive HEAD` dans `/opt/stacks/.shaseo-build/src` (le commit, pas l'arbre de travail : committer
    d'abord) ;
-2. la sonde .NET d'Otto, publiée dans un conteneur SDK .NET limité à 3 Go (réutilisée si inchangée) ;
-3. `npm ci` et les paquets npm (`publish-release-packages.mjs --pack-only`) dans un conteneur Node limité
-   à `SHASEO_BUILD_MEMORY` (6500m par défaut) ;
-4. l'image finale (`fork/docker/runtime.Dockerfile`, l'étage d'exécution de `docker/base/Dockerfile`), qui
-   installe ces paquets.
+2. la sonde .NET de l'éditeur, publiée dans un conteneur SDK .NET limité à 3 Go (réutilisée si
+   inchangée) ;
+3. `npm ci` et les paquets (`publish-release-packages.mjs --pack-only`, portée `@shaseo/*`) dans un
+   conteneur Node limité à `SHASEO_BUILD_MEMORY` (6500m par défaut) ;
+4. l'image finale (`fork/docker/runtime.Dockerfile`), qui installe ces paquets.
 
-La stack `/opt/stacks/otto` construit ensuite `otto-with-agents` à partir de `shaseo:<tag>` et ajoute les
-outils et les agents (Claude Code, Codex, OpenCode). Ses fichiers pour Shaseo sont dans `fork/stack/`
-(`Dockerfile`, `compose.yaml`). Par rapport à la stack Otto 0.9 : plus de dossier `patches/` (Fable 5.2 est
-dans Paseo, le quota Antigravity est le plugin du fork), `pull: false` (l'image de base n'est dans aucun
-registre), arrêt plus long et verrou du daemon nettoyé au démarrage du conteneur.
+`fork/stack/` contient un exemple de stack (image + CLI d'agents, compose). Déployer une mise à jour :
+construire l'image, puis recréer la stack (bouton « Mettre à jour » de Dockge). Pas depuis un chat Shaseo :
+recréer le conteneur coupe le chat qui l'a lancé.
 
-Déployer une mise à jour : construire l'image (`sync-upstream.mjs` le fait), puis bouton « Mettre à jour »
-de la stack `otto` dans Dockge. Pas depuis un chat Otto : recréer le conteneur coupe le chat qui l'a lancé.
+### Bascule d'un daemon Otto 0.9 existant (une fois)
 
-### Bascule depuis Otto 0.9 (une seule fois)
+1. Arrêter l'ancien conteneur, sauvegarder son dossier de données (`~/.otto`) et la stack.
+2. Renommer les données : `~/.otto` → `~/.shaseo`, puis dans ce dossier `otto.pid` (le supprimer),
+   et `otto-config.json` → `shaseo-config.json` s'il existe déjà. Dans chaque projet, le dossier `.otto/`
+   (connaissance, artefacts, workflows, planifications) → `.shaseo/`.
+3. Garder le chemin de montage du dossier personnel tel qu'il était dans le conteneur (par exemple
+   `/home/otto`, avec `HOME` et `SHASEO_HOME` en conséquence) : les chats, projets et sessions des agents
+   (Claude, Codex, OpenCode) enregistrent des chemins absolus. Seul le nom du produit change, pas ces
+   chemins.
+4. Variables : `OTTO_*` → `SHASEO_*` dans le `.env` et le compose (les `OTTO_*` restent lues). Ajouter
+   `AGY_OAUTH_CLIENT_ID` / `AGY_OAUTH_CLIENT_SECRET` pour le quota Antigravity, et `SHASEO_RELAY_ENABLED` /
+   `SHASEO_RELAY_ENDPOINT` pour le relais.
+5. Clients MCP externes : le serveur MCP s'appelle désormais `shaseo` (outils `mcp__shaseo__*`).
+6. Démarrer l'image `shaseo` : au premier démarrage le daemon convertit la config 0.9 (copie d'origine
+   dans `config.json.otto-0.9.bak` et `otto-0.9-backup/`). Les fournisseurs OpenAI compatibles qui ont une
+   liste de modèles fixe (`models`) ou un `order` restent inactifs tant qu'ils ne sont pas recréés dans le
+   plugin « OpenAI Compatible API ».
 
-1. Sauvegarder la stack : `Dockerfile` → `Dockerfile.otto-0.9`, `compose.yaml` → `compose.otto-0.9.yaml`,
-   et `otto-home/.otto` (le daemon garde aussi `config.json.otto-0.9.bak` et `otto-0.9-backup/`).
-2. Copier `fork/stack/Dockerfile` et `fork/stack/compose.yaml` dans `/opt/stacks/otto`.
-3. Ajouter `AGY_OAUTH_CLIENT_ID` et `AGY_OAUTH_CLIENT_SECRET` au `.env` de la stack (valeurs du client
-   OAuth d'agy, celles du patch `patches/antigravity-usage/antigravity.js`).
-4. « Mettre à jour » dans Dockge.
+Revenir en arrière : remettre l'ancienne image et restaurer la sauvegarde de l'étape 1.
 
-Au premier démarrage, le daemon convertit `~/.otto/config.json` : ce que Paseo connaît reste dans
-`config.json`, le reste d'Otto part dans `otto-config.json` (rien n'est perdu, essai fait sur une copie le
-30/11/2026). Les fournisseurs OpenAI compatibles d'Otto 0.9 qui ont une liste de modèles fixe (`models`)
-ou un `order` restent inactifs tant qu'ils ne sont pas recréés dans les réglages du plugin « OpenAI
-Compatible API » (cas de `zen-proxy`).
+## Relais
 
-Revenir en arrière : `SHASEO_TAG` sur une image précédente (`docker image ls shaseo`) dans le compose, puis
-« Mettre à jour ». Pour revenir à Otto 0.9 : remettre `Dockerfile.otto-0.9` et `compose.otto-0.9.yaml`
-(image `ghcr.io/draek2077/otto:0.9.35`) et restaurer le `otto-home/.otto` sauvegardé à l'étape 1 : la
-conversion réécrit aussi `agents/` et `projects/` (copies d'origine dans
-`otto-0.9-backup/`), Otto 0.9 ne relirait pas tout seul les fichiers convertis.
+Pas de relais partagé : chacun déploie le sien (`fork/relay/`, un fichier Node compatible avec le
+protocole de Paseo, et une petite image). Le trafic est chiffré de bout en bout entre les appareils et le
+daemon. Côté daemon : `SHASEO_RELAY_ENABLED=true` et `SHASEO_RELAY_ENDPOINT=<nom>:443`. Les liens
+d'appairage ouvrent l'appli web Shaseo publiée sur GitHub Pages (`https://shanouhar.github.io/shaseo`,
+ou `SHASEO_APP_BASE_URL`), qui passe par le relais indiqué dans le lien. Détails :
+`fork/relay/README.md`.
 
 ## Client Windows
 
-Sur une machine Windows avec git, le SDK .NET 8 et les outils C++ de Visual Studio (pc-shanouhar) :
+Sur une machine Windows avec git, Python 3, le SDK .NET 8 et les outils C++ de Visual Studio :
 
     powershell -NoProfile -ExecutionPolicy Bypass -File build-windows.ps1 -Root C:\sb -Ref main
 
 Le script télécharge Node 24 dans `C:\sb\node24` (le Node du système n'est pas touché), clone le dépôt
-dans `C:\sb\src` et dépose dans `C:\sb\out` l'installeur `Shaseo-Setup-<version>-x64.exe`, son
-`.blockmap` et `latest.yml`. Ces trois fichiers vont dans la release GitHub `v<version>` : l'appli
-installée y cherche ses mises à jour (pas de signature de code, Windows SmartScreen prévient au premier
-lancement).
+dans `C:\sb\src`, construit l'outil Zoom Recorder dans son venv et dépose dans `C:\sb\out` l'installeur
+`Shaseo-Setup-<version>-x64.exe`, son `.blockmap` et `latest.yml`. Ces trois fichiers vont dans la release
+GitHub `v<version>` : l'appli installée y cherche ses mises à jour (pas de signature de code, Windows
+SmartScreen prévient au premier lancement). `-From <étape>` reprend un build interrompu.
 
 ## Client Android
 
@@ -171,4 +171,4 @@ Sur la même machine Windows (JDK 17 et SDK Android), après `build-windows.ps1`
 Résultat : `C:\sb\out\Shaseo-<version>-arm64-v8a.apk`, signé avec la clé du fork
 (`C:\sb\keys\shaseo-release.jks` et son mot de passe dans `shaseo-release.properties`, créés au premier
 lancement). Toutes les mises à jour doivent être signées avec cette même clé : en garder une copie.
-L'APK s'installe à côté d'Otto (paquet différent) et se met à jour en installant le suivant par-dessus.
+L'APK se met à jour en installant le suivant par-dessus.

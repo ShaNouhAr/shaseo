@@ -1319,7 +1319,7 @@ function ProfileHostingDialog({ view }: { view: ProfileEditorViewState }) {
           </Field>
           <Field
             label="System-prompt addendum"
-            hint="Optional instructions appended to Otto's system prompt. Do not paste a full chat template here."
+            hint="Optional instructions appended to Shaseo's system prompt. Do not paste a full chat template here."
           >
             <FormTextInput
               placeholder="For example: Be concise and preserve tool-call syntax."

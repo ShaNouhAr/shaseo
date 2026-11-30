@@ -19,7 +19,7 @@ await mkdir(root, { recursive: true });
 const home = await mkdtemp(path.join(root, "profile-"));
 const server = createServer((_request, response) => {
   response.setHeader("Content-Type", "text/html");
-  response.end("<!doctype html><title>Packaged Otto</title><h1>Packaged Host Browser</h1>");
+  response.end("<!doctype html><title>Packaged Shaseo</title><h1>Packaged Host Browser</h1>");
 });
 const broker = new BrowserToolsBroker({ ottoNewTabHostId: () => "otto-host-browser" });
 const service = createNativeHostBrowser({

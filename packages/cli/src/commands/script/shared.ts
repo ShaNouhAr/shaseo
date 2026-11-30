@@ -32,7 +32,7 @@ export async function connectWorkspaceScriptClient(target: DaemonTarget): Promis
       code: "DAEMON_NOT_RUNNING",
       message: `Cannot connect to daemon at ${daemonHost}: ${message}`,
       // OTTO(identity)
-      details: "Start the daemon with: otto daemon start",
+      details: "Start the daemon with: shaseo daemon start",
     } satisfies CommandError;
   }
 }
@@ -63,8 +63,8 @@ export async function resolveWorkspaceScriptWorkspaceId(
   throw {
     code: "WORKSPACE_NOT_FOUND",
     // OTTO(identity)
-    message: `No Otto workspace found for ${cwd}`,
-    details: "Open the directory in Otto first, or pass --workspace <workspace-id>.",
+    message: `No Shaseo workspace found for ${cwd}`,
+    details: "Open the directory in Shaseo first, or pass --workspace <workspace-id>.",
   } satisfies CommandError;
 }
 

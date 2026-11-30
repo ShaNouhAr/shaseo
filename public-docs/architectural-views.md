@@ -15,7 +15,7 @@ diagrams use the same viewer.
 
 Choose Knowledge sources and create a draft. A new starter is unpublished. You
 can edit its JSON source directly, or choose a workspace and a ready model under
-**Author with a chat**. Otto opens a normal chat with its draft preview beside it.
+**Author with a chat**. Shaseo opens a normal chat with its draft preview beside it.
 The model reads the linked Knowledge and validates changes in that same draft.
 It cannot publish for you. On compact screens, switch between **Chat** and **View**.
 
@@ -24,7 +24,7 @@ View** starts a draft based on the current publication. Previous revisions remai
 available. **Discard** retires a draft; **Remove** removes a publication from the
 active library while retaining its history. Neither deletes its Knowledge or chat.
 
-If another editor changes a draft, Otto keeps your local edits and asks you to
+If another editor changes a draft, Shaseo keeps your local edits and asks you to
 review the saved source. A failed or disconnected write may have completed: inspect
 its outcome before saving again. **Review saved draft** explicitly replaces local
 edits after confirmation. If the saved draft is unavailable, the recovery view
@@ -39,5 +39,5 @@ A stale-source notice means linked Knowledge changed since the specification was
 saved. It does not automatically rewrite the diagram or publish an update.
 
 The CLI exposes the same library, draft, authoring and review operations through
-`otto architectural-view --help` or `otto view --help`. Update an older host if
-Otto reports that Architectural Views are unavailable.
+`shaseo architectural-view --help` or `shaseo view --help`. Update an older host if
+Shaseo reports that Architectural Views are unavailable.

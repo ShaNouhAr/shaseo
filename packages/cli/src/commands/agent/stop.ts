@@ -47,7 +47,7 @@ export async function runStopCommand(
       code: "MISSING_ARGUMENT",
       message: "Agent ID required unless --all or --cwd is specified",
       // OTTO(identity)
-      details: "Usage: otto agent stop <id> | --all | --cwd <path>",
+      details: "Usage: shaseo agent stop <id> | --all | --cwd <path>",
     };
     throw error;
   }
@@ -76,7 +76,7 @@ export async function runStopCommand(
           code: "AGENT_NOT_FOUND",
           message: `No agent found matching: ${id}`,
           // OTTO(identity)
-          details: "Use `otto ls` to list available agents",
+          details: "Use `shaseo ls` to list available agents",
         };
         throw error;
       }

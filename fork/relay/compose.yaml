@@ -1,0 +1,20 @@
+# FORK(relay): example deployment of your own Shaseo relay.
+# Put it behind a reverse proxy that terminates TLS for your domain and forwards WebSocket upgrades
+# (Nginx Proxy Manager: "Websockets Support" on, forward to shaseo-relay:8080), then point your
+# daemon at it: SHASEO_RELAY_ENABLED=true, SHASEO_RELAY_ENDPOINT=relay.example.org:443.
+services:
+  shaseo-relay:
+    build: .
+    image: shaseo-relay
+    container_name: shaseo-relay
+    restart: unless-stopped
+    mem_limit: 256m
+    read_only: true
+    environment:
+      PORT: "8080"
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true

@@ -157,7 +157,7 @@ describe("DaemonSelfUpdater", () => {
 
     expect(result).toEqual({
       success: false,
-      error: "This daemon is managed by Otto Desktop. Update Otto Desktop on the host.",
+      error: "This daemon is managed by Shaseo Desktop. Update Shaseo Desktop on the host.",
       newVersion: null,
     });
     expect(phases).toEqual([]);

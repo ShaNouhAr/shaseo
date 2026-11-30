@@ -35,7 +35,7 @@ export class KnowledgeStoreResolver {
       throw new Error("Knowledge requires a canonical project identity and absolute root");
     }
     const root = path.resolve(project.rootPath);
-    const repositoryBase = path.join(root, ".otto");
+    const repositoryBase = path.join(root, ".shaseo");
     const location =
       project.knowledgeLocation ??
       ((await repositoryStoreExists(repositoryBase))

@@ -125,7 +125,7 @@ export class ArchitecturalViewsService {
       schema,
       commonSchema,
       guidance:
-        "Author only the selected draft, using its current specification and expectedRevision. Read the linked Knowledge through the existing Knowledge tools; do not invent repository facts. Drafts are not published by tools. Use semantic component kinds, not brand artwork or external URLs. Respect the schema's explicit geometry, node/edge identities and non-overlap rules; update_architectural_view_draft validates with the real pinned renderer and returns actionable diagnostics. Repair that same draft after validation rejection. On a conflict or unacknowledged write, read/inspect before a new action; never create replacement drafts or silently rebase. The human publishes or discards in Otto.",
+        "Author only the selected draft, using its current specification and expectedRevision. Read the linked Knowledge through the existing Knowledge tools; do not invent repository facts. Drafts are not published by tools. Use semantic component kinds, not brand artwork or external URLs. Respect the schema's explicit geometry, node/edge identities and non-overlap rules; update_architectural_view_draft validates with the real pinned renderer and returns actionable diagnostics. Repair that same draft after validation rejection. On a conflict or unacknowledged write, read/inspect before a new action; never create replacement drafts or silently rebase. The human publishes or discards in Shaseo.",
     };
   }
   async inspect(input: z.infer<typeof rpc.inspectViewOperation.input>) {

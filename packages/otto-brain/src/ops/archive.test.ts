@@ -7,7 +7,7 @@ import fs from "node:fs";
 import { resolveArchiveDir, runId, runDir, put, load, list, size } from "./archive.js";
 
 test("benchmark transcripts share the writable Brain host results store", () => {
-  const home = path.join(fixtureRoot(), ".otto");
+  const home = path.join(fixtureRoot(), ".shaseo");
   assert.equal(
     resolveArchiveDir({ OTTO_HOME: home }),
     path.join(home, "otto-brain", "results", "transcripts"),

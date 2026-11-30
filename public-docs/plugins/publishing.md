@@ -1,18 +1,18 @@
 ---
 title: Publish a plugin
-description: Prepare, publish and submit a Otto plugin to the reviewed registry.
+description: Prepare, publish and submit a Shaseo plugin to the reviewed registry.
 nav: Publishing
 order: 45
 category: Plugins
 ---
 
-<!-- OTTO(plugins): current Paseo 0.12 SDK contract with Otto CLI identity. -->
+<!-- OTTO(plugins): current Paseo 0.12 SDK contract with Shaseo CLI identity. -->
 
 # Publish a plugin
 
 Start with a working [plugin project](/docs/plugins). Prepare its listing, publish it on npm
 or push it to GitHub, then submit it to the registry. After approval, users install the reviewed
-version with `otto plugin add owner/slug`.
+version with `shaseo plugin add owner/slug`.
 
 1. Prepare your [listing page](#your-listing-page) and, for a visual plugin, an
    [interface image](#icons-and-screenshots).
@@ -33,7 +33,7 @@ Explain these points in order, using headings only when they help:
 
 1. What the plugin does.
 2. How it works, when that is not obvious.
-3. Setup: settings, accounts, tokens, external tools, supported operating systems and Otto versions.
+3. Setup: settings, accounts, tokens, external tools, supported operating systems and Shaseo versions.
 4. Useful capabilities, settings, data access, permissions and limitations.
 
 Describe where data goes, including prompts and tool results sent to agent providers. Local storage
@@ -45,7 +45,7 @@ Use plain factual language and sentence case. Omit marketing, unsupported claims
 changelogs, contributing and license sections, and implementation details that do not help someone
 choose the plugin. The listing already provides plugin installation instructions.
 
-The publication validator rejects `otto plugin add`, `npm install` and `npm i` anywhere in an
+The publication validator rejects `shaseo plugin add`, `npm install` and `npm i` anywhere in an
 overview, including development or setup examples. Link to your README for those commands.
 
 Also supply a one-sentence description: use `package.json`'s `description` for npm or the manifest's
@@ -107,7 +107,7 @@ must match the package's repository. A matching source checkout is not required 
 
 ### 2. Lock installed dependencies
 
-Keep Otto's host libraries and type-only dependencies in `devDependencies`. Add other runtime
+Keep Shaseo's host libraries and type-only dependencies in `devDependencies`. Add other runtime
 libraries to `dependencies`. For registry submission, every installed dependency tree needs a lock
 with exact versions, resolved sources and integrity, including transitive dependencies.
 
@@ -154,8 +154,8 @@ npm publish --access public
 On a test daemon, install that exact published version and exercise its contributions:
 
 ```bash
-otto plugin install npm:@acme/paseo-review@1.0.0
-otto plugin ls
+shaseo plugin install npm:@acme/paseo-review@1.0.0
+shaseo plugin ls
 ```
 
 Require `running` with no error, then [submit the package](#plugin-registry).
@@ -183,8 +183,8 @@ command. See [preparation](#plugins-with-a-build-step) for generated files or ex
 Users can install directly from Git without a registry listing:
 
 ```bash
-otto plugin add git:acme/paseo-review
-otto plugin add git:acme/monorepo:plugins/review
+shaseo plugin add git:acme/paseo-review
+shaseo plugin add git:acme/monorepo:plugins/review
 ```
 
 Use `--ref` to select a branch, tag or commit for the initial installation. Direct installation
@@ -215,7 +215,7 @@ missing images or an overview do not prevent opening the review PR.
 After approval and publication, users install your listing with:
 
 ```bash
-otto plugin add owner/slug
+shaseo plugin add owner/slug
 ```
 
 npm releases receive automatic update PRs. Submit Git updates manually with the desired revision.
@@ -224,10 +224,10 @@ rules in the [source reference](/docs/plugins/reference#plugin-sources).
 
 ## Plugins with a build step
 
-Otto compiles TypeScript, so an ordinary plugin needs no separate publication build.
+Shaseo compiles TypeScript, so an ordinary plugin needs no separate publication build.
 Keep generated modules in their runtime directory and host-provided modules external.
 
-Otto suppresses npm lifecycle scripts during package acquisition. Commands explicitly declared in
+Shaseo suppresses npm lifecycle scripts during package acquisition. Commands explicitly declared in
 manifest `build` still run, including scripts they invoke. Explain the purpose of those commands
 and keep their inputs locked and inspectable. Remove Git-only dependency-install commands from
 npm manifests when npm already installs the production dependencies.
@@ -258,7 +258,7 @@ npm publish --registry=https://npm.pkg.github.com
 [Configure GitHub authentication and package access](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry)
 before publishing.
 
-To install the plugin, configure npm **on the daemon host, as the user running Otto**:
+To install the plugin, configure npm **on the daemon host, as the user running Shaseo**:
 
 1. Add your organization's registry to `~/.npmrc`:
 
@@ -276,10 +276,10 @@ To install the plugin, configure npm **on the daemon host, as the user running O
 3. Install the plugin:
 
    ```bash
-   otto plugin install npm:@acme/paseo-review
+   shaseo plugin install npm:@acme/paseo-review
    ```
 
-Otto uses the host's npm registry settings and credentials for installation and updates.
+Shaseo uses the host's npm registry settings and credentials for installation and updates.
 In the app, enter only the source identifier.
 
 :::

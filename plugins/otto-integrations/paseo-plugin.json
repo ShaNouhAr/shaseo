@@ -1,5 +1,5 @@
 {
   "id": "otto-integrations",
-  "name": "Otto Managed Integrations",
+  "name": "Shaseo Managed Integrations",
   "requirements": { "paseo": ">=0.12.0" }
 }

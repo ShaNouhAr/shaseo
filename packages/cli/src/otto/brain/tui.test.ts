@@ -93,7 +93,7 @@ function fixture(mode: "local" | "remote" = "local", enabled = true) {
   };
   return { client, calls, invoke };
 }
-describe("Otto CLI terminal composition", () => {
+describe("Shaseo CLI terminal composition", () => {
   it("starts only an unloaded local management owner and uses its actual endpoint and revision", async () => {
     const f = fixture();
     const viewer = await openDaemonBrainTui(f.client);

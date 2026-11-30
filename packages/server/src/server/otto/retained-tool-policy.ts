@@ -61,7 +61,7 @@ export function createRetainedToolPolicy(
   home: string,
   readCurrent: () => unknown = () => ({}),
 ): RetainedToolPolicy {
-  if (!path.isAbsolute(home)) throw new Error("Otto tool policy requires the owning host home");
+  if (!path.isAbsolute(home)) throw new Error("Shaseo tool policy requires the owning host home");
   const file = path.join(home, OTTO_CONFIG_FILENAME);
   return async (name, providerId) => {
     try {

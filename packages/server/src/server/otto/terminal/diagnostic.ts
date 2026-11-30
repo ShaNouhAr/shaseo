@@ -124,7 +124,7 @@ async function executableCheck(name: string, label: string): Promise<TerminalChe
       executable ? "pass" : "warn",
       executable
         ? `Available on the owning host: ${executable}`
-        : `${name} was not found on the owning host PATH. Otto will not install it.`,
+        : `${name} was not found on the owning host PATH. Shaseo will not install it.`,
     );
   } catch {
     return check(name, label, "unknown", "Host executable discovery failed.");
@@ -200,7 +200,7 @@ export async function diagnose(manager: TerminalManager): Promise<TerminalDiagno
       "glyphs",
       "Nerd Font symbols",
       "unknown",
-      "Otto bundles Symbols Nerd Font Mono. Host diagnostics cannot verify rendering on the connected client.",
+      "Shaseo bundles Symbols Nerd Font Mono. Host diagnostics cannot verify rendering on the connected client.",
     ),
   );
   checks.push(

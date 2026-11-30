@@ -83,7 +83,7 @@ function storageMessage(error: unknown): string {
   if (
     error instanceof Error &&
     (error.message.startsWith("Review this legacy Workflow schedule") ||
-      error.message.startsWith("This saved Otto schedule uses "))
+      error.message.startsWith("This saved Shaseo schedule uses "))
   )
     return error.message.slice(0, 2000);
   // Parser/OS errors can contain document excerpts or unrelated host paths.

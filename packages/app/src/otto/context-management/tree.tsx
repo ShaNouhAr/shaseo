@@ -23,7 +23,7 @@ const categoryNames: Record<ContextCategory, string> = {
   memory_index: "Memory index",
   skills_roster: "Skills roster",
   mcp_tools: "Tool schemas",
-  otto_injected: "Other Otto input",
+  otto_injected: "Other Shaseo input",
   system_prompt: "Remaining system text",
 };
 interface TreeProps {

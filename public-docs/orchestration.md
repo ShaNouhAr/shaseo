@@ -6,11 +6,11 @@ order: 30
 category: Orchestration
 ---
 
-<!-- OTTO(website): retain Otto public site and manual content. -->
+<!-- OTTO(website): retain Shaseo public site and manual content. -->
 
 # Orchestration
 
-Otto orchestration gives a coding agent control of the Otto daemon. The agent can discover every provider and model you have configured, create workspaces, launch other agents, send them follow-ups, and create heartbeats or schedules. The same work stays visible in the Otto app.
+Shaseo orchestration gives a coding agent control of the Shaseo daemon. The agent can discover every provider and model you have configured, create workspaces, launch other agents, send them follow-ups, and create heartbeats or schedules. The same work stays visible in the Shaseo app.
 
 ## What your agents can do
 
@@ -19,25 +19,25 @@ Otto orchestration gives a coding agent control of the Otto daemon. The agent ca
 - **Communicate with each other:** agents can [send prompts to other agents by ID](/docs/orchestration-workflows#send-a-prompt-to-another-agent) to ask questions, share findings, or request work.
 - **Coordinate ongoing work:** check progress, stop tasks, and collect results.
 - **Create workspaces and worktrees:** give independent changes their own [working directories](/docs/worktrees).
-- **Work across machines:** use the [CLI](/docs/cli#connecting-to-a-remote-daemon) to launch and manage agents on another reachable Otto host.
+- **Work across machines:** use the [CLI](/docs/cli#connecting-to-a-remote-daemon) to launch and manage agents on another reachable Shaseo host.
 - **Choose by specialty:** use [Personalities](/docs/personalities) and their notes to select settings for UI work, planning, or reviews.
 - **Create schedules:** run a prompt in a new agent at [specified times](/docs/schedules).
 - **Create heartbeats:** prompt the same agent periodically to [continue its task](/docs/orchestration-workflows#keep-an-agent-working-with-a-heartbeat).
 
 ## Get started
 
-Use built-in Otto tools or the CLI. Both let an agent launch and coordinate workers.
+Use built-in Shaseo tools or the CLI. Both let an agent launch and coordinate workers.
 
-### Built-in Otto tools (MCP)
+### Built-in Shaseo tools (MCP)
 
-Enable Otto tools so agents running inside Otto can manage agents and workspaces on their host directly.
+Enable Shaseo tools so agents running inside Shaseo can manage agents and workspaces on their host directly.
 
 1. Open **Settings → your host → Agents**.
-2. Turn on **Enable Otto tools**. Tool injection is off by default.
+2. Turn on **Enable Shaseo tools**. Tool injection is off by default.
 3. Start a new agent, or reload an existing agent so it receives the tools.
 4. Ask:
 
-> Use Otto to launch a second agent to review this branch. Have it report potential bugs without changing files, then summarize its findings.
+> Use Shaseo to launch a second agent to review this branch. Have it report potential bugs without changing files, then summarize its findings.
 
 The worker appears in the **Subagents track** near the composer. Open it to follow the conversation. Your main agent receives a notification when the worker finishes, and you can keep talking while it works.
 
@@ -45,25 +45,25 @@ See the [MCP reference](/docs/mcp) for tool configuration and the full catalog. 
 
 ### CLI
 
-Agents with shell access can also use the Otto CLI. This route does not require enabling tool injection. With Otto installed, a running host, and Codex configured:
+Agents with shell access can also use the Shaseo CLI. This route does not require enabling tool injection. With Shaseo installed, a running host, and Codex configured:
 
 ```bash
-otto run --provider codex --background \
+shaseo run --provider codex --background \
   "Review this branch without changing files"
-otto ls -a
+shaseo ls -a
 ```
 
-The first command starts a worker and returns immediately; the second lists agents from active workspaces, including archived agents. When an Otto agent runs the command, the worker becomes its subagent in the same workspace. From your own terminal, it starts in a new local workspace.
+The first command starts a worker and returns immediately; the second lists agents from active workspaces, including archived agents. When an Shaseo agent runs the command, the worker becomes its subagent in the same workspace. From your own terminal, it starts in a new local workspace.
 
-## Native subagents and Otto subagents
+## Native subagents and Shaseo subagents
 
-Otto subagents are full agents managed by the Otto daemon. The orchestrator can choose any configured provider and model, keep the worker in the current workspace, or place it in another workspace created for the task. Use them when you want one model to plan, another to implement, and another to review.
+Shaseo subagents are full agents managed by the Shaseo daemon. The orchestrator can choose any configured provider and model, keep the worker in the current workspace, or place it in another workspace created for the task. Use them when you want one model to plan, another to implement, and another to review.
 
-|                      | Native subagent                           | Otto subagent                                      |
+|                      | Native subagent                           | Shaseo subagent                                    |
 | -------------------- | ----------------------------------------- | -------------------------------------------------- |
-| Provider             | Same provider as its parent               | Any provider configured in Otto                    |
+| Provider             | Same provider as its parent               | Any provider configured in Shaseo                  |
 | Working directory    | Managed by the parent provider            | Current or explicitly selected workspace           |
-| Lifecycle            | Owned by the parent provider              | Managed by Otto; can receive follow-ups            |
+| Lifecycle            | Owned by the parent provider              | Managed by Shaseo; can receive follow-ups          |
 | Where you inspect it | Read-only timeline in the Subagents track | Full agent session in the Subagents track          |
 | Best for             | Fast, provider-native delegation          | Cross-provider work and explicit workspace control |
 
@@ -72,7 +72,7 @@ Save launch settings and identity as a [Personality](/docs/personalities), then 
 ## Go further
 
 ```text
-Stay as the orchestrator. Use Otto to find my available Codex models, then
+Stay as the orchestrator. Use Shaseo to find my available Codex models, then
 create a worktree-isolated workspace, then launch a GPT-5.6 subagent there. Ask
 it to implement the parser change, run the focused tests, and report back here.
 ```
@@ -87,10 +87,10 @@ Spawned work appears in the **Subagents track** above the composer. Open a row t
 
 Both kinds of subagent appear there:
 
-- **Otto subagents** open as full agent sessions. You can talk to them directly, change their settings, or archive them.
+- **Shaseo subagents** open as full agent sessions. You can talk to them directly, change their settings, or archive them.
 - **Native provider subagents** open as read-only timelines. You can inspect their work, but their provider owns their lifecycle.
 
-A cross-workspace subagent still belongs to its parent's Subagents track. Otto also opens its workspace so the work is not hidden in an otherwise empty workspace. To turn an existing subagent into a top-level agent, detach it in the app or with `otto agent detach`. You can also create an independent chat by choosing a detached relationship at creation.
+A cross-workspace subagent still belongs to its parent's Subagents track. Shaseo also opens its workspace so the work is not hidden in an otherwise empty workspace. To turn an existing subagent into a top-level agent, detach it in the app or with `shaseo agent detach`. You can also create an independent chat by choosing a detached relationship at creation.
 
 Native subagent visibility depends on the provider reporting those sessions and the connected host supporting observed subagents.
 
@@ -101,7 +101,7 @@ A heartbeat sends a prompt back into the same agent on a cron cadence. Use one w
 Ask the agent directly:
 
 ```text
-Use Otto to create a heartbeat every 10 minutes. Keep checking this PR, fix any
+Use Shaseo to create a heartbeat every 10 minutes. Keep checking this PR, fix any
 new CI failures, and stop when all checks pass or after two hours.
 ```
 

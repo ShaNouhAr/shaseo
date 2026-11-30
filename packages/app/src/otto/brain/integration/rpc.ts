@@ -13,7 +13,7 @@ export class BrainRpc {
     } catch (error) {
       throw new BrainSettingsOperationError(
         "unavailable",
-        "The Otto host could not complete the Brain request. Reload to check its current state.",
+        "The Shaseo host could not complete the Brain request. Reload to check its current state.",
         { cause: error },
       );
     }
@@ -21,7 +21,7 @@ export class BrainRpc {
     if (!envelope.success)
       throw new BrainSettingsOperationError(
         "unknown",
-        "The Otto host returned an unsupported Brain response. Update the host and reload.",
+        "The Shaseo host returned an unsupported Brain response. Update the host and reload.",
       );
     if (!envelope.data.ok)
       throw new BrainSettingsOperationError(envelope.data.error.kind, envelope.data.error.message);

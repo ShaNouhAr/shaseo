@@ -50,9 +50,14 @@ export class HostedAuthorizationProtocol {
     private readonly fetcher?: typeof fetch,
   ) {}
   get origin(): string {
-    const raw = this.configuredOrigin ?? "https://auth.otto-code.me";
+    // FORK(identity): no shared sign-in service; each host points SHASEO_CONNECTOR_AUTH_URL at
+    // its own deployment of packages/auth-service.
+    const raw = this.configuredOrigin ?? "";
     if (!raw)
-      throw new ConnectorError("unavailable", "Hosted connector sign-in is disabled on this host.");
+      throw new ConnectorError(
+        "unavailable",
+        "Hosted connector sign-in needs your own sign-in service: set SHASEO_CONNECTOR_AUTH_URL.",
+      );
     const url = new URL(raw);
     if (
       url.protocol !== "https:" ||

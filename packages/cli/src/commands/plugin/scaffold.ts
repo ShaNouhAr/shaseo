@@ -1,9 +1,8 @@
 import { mkdir, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { PluginIdSchema } from "@getpaseo/protocol/messages";
-import { resolveCliVersion } from "../../version.js";
-// OTTO(paseo-version): retain SDK import names while installing Otto's published SDK.
-import { OTTO_NPM_SCOPE, OTTO_PASEO_BASE_VERSION } from "@getpaseo/protocol/otto/identity";
+// OTTO(paseo-version): plugin SDK requirement follows the recorded Paseo base.
+import { OTTO_PASEO_BASE_VERSION } from "@getpaseo/protocol/otto/identity";
 
 // OTTO(identity): product name in the overview and greeting templates.
 const OVERVIEW = `<!--
@@ -11,7 +10,7 @@ OVERVIEW.md is required to list your plugin in the registry. Keep it beside
 paseo-plugin.json in your repository at the pinned commit and in your npm package.
 Replace this comment with useful facts before publishing.
 
-This overview is for people choosing a plugin in Otto, on the plugin page under
+This overview is for people choosing a plugin in Shaseo, on the plugin page under
 its install command. README assumes a GitHub audience and includes technical
 details, installation instructions, and badges. Long, AI-generated READMEs leave
 people reading past that material to understand what the plugin does.
@@ -135,17 +134,17 @@ export function GreetingScreen({ theme, layout }: PluginScreenProps) {
         accessibilityRole="button"
         accessibilityLabel="Create greeting"
         style={styles.button}
-        onPress={() => greeting.mutate({ name: "Otto" })}
+        onPress={() => greeting.mutate({ name: "Shaseo" })}
       >
         <Text style={styles.buttonText}>Create greeting</Text>
       </Pressable>
       <Pressable
         accessibilityRole="link"
-        accessibilityLabel="Open the Otto website"
+        accessibilityLabel="Open the Shaseo website"
         style={styles.button}
-        onPress={() => openExternal("https://otto-code.me")}
+        onPress={() => openExternal("https://github.com/ShaNouhAr/shaseo")}
       >
-        <Text style={styles.buttonText}>Open otto-code.me</Text>
+        <Text style={styles.buttonText}>Open the Shaseo repository</Text>
       </Pressable>
     </View>
   );
@@ -183,7 +182,6 @@ export async function scaffoldPluginDirectory(
     throw new Error(`Plugin directory must be empty: ${directory}`);
   }
 
-  const version = resolveCliVersion();
   const packageJson = {
     name: id,
     private: true,
@@ -202,7 +200,8 @@ export async function scaffoldPluginDirectory(
     ],
     scripts: { typecheck: "tsc --noEmit" },
     devDependencies: {
-      "@getpaseo/plugin": `npm:${OTTO_NPM_SCOPE}/plugin@${version}`,
+      // FORK(identity): Shaseo publishes nothing to npm; plugins build against Paseo's SDK.
+      "@getpaseo/plugin": `^${OTTO_PASEO_BASE_VERSION}`,
       "@tanstack/react-query": "^5.90.11",
       "@types/react": "~19.2.0",
       react: "19.1.0",

@@ -432,7 +432,7 @@ test("legacy writes cannot mutate an extended record and raw unknown fields surv
   });
   await expect(
     f.registry.update(created.id, (row) => ({ ...row, name: "Old client" }), { legacyOnly: true }),
-  ).rejects.toThrow("updated Otto client");
+  ).rejects.toThrow("updated Shaseo client");
   const file = path.join(f.origin.directory, `${created.id}.json`);
   await writeFile(file, JSON.stringify({ ...created, future: { keep: true } }));
   await f.registry.update(created.id, (row) => ({ ...row, name: "Own edit" }));

@@ -16,7 +16,7 @@ export function speechBackgroundPlayer(player: BackgroundFilePlayer): FilePlayer
     play() {
       player.setActiveForLockScreen(
         true,
-        { title: "Otto speech", artist: "Otto" },
+        { title: "Shaseo speech", artist: "Shaseo" },
         { showSeekForward: false, showSeekBackward: false },
       );
       player.play();

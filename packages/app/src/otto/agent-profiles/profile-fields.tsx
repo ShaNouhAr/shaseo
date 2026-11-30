@@ -281,7 +281,7 @@ export function IdentityFields({
         <>
           <VoiceChoice serverId={serverId} voice={fields.voice} change={changeVoice} />
           <Text style={settingsStyles.rowHint}>
-            Enter one spoken line per row. Otto chooses a line when the chat changes state.
+            Enter one spoken line per row. Shaseo chooses a line when the chat changes state.
           </Text>
           {cueMoments.map((m) => (
             <CueField key={m + version} moment={m} lines={fields.voiceCues[m]} change={change} />

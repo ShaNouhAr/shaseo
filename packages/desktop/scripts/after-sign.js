@@ -2,7 +2,7 @@ const path = require("node:path");
 
 const { smokePackagedDesktopApp } = require("../e2e/packaged-app-smoke.js");
 
-const EXECUTABLE_NAME = "Otto"; // OTTO(identity)
+const EXECUTABLE_NAME = "Shaseo"; // OTTO(identity)
 
 exports.default = async function afterSign(context) {
   if (process.env.PASEO_DESKTOP_SMOKE !== "1") {

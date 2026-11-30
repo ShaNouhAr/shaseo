@@ -79,7 +79,10 @@ export const createTempGitRepo = async (
   execSync("git config commit.gpgsign false", { cwd: repoPath, stdio: "ignore" });
   await writeFile(path.join(repoPath, "README.md"), "# Temp Repo\n");
   if (options?.paseoConfig) {
-    await writeFile(path.join(repoPath, "otto.json"), JSON.stringify(options.paseoConfig, null, 2));
+    await writeFile(
+      path.join(repoPath, "shaseo.json"),
+      JSON.stringify(options.paseoConfig, null, 2),
+    );
   }
   for (const file of options?.files ?? []) {
     const filePath = path.join(repoPath, file.path);
@@ -88,7 +91,7 @@ export const createTempGitRepo = async (
   }
   execSync("git add README.md", { cwd: repoPath, stdio: "ignore" });
   if (options?.paseoConfig) {
-    execSync("git add otto.json", { cwd: repoPath, stdio: "ignore" });
+    execSync("git add shaseo.json", { cwd: repoPath, stdio: "ignore" });
   }
   for (const file of options?.files ?? []) {
     execSync(`git add ${JSON.stringify(file.path)}`, { cwd: repoPath, stdio: "ignore" });

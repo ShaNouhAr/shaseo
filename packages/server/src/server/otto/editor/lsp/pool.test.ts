@@ -17,7 +17,7 @@ const row: ServerRow = {
   bundled: false,
 };
 
-describe("Otto host-wide language-server pool", () => {
+describe("Shaseo host-wide language-server pool", () => {
   it("reuses a workspace process, enforces the cap, replays drafts after eviction, and stops disabled servers", async () => {
     const home = await mkdtemp(path.join(tmpdir(), "otto-lsp-pool-"));
     const rootA = path.join(home, "a");

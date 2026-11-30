@@ -12,7 +12,7 @@ function isNotFoundError(error) {
 // OTTO(release): Otto names its releases "Otto <tag>"; drafts from before the
 // rename, or created under the tag name, still match so a retry finds them.
 function draftMatch(tag) {
-  return `.draft == true and (.tag_name == ${JSON.stringify(tag)} or .name == ${JSON.stringify(`Otto ${tag}`)} or .name == ${JSON.stringify(`Paseo ${tag}`)})`;
+  return `.draft == true and (.tag_name == ${JSON.stringify(tag)} or .name == ${JSON.stringify(`Shaseo ${tag}`)} or .name == ${JSON.stringify(`Paseo ${tag}`)})`;
 }
 
 export function getGitHubRelease(repo, tag, execFileSync = nodeExecFileSync) {

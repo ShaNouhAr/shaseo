@@ -975,8 +975,8 @@ export function validateGraphDocument(graph: OrchestrationGraph): GraphValidatio
       code: "GRAPH_DOCUMENT_VERSION_UNSUPPORTED",
       severity: "error",
       path: "/formatVersion",
-      message: `Graph document version ${graph.formatVersion} is newer than this Otto host supports.`,
-      recovery: "Update Otto, or export the Graph in a supported format version.",
+      message: `Graph document version ${graph.formatVersion} is newer than this Shaseo host supports.`,
+      recovery: "Update Shaseo, or export the Graph in a supported format version.",
     });
   }
   return diagnostics;

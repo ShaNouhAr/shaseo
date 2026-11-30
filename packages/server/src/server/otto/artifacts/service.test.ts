@@ -251,7 +251,7 @@ test("shutdown drains a ready record's final snapshot and lock cleanup", async (
     await closing;
     intercepted.mockRestore();
   }
-  const names = await readdir(path.join(f.repo, ".otto", "artifacts"));
+  const names = await readdir(path.join(f.repo, ".shaseo", "artifacts"));
   expect(names).toContain(`${created.id}.json.last-good`);
   expect(names.some((name) => name.endsWith(".lock") || name.endsWith(".tmp"))).toBe(false);
   expect(closed).toHaveBeenCalledTimes(1);
@@ -712,7 +712,7 @@ test("aggregate library resolves only registered projects and bounded invalid fi
   await expect
     .poll(async () => (await f.service.read(f.ref(created.id))).artifact.status)
     .toBe("ready");
-  const directory = path.join(f.repo, ".otto", "artifacts");
+  const directory = path.join(f.repo, ".shaseo", "artifacts");
   await writeFile(path.join(directory, "bad.json"), "{invalid");
   const aggregate = aggregateArtifacts.output.parse(
     await f.service.invoke(aggregateArtifacts.name, { hostId: "host" }),
@@ -806,7 +806,7 @@ test("a changing record is diagnosed without aborting the library or altering ei
   // merely to arrange the unrelated guarded-read conflict under test.
   const created = [];
   for (const id of ["one", "two"]) {
-    const directory = path.join(f.repo, ".otto", "artifacts");
+    const directory = path.join(f.repo, ".shaseo", "artifacts");
     await mkdir(directory, { recursive: true });
     const record = {
       id,

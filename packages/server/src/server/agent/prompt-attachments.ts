@@ -161,7 +161,7 @@ export function renderPromptAttachmentAsText(attachment: AgentAttachment): strin
     }
     case "review": {
       // OTTO(identity)
-      const lines = [`Otto review attachment (${attachment.mode})`, `CWD: ${attachment.cwd}`];
+      const lines = [`Shaseo review attachment (${attachment.mode})`, `CWD: ${attachment.cwd}`];
       if (attachment.baseRef) {
         lines.push(`Base: ${attachment.baseRef}`);
       }

@@ -11,7 +11,10 @@ const __dirname = path.dirname(__filename);
 
 function main() {
   const repoRoot = path.resolve(__dirname, "../../..");
-  const outPath = path.join(repoRoot, "packages/website/public/schemas/otto.config.v1.json");
+  const outPath = path.join(
+    repoRoot,
+    "public-docs/schemas/shaseo.config.v1.json" /* FORK(identity) */,
+  );
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
 
   const schema = z.toJSONSchema(PersistedConfigSchema, {

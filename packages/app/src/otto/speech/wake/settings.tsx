@@ -17,7 +17,7 @@ export function WakeWordSettings() {
   return (
     <SettingsSection
       title="Hey Otto"
-      info="Opt-in listening on this device. Idle audio stays local. A detected phrase starts one dictation in the active chat. Android listens only while Otto is in the foreground."
+      info="Opt-in listening on this device. Idle audio stays local. A detected phrase starts one dictation in the active chat. Android listens only while Shaseo is in the foreground."
     >
       {error ? <Alert variant="error" description={error} /> : null}
       <SettingsCard>

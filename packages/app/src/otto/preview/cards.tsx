@@ -45,7 +45,7 @@ export function ServerCard({
     <SettingsCard>
       <SettingsRow
         label={server.name}
-        hint={`${server.managed ? "Otto-owned" : "External"} · ${server.port}`}
+        hint={`${server.managed ? "Shaseo-owned" : "External"} · ${server.port}`}
       >
         <Button
           variant={selected ? "secondary" : "outline"}
@@ -96,7 +96,7 @@ export function ServerDetail({
           hint={
             server.managed
               ? "Only an explicit Stop or daemon shutdown stops this process."
-              : "Otto did not start this process and cannot stop it."
+              : "Shaseo did not start this process and cannot stop it."
           }
         >
           <Button

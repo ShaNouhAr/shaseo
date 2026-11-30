@@ -5,7 +5,7 @@ it("charges the prospective Profile brief to fixed tokens once and leaves actual
   const graph = { sources: new Map(), edits: new Map(), nodes: [], edges: [], findings: [] };
   const selection = { hostId: "host", workspaceId: "workspace", agentId: null, windowTokens: 4000 };
   const input: InspectedContext = {
-    provider: "Otto",
+    provider: "Shaseo",
     visible: true,
     system: "",
     tools: null,

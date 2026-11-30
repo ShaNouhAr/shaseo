@@ -38,7 +38,6 @@ export {
 export { getMainListenAddress } from "./listeners.js";
 
 const DEFAULT_PORT = OTTO_DEFAULT_DAEMON_PORT; // OTTO(identity)
-const DEFAULT_RELAY_ENDPOINT = "relay.paseo.sh:443";
 const DEFAULT_APP_BASE_URL = OTTO_APP_BASE_URL; // OTTO(identity)
 const DEFAULT_TRUSTED_PROXIES = ["loopback"];
 
@@ -304,10 +303,10 @@ function resolveRelayEndpoints(input: ResolveRelayInput): {
   endpoint: string;
   publicEndpoint: string;
 } {
+  // FORK(relay): no shared default relay (Paseo's would be someone else's); an empty endpoint
+  // keeps the relay off until the daemon names its own (fork/relay/).
   const endpoint =
-    input.env.PASEO_RELAY_ENDPOINT ??
-    input.persisted.daemon?.relay?.endpoint ??
-    DEFAULT_RELAY_ENDPOINT;
+    input.env.PASEO_RELAY_ENDPOINT?.trim() || input.persisted.daemon?.relay?.endpoint?.trim() || "";
   const publicEndpoint =
     input.env.PASEO_RELAY_PUBLIC_ENDPOINT ??
     input.persisted.daemon?.relay?.publicEndpoint ??
@@ -319,18 +318,19 @@ function resolveRelayConfig(input: ResolveRelayInput): ResolvedRelay {
   const environmentEnabled = parseBooleanEnv(input.env.PASEO_RELAY_ENABLED);
   // COMPAT(relayOptInDefault): daemons whose startup config omitted this field
   // retain relay-on removal semantics until 2027-01-31. Modern homes use false.
-  const enabled =
-    input.cliRelayEnabled ??
-    environmentEnabled ??
-    input.persisted.daemon?.relay?.enabled ??
-    input.enabledFallback;
   const { endpoint, publicEndpoint } = resolveRelayEndpoints(input);
+  const enabled =
+    (input.cliRelayEnabled ??
+      environmentEnabled ??
+      input.persisted.daemon?.relay?.enabled ??
+      input.enabledFallback) &&
+    endpoint !== ""; // FORK(relay)
   const useTls =
     input.cliRelayUseTls ??
     resolveTlsFromEnv(
       input.env.PASEO_RELAY_USE_TLS,
       input.persisted.daemon?.relay?.useTls,
-      endpoint === DEFAULT_RELAY_ENDPOINT,
+      endpoint.endsWith(":443"), // FORK(relay): a relay on 443 sits behind TLS
     );
   const publicUseTls = resolveTlsFromEnv(
     input.env.PASEO_RELAY_PUBLIC_USE_TLS,

@@ -88,10 +88,10 @@ async function people(
       rows.push({ id: person.accountId, label: person.displayName });
     }
     if (rows.length > 5000)
-      return failure("read_limit", "This issue exceeds Otto's 5,000-person selection limit.");
+      return failure("read_limit", "This issue exceeds Shaseo's 5,000-person selection limit.");
     if (parsed.data.length < 100) return { ok: true, value: rows };
   }
-  return failure("read_limit", "This issue exceeds Otto's assignable-person page limit.");
+  return failure("read_limit", "This issue exceeds Shaseo's assignable-person page limit.");
 }
 function allowedTransitions(
   config: JiraConfiguration,

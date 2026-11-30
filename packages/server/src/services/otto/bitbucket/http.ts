@@ -72,7 +72,7 @@ async function readBody(response: Response): Promise<unknown> {
       bytes += part.value.byteLength;
       if (bytes > MAX_BYTES) {
         await reader.cancel();
-        throw new BitbucketError("invalid", "Bitbucket's response exceeded Otto's 10 MiB limit.");
+        throw new BitbucketError("invalid", "Bitbucket's response exceeded Shaseo's 10 MiB limit.");
       }
       chunks.push(part.value);
     }

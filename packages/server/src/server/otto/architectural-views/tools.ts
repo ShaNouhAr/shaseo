@@ -133,7 +133,7 @@ export function architecturalViewTools(ports: {
     ),
     tool(
       "read_architectural_view_contract",
-      "Read the selected diagram kind's bounded JSON schemas and Otto authoring constraints only when authoring or repairing that kind. Do not load every contract. Read section=common separately for shared definitions. Geometry and identity fields must follow the schema; external brand artwork is unavailable.",
+      "Read the selected diagram kind's bounded JSON schemas and Shaseo authoring constraints only when authoring or repairing that kind. Do not load every contract. Read section=common separately for shared definitions. Geometry and identity fields must follow the schema; external brand artwork is unavailable.",
       z
         .object({ diagramType: rpc.ViewKind, section: z.enum(["schema", "common"]).optional() })
         .strict(),

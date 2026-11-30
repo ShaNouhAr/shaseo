@@ -26,13 +26,13 @@ export function assertScheduleMutation(
     if (current.otto?.scope.projectId)
       throw new ScheduleError(
         "unsupported",
-        "Use an updated Otto client to manage this project-owned Schedule at its exact origin.",
+        "Use an updated Shaseo client to manage this project-owned Schedule at its exact origin.",
       );
     // COMPAT(ottoScheduleRepairGuard): added v0.10.0; remove after 2027-05-08 with legacy Schedule mutations.
     if (current.otto?.repairReason)
       throw new ScheduleError(
         "unsupported",
-        "Use an updated Otto client to inspect and review this paused Schedule before running it.",
+        "Use an updated Shaseo client to inspect and review this paused Schedule before running it.",
       );
     return;
   }
@@ -60,7 +60,7 @@ export function assertScheduleMutation(
  * COMPAT(ottoScheduleLegacyWire): added v0.10.0; remove after 2027-05-08 when legacy Schedule RPCs retire. */
 export function requirePaseoSchedule(schedule: OttoStoredSchedule): PaseoSchedule {
   if (!isPaseoSchedule(schedule))
-    throw new Error("Use an updated Otto client to manage this Schedule target.");
+    throw new Error("Use an updated Shaseo client to manage this Schedule target.");
   return {
     id: schedule.id,
     name: schedule.name,

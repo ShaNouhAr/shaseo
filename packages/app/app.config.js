@@ -73,9 +73,10 @@ function resolveSecretFile(params) {
 
 const variants = {
   production: {
-    // OTTO(identity): Otto store names and package ids.
-    name: "Otto",
-    packageId: "me.ottocode.mobile",
+    // FORK(identity): Shaseo names and package ids (installs next to Otto). Google services are
+    // optional: without your own Firebase files there is no FCM push.
+    name: "Shaseo",
+    packageId: "fr.shanouhar.shaseo",
     googleServicesFile: resolveSecretFile({
       envKey: "GOOGLE_SERVICES_FILE_PROD",
       fallbackRelativePath: "./.secrets/google-services.prod.json",
@@ -86,8 +87,8 @@ const variants = {
     }),
   },
   development: {
-    name: "Otto Debug", // OTTO(identity)
-    packageId: "me.ottocode.mobile.debug",
+    name: "Shaseo Debug", // OTTO(identity)
+    packageId: "fr.shanouhar.shaseo.debug",
     googleServicesFile: resolveSecretFile({
       envKey: "GOOGLE_SERVICES_FILE_DEBUG",
       fallbackRelativePath: "./.secrets/google-services.debug.json",
@@ -97,12 +98,6 @@ const variants = {
       fallbackRelativePath: "./.secrets/GoogleService-Info.debug.plist",
     }),
   },
-  // FORK(mobile-identity): the Shaseo app, installed next to Otto (own package id, sideloaded,
-  // no Google services: no FCM push). Build: fork/mobile/build-android.ps1 (APP_VARIANT=shaseo).
-  shaseo: {
-    name: "Shaseo",
-    packageId: "fr.shanouhar.shaseo",
-  },
 };
 
 const variant = variants[appVariant] ?? variants.production;
@@ -111,11 +106,11 @@ const nativeReleaseVersion = getNativeReleaseVersion(pkg.version);
 export default {
   expo: {
     name: variant.name,
-    slug: "otto-code-mobile", // OTTO(identity)
+    slug: "shaseo", // FORK(identity)
     version: nativeReleaseVersion.appVersion,
     orientation: "default",
     icon: "./assets/images/icon.png",
-    scheme: "otto", // OTTO(identity)
+    scheme: "shaseo", // FORK(identity)
     userInterfaceStyle: "automatic",
     newArchEnabled: true,
     ios: {
@@ -201,6 +196,8 @@ export default {
       ...(isProfileBuild || isWatchdogBuild ? [withAndroidProfileable] : []),
     ],
     experiments: {
+      // FORK(web-pages): the hosted web app lives under a path on GitHub Pages (/shaseo).
+      ...(process.env.SHASEO_WEB_BASE_URL ? { baseUrl: process.env.SHASEO_WEB_BASE_URL } : {}),
       typedRoutes: true,
       reactCompiler: true,
       autolinkingModuleResolution: true,
@@ -212,10 +209,6 @@ export default {
       diagnosticRevision: process.env.PASEO_DIAGNOSTIC_REVISION,
       diagnosticBuildTime: process.env.PASEO_DIAGNOSTIC_BUILD_TIME,
       router: {},
-      eas: {
-        projectId: "69eddb63-f77d-413a-b2b7-ed83e8e16759", // OTTO(identity): Otto EAS project
-      },
     },
-    owner: "otto-code", // OTTO(identity)
   },
 };

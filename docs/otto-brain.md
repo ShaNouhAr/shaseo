@@ -2,7 +2,7 @@
 
 Brain is an independent Otto-owned workspace at `packages/otto-brain`. The source
 name `@getpaseo/brain` follows this checkout's workspace convention; release packing
-maps it to the existing public package `@otto-code/brain`. Its executable remains
+maps it to the existing public package `@shaseo/brain`. Its executable remains
 `otto-brain`. No app or daemon is required to import or run the package.
 
 The standalone CLI provides the interactive `ui`, `serve`, detached `start`/`stop`/`restart`, `status`,

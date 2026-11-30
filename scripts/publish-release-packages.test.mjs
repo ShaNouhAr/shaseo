@@ -30,21 +30,21 @@ test("SDK owner declarations are built before ordinary, clean and release checks
   );
 });
 
-test("Otto publishes its packages including standalone Brain under its npm scope", () => {
+test("Shaseo publishes its packages including standalone Brain under its npm scope", () => {
   assert.deepEqual(RELEASE_PACKAGES, [
-    "@otto-code/highlight",
-    "@otto-code/relay",
-    "@otto-code/protocol",
-    "@otto-code/client",
-    "@otto-code/brain",
-    "@otto-code/plugin",
-    "@otto-code/server",
-    "@otto-code/cli",
+    "@shaseo/highlight",
+    "@shaseo/relay",
+    "@shaseo/protocol",
+    "@shaseo/client",
+    "@shaseo/brain",
+    "@shaseo/plugin",
+    "@shaseo/server",
+    "@shaseo/cli",
   ]);
 });
 
 test("a rerun skips packages that already landed and keeps dependency order", () => {
-  const landed = new Set(["@otto-code/highlight", "@otto-code/relay"]);
+  const landed = new Set(["@shaseo/highlight", "@shaseo/relay"]);
   const plan = planPublish({ version: "0.10.0", isPublished: (name) => landed.has(name) });
   assert.deepEqual(
     plan.map((step) => step.name),
@@ -81,7 +81,7 @@ test("npm pack tarball names are reduced to a file name", () => {
     "getpaseo-cli-0.10.0.tgz",
   );
   assert.equal(
-    packedFilename('[{"filename":"@otto-code/cli-0.10.0.tgz"}]'),
+    packedFilename('[{"filename":"@shaseo/cli-0.10.0.tgz"}]'),
     "otto-code-cli-0.10.0.tgz",
   );
 });

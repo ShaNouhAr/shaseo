@@ -344,10 +344,10 @@ for (const mode of ["vim", "neovim", "custom"] as const) {
       .poll(() => readFile(file, "utf8"))
       .toContain(mode === "custom" ? "saved by custom" : "saved by editor");
     page.once("dialog", (dialog) => void dialog.dismiss());
-    await pane.getByRole("button", { name: "Use Otto editor", exact: true }).click();
+    await pane.getByRole("button", { name: "Use Shaseo editor", exact: true }).click();
     await expect(pane).toBeVisible();
     page.once("dialog", (dialog) => void dialog.accept());
-    await pane.getByRole("button", { name: "Use Otto editor", exact: true }).click();
+    await pane.getByRole("button", { name: "Use Shaseo editor", exact: true }).click();
     await expect(page.getByTestId("file-source-editor").filter({ visible: true })).toContainText(
       "saved by",
     );

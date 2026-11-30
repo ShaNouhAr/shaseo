@@ -108,7 +108,7 @@ export function createAllowCommand(connect: PermitClientConnector = connectToDae
           code: "AGENT_NOT_FOUND",
           message: `Agent not found: ${agentIdOrPrefix}`,
           // OTTO(identity)
-          details: 'Use "otto ls" to list available agents',
+          details: 'Use "shaseo ls" to list available agents',
         };
         throw error;
       }
@@ -161,7 +161,7 @@ export function createAllowCommand(connect: PermitClientConnector = connectToDae
               code: "PERMISSION_RESPONSE_UNCONFIRMED",
               message: `Permission response unconfirmed for request ${permission.id}: ${message}`,
               // OTTO(identity)
-              details: 'Use "otto permit ls" to check whether the request is still pending',
+              details: 'Use "shaseo permit ls" to check whether the request is still pending',
             };
             throw error;
           }

@@ -55,7 +55,7 @@ const COMMAND_MANIFEST: readonly CommandManifestEntry[] = [
   {
     name: "import",
     args: ["<id>"],
-    description: "Import an existing provider session as an Otto agent", // OTTO(identity)
+    description: "Import an existing provider session as an Shaseo agent", // OTTO(identity)
     load: async () => {
       const { addImportOptions, runImportCommand } = await import("./commands/agent/import.js");
       return addJsonAndDaemonHostOptions(addImportOptions(new Command("import"))).action(
@@ -67,12 +67,12 @@ const COMMAND_MANIFEST: readonly CommandManifestEntry[] = [
     name: "clone",
     args: ["<repo>"],
     // OTTO(identity)
-    description: "Clone a GitHub repo and register it as an Otto workspace",
+    description: "Clone a GitHub repo and register it as an Shaseo workspace",
     load: async () => {
       const { runCloneCommand } = await import("./commands/clone.js");
       return addJsonAndDaemonHostOptions(
         new Command("clone")
-          .description("Clone a GitHub repo and register it as an Otto workspace") // OTTO(identity)
+          .description("Clone a GitHub repo and register it as an Shaseo workspace") // OTTO(identity)
           .argument("<repo>", "GitHub repo in owner/repo format or a full git remote URL")
           .requiredOption(
             "--dir <path>",
@@ -227,7 +227,7 @@ const COMMAND_MANIFEST: readonly CommandManifestEntry[] = [
   {
     name: "daemon",
     args: [],
-    description: "Manage the Otto daemon", // OTTO(identity)
+    description: "Manage the Shaseo daemon", // OTTO(identity)
     load: async () => (await import("./commands/daemon/index.js")).createDaemonCommand(),
   },
   {
@@ -288,14 +288,14 @@ const COMMAND_MANIFEST: readonly CommandManifestEntry[] = [
   {
     name: "brain",
     args: [],
-    description: "Manage Brain through the selected Otto daemon (including its Remote Brain)",
+    description: "Manage Brain through the selected Shaseo daemon (including its Remote Brain)",
     load: async () => (await import("./otto/brain/commands.js")).createOttoBrainCommand(),
   },
   // OTTO(artifacts): explicit selected-daemon commands.
   {
     name: "artifact",
     args: [],
-    description: "Create and manage durable project Artifacts through their owning Otto daemon",
+    description: "Create and manage durable project Artifacts through their owning Shaseo daemon",
     load: async () => (await import("./otto/artifacts/commands.js")).createArtifactsCommand(),
   },
   // OTTO(architectural-views): same canonical host and renderer as UI/tools.
@@ -304,7 +304,7 @@ const COMMAND_MANIFEST: readonly CommandManifestEntry[] = [
     aliases: ["view"],
     args: [],
     description:
-      "Author, review and publish project Architectural Views through their owning Otto daemon",
+      "Author, review and publish project Architectural Views through their owning Shaseo daemon",
     load: async () =>
       (await import("./otto/architectural-views/commands.js")).createArchitecturalViewsCommand(),
   },
@@ -312,7 +312,7 @@ const COMMAND_MANIFEST: readonly CommandManifestEntry[] = [
   {
     name: "workflow",
     args: [],
-    description: "Durable AI/Graph Workflows over the selected Otto daemon",
+    description: "Durable AI/Graph Workflows over the selected Shaseo daemon",
     load: async () => (await import("./otto/workflows/commands.js")).createWorkflowCommand(),
   },
   {
@@ -338,7 +338,7 @@ const COMMAND_MANIFEST: readonly CommandManifestEntry[] = [
   {
     name: "worktree",
     args: [],
-    description: "Manage Otto-managed git worktrees", // OTTO(identity)
+    description: "Manage Shaseo-managed git worktrees", // OTTO(identity)
     hidden: true,
     load: async () => (await import("./commands/worktree/index.js")).createWorktreeCommand(),
   },

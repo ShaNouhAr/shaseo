@@ -226,7 +226,7 @@ export class KnowledgeDaemonService {
             ...from,
             location: "repository",
             boundary: project.rootPath,
-            base: path.join(project.rootPath, ".otto"),
+            base: path.join(project.rootPath, ".shaseo"),
           }
         : {
             ...from,

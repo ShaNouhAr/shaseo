@@ -58,7 +58,7 @@ export interface ForgeDefinition {
 }
 
 export const FORGE_DEFINITIONS: ForgeDefinition[] = [
-  OTTO_BITBUCKET_FORGE, // OTTO(bitbucket): implementation remains in Otto-owned modules.
+  OTTO_BITBUCKET_FORGE, // OTTO(bitbucket): implementation remains in Shaseo-owned modules.
   {
     id: "github",
     displayName: "GitHub",

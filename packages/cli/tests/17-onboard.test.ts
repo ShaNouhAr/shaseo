@@ -47,27 +47,27 @@ try {
     onboard.stdout.includes("CLI quick reference"),
     "onboard output should include CLI quick reference",
   );
-  assert(onboard.stdout.includes("otto --help"), "onboard output should include --help shortcut");
-  assert(onboard.stdout.includes("otto ls"), "onboard output should include ls shortcut");
+  assert(onboard.stdout.includes("shaseo --help"), "onboard output should include --help shortcut");
+  assert(onboard.stdout.includes("shaseo ls"), "onboard output should include ls shortcut");
   assert(
-    onboard.stdout.includes(`otto run --home ${JSON.stringify(paseoHome)} "your prompt"`),
+    onboard.stdout.includes(`shaseo run --home ${JSON.stringify(paseoHome)} "your prompt"`),
     "onboard output should include a run shortcut for the selected home",
   );
-  assert(onboard.stdout.includes("otto status"), "onboard output should include status shortcut");
+  assert(onboard.stdout.includes("shaseo status"), "onboard output should include status shortcut");
   assert(
     onboard.stdout.includes(join(paseoHome, "daemon.log")),
     "onboard output should include daemon log path",
   );
 
   const status =
-    await $`PASEO_HOME=${paseoHome} npx --no-install otto daemon status --home ${paseoHome}`.nothrow();
+    await $`PASEO_HOME=${paseoHome} npx --no-install shaseo daemon status --home ${paseoHome}`.nothrow();
   assert.strictEqual(status.exitCode, 0, `daemon status should succeed: ${status.stderr}`);
   assert(status.stdout.includes("running"), "daemon should be running when onboarding exits");
   console.log("✓ onboarding keeps relay disabled and waits for daemon readiness\n");
 
   console.log("Test 2: --no-relay suppresses pairing for an already-running daemon");
   const enableRelay =
-    await $`PASEO_HOME=${paseoHome} npx --no-install otto daemon pair --home ${paseoHome} --relay`.nothrow();
+    await $`PASEO_HOME=${paseoHome} npx --no-install shaseo daemon pair --home ${paseoHome} --relay`.nothrow();
   assert.strictEqual(enableRelay.exitCode, 0, `relay enable should succeed: ${enableRelay.stderr}`);
   assert(enableRelay.stdout.includes("#offer="), "relay enable should produce a pairing offer");
 
@@ -110,7 +110,7 @@ try {
   );
   console.log("✓ non-interactive run persisted voice disabled choices\n");
 } finally {
-  await $`PASEO_HOME=${paseoHome} npx --no-install otto daemon stop --home ${paseoHome} --force`.nothrow();
+  await $`PASEO_HOME=${paseoHome} npx --no-install shaseo daemon stop --home ${paseoHome} --force`.nothrow();
   await rm(paseoHome, { recursive: true, force: true });
 }
 

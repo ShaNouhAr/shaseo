@@ -57,13 +57,13 @@ describe("loadCatalog", () => {
     };
     const retiredModel = {
       id: replacement?.replaces?.[0] ?? "",
-      name: "Retired Otto model",
+      name: "Retired Shaseo model",
       hfRepo: "Qwen/retired-model",
       quant: "Q5_K_M",
     };
     const removedCuratedModel = {
       id: seeded.retiredModelIds[0] ?? "",
-      name: "Removed Otto model",
+      name: "Removed Shaseo model",
       hfRepo: "Qwen/removed-model",
       quant: "Q4_K_M",
     };

@@ -6,11 +6,11 @@ order: 55
 category: TypeScript SDK
 ---
 
-<!-- OTTO(website): retain Otto public site and manual content. -->
+<!-- OTTO(website): retain Shaseo public site and manual content. -->
 
 # Provider options
 
-`config.options` passes settings straight through to the provider CLI. Otto validates the object against that provider's strict schema before starting the agent, so an unknown or misspelled key fails agent creation instead of silently doing nothing.
+`config.options` passes settings straight through to the provider CLI. Shaseo validates the object against that provider's strict schema before starting the agent, so an unknown or misspelled key fails agent creation instead of silently doing nothing.
 
 Options are provider-native. A Codex sandbox key is not a Claude sandbox key. Codex, Claude, and OpenCode accept options; every other provider rejects a non-empty `options`.
 
@@ -21,7 +21,7 @@ Provider options are not a host boundary. They constrain the agent CLI, which ru
 Confine writes to one directory, cut off network access, and stop approval prompts so the run is unattended:
 
 ```ts
-import { createOttoClient } from "@otto-code/client";
+import { createOttoClient } from "@shaseo/client";
 
 const client = createOttoClient({ url: "ws://127.0.0.1:6868/ws" });
 await client.connect();
@@ -65,7 +65,7 @@ await client.close();
 Turn on Claude's own sandbox, restrict writes to the project, deny reads of credential directories, and allow only two domains:
 
 ```ts
-import { createOttoClient } from "@otto-code/client";
+import { createOttoClient } from "@shaseo/client";
 
 const client = createOttoClient({ url: "ws://127.0.0.1:6868/ws" });
 await client.connect();
@@ -117,7 +117,7 @@ await client.close();
 Allow reads and edits, deny anything that reaches outside the project, and gate shell commands by pattern:
 
 ```ts
-import { createOttoClient } from "@otto-code/client";
+import { createOttoClient } from "@shaseo/client";
 
 const client = createOttoClient({ url: "ws://127.0.0.1:6868/ws" });
 await client.connect();
@@ -154,11 +154,11 @@ Every permission is `ask`, `allow`, or `deny`. Tools that take a target — `rea
 
 `permission: "deny"` as a bare string applies to everything at once.
 
-An `ask` resolves to a permission request in Otto, and `waitForFinish()` returns `permission` while it is pending. Use `allow` and `deny` for unattended runs. See [Events](/docs/sdk/events) for reacting to a pending request.
+An `ask` resolves to a permission request in Shaseo, and `waitForFinish()` returns `permission` while it is pending. Use `allow` and `deny` for unattended runs. See [Events](/docs/sdk/events) for reacting to a pending request.
 
 ## Modes and options
 
-`modeId` picks a Otto mode from the provider's published list, which the daemon shows in the app and reports through [provider discovery](/docs/sdk/providers). `options` is the provider's own configuration. They are separate controls and you can set both:
+`modeId` picks a Shaseo mode from the provider's published list, which the daemon shows in the app and reports through [provider discovery](/docs/sdk/providers). `options` is the provider's own configuration. They are separate controls and you can set both:
 
 ```ts
 config: {

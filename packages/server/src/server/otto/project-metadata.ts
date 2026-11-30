@@ -94,7 +94,10 @@ export class OttoProjectMetadata {
   update(input: OttoProjectUpdate): Promise<OttoProjectSnapshot> {
     return this.ports.exclusive(async () => {
       if (Object.keys(input.patch).some((key) => !FIELDS.has(key)))
-        throw new OttoProjectMetadataError("invalid", "Only owned Otto project fields may change");
+        throw new OttoProjectMetadataError(
+          "invalid",
+          "Only owned Shaseo project fields may change",
+        );
       const current = await this.load(input.projectId);
       if (current.snapshot.revision !== input.expectedRevision)
         throw new OttoProjectMetadataError(

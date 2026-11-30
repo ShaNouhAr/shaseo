@@ -42,7 +42,7 @@ function homeOf(options: CommandOptions) {
 
 async function applySaved(home: string, options: CommandOptions) {
   // OTTO(identity)
-  const nextCommand = `otto daemon start --home ${JSON.stringify(home)}`;
+  const nextCommand = `shaseo daemon start --home ${JSON.stringify(home)}`;
   const instance = await readDaemonInstance(home);
   if (!instance?.listen)
     return result({
@@ -60,7 +60,7 @@ async function applySaved(home: string, options: CommandOptions) {
       applied: false,
       message: "Saved; not applied to a running daemon",
       // OTTO(identity)
-      nextCommand: `otto daemon reload --home ${JSON.stringify(home)}`,
+      nextCommand: `shaseo daemon reload --home ${JSON.stringify(home)}`,
     });
   }
   try {

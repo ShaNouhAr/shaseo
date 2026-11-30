@@ -58,7 +58,7 @@ export async function runServeCommand(options: { model?: string }): Promise<void
         },
       });
       process.stdout.write(
-        `Otto Brain listening on ${host.secure ? "https" : "http"}://${host.displayHost}:${host.port}\n`,
+        `Shaseo Brain listening on ${host.secure ? "https" : "http"}://${host.displayHost}:${host.port}\n`,
       );
       // Initial serve remains unloaded unless --model was explicit. An explicit
       // owner restart uses its requested model or the owner's saved default.
@@ -80,7 +80,7 @@ export async function runServeCommand(options: { model?: string }): Promise<void
     process.off("SIGINT", shutdown);
     process.off("SIGTERM", shutdown);
     void session.stop().catch(() => {
-      process.stderr.write("Otto Brain could not shut down cleanly.\n");
+      process.stderr.write("Shaseo Brain could not shut down cleanly.\n");
       process.exitCode = 1;
     });
   };

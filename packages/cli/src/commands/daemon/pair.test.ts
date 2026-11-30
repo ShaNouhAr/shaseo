@@ -3,6 +3,7 @@ import { existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { test, expect } from "vitest";
+import { editPersistedConfig } from "@getpaseo/server/configuration";
 import { resolveLocalPairingOffer } from "./pair.js";
 
 test("offline pairing requires relay consent and saves it in the selected home", async () => {
@@ -14,6 +15,11 @@ test("offline pairing requires relay consent and saves it in the selected home",
       url: null,
     });
     expect(existsSync(home)).toBe(false);
+    // FORK(relay): no shared relay to fall back on.
+    await expect(resolveLocalPairingOffer({ paseoHome: home, enableRelay: true })).rejects.toThrow(
+      /your own relay/,
+    );
+    editPersistedConfig(home, "daemon.relay.endpoint", { value: "relay.example.org:443" });
     const offer = await resolveLocalPairingOffer({ paseoHome: home, enableRelay: true });
     expect(offer.relayEnabled).toBe(true);
     expect(offer.url).toContain("offer=");

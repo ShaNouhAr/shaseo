@@ -69,7 +69,7 @@ function repositoryStore(store: KnowledgeStore): KnowledgeStore {
     ...store,
     location: "repository",
     boundary: store.projectRoot,
-    base: path.join(store.projectRoot, ".otto"),
+    base: path.join(store.projectRoot, ".shaseo"), // FORK(identity): the project store moved with the rename
   };
 }
 async function source({
@@ -327,7 +327,7 @@ function prepareWrites({ value, now, reason }: { value: Plan; now: string; reaso
   }));
   const indexBody = value.indexPending
     ? account(
-        "# Project knowledge index\n\nConverted explicitly by Otto. Discover current records and project roots through the project Knowledge tools.\n",
+        "# Project knowledge index\n\nConverted explicitly by Shaseo. Discover current records and project roots through the project Knowledge tools.\n",
       )
     : null;
   const receiptBody = value.json

@@ -6,7 +6,7 @@ const { smokePackagedDesktopApp } = require("../e2e/packaged-app-smoke.js");
 
 const { installLinuxLauncher } = require("./linux-sandbox");
 
-const EXECUTABLE_NAME = "Otto"; // OTTO(identity)
+const EXECUTABLE_NAME = "Shaseo"; // OTTO(identity)
 
 // electron-builder arch enum → Node.js arch string
 const ARCH_MAP = { 0: "ia32", 1: "x64", 2: "armv7l", 3: "arm64", 4: "universal" };

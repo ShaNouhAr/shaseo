@@ -43,7 +43,7 @@ for (const compact of [false, true]) {
         }),
       );
       expect(catalog).toMatchObject({ ok: true, value: { settings: { location: "repository" } } });
-      const directory = path.join(project.repoPath, ".otto/knowledge");
+      const directory = path.join(project.repoPath, ".shaseo/knowledge");
       const file = path.join(directory, "requirements/lock-proof.md");
       const bytes = await readFile(file);
       const lock = path.join(directory, ".write-lock");

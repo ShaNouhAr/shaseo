@@ -58,7 +58,7 @@ export async function runBrainRequest(
   try {
     // COMPAT(ottoBrainCli): added in v0.10.0; remove after 2027-04-24 when floor >= v0.10.0.
     if (client.getLastServerInfoMessage()?.features?.ottoBrain !== true)
-      throw new BrainCliError("DAEMON_UPDATE_REQUIRED", "Update the host to use Otto Brain.");
+      throw new BrainCliError("DAEMON_UPDATE_REQUIRED", "Update the host to use Shaseo Brain.");
     const raw = await client.invokePluginRpc("otto-brain", request.method, request.input);
     const parsed = request.output.safeParse(decodeBrainEnvelope(raw));
     if (!parsed.success)

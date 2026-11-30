@@ -1,22 +1,22 @@
 ---
 title: Security
-description: "Security model for Otto: architecture overview, connection methods, relay encryption, and best practices."
+description: "Security model for Shaseo: architecture overview, connection methods, relay encryption, and best practices."
 nav: Security
 order: 5
 category: Getting started
 ---
 
-<!-- OTTO(website): retain Otto public site and manual content. -->
+<!-- OTTO(website): retain Shaseo public site and manual content. -->
 
 # Security
 
-Otto follows a client-server architecture, similar to Docker. The daemon runs on your machine and manages your coding agents. Clients (the mobile app, CLI, or web interface) connect to the daemon to monitor and control those agents.
+Shaseo follows a client-server architecture, similar to Docker. The daemon runs on your machine and manages your coding agents. Clients (the mobile app, CLI, or web interface) connect to the daemon to monitor and control those agents.
 
-Otto runs locally by default and connects directly to your development environment. It has no required cloud service or account. Data can leave that environment when you use cloud providers, Git remotes, integrations, or other network-enabled tools you configure.
+Shaseo runs locally by default and connects directly to your development environment. It has no required cloud service or account. Data can leave that environment when you use cloud providers, Git remotes, integrations, or other network-enabled tools you configure.
 
 ## Architecture
 
-The Otto daemon can run anywhere you want to execute agents: your laptop, a Mac Mini, a VPS, or a Docker container. The daemon listens for connections and manages agent lifecycles.
+The Shaseo daemon can run anywhere you want to execute agents: your laptop, a Mac Mini, a VPS, or a Docker container. The daemon listens for connections and manages agent lifecycles.
 
 Clients connect to the daemon over WebSocket. There are two ways to establish this connection:
 
@@ -25,15 +25,15 @@ Clients connect to the daemon over WebSocket. There are two ways to establish th
 
 ## Relay connections (recommended)
 
-The relay is the simplest way to connect from your phone. It requires no VPN setup, no port forwarding, and no firewall configuration. The daemon can stay bound to localhost or a socket file, it connects _outbound_ to the relay, and your phone meets it there. The official relay server is the open-source Elixir service at [Draek2077/otto-code-relay](https://github.com/Draek2077/otto-code-relay).
+The relay is the simplest way to connect from your phone. It requires no VPN setup, no port forwarding, and no firewall configuration. The daemon can stay bound to localhost or a socket file, it connects _outbound_ to the relay, and your phone meets it there. The official relay server is the open-source Elixir service at [ShaNouhAr/shaseo-relay](https://github.com/ShaNouhAr/shaseo-relay).
 
-Relay is off on new installations. When you pair a device from `otto`, `otto daemon pair`, or Otto Desktop, Otto asks before enabling it. Choosing not to enable relay leaves the daemon available for direct TCP, Tailscale, or other VPN connections and does not create a pairing QR code. Use `--relay` with the CLI pairing or startup command to opt in without an interactive prompt.
+Relay is off on new installations. When you pair a device from `shaseo`, `shaseo daemon pair`, or Shaseo Desktop, Shaseo asks before enabling it. Choosing not to enable relay leaves the daemon available for direct TCP, Tailscale, or other VPN connections and does not create a pairing QR code. Use `--relay` with the CLI pairing or startup command to opt in without an interactive prompt.
 
 > **The relay is designed to be untrusted.** All traffic between your phone and daemon is end-to-end encrypted. The relay server cannot read your messages, see your code, or modify traffic without detection. Even if the relay is compromised, your data remains protected.
 
 ### How it works
 
-1. The daemon generates a persistent ECDH keypair and stores it in `$OTTO_HOME/daemon-keypair.json`
+1. The daemon generates a persistent ECDH keypair and stores it in `$SHASEO_HOME/daemon-keypair.json`
 2. When you scan the QR code or click the pairing link, your phone receives the daemon's public key
 3. Your phone sends a handshake message with its own public key. The daemon will not accept any commands until this handshake completes.
 4. Each side combines its Curve25519 key with the peer public key, then uses the resulting NaCl
@@ -58,7 +58,7 @@ The QR code or pairing link is the trust anchor. It contains the daemon's public
 
 By default, the daemon listens on `127.0.0.1:6868` (localhost only). This is safe for local CLI usage but not reachable from your phone or other devices.
 
-**Running under WSL:** Windows' localhost forwarding into WSL2 only reaches services bound beyond the WSL VM's own loopback interface, so a daemon bound to `127.0.0.1` inside WSL is not reachable from a Windows-side client without extra configuration. When Otto detects it's running under WSL and you haven't set `daemon.listen` yourself, it automatically binds to `0.0.0.0` instead, so the Windows host can reach it with no setup. This doesn't expose the daemon to your LAN, WSL2's NAT still blocks other machines, but it does mean anything on the same Windows host can reach it. Set a password (see below) if you don't fully trust other processes on that machine.
+**Running under WSL:** Windows' localhost forwarding into WSL2 only reaches services bound beyond the WSL VM's own loopback interface, so a daemon bound to `127.0.0.1` inside WSL is not reachable from a Windows-side client without extra configuration. When Shaseo detects it's running under WSL and you haven't set `daemon.listen` yourself, it automatically binds to `0.0.0.0` instead, so the Windows host can reach it with no setup. This doesn't expose the daemon to your LAN, WSL2's NAT still blocks other machines, but it does mean anything on the same Windows host can reach it. Set a password (see below) if you don't fully trust other processes on that machine.
 
 For relay and Tailscale setup instructions, see [Connectivity](/docs/connectivity).
 
@@ -68,7 +68,7 @@ For maximum isolation, you can configure the daemon to listen on a Unix socket f
 
 ### VPN access
 
-Use a VPN such as [Tailscale](https://tailscale.com) when you want a direct connection outside your local network. The VPN encrypts the traffic and keeps the daemon off the public internet. Bind the daemon to its VPN address, set a Otto password, then add that address as a direct connection in the client.
+Use a VPN such as [Tailscale](https://tailscale.com) when you want a direct connection outside your local network. The VPN encrypts the traffic and keeps the daemon off the public internet. Bind the daemon to its VPN address, set a Shaseo password, then add that address as a direct connection in the client.
 
 ### Binding to 0.0.0.0
 
@@ -78,7 +78,7 @@ Use a VPN such as [Tailscale](https://tailscale.com) when you want a direct conn
 
 **CORS is not a complete security boundary.** It controls which browser origins can make requests, but does not prevent a malicious website from resolving its domain to your local machine (DNS rebinding).
 
-Otto uses a host allowlist to validate the `Host` header on incoming requests. Requests with unrecognized hosts are rejected.
+Shaseo uses a host allowlist to validate the `Host` header on incoming requests. Requests with unrecognized hosts are rejected.
 
 Configure via `daemon.hostnames` in `config.json`:
 
@@ -115,25 +115,25 @@ The official Docker image runs the daemon and bundled web UI in one container. I
 
 For Docker deployments:
 
-- Set `OTTO_PASSWORD` before publishing the port to a LAN, VPN, or public address.
+- Set `SHASEO_PASSWORD` before publishing the port to a LAN, VPN, or public address.
 - Use HTTPS at your reverse proxy for browser access outside localhost.
-- Set `OTTO_HOSTNAMES` for any DNS names you use to reach the container.
+- Set `SHASEO_HOSTNAMES` for any DNS names you use to reach the container.
 - Keep `/workspace` mounts scoped to repositories the agents should be able to read and write.
 - Treat `/home/otto` as sensitive, it can contain daemon state and provider credentials.
 
-The image runs the daemon and launched agents as the non-root `otto` user, but container user isolation is not a substitute for careful mounts. Agents can still access whatever code and credentials you mount into the container.
+The image runs the daemon and launched agents as the non-root `shaseo` user, but container user isolation is not a substitute for careful mounts. Agents can still access whatever code and credentials you mount into the container.
 
 See [Docker](/docs/docker) for Compose and reverse proxy examples.
 
 ## Agent authentication
 
-Otto wraps agent CLIs (Claude Code, Codex, OpenCode) but does not manage their authentication. Each agent provider handles its own credentials:
+Shaseo wraps agent CLIs (Claude Code, Codex, OpenCode) but does not manage their authentication. Each agent provider handles its own credentials:
 
 - **Claude Code**, authenticates via Anthropic's OAuth flow, stored in `~/.claude/`
 - **Codex**, uses your OpenAI API key or OAuth session
 - **OpenCode**, configured via provider-specific API keys
 
-Otto never stores or transmits provider API keys. Agents run in your user context with your existing credentials.
+Shaseo never stores or transmits provider API keys. Agents run in your user context with your existing credentials.
 
 ## Recommendations
 

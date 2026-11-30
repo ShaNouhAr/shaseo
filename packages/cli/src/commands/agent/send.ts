@@ -133,7 +133,7 @@ async function resolvePromptInput(options: {
       message: "A prompt is required",
       details:
         // OTTO(identity)
-        "Usage: otto agent send [options] <id> [prompt] | --prompt <text> | --prompt-file <path>",
+        "Usage: shaseo agent send [options] <id> [prompt] | --prompt <text> | --prompt-file <path>",
     };
     throw error;
   }
@@ -202,7 +202,7 @@ export async function runSendCommand(
       code: "MISSING_AGENT_ID",
       message: "Agent ID is required",
       // OTTO(identity)
-      details: "Usage: otto agent send [options] <id> [prompt]",
+      details: "Usage: shaseo agent send [options] <id> [prompt]",
     };
     throw error;
   }

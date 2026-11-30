@@ -1,34 +1,34 @@
 ---
-title: Otto MCP
-description: Otto MCP tools injected into agents.
-nav: Otto MCP
+title: Shaseo MCP
+description: Shaseo MCP tools injected into agents.
+nav: Shaseo MCP
 order: 30
 category: Orchestration
 ---
 
-<!-- OTTO(website): retain Otto public site and manual content. -->
+<!-- OTTO(website): retain Shaseo public site and manual content. -->
 
-# Otto MCP
+# Shaseo MCP
 
-Otto can inject these MCP tools into every new agent it launches. Turn on **Inject Otto tools** in host settings, or set `daemon.mcp.injectIntoAgents` to `true`.
+Shaseo can inject these MCP tools into every new agent it launches. Turn on **Inject Shaseo tools** in host settings, or set `daemon.mcp.injectIntoAgents` to `true`.
 
 ## Configuration
 
-| Setting                       | Default | Purpose                                           |
-| ----------------------------- | ------- | ------------------------------------------------- |
-| `daemon.mcp.enabled`          | `true`  | Run the MCP server.                               |
-| `daemon.mcp.injectIntoAgents` | `false` | Give agents launched by Otto access to its tools. |
+| Setting                       | Default | Purpose                                             |
+| ----------------------------- | ------- | --------------------------------------------------- |
+| `daemon.mcp.enabled`          | `true`  | Run the MCP server.                                 |
+| `daemon.mcp.injectIntoAgents` | `false` | Give agents launched by Shaseo access to its tools. |
 
-Depending on the provider, Otto delivers tools through its native tool interface or MCP. The capabilities are the same. Start a new agent or reload an existing one after changing injection settings.
+Depending on the provider, Shaseo delivers tools through its native tool interface or MCP. The capabilities are the same. Start a new agent or reload an existing one after changing injection settings.
 
-## Limit Otto tools by provider
+## Limit Shaseo tools by provider
 
-Use provider policies when different agent profiles should receive different Otto tools. Enable
+Use provider policies when different agent profiles should receive different Shaseo tools. Enable
 tool injection globally, then add `ottoTools` to the exact provider IDs you launch:
 
 ```json
 {
-  "$schema": "https://otto-code.me/schemas/otto.config.v1.json",
+  "$schema": "https://raw.githubusercontent.com/ShaNouhAr/shaseo/main/public-docs/schemas/shaseo.config.v1.json",
   "version": 1,
   "daemon": {
     "mcp": {
@@ -61,7 +61,7 @@ tool injection globally, then add `ottoTools` to the exact provider IDs you laun
 }
 ```
 
-Run `otto reload` after editing `~/.otto/config.json`, then start a new agent or reload an
+Run `shaseo reload` after editing `~/.shaseo/config.json`, then start a new agent or reload an
 existing one. A running session keeps the catalog it received at launch.
 
 Omitting `ottoTools` enables the complete catalog. Set `enabled` to `false` to remove the catalog,
@@ -104,15 +104,15 @@ For worktree isolation, `create_workspace` accepts the same useful choices as th
 
 ### Workspace scripts
 
-These tools manage scripts configured in a workspace's `otto.json`. Each requires an explicit `workspaceId`; start and stop also require the configured `scriptName`.
+These tools manage scripts configured in a workspace's `shaseo.json`. Each requires an explicit `workspaceId`; start and stop also require the configured `scriptName`.
 
 | Tool                     | Function                                                                                |
 | ------------------------ | --------------------------------------------------------------------------------------- |
 | `list_workspace_scripts` | List configured scripts with lifecycle, terminal, port, proxy URL, and health metadata. |
-| `start_workspace_script` | Start a configured script through Otto's managed launcher.                              |
+| `start_workspace_script` | Start a configured script through Shaseo's managed launcher.                            |
 | `stop_workspace_script`  | Stop a running script through its supervised terminal.                                  |
 
-See [Git worktrees](/docs/worktrees#scripts-and-services) for `otto.json` configuration.
+See [Git worktrees](/docs/worktrees#scripts-and-services) for `shaseo.json` configuration.
 
 ### Terminals
 
@@ -157,11 +157,11 @@ Personalities are also spawned through `create_chat` (its `agentProfile` argumen
 
 ### Worktrees
 
-| Tool               | Function                                                                      |
-| ------------------ | ----------------------------------------------------------------------------- |
-| `list_worktrees`   | List Otto-managed git worktrees for a repository.                             |
-| `create_worktree`  | Create an Otto-managed git worktree from a branch, base branch, or GitHub PR. |
-| `archive_worktree` | Delete an Otto-managed git worktree.                                          |
+| Tool               | Function                                                                        |
+| ------------------ | ------------------------------------------------------------------------------- |
+| `list_worktrees`   | List Shaseo-managed git worktrees for a repository.                             |
+| `create_worktree`  | Create an Shaseo-managed git worktree from a branch, base branch, or GitHub PR. |
+| `archive_worktree` | Delete an Shaseo-managed git worktree.                                          |
 
 ### Permissions
 

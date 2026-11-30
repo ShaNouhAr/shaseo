@@ -4471,7 +4471,7 @@ test("createAgent allows best-effort internal MCP when the provider session repo
   );
 
   expect(manager.getMcpAuthToken()).toBe("cap-token");
-  expect(client.lastConfig?.mcpServers?.otto).toEqual({
+  expect(client.lastConfig?.mcpServers?.shaseo).toEqual({
     type: "http",
     url: `http://127.0.0.1:6767/mcp/agents?callerAgentId=${snapshot.id}`,
     headers: { Authorization: "Bearer cap-token" },
@@ -4550,7 +4550,7 @@ test("uses each provider's current policy for new sessions and snapshots it by a
   ]);
   expect(codex.launchContexts[0]?.paseoTools).toBe(paseoTools);
   expect(claude.launchContexts[0]?.paseoTools).toBeUndefined();
-  expect(codex.configs[0]?.mcpServers?.otto).toBeUndefined();
+  expect(codex.configs[0]?.mcpServers?.shaseo).toBeUndefined();
   expect(claude.configs[0]?.mcpServers).toBeUndefined();
   expect(manager.getPaseoToolPolicy(codexAgent.id)).toEqual({
     disabledTools: ["list_agents"],
@@ -4622,7 +4622,7 @@ test("keeps the global Paseo-tools gate outside provider policy and MCP injectio
     { workspaceId: undefined },
   );
 
-  expect(enabledClient.lastConfig?.mcpServers?.otto).toEqual({
+  expect(enabledClient.lastConfig?.mcpServers?.shaseo).toEqual({
     type: "http",
     url: `http://127.0.0.1:6767/mcp/agents?callerAgentId=${enabledAgent.id}`,
   });

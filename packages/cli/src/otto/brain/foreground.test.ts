@@ -21,7 +21,7 @@ function cli(effect: () => Promise<void>) {
   });
   return new Command("otto").option("--host <host>").option("--home <path>").addCommand(brain);
 }
-it("captures an explicit local home without connecting to Otto or changing ambient environment", async () => {
+it("captures an explicit local home without connecting to Shaseo or changing ambient environment", async () => {
   const home = path.resolve(".tmp/foreground-command-fixture");
   const original = { OTTO_HOME: process.env.OTTO_HOME, PASEO_HOME: process.env.PASEO_HOME };
   const effect = vi.fn(async () => {

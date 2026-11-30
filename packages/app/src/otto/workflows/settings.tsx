@@ -13,7 +13,7 @@ import { useWorkflowApi, WorkflowApiProvider } from "./api";
 import { WorkflowStorageForm } from "./settings-model";
 import { styles } from "./styles";
 const locations = [
-  { value: "repository", label: "Repository (.otto/workflows)" },
+  { value: "repository", label: "Repository (.shaseo/workflows)" },
   { value: "host", label: "Owning daemon host" },
 ];
 const projectLocations = [

@@ -30,6 +30,7 @@ export function parseWakeTuning(sensitivityText: string, silenceText: string, ph
   if (!silenceText.trim() || !Number.isInteger(silence) || silence < 300 || silence > 5000) {
     throw new Error("Silence timeout must be a whole number from 300 to 5000 milliseconds.");
   }
+  // FORK(speech-off): the bundled keyword model knows this phrase only (voice is off in Shaseo).
   if (phraseText.trim().toLowerCase() !== "hey otto")
     throw new Error("This detector model supports only the phrase Hey Otto.");
   return {

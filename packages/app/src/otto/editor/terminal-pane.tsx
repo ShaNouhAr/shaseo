@@ -97,7 +97,7 @@ function ExternalEditor({ input, preferences }: { input: Input; preferences: Edi
     <View style={styles.container} testID="otto-terminal-file-editor">
       <PaneContentToolbar>
         <Button size="sm" variant="outline" onPress={useBuiltin}>
-          Use Otto editor
+          Use Shaseo editor
         </Button>
         {state.error && (
           <Button size="sm" variant="outline" onPress={open}>
@@ -113,7 +113,7 @@ function ExternalEditor({ input, preferences }: { input: Input; preferences: Edi
         </Alert>
       )}
       {state.error && <Alert variant="error">{state.error}</Alert>}
-      {state.exited && <Alert>The editor exited. Open the saved file in Otto to continue.</Alert>}
+      {state.exited && <Alert>The editor exited. Open the saved file in Shaseo to continue.</Alert>}
       {state.session && (
         <TerminalPane
           serverId={input.serverId}

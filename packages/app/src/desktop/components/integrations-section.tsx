@@ -4,9 +4,9 @@ import { useFocusEffect } from "expo-router/react-navigation";
 import { Switch } from "@/components/ui/switch";
 import { useCliInstall } from "@/desktop/hooks/use-install-status";
 import { SettingsCard, SettingsRow, SettingsSection } from "@/components/settings";
-import { OTTO_WEBSITE_URL } from "@getpaseo/protocol/otto/identity";
+import { OTTO_DOCS_URL } from "@getpaseo/protocol/otto/identity";
 
-const CLI_DOCS_URL = `${OTTO_WEBSITE_URL}/docs/cli`; // OTTO(identity)
+const CLI_DOCS_URL = `${OTTO_DOCS_URL}/cli.md`; // OTTO(identity)
 
 export function IntegrationsSection() {
   const { t } = useTranslation();

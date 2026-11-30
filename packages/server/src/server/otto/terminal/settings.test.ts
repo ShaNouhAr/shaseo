@@ -70,7 +70,7 @@ describe("host terminal preferences", () => {
       },
       privateOtherFeature: "retained",
     });
-    writeFileSync(path.join(directory, "otto-config.json"), legacy);
+    writeFileSync(path.join(directory, "shaseo-config.json"), legacy);
     const store = new TerminalSettingsStore(directory);
     const current = store.read();
     expect(current.preferences).toEqual({
@@ -79,7 +79,7 @@ describe("host terminal preferences", () => {
       defaultTerminalShell: "powershell-7",
     });
     store.save(current.revision, { terminalTitleMode: "auto" });
-    expect(readFileSync(path.join(directory, "otto-config.json"), "utf8")).toBe(legacy);
+    expect(readFileSync(path.join(directory, "shaseo-config.json"), "utf8")).toBe(legacy);
     expect(new TerminalSettingsStore(directory).read().preferences).toEqual({
       ...current.preferences,
       terminalTitleMode: "auto",
@@ -101,7 +101,7 @@ describe("host terminal preferences", () => {
   });
   it("detects a peer update of inherited settings before the first save", () => {
     const directory = home();
-    const file = path.join(directory, "otto-config.json");
+    const file = path.join(directory, "shaseo-config.json");
     writeFileSync(file, "{}");
     const store = new TerminalSettingsStore(directory);
     const first = store.read();

@@ -27,7 +27,7 @@ export function parseOttoStoredSchedule(value: unknown): StoredSchedule {
       );
       if (dormant) {
         throw new Error(
-          `This saved Otto schedule uses ${dormant}, a feature awaiting restoration.`,
+          `This saved Shaseo schedule uses ${dormant}, a feature awaiting restoration.`,
         );
       }
     }

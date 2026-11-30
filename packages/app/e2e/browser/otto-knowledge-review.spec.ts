@@ -40,7 +40,7 @@ for (const compact of [false, true]) {
       git: false,
     });
     try {
-      const directory = path.join(project.repoPath, ".otto/knowledge/requirements");
+      const directory = path.join(project.repoPath, ".shaseo/knowledge/requirements");
       await mkdir(directory, { recursive: true });
       const fixtures = [
         {

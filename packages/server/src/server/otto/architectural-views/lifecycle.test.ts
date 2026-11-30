@@ -15,7 +15,7 @@ async function fixture() {
     projectId: "project",
     projectRoot: root,
     boundary: root,
-    base: path.join(root, ".otto"),
+    base: path.join(root, ".shaseo"),
     location: "repository",
     origin: { location: "repository", storeKey: "a".repeat(64) },
   };

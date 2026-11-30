@@ -394,7 +394,7 @@ export const ja: TranslationResources = {
       details: "詳細",
     },
     dictation: {
-      insecureContext: "マイクを使用するには、HTTPS または localhost で Otto を開いてください。",
+      insecureContext: "マイクを使用するには、HTTPS または localhost で Shaseo を開いてください。",
       unsupported: "このブラウザーでは音声入力を利用できません。",
       noMicrophone: "マイクを接続して、もう一度お試しください。",
       permissionDenied: "マイクへのアクセスを許可して、もう一度お試しください。",
@@ -1363,7 +1363,7 @@ export const ja: TranslationResources = {
       discord: "Discord",
       github: "GitHub Issueを作成",
       whatsNew: "新着情報",
-      appName: "Otto",
+      appName: "Shaseo",
     },
     sections: {
       sessions: "履歴",
@@ -1593,7 +1593,7 @@ export const ja: TranslationResources = {
       fullStatus: {
         title: "詳細ステータス",
         modalTitle: "デーモンのステータス",
-        hint: "`otto daemon status`を実行して出力を表示します",
+        hint: "`shaseo daemon status`を実行して出力を表示します",
         view: "ステータスを表示",
         copied: "ステータスをクリップボードにコピーしました。",
         fetchFailed: "デーモンのステータスの取得に失敗しました: {{message}}",
@@ -1716,15 +1716,15 @@ export const ja: TranslationResources = {
     integrations: {
       cli: {
         statusFailed: "CLIのインストール状態を確認できません。",
-        installFailed: "Otto CLIをインストールできません。",
-        uninstallFailed: "Otto CLI をアンインストールできません。",
+        installFailed: "Shaseo CLIをインストールできません。",
+        uninstallFailed: "Shaseo CLI をアンインストールできません。",
         keptForeign:
           "Ottoがインストールしていないottoコマンドは残しました。アンインストールするには手動で削除してください。",
       },
     },
   },
   rootError: {
-    title: "Otto で問題が発生しました。",
+    title: "Shaseo で問題が発生しました。",
     body: "アプリを再読み込みするにはもう一度お試しください。繰り返し発生する場合は、以下の詳細を添えて報告してください。",
     details: "詳細",
   },
@@ -1827,7 +1827,7 @@ export const ja: TranslationResources = {
   },
   onboarding: {
     setup: {
-      title: "Otto",
+      title: "Shaseo",
       stepCounter: "ステップ {{current}}/{{total}}",
       skip: "セットアップをスキップ",
       continue: "続ける",
@@ -1835,13 +1835,13 @@ export const ja: TranslationResources = {
       steps: {
         appearance: {
           label: "外観",
-          title: "Otto へようこそ",
+          title: "Shaseo へようこそ",
           description: "まずは外観を選びましょう",
         },
         providers: {
           label: "プロバイダー",
           title: "プロバイダー",
-          description: "Otto はこのコンピューターにインストール済みのエージェント CLI を使います",
+          description: "Shaseo はこのコンピューターにインストール済みのエージェント CLI を使います",
         },
         projects: {
           label: "プロジェクト",
@@ -1861,7 +1861,7 @@ export const ja: TranslationResources = {
         },
         orchestration: {
           label: "オーケストレーション",
-          title: "エージェントに Otto を使わせる",
+          title: "エージェントに Shaseo を使わせる",
           description:
             "エージェントがワークスペースを作成し、ほかのエージェントとやり取りできるようにします",
         },
@@ -1869,7 +1869,7 @@ export const ja: TranslationResources = {
           label: "モバイル",
           title: "エージェントを持ち歩く",
           description:
-            "フル機能のネイティブモバイルアプリで、スマートフォンからどの Otto コンピューターでも操作できます",
+            "フル機能のネイティブモバイルアプリで、スマートフォンからどの Shaseo コンピューターでも操作できます",
           appStore: "App Store",
           googlePlay: "Google Play",
         },
@@ -2061,7 +2061,7 @@ export const ja: TranslationResources = {
     },
     remoteSsh: {
       title: "リモート SSH",
-      helper: "リモートホストで動作する Otto デーモンに接続します。",
+      helper: "リモートホストで動作する Shaseo デーモンに接続します。",
       fields: {
         target: "SSH ホスト",
         password: "デーモンのパスワード",
@@ -2125,7 +2125,7 @@ export const ja: TranslationResources = {
       enableDescription:
         "リレーを使うと、このデバイスからどこでも接続できます。ペアリング通信はエンドツーエンドで暗号化されます。",
       relayDocs: "リレーの仕組み",
-      relayDocsAccessibility: "Otto リレーの仕組みを読む",
+      relayDocsAccessibility: "Shaseo リレーの仕組みを読む",
       enableRelay: "リレーを有効にする",
       enablingRelay: "有効化中...",
       notNow: "今はしない",
@@ -2133,7 +2133,7 @@ export const ja: TranslationResources = {
         "リレーを使わない場合は、TCP、Tailscale、または別の VPN で直接接続してください。QR コードは作成されません。",
       tailscaleDocs: "Tailscale を設定",
       tailscaleDocsAccessibility: "Tailscale で接続する方法を読む",
-      updateRequired: "Otto Desktop からリレーを有効にするにはホストを更新してください。",
+      updateRequired: "Shaseo Desktop からリレーを有効にするにはホストを更新してください。",
       unavailable: "ペアリングオファーが利用できません。",
       hint: "スマートフォンのOttoでこのQRコードをスキャンするか、以下のリンクをコピーしてください。",
       securityWarning:
@@ -2224,7 +2224,7 @@ export const ja: TranslationResources = {
         alwaysUseFilename: "{{filename}} に常に使用",
         option: "{{title}} — {{owner}}",
         builtin: {
-          owner: "Otto",
+          owner: "Shaseo",
           markdown: "Markdown",
           html: "HTML",
           image: "画像",
@@ -2564,7 +2564,7 @@ export const ja: TranslationResources = {
       send: "送信",
       sending: "送信中...",
       sentTitle: "テスト通知を送信しました",
-      sentDescription: "Otto が通知をオペレーティングシステムに渡しました。",
+      sentDescription: "Shaseo が通知をオペレーティングシステムに渡しました。",
       sendFailedTitle: "テスト通知を送信できません",
     },
     hostSections: {
@@ -2592,10 +2592,10 @@ export const ja: TranslationResources = {
       selection: "モデル選択",
       automatic: "自動",
       preferred: "手動",
-      automaticHint: "Otto が利用可能な高速モデルを選択します",
-      preferredHint: "Otto が使用するモデルを選択します",
+      automaticHint: "Shaseo が利用可能な高速モデルを選択します",
+      preferredHint: "Shaseo が使用するモデルを選択します",
       model: "モデル",
-      modelHint: "このモデルのみを使用します。失敗しても、Otto は別のモデルを試しません",
+      modelHint: "このモデルのみを使用します。失敗しても、Shaseo は別のモデルを試しません",
       instructions: "指示",
       instructionsHint: "このホストで生成されるすべてのメタデータに適用されます",
       instructionsPlaceholder:
@@ -2992,7 +2992,7 @@ export const ja: TranslationResources = {
       commandLine: {
         title: "コマンドライン",
         description: "ターミナルからエージェントを制御し、スクリプトで操作",
-        accessibilityLabel: "Otto CLI をインストール",
+        accessibilityLabel: "Shaseo CLI をインストール",
       },
     },
     permissions: {
@@ -3094,7 +3094,7 @@ export const ja: TranslationResources = {
         ...en.settings.host.skills,
         sectionTitle: "オーケストレーションスキル",
         title: "オーケストレーションスキル",
-        description: "エージェントに Otto ツールの使い方を教えます",
+        description: "エージェントに Shaseo ツールの使い方を教えます",
         updateAvailable: "更新が利用可能",
         updateTitle: "Ottoスキルを更新しますか？",
         uninstallTitle: "Ottoスキルをアンインストールしますか？",
@@ -3484,7 +3484,7 @@ export const ja: TranslationResources = {
           "これらのコマンドで使用可能な詳細と環境変数についてはドキュメントを参照してください",
         setup: "セットアップ",
         setupAccessibility: "ワークツリーセットアップコマンド",
-        uncommittedTitle: "otto.json の変更をコミットしてください",
+        uncommittedTitle: "shaseo.json の変更をコミットしてください",
         uncommittedDescription:
           "新しいワークツリーでは、選択したベースブランチのセットアップスクリプトが使われます。",
         teardown: "削除時",

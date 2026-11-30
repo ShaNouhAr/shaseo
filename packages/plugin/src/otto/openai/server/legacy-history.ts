@@ -139,7 +139,7 @@ class HistoryImport {
       });
     const text =
       value.role === "system"
-        ? `[Historical system instruction retained from Otto 0.9]\n${value.content}`
+        ? `[Historical system instruction retained from Shaseo 0.9]\n${value.content}`
         : value.content;
     this.messages.push({
       role: "user",

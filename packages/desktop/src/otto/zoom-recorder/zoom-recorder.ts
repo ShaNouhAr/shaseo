@@ -438,7 +438,7 @@ function startWatcher(): void {
     if (status.enabled && code === 73) {
       publish({
         state: "error",
-        detail: "Zoom Recorder is already running in another Otto instance.",
+        detail: "Zoom Recorder is already running in another Shaseo instance.",
       });
     } else if (status.enabled && !modelDownload && code !== 0 && signal !== "SIGTERM") {
       publish({

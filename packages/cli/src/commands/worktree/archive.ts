@@ -59,7 +59,7 @@ export async function runArchiveCommandWithDeps(
       code: "MISSING_WORKTREE_NAME",
       message: "Worktree name is required",
       // OTTO(identity)
-      details: "Usage: otto worktree archive <name>",
+      details: "Usage: shaseo worktree archive <name>",
     };
     throw error;
   }
@@ -74,7 +74,7 @@ export async function runArchiveCommandWithDeps(
       code: "DAEMON_NOT_RUNNING",
       message: `Cannot connect to daemon at ${host}: ${message}`,
       // OTTO(identity)
-      details: "Start the daemon with: otto daemon start",
+      details: "Start the daemon with: shaseo daemon start",
     };
     throw error;
   }
@@ -102,7 +102,7 @@ export async function runArchiveCommandWithDeps(
         code: "WORKTREE_NOT_FOUND",
         message: `Worktree not found: ${nameArg}`,
         // OTTO(identity)
-        details: 'Use "otto worktree ls" to list available worktrees',
+        details: 'Use "shaseo worktree ls" to list available worktrees',
       };
       throw error;
     }

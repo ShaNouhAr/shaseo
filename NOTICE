@@ -1,3 +1,30 @@
+Shaseo
+Copyright (c) 2026-present ShaNouhAr and contributors
+
+Shaseo is a modified version of Otto, which is itself a modified fork of the
+Paseo project. It is distributed under the GNU Affero General Public License,
+version 3 (LICENSE); Apache-2.0 portions are covered by LICENSE-Paseo.
+
+As required by section 5 of the AGPL-3.0, this notice states that Shaseo
+modifies Otto. Summary of the modifications:
+
+  * Product identity: product name, icons, CLI command ("shaseo"), data
+    directory ("~/.shaseo"), project folder (".shaseo/"), project configuration
+    file ("shaseo.json"), URL scheme ("shaseo://"), agent MCP server name
+    ("shaseo"), "SHASEO_*" environment variables, application identifiers
+    ("fr.shanouhar.shaseo*"), links (https://github.com/ShaNouhAr/shaseo).
+  * No hosted services: no default relay, no hosted connector sign-in. A
+    self-hostable relay server is provided in fork/relay/.
+  * Fork tooling and additions under fork/ and in files marked "FORK(<name>)",
+    which serves as the prominent notice of modification for those files.
+  * Shaseo merges new Paseo releases as they come out.
+
+Shaseo is an independent project, not endorsed by, sponsored by, or affiliated
+with the Otto or Paseo projects or their authors.
+
+The notice of the upstream project, preserved verbatim as the licenses require:
+
+================================================================================
 Otto
 Copyright (c) 2026-present The Otto authors
 

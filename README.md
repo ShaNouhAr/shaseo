@@ -1,4 +1,4 @@
-<!-- FORK(branding): Shaseo header; the rest of this README is Otto's, kept as is. -->
+<!-- FORK(identity): Shaseo's README. -->
 <p align="center">
   <img src="fork/branding/shaseo-logo.png" width="96" height="96" alt="Shaseo logo">
 </p>
@@ -6,220 +6,51 @@
 <h1 align="center">Shaseo</h1>
 
 <p align="center">
-  Fork personnel d'<a href="https://github.com/Draek2077/otto-code">Otto</a>, maintenu à jour sur la
-  dernière version stable de <a href="https://github.com/getpaseo/paseo">Paseo</a>.
+  Run and steer your AI coding agents (Claude Code, Codex, OpenCode, Gemini/Antigravity…) on your own
+  machines, from a web browser, the desktop app or your phone.
 </p>
 
-Shaseo = Otto 0.10 fusionné avec la dernière release de Paseo, plus quelques ajouts (quota Antigravity
-dans le panneau d'usage, logo, outillage de mise à jour). Chaque release de Paseo est refusionnée sans
-perdre les modifications d'Otto ni celles du fork : voir [`fork/README.md`](fork/README.md)
-(organisation, mise à jour, image Docker, déploiement). Le produit garde l'identité technique d'Otto
-(commande `otto`, `~/.otto`, port 6868). Licence AGPL-3.0, comme Otto et Paseo.
-
-La suite de ce fichier est le README d'Otto.
+<p align="center">
+  <a href="https://github.com/ShaNouhAr/shaseo/releases/latest">Download</a> ·
+  <a href="public-docs/index.md">Documentation</a> ·
+  <a href="fork/README.md">How the fork is maintained</a>
+</p>
 
 ---
 
-<!-- OTTO(identity): Otto distribution names; internal Paseo API identifiers stay upstream. -->
-<p align="center">
-  <img src="packages/website/public/logo.svg" width="64" height="64" alt="Otto logo">
-</p>
+Shaseo is a self-hosted agent workspace. A daemon runs on a machine you control (a server, a VM, your
+PC); it starts the agent CLIs there, keeps their chats, terminals, worktrees and schedules, and serves the
+web interface. The desktop and Android apps, or any browser, connect to it directly on your network or
+through a relay you run yourself.
 
-<h1 align="center">Otto</h1>
+- **Your machines, your data.** Code, chats and credentials stay on the daemon's machine. There is no
+  Shaseo cloud: no shared relay, no hosted sign-in service, no telemetry.
+- **Your own relay.** For access from outside your network, deploy the small relay in
+  [`fork/relay/`](fork/relay/README.md) on a host and a domain of yours. Traffic through it is end-to-end
+  encrypted between your devices and your daemon.
+- **Agents side by side.** Several providers and models, agent profiles and teams, project knowledge,
+  schedules, workflows, a kanban, an editor and a browser the agents can drive.
+- **Kept current.** Shaseo follows every stable release of [Paseo](https://github.com/getpaseo/paseo),
+  the open-source project it is built on, without losing its own features: see
+  [`fork/README.md`](fork/README.md).
 
-<p align="center">
-  <a href="README.md">English</a> ·
-  <a href="README.zh-CN.md">简体中文</a> ·
-  <a href="README.ja.md">日本語</a> ·
-  <a href="README.ko.md">한국어</a>
-</p>
+## Install
 
-<p align="center">
-  <a href="https://github.com/Draek2077/otto-code/stargazers">
-    <img src="https://img.shields.io/github/stars/Draek2077/otto-code?style=flat&logo=github" alt="GitHub stars">
-  </a>
-  <a href="https://github.com/Draek2077/otto-code/releases">
-    <img src="https://img.shields.io/github/v/release/Draek2077/otto-code?style=flat&logo=github" alt="GitHub release">
-  </a>
-</p>
+| What                  | How                                                                                                       |
+| --------------------- | --------------------------------------------------------------------------------------------------------- |
+| Server (Docker)       | `fork/build-image.sh`, then the example stack in [`fork/stack/`](fork/stack/compose.yaml)                 |
+| Windows app           | `Shaseo-Setup-<version>-x64.exe` from the [releases](https://github.com/ShaNouhAr/shaseo/releases/latest) |
+| Android app           | `Shaseo-<version>-arm64-v8a.apk` from the [releases](https://github.com/ShaNouhAr/shaseo/releases/latest) |
+| Web                   | the daemon's own address, or [shanouhar.github.io/shaseo](https://shanouhar.github.io/shaseo)             |
+| Relay (remote access) | [`fork/relay/`](fork/relay/README.md)                                                                     |
 
-<p align="center">One interface for Claude Code, Codex, Copilot, OpenCode, Pi, Antigravity, and Muse Code agents.</p>
+The command-line tool is `shaseo` (`shaseo --help`); the daemon keeps its data in `~/.shaseo`.
 
-Otto is an open source agentic development environment for desktop, mobile, web, and CLI. Open the desktop app and work: agents, editor, terminals, diffs, pull requests, and a browser in one window. Run many agents at once, each in its own worktree, on one machine or several. The mobile app is the full app, native on iOS and Android.
+## License
 
-- **Parallel agents:** Run many agents at once, each in its own worktree.
-- **Built-in orchestration:** Agents in Otto can create worktrees, launch other agents, and talk to them, across providers.
-- **Complete development workflow:** Edit files, review diffs, open pull requests, and run terminals, in split panes you arrange how you want.
-- **Self-hosted:** Agents run on your machine with your full dev environment. Use your tools, your configs, and your skills.
-- **Multi-provider:** Claude Code, Codex, Copilot, OpenCode, Pi, Antigravity, and Muse Code through the same interface. Pick the right model for each job.
-- **Voice control:** Dictate tasks or talk through problems in voice mode. Hands-free when you need it.
-- **Cross-device:** iOS, Android, desktop, web, and CLI. Start work at your desk, check in from your phone, script it from the terminal.
-- **Privacy-first:** Otto doesn't have any telemetry, tracking, or forced log-ins.
+GNU Affero General Public License v3.0 ([`LICENSE`](LICENSE)); upstream notices in [`NOTICE`](NOTICE)
+and [`LICENSE-Paseo`](LICENSE-Paseo).
 
-[Run parallel tasks in Otto](https://otto-code.me/docs/parallel-development): start agents in separate worktrees, review their diffs, run each app, and check it in the built-in browser.
+---
 
-## Plugins
-
-Plugins run on the daemon and show up in every client you connect, with the same UI on desktop, web,
-iOS, and Android. Write a plugin once and it is on your phone.
-
-- **UI:** screens, sidebar items, workspace panels, Command Center items, slash commands, composer pills, attachment sources, timeline items, themes.
-- **Agent lifecycle:** change configuration, environment, and MCP servers, answer permissions, follow up when a turn ends.
-- **Providers:** add a coding agent as a provider.
-
-Install from the registry with `otto plugin add owner/slug`, or from Git or a local directory.
-
-**[Paseo plugin registry](https://paseo.sh/plugins)** · **[Plugin docs](public-docs/plugins/index.md)**
-
-Plugins run with access to your daemon machine and inside connected clients; install only code you trust.
-
-## Getting Started
-
-Otto runs a local server called the daemon that manages your coding agents. Clients like the desktop app, mobile app, web app, and CLI connect to it.
-
-### Prerequisites
-
-You need at least one agent CLI installed and configured with your credentials:
-
-- [Claude Code](https://docs.anthropic.com/en/docs/claude-code)
-- [Codex](https://github.com/openai/codex)
-- [GitHub Copilot](https://github.com/features/copilot/cli/)
-- [OpenCode](https://github.com/anomalyco/opencode)
-- [Pi](https://pi.dev)
-- [Antigravity](https://otto-code.me/docs/supported-providers#antigravity)
-- [Muse Code](https://otto-code.me/docs/muse-code)
-
-### Desktop app (recommended)
-
-Download it from [otto-code.me/download](https://otto-code.me/download) or the [GitHub releases page](https://github.com/Draek2077/otto-code/releases). Open the app and the daemon starts automatically. Nothing else to install.
-
-To connect from your phone, open **Settings → your host → Pair Device**.
-
-### Server
-
-For a server, a VM, or any machine without the desktop app. Install the CLI and start the daemon:
-
-```bash
-npm install -g @otto-code/cli
-otto
-```
-
-Otto starts, then asks whether to enable the end-to-end encrypted relay for device pairing. If you decline, connect directly over TCP, Tailscale, or another VPN. The desktop, mobile, and web apps connect to this daemon like any other host.
-
-For full setup and configuration, see:
-
-- [Docs](https://otto-code.me/docs)
-- [Connectivity guide](https://otto-code.me/docs/connectivity)
-- [Configuration reference](https://otto-code.me/docs/configuration)
-
-### Docker
-
-Run the Otto daemon and self-hosted web UI in Docker:
-
-```bash
-docker run -d --name otto \
-  -p 6868:6868 \
-  -e PASEO_PASSWORD=change-me \
-  -v "$PWD/otto-home:/home/otto" \
-  -v "$PWD:/workspace" \
-  ghcr.io/draek2077/otto-code:latest
-```
-
-Open `http://localhost:6868` after it starts. Extend the base image with the agent CLIs you use, then provide credentials through environment variables or the persistent `/home/otto` volume. See the [Docker documentation](docs/docker.md) for full setup details.
-
-## CLI
-
-Everything you can do in the app, you can do from the terminal.
-
-```bash
-otto run --provider claude/opus-4.6 "implement user authentication"
-otto run --provider codex/gpt-5.5 --worktree feature-x "implement feature X"
-
-otto ls                           # list running agents
-otto attach abc123                # stream live output
-otto send abc123 "also add tests" # follow-up task
-
-# run on a remote daemon; --cwd is a path on that host
-otto run --host workstation.local:6868 --cwd /workspace "run the full test suite"
-```
-
-See the [full CLI reference](https://otto-code.me/docs/cli) for more.
-
-## TypeScript SDK
-
-Build issue integrations, dashboards, and orchestration services with `@otto-code/client`:
-
-```ts
-import { createPaseoClient } from "@otto-code/client";
-
-const client = createPaseoClient({ url: "ws://127.0.0.1:6868/ws" });
-await client.connect();
-
-const agent = await client.agents.create({
-  config: { provider: "codex/gpt-5.5" },
-  cwd: "/Users/me/dev/storefront",
-  prompt: "Review the current diff and name the riskiest change.",
-});
-
-const result = await agent.waitForFinish();
-console.log(result.lastMessage);
-
-await client.close();
-```
-
-See the [SDK quickstart](https://otto-code.me/docs/sdk/quickstart), [recipes](https://otto-code.me/docs/sdk/recipes), and [API reference](https://otto-code.me/docs/sdk/reference).
-
-## Skills
-
-The upstream Paseo skills teach agents to orchestrate work. Their filenames and API identifiers stay upstream; use the `otto` command for this distribution.
-
-```bash
-npx skills add getpaseo/paseo
-```
-
-Then use them in any agent conversation:
-
-- `/paseo-handoff` — hand off work between agents. I use this to plan with Claude and then handoff to Codex to implement.
-- `/paseo-advisor` — spin up a single agent as an advisor for a second opinion, without delegating the work itself.
-- `/paseo-committee` — form a committee of two contrasting agents to step back, do root cause analysis, and produce a plan.
-
-## Development
-
-Quick monorepo package map:
-
-- `packages/server`: Otto daemon (agent process orchestration, WebSocket API, MCP server)
-- `packages/app`: Expo client (iOS, Android, web)
-- `packages/cli`: `otto` CLI for daemon and agent workflows
-- `packages/desktop`: Electron desktop app
-- `packages/relay`: Relay transport and encryption used by the daemon and clients
-- `packages/website`: Marketing site and documentation (`otto-code.me`)
-
-Common commands:
-
-```bash
-# run all local dev services
-npm run dev
-
-# run individual surfaces
-npm run dev:server
-npm run dev:app
-npm run dev:desktop
-npm run dev:website
-
-# build the server stack
-npm run build:server
-
-# repo-wide checks
-npm run typecheck
-```
-
-## Related projects
-
-- [getpaseo/paseo-relay](https://github.com/getpaseo/paseo-relay) — official distributed relay, written in Elixir
-- [paseo-vscode](https://marketplace.visualstudio.com/items?itemName=hinnes.paseo-vscode) — VS Code extension
-
-## License and upstream
-
-Otto is distributed under [AGPL-3.0-or-later](LICENSE). It is built on
-[Paseo](https://github.com/getpaseo/paseo); the upstream license is retained in
-[LICENSE-Paseo](LICENSE-Paseo), with attribution in [NOTICE](NOTICE).
+<p align="center"><sub>Shaseo est maintenu par ShaNouhAr. Documentation du fork (mise à jour, image, déploiement) en français dans <a href="fork/README.md"><code>fork/README.md</code></a>.</sub></p>

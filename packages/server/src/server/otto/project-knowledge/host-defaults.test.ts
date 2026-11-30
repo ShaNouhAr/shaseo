@@ -24,10 +24,10 @@ async function fixture() {
     home,
     store: new KnowledgeHostDefaultsStore(home),
     file: path.join(home, "project-knowledge/settings.json"),
-    legacy: path.join(home, "otto-config.json"),
+    legacy: path.join(home, "shaseo-config.json"),
   };
 }
-it("reads retained defaults without initializing or rewriting the original Otto document", async () => {
+it("reads retained defaults without initializing or rewriting the original Shaseo document", async () => {
   const f = await fixture();
   expect(await f.store.read()).toMatchObject({ defaultStoreLocation: "repository" });
   expect(await readdir(f.home)).toEqual([]);

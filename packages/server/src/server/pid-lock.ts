@@ -207,7 +207,7 @@ export function isSamePidLock(left: PidLockInfo, right: PidLockInfo): boolean {
 function createLockHeldError(lock: PidLockInfo): PidLockError {
   return new PidLockError(
     // OTTO(identity)
-    `Another Otto daemon is already running (PID ${lock.pid}, started ${lock.startedAt})`,
+    `Another Shaseo daemon is already running (PID ${lock.pid}, started ${lock.startedAt})`,
     lock,
   );
 }
@@ -259,7 +259,7 @@ async function writeNewPidLock(pidPath: string, lockInfo: PidLockInfo): Promise<
     if (raceLock) {
       throw new PidLockError(
         // OTTO(identity)
-        `Another Otto daemon is already running (PID ${raceLock.pid})`,
+        `Another Shaseo daemon is already running (PID ${raceLock.pid})`,
         raceLock,
       );
     }

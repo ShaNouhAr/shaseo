@@ -22,7 +22,7 @@ import { TitlebarDragRegion } from "@/components/desktop/titlebar-drag-region";
 import { isNative, isWeb } from "@/constants/platform";
 import { useNativeSplashHold } from "@/native-splash";
 import { CODE_SURFACE_DATASET } from "@/styles/code-surface";
-import { OTTO_ISSUES_NEW_URL, OTTO_WEBSITE_URL } from "@getpaseo/protocol/otto/identity";
+import { OTTO_ISSUES_NEW_URL, OTTO_DOCS_URL } from "@getpaseo/protocol/otto/identity";
 
 interface StartupSplashScreenProps {
   bootstrapState?: {
@@ -32,7 +32,7 @@ interface StartupSplashScreenProps {
 }
 
 const GITHUB_ISSUE_URL = OTTO_ISSUES_NEW_URL; // OTTO(identity)
-const DOCS_URL = `${OTTO_WEBSITE_URL}/docs`; // OTTO(identity)
+const DOCS_URL = `${OTTO_DOCS_URL}/index.md`; // OTTO(identity)
 
 // On native this screen sits under the launch splash and takes over when it fades, so its logo
 // matches the launch logo: 135dp wide, which the glyph reaches at this SVG size.

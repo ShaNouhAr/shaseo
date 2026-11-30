@@ -13,7 +13,7 @@ function hasPipes(child: ChildProcess): child is ChildProcessWithoutNullStreams 
 export class DotnetProcessLimitError extends Error {
   constructor(limit: number) {
     super(
-      `Otto's shared .NET process limit (${limit}) is reached. Close an idle workspace or adjust Host → Code.`,
+      `Shaseo's shared .NET process limit (${limit}) is reached. Close an idle workspace or adjust Host → Code.`,
     );
     this.name = "DotnetProcessLimitError";
   }

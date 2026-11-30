@@ -91,7 +91,7 @@ export function createViewAuthoring(ports: {
       )
         throw new ArchitecturalViewError(
           "unavailable",
-          "This provider cannot receive Otto's authoring tools.",
+          "This provider cannot receive Shaseo's authoring tools.",
         );
       const agentId = randomUUID();
       const binding = {

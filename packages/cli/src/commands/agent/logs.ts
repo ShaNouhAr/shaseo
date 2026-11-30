@@ -371,7 +371,7 @@ export async function runLogsCommand(
   if (!id) {
     console.error("Error: Agent ID required");
     // OTTO(identity)
-    console.error("Usage: otto agent logs <id>");
+    console.error("Usage: shaseo agent logs <id>");
     process.exit(1);
   }
 
@@ -383,7 +383,7 @@ export async function runLogsCommand(
     if (!fetchResult) {
       console.error(`Error: No agent found matching: ${id}`);
       // OTTO(identity)
-      console.error("Use `otto ls` to list available agents");
+      console.error("Use `shaseo ls` to list available agents");
       await client.close();
       process.exit(1);
     }

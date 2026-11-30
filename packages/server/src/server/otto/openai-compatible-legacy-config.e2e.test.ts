@@ -9,7 +9,7 @@ import { BuiltinPluginLoader } from "../plugins/builtin/index.js";
 import { DaemonClient } from "../test-utils/daemon-client.js";
 import { createTestPaseoDaemon } from "../test-utils/paseo-daemon.js";
 
-test("Otto 0.9 provider settings and aliases work unchanged without activating Brain or exposing old keys", async () => {
+test("Shaseo 0.9 provider settings and aliases work unchanged without activating Brain or exposing old keys", async () => {
   const root = await mkdtemp(
     path.join(
       fileURLToPath(new URL("../../../../../.tmp/", import.meta.url)),
@@ -64,7 +64,7 @@ test("Otto 0.9 provider settings and aliases work unchanged without activating B
       },
     },
   });
-  await writeFile(path.join(home, "otto-config.json"), original);
+  await writeFile(path.join(home, "shaseo-config.json"), original);
   await writeFile(path.join(home, "config.json.otto-0.9.bak"), original);
   const daemon = await createTestPaseoDaemon({
     paseoHomeRoot: homeRoot,
@@ -144,7 +144,7 @@ test("Otto 0.9 provider settings and aliases work unchanged without activating B
     await client.sendMessage(fresh.id, "Use the explicitly changed endpoint.");
     expect((await client.waitForFinish(fresh.id, 15000)).status).toBe("idle");
     expect(requests).toContainEqual({ url: "/new/v1/chat/completions", authorization: undefined });
-    expect(await readFile(path.join(home, "otto-config.json"), "utf8")).toBe(original);
+    expect(await readFile(path.join(home, "shaseo-config.json"), "utf8")).toBe(original);
     expect(await readFile(path.join(home, "config.json.otto-0.9.bak"), "utf8")).toBe(original);
   } finally {
     await client.close();

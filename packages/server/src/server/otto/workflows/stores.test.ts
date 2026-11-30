@@ -29,13 +29,13 @@ describe("independent project Workflow storage", () => {
       projectWorkflows: { defaultStoreLocation: "host" },
       unknown: { preserve: true },
     });
-    await writeFile(path.join(f.home, "otto-config.json"), original);
+    await writeFile(path.join(f.home, "shaseo-config.json"), original);
     expect((await f.stores.storage(f.scope)).location).toBe("host");
-    expect(await readFile(path.join(f.home, "otto-config.json"), "utf8")).toBe(original);
-    expect(await readdir(f.home)).toEqual(["otto-config.json"]);
+    expect(await readFile(path.join(f.home, "shaseo-config.json"), "utf8")).toBe(original);
+    expect(await readdir(f.home)).toEqual(["shaseo-config.json"]);
   });
   test("existing repository wins over inherited host default", async () => {
-    await mkdir(path.join(f.repo, ".otto", "workflows"), { recursive: true });
+    await mkdir(path.join(f.repo, ".shaseo", "workflows"), { recursive: true });
     const before = await f.stores.defaults();
     await f.stores.saveDefaults(before.revision, "host");
     expect((await f.stores.storage(f.scope)).location).toBe("repository");

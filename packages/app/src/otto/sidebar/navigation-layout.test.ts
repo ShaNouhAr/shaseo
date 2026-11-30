@@ -26,7 +26,7 @@ const items: SidebarNavItem<"header">[] = [
   },
 ];
 
-describe("Otto sidebar navigation placement", () => {
+describe("Shaseo sidebar navigation placement", () => {
   it("keeps features in the shortcut grid and puts creation last in the workspace actions", () => {
     expect(items.filter((item) => !isWorkspaceHeaderAction(item)).map((item) => item.key)).toEqual([
       "schedules",

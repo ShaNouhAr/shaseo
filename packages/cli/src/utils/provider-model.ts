@@ -23,7 +23,7 @@ export function resolveProviderAndModel(
       message: "Provider is required",
       details:
         // OTTO(identity)
-        "Pass --provider <provider> or --provider <provider>/<model>. Use `otto provider ls` to see providers and `otto provider models <provider>` to see models.",
+        "Pass --provider <provider> or --provider <provider>/<model>. Use `shaseo provider ls` to see providers and `shaseo provider models <provider>` to see models.",
     };
     throw error;
   }

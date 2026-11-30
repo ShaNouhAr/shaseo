@@ -46,7 +46,7 @@ function fixture() {
       return Response.json({
         startAt: 0,
         total: 1,
-        values: [{ id: "10", key: "OTTO", name: "Otto" }],
+        values: [{ id: "10", key: "OTTO", name: "Shaseo" }],
       });
     if (url.pathname.endsWith("/issuetypes"))
       return Response.json({

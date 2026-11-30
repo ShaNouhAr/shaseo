@@ -351,7 +351,7 @@ function validateRunWorkspaceOptions(options: AgentRunOptions): void {
       code: "INVALID_OPTIONS",
       message: "Worktree options require --new-workspace worktree",
       // OTTO(identity)
-      details: "Usage: otto run --new-workspace worktree [worktree options] <prompt>",
+      details: "Usage: shaseo run --new-workspace worktree [worktree options] <prompt>",
     } satisfies CommandError;
   }
 
@@ -391,7 +391,7 @@ function validateRunOptions(prompt: string, options: AgentRunOptions, outputSche
       code: "MISSING_PROMPT",
       message: "A prompt is required",
       // OTTO(identity)
-      details: "Usage: otto agent run [options] <prompt>",
+      details: "Usage: shaseo agent run [options] <prompt>",
     } satisfies CommandError;
   }
 
@@ -616,7 +616,7 @@ export async function runRunCommand(
         message: "--thinking cannot be empty",
         details:
           // OTTO(identity)
-          'Provide a thinking option ID. Use "otto provider models <provider> --thinking" to list valid IDs.',
+          'Provide a thinking option ID. Use "shaseo provider models <provider> --thinking" to list valid IDs.',
       };
       throw error;
     }

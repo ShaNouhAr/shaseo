@@ -125,7 +125,7 @@ export class RuntimeManagement {
   private removable(id: string): Runtime {
     const runtime = this.installed(id);
     if (runtime.source !== "managed")
-      throw new RequestError(409, "Only Otto-managed runtimes can be removed");
+      throw new RequestError(409, "Only Shaseo-managed runtimes can be removed");
     if (this.ports.selected()?.exe === runtime.exe)
       throw new RequestError(409, "Select another runtime before removing this one");
     this.ports.assertUnused(runtime);

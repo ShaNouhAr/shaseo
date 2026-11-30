@@ -44,7 +44,7 @@ async function fixture(content = html) {
   await writeFile(registryFile, JSON.stringify([record]));
   const metadata = new FileBackedProjectRegistry(registryFile, pino({ level: "silent" }))
     .ottoMetadata;
-  const dir = path.join(repo, ".otto", "artifacts");
+  const dir = path.join(repo, ".shaseo", "artifacts");
   await mkdir(dir, { recursive: true });
   const file = path.join(dir, "artifact.html");
   await writeFile(file, content);

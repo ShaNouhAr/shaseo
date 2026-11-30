@@ -33,7 +33,7 @@ export async function openDaemonBrainTui(client: BrainTuiDaemonClient): Promise<
   if (!bootstrap.connection.config.enabled)
     throw new TuiActionError(
       "failed",
-      "Enable Brain in this Otto host's settings before opening its terminal UI.",
+      "Enable Brain in this Shaseo host's settings before opening its terminal UI.",
     );
   const rpc = new BrainOwnerRpc(client, bootstrap.connection.revision);
   if (bootstrap.connection.config.mode === "local" && !bootstrap.localRunning) {
@@ -83,7 +83,7 @@ export async function runDaemonBrainTui(target: DaemonTarget): Promise<void> {
       try {
         client = await connectToDaemon({ target });
       } catch (cause) {
-        throw new BrainCliError("BRAIN_UNAVAILABLE", "The selected Otto daemon is unavailable.", {
+        throw new BrainCliError("BRAIN_UNAVAILABLE", "The selected Shaseo daemon is unavailable.", {
           cause,
         });
       }

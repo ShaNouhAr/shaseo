@@ -92,7 +92,7 @@ test("CLI selects an explicit password before a matching local credential and ne
   delete process.env.PASEO_PASSWORD;
   try {
     const token = "a".repeat(43);
-    await writeFile(join(home, "otto.pid"), JSON.stringify({ listen: "127.0.0.1:6767" }));
+    await writeFile(join(home, "shaseo.pid"), JSON.stringify({ listen: "127.0.0.1:6767" }));
     await writeFile(join(home, "local-credential"), token);
     expect(resolveDaemonCredential("tcp://localhost:6767", home)).toEqual({
       kind: "localCredential",

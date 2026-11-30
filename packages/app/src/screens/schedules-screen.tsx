@@ -39,7 +39,7 @@ import {
   buildScheduleProjectTargets,
 } from "@/schedules/schedule-project-targets";
 import type { ScheduleSummary } from "@getpaseo/protocol/schedule/types";
-import { OTTO_WEBSITE_URL } from "@getpaseo/protocol/otto/identity";
+import { OTTO_DOCS_URL } from "@getpaseo/protocol/otto/identity";
 import { OttoSchedulesEntry } from "@/otto/schedules/screen"; // OTTO(schedules): one capability boundary; original old-host UI stays intact.
 
 type FormState =
@@ -317,7 +317,7 @@ function SchedulesEmptyState({
         <Text style={styles.emptyTitle}>No active schedules</Text>
         <Text style={styles.emptyDescription}>Schedules run agents on a cadence.</Text>
         <ExternalLink
-          href={`${OTTO_WEBSITE_URL}/docs/schedules`}
+          href={`${OTTO_DOCS_URL}/schedules.md`}
           /* OTTO(identity) */ label="See docs"
         />
       </View>

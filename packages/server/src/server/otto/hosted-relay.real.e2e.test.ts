@@ -23,7 +23,7 @@ afterEach(async () => {
 });
 
 liveTest(
-  "pairs Otto and carries RPCs through Paseo's official relay",
+  "pairs Shaseo and carries RPCs through Paseo's official relay",
   async () => {
     daemon = await createTestPaseoDaemon({
       daemonVersion: "0.10.0",
@@ -39,10 +39,10 @@ liveTest(
       paseoHome: daemon.paseoHome,
       includeQr: false,
     });
-    if (!pairing.url) throw new Error("Otto pairing did not produce a URL");
+    if (!pairing.url) throw new Error("Shaseo pairing did not produce a URL");
     expect(new URL(pairing.url).origin).toBe("https://app.otto-code.me");
     const offer = parseConnectionOfferFromUrl(pairing.url);
-    if (!offer) throw new Error("Otto pairing did not produce a connection offer");
+    if (!offer) throw new Error("Shaseo pairing did not produce a connection offer");
     expect(offer.relay).toEqual({ endpoint: DEFAULT_RELAY_ENDPOINT, useTls: true });
 
     const clientConfig = {

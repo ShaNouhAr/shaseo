@@ -204,7 +204,7 @@ export function openBitbucketRepositoryForm(revision: string, ports: Ports) {
           searched: true,
           creating: false,
           repositories: [result.value],
-          message: `Created ${result.value.fullName}. Choose Clone to add it to Otto.`,
+          message: `Created ${result.value.fullName}. Choose Clone to add it to Shaseo.`,
         });
       } catch {
         publish({

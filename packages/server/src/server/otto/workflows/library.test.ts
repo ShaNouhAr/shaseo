@@ -29,7 +29,7 @@ describe("real project Workflow library", () => {
     expect(await readdir(f.home)).toEqual([]);
     const snapshot = path.join(
       f.repo,
-      ".otto",
+      ".shaseo",
       "workflows",
       "definitions",
       ".otto-last-good",
@@ -104,7 +104,7 @@ describe("real project Workflow library", () => {
   });
   test("corrupt entries stay on disk and do not hide readable records", async () => {
     await f.library.write(f.scope, graphDocument("valid"), null);
-    const directory = path.join(f.repo, ".otto", "workflows", "definitions");
+    const directory = path.join(f.repo, ".shaseo", "workflows", "definitions");
     const file = path.join(directory, "damaged.json");
     await writeFile(file, "{broken");
     const page = await f.library.list(f.scope, "definition");
@@ -121,7 +121,7 @@ describe("real project Workflow library", () => {
   });
   test("an unreadable AI record remains selectable with its snapshot-proven recovery kind", async () => {
     const saved = await f.library.write(f.scope, aiDocument(), null);
-    const file = path.join(f.repo, ".otto/workflows/definitions", `${saved.ref.id}.json`);
+    const file = path.join(f.repo, ".shaseo/workflows/definitions", `${saved.ref.id}.json`);
     await writeFile(file, "{broken");
     const page = await f.library.list(f.scope, "definition");
     expect(page.items).toHaveLength(1);
@@ -129,7 +129,7 @@ describe("real project Workflow library", () => {
     expect(await readFile(file, "utf8")).toBe("{broken");
   });
   test("pagination exposes additional records rather than treating fifty as the entire library", async () => {
-    const directory = path.join(f.repo, ".otto", "workflows", "definitions");
+    const directory = path.join(f.repo, ".shaseo", "workflows", "definitions");
     await mkdir(directory, { recursive: true });
     for (let index = 0; index < 51; index++) {
       const doc = graphDocument(`graph_${String(index).padStart(3, "0")}`);
@@ -203,7 +203,7 @@ describe("real project Workflow library", () => {
     const graph = await f.library.write(f.scope, graphDocument(), null);
     await f.library.remove(graph.ref, graph.revision);
     expect((await f.library.list(f.scope, "graph")).items).toEqual([]);
-    const recovery = path.join(f.repo, ".otto", "workflows", "definitions", ".otto-recovery");
+    const recovery = path.join(f.repo, ".shaseo", "workflows", "definitions", ".otto-recovery");
     expect(await readdir(recovery)).toHaveLength(1);
     const run = normalizeWorkflowRunRecord(
       WorkflowRunRecord.parse({ id: "active", title: "Active", status: "running", phases: [] }),

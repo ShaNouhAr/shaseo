@@ -24,7 +24,7 @@ async function openWorkspace(page: Page, workspaceId: string, compact: boolean) 
     .first()
     .click();
   await openKanban(page, compact);
-  await expect(page.getByText("Otto fixture board", { exact: true })).toBeVisible();
+  await expect(page.getByText("Shaseo fixture board", { exact: true })).toBeVisible();
 }
 for (const compact of [false, true]) {
   test(`Kanban agent tools share the configured board and durable writes with the app (${compact ? "compact" : "wide"})`, async ({
@@ -158,7 +158,7 @@ for (const compact of [false, true]) {
     if (!compact) {
       expect(action!.x - content!.x).toBeGreaterThan(100);
     }
-    await page.getByRole("textbox", { name: "Title", exact: true }).fill("New from Otto");
+    await page.getByRole("textbox", { name: "Title", exact: true }).fill("New from Shaseo");
     await page
       .getByRole("textbox", { name: "Description", exact: true })
       .fill("Created through the owning daemon");
@@ -166,7 +166,7 @@ for (const compact of [false, true]) {
     await apply(page);
     if (compact) await select(page, "Column", "Done");
     const created = page.getByTestId("kanban-card-draft-3");
-    await expect(created.getByText("New from Otto", { exact: true })).toBeVisible();
+    await expect(created.getByText("New from Shaseo", { exact: true })).toBeVisible();
     await created.getByRole("button", { name: "View card", exact: true }).click();
     await select(page, "Action", "Move card");
     await select(page, "Column", "Todo");
@@ -175,16 +175,16 @@ for (const compact of [false, true]) {
     await expect(created).toBeVisible();
     await created.getByRole("button", { name: "View card", exact: true }).click();
     await select(page, "Field", "Title");
-    await page.getByRole("textbox", { name: "Title", exact: true }).fill("Renamed through Otto");
+    await page.getByRole("textbox", { name: "Title", exact: true }).fill("Renamed through Shaseo");
     await apply(page);
-    await expect(created.getByText("Renamed through Otto", { exact: true })).toBeVisible();
+    await expect(created.getByText("Renamed through Shaseo", { exact: true })).toBeVisible();
     await created.getByRole("button", { name: "View card", exact: true }).click();
     await select(page, "Field", "Description");
     await page
       .getByRole("textbox", { name: "Description", exact: true })
-      .fill("Updated through Otto");
+      .fill("Updated through Shaseo");
     await apply(page);
-    await expect(created.getByText("Updated through Otto", { exact: true })).toBeVisible();
+    await expect(created.getByText("Updated through Shaseo", { exact: true })).toBeVisible();
     await created.getByRole("button", { name: "View card", exact: true }).click();
     await select(page, "Field", "Priority");
     await select(page, "Priority", "High");

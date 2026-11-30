@@ -50,7 +50,7 @@ test("the actual daemon bridge reaches a remote unloaded host without starting a
       }),
   });
   const proxyHome = path.join(root, "proxy");
-  const connectionPath = path.join(root, "otto-config.json");
+  const connectionPath = path.join(root, "shaseo-config.json");
   writeFileSync(
     connectionPath,
     JSON.stringify({

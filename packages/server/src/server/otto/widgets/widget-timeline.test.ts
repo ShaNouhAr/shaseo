@@ -4,7 +4,7 @@ import { readWidgetPayload } from "@getpaseo/protocol/widgets/types";
 import type { AgentTimelineItem } from "../../agent/agent-sdk-types.js";
 import { normalizeWidgetTimelineItem } from "./widget-timeline.js";
 
-function widgetToolCall(input: unknown, name = "mcp__otto__show_widget"): AgentTimelineItem {
+function widgetToolCall(input: unknown, name = "mcp__shaseo__show_widget"): AgentTimelineItem {
   return {
     type: "tool_call",
     callId: "toolu_widget_1",
@@ -111,7 +111,7 @@ describe("normalizeWidgetTimelineItem", () => {
     ).not.toBeNull();
   });
 
-  test("recognizes the dotted Otto tool namespace as well as mcp__otto__", () => {
+  test("recognizes the dotted Shaseo tool namespace as well as mcp__shaseo__", () => {
     const item = normalizeWidgetTimelineItem(
       widgetToolCall(
         { title: "t", loading_messages: [], widget_code: "<p>x</p>" },

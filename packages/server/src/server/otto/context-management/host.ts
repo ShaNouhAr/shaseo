@@ -116,7 +116,7 @@ export class ContextManagementService {
     else {
       const preview = await source.inspect();
       inspected = {
-        provider: "Otto-owned harness preview",
+        provider: "Shaseo-owned harness preview",
         visible: true,
         prepared: null,
         blocks: preview.blocks,

@@ -71,7 +71,7 @@ export function createOpenAiProvider(
     ottoWorkflowReadMode: "plan",
     id: options.id ?? "openai-compatible",
     label: options.label ?? "OpenAI Compatible API",
-    description: "Use a local or hosted OpenAI-compatible Chat Completions endpoint with Otto.",
+    description: "Use a local or hosted OpenAI-compatible Chat Completions endpoint with Shaseo.",
     async generateContextText(input) {
       const settings = await readSettings();
       const signal = AbortSignal.timeout(settings.timeoutMs);
@@ -116,7 +116,7 @@ export function createOpenAiProvider(
         : {
             available: false,
             diagnostic:
-              "Open Settings > Host > Plugins > Configure Otto provider to configure an endpoint.",
+              "Open Settings > Host > Plugins > Configure Shaseo provider to configure an endpoint.",
           };
     },
     async connect(request) {

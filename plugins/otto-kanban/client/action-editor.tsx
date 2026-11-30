@@ -251,7 +251,7 @@ function ActionInputs({
       {state.mode === "link" && model.origin.snapshot.board.provider === "jira" ? (
         <SettingsRow
           label="Choose an issue already in this board's backlog."
-          hint="Otto moves it onto this board through Jira's workflow; it never changes the board filter."
+          hint="Shaseo moves it onto this board through Jira's workflow; it never changes the board filter."
         />
       ) : null}
       {state.mode === "create" || state.mode === "link" || state.mode === "move" ? (

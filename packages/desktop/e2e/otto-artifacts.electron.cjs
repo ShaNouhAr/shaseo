@@ -38,7 +38,7 @@ async function smokeArtifactPreview({ page, listen, daemonHome, cdpPort }) {
     const added = await client.addProject(root);
     assert.ok(added.project, added.error ?? "No project returned");
     const projectId = added.project.projectId;
-    const directory = path.join(root, ".otto", "artifacts");
+    const directory = path.join(root, ".shaseo", "artifacts");
     fs.mkdirSync(directory, { recursive: true });
     const html = `<!doctype html><html><head><title>Packaged Artifact</title></head><body><h1>Packaged report</h1><button onclick="document.querySelector('h1').textContent='Interaction verified'">Interact</button><button onclick="location.href='${url}'">Navigate outside</button><button onclick="try{document.body.dataset.popup=window.open('${url}')===null?'blocked':'escaped'}catch{document.body.dataset.popup='blocked'}">Open popup</button><script id="otto-artifact-data" type="application/json">{"value":1}</script><script>try{parent.document.body.dataset.artifactEscape='bad'}catch{document.body.dataset.isolated='yes'}document.body.dataset.host=typeof window.paseoDesktop+','+typeof require+','+typeof process;fetch('${url}').catch(()=>document.body.dataset.network='blocked')</script></body></html>`;
     const id = "packaged-preview-proof";

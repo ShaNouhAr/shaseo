@@ -11,8 +11,8 @@ import {
   toOttoPackageName,
 } from "./npm-rename.mjs";
 
-test("package names move from the Paseo scope to the Otto scope", () => {
-  assert.equal(toOttoPackageName("@getpaseo/cli"), "@otto-code/cli");
+test("package names move from the Paseo scope to the Shaseo scope", () => {
+  assert.equal(toOttoPackageName("@getpaseo/cli"), "@shaseo/cli");
   assert.equal(toOttoPackageName("zod"), "zod");
 });
 
@@ -67,7 +67,7 @@ test("declarations rename import types but keep SDK string constants", () => {
   assert.equal(countUnrenamed(text), 0);
 });
 
-test("the published manifest carries Otto's name, dependencies, and repository", () => {
+test("the published manifest carries Shaseo's name, dependencies, and repository", () => {
   const manifest = rewritePackageJson(
     {
       name: "@getpaseo/cli",
@@ -80,19 +80,19 @@ test("the published manifest carries Otto's name, dependencies, and repository",
     },
     { directory: "packages/cli", license: "AGPL-3.0-or-later" },
   );
-  assert.equal(manifest.name, "@otto-code/cli");
+  assert.equal(manifest.name, "@shaseo/cli");
   assert.equal(manifest.version, "0.10.0");
   assert.equal(
     manifest.description,
-    "Otto CLI - control your AI coding agents from the command line",
+    "Shaseo CLI - control your AI coding agents from the command line",
   );
   assert.deepEqual(manifest.bin, { otto: "bin/paseo" });
-  assert.deepEqual(manifest.dependencies, { "@otto-code/server": "0.10.0", zod: "^4.4.3" });
-  assert.deepEqual(manifest.peerDependencies, { "@otto-code/protocol": "0.10.0" });
-  assert.deepEqual(Object.keys(manifest.peerDependenciesMeta), ["@otto-code/protocol"]);
+  assert.deepEqual(manifest.dependencies, { "@shaseo/server": "0.10.0", zod: "^4.4.3" });
+  assert.deepEqual(manifest.peerDependencies, { "@shaseo/protocol": "0.10.0" });
+  assert.deepEqual(Object.keys(manifest.peerDependenciesMeta), ["@shaseo/protocol"]);
   assert.deepEqual(manifest.repository, {
     type: "git",
-    url: "git+https://github.com/Draek2077/otto-code.git",
+    url: "git+https://github.com/ShaNouhAr/shaseo.git",
     directory: "packages/cli",
   });
   assert.equal(manifest.license, "AGPL-3.0-or-later");
@@ -136,8 +136,8 @@ test("an unpacked tarball is rewritten in place, leaving author plugin source al
     const result = rewritePackedTree(root, { directory: "packages/server" });
 
     const manifest = JSON.parse(read("package.json"));
-    assert.equal(manifest.name, "@otto-code/server");
-    assert.deepEqual(manifest.dependencies, { "@otto-code/plugin": "0.10.0" });
+    assert.equal(manifest.name, "@shaseo/server");
+    assert.deepEqual(manifest.dependencies, { "@shaseo/plugin": "0.10.0" });
     assert.equal(manifest.repository.directory, "packages/server");
     assert.match(read("dist/server/utils/spawn.js"), /from "@otto-code\/plugin\/server"/);
     assert.match(read("dist/server/server/plugins/bundle-evaluator.js"), /"@getpaseo\/plugin"/);

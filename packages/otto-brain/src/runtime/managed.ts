@@ -173,7 +173,7 @@ export async function resolveLatestBuildOrPin(): Promise<ResolvedBuild> {
     return {
       build: DEFAULT_LLAMA_BUILD,
       warning:
-        `could not look up the latest llama.cpp build (${oneLine(error)}), so Otto installed` +
+        `could not look up the latest llama.cpp build (${oneLine(error)}), so Shaseo installed` +
         ` the pinned build ${DEFAULT_LLAMA_BUILD} instead.`,
     };
   }
@@ -335,16 +335,16 @@ function displayNameForManagedRuntime(label: string, version: string): string {
   const withoutSuffix = label.toLowerCase().endsWith(suffix)
     ? label.slice(0, -suffix.length).trimEnd()
     : label;
-  return `${withoutSuffix} · ${version} (Otto managed)`;
+  return `${withoutSuffix} · ${version} (Shaseo managed)`;
 }
 
 function legacyManagedDisplayName(dirName: string, version: string): string {
   const cuda = /^cuda-(\d+)-(\d+)-managed(?:-|$)/iu.exec(dirName);
-  if (cuda) return `CUDA ${cuda[1]}.${cuda[2]} · ${version} (Otto managed)`;
-  if (/^vulkan-managed(?:-|$)/iu.test(dirName)) return `Vulkan · ${version} (Otto managed)`;
-  if (/^metal-managed(?:-|$)/iu.test(dirName)) return `Metal · ${version} (Otto managed)`;
-  if (/^cpu-managed(?:-|$)/iu.test(dirName)) return `CPU · ${version} (Otto managed)`;
-  return `${version} (Otto managed)`;
+  if (cuda) return `CUDA ${cuda[1]}.${cuda[2]} · ${version} (Shaseo managed)`;
+  if (/^vulkan-managed(?:-|$)/iu.test(dirName)) return `Vulkan · ${version} (Shaseo managed)`;
+  if (/^metal-managed(?:-|$)/iu.test(dirName)) return `Metal · ${version} (Shaseo managed)`;
+  if (/^cpu-managed(?:-|$)/iu.test(dirName)) return `CPU · ${version} (Shaseo managed)`;
+  return `${version} (Shaseo managed)`;
 }
 
 function readManagedRuntimeDisplayName(root: string, dirName: string, version: string): string {

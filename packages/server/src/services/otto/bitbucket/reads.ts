@@ -151,7 +151,7 @@ export function createBitbucketReads(ports: BitbucketServicePorts) {
         if (checks.truncated)
           throw new BitbucketError(
             "invalid",
-            "Bitbucket returned more checks than Otto can display safely.",
+            "Bitbucket returned more checks than Shaseo can display safely.",
           );
         return status(pr, context.identity, checks.values.map(commitCheck));
       },

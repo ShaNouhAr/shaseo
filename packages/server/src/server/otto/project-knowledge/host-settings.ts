@@ -63,7 +63,7 @@ export class KnowledgeHostSettings {
   }
   private async initialized(project: OttoProjectSnapshot): Promise<boolean> {
     if (!path.isAbsolute(project.rootPath)) throw new Error("Invalid canonical project root");
-    if (await repositoryStoreExists(path.join(project.rootPath, ".otto"))) return false;
+    if (await repositoryStoreExists(path.join(project.rootPath, ".shaseo"))) return false;
     const directory = project.record.knowledgeDirectoryName;
     if (directory === undefined || directory === null) return false;
     if (typeof directory !== "string") throw new Error("Invalid preserved Knowledge directory");

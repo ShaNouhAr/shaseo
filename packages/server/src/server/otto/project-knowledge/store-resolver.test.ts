@@ -35,17 +35,17 @@ async function fixture() {
 describe("Knowledge store resolution", () => {
   it("keeps an existing repository tree despite a host default and missing index", async () => {
     const { project, resolver } = await fixture();
-    await mkdir(path.join(project.rootPath, ".otto/knowledge"), { recursive: true });
+    await mkdir(path.join(project.rootPath, ".shaseo/knowledge"), { recursive: true });
     expect(await resolver.resolve(project.projectId)).toMatchObject({
       location: "repository",
-      base: path.join(project.rootPath, ".otto"),
+      base: path.join(project.rootPath, ".shaseo"),
     });
   });
 
   it("gives the explicit override precedence and retains the old host directory identity", async () => {
     const { project, home, resolver } = await fixture();
-    await mkdir(path.join(project.rootPath, ".otto"));
-    await writeFile(path.join(project.rootPath, ".otto/KNOWLEDGE.md"), "User policy");
+    await mkdir(path.join(project.rootPath, ".shaseo"));
+    await writeFile(path.join(project.rootPath, ".shaseo/KNOWLEDGE.md"), "User policy");
     project.knowledgeLocation = "host";
     project.knowledgeDirectoryName = "old-name-0123abcd";
     expect((await resolver.resolve(project.projectId)).base).toBe(

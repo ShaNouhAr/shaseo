@@ -64,7 +64,7 @@ const agent = {
   labels: {},
 };
 
-describe("Otto 0.9 transport names", () => {
+describe("Shaseo 0.9 transport names", () => {
   it.each([
     {
       type: "fetch_agents_response",
@@ -290,7 +290,7 @@ describe("Otto 0.9 transport names", () => {
     expect(validateWSOutboundMessage(normalized).success).toBe(true);
   });
 
-  it("recognizes an Otto 0.9 host without changing genuine Paseo hosts", () => {
+  it("recognizes an Shaseo 0.9 host without changing genuine Paseo hosts", () => {
     const old = { status: "server_info", version: "0.9.35", features: { brainControl: true } };
     expect(isLegacyOttoServerInfo(old)).toBe(true);
     expect(isLegacyOttoServerInfo({ ...old, features: {} })).toBe(false);

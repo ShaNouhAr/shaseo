@@ -1,17 +1,17 @@
 ---
 title: SDK quickstart
-description: Connect to a Otto daemon, run one coding agent, and read its reply.
+description: Connect to a Shaseo daemon, run one coding agent, and read its reply.
 nav: Quickstart
 order: 51
 category: TypeScript SDK
 ---
 
-<!-- OTTO(website): retain Otto public site and manual content. -->
+<!-- OTTO(website): retain Shaseo public site and manual content. -->
 
 # SDK quickstart
 
 ```bash
-npm install @otto-code/client
+npm install ./shaseo-client-<version>.tgz   # packed by fork/build-image.sh
 ```
 
 Requires Node.js 22 or newer.
@@ -19,7 +19,7 @@ Requires Node.js 22 or newer.
 ## Connect
 
 ```ts
-import { createOttoClient } from "@otto-code/client";
+import { createOttoClient } from "@shaseo/client";
 
 const client = createOttoClient({ url: "ws://127.0.0.1:6868/ws" });
 await client.connect();
@@ -46,7 +46,7 @@ const agent = await client.agents.create({
 
 `config.provider` is always `provider/model`. [Providers](/docs/sdk/providers) lists what the daemon has available and how to discover it at runtime.
 
-`cwd` is the directory the agent works in. Otto creates the workspace behind it. [Workspaces](/docs/sdk/workspaces) covers reusing one instead.
+`cwd` is the directory the agent works in. Shaseo creates the workspace behind it. [Workspaces](/docs/sdk/workspaces) covers reusing one instead.
 
 `create()` resolves as soon as the session exists. The prompt is still running.
 
@@ -62,12 +62,12 @@ if (result.status === "idle") {
 
 `waitForFinish()` waits up to 10 minutes by default; pass milliseconds to change it. It returns one of four statuses:
 
-| Status       | Meaning                                                          |
-| ------------ | ---------------------------------------------------------------- |
-| `idle`       | The turn finished and the agent can take another prompt.         |
-| `permission` | The agent needs a person to answer a permission request in Otto. |
-| `error`      | The provider ended the turn with an error.                       |
-| `timeout`    | The deadline elapsed. The agent is still running.                |
+| Status       | Meaning                                                            |
+| ------------ | ------------------------------------------------------------------ |
+| `idle`       | The turn finished and the agent can take another prompt.           |
+| `permission` | The agent needs a person to answer a permission request in Shaseo. |
+| `error`      | The provider ended the turn with an error.                         |
+| `timeout`    | The deadline elapsed. The agent is still running.                  |
 
 ## Disconnect
 
@@ -75,7 +75,7 @@ if (result.status === "idle") {
 await client.close();
 ```
 
-The agent keeps running on the daemon and stays visible in Otto. A later program reaches it again by ID:
+The agent keeps running on the daemon and stays visible in Shaseo. A later program reaches it again by ID:
 
 ```ts
 const agent = client.agents.ref("agent_01H8X...");

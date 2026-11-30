@@ -6,7 +6,7 @@ order: 25
 category: Schedules
 ---
 
-<!-- OTTO(website): retain Otto public site and manual content. -->
+<!-- OTTO(website): retain Shaseo public site and manual content. -->
 
 # Schedules
 
@@ -28,13 +28,13 @@ Open **Schedules**, choose the owning host and project, then choose **New schedu
 
 Choose **Preview next runs**, then **Review target**. Read the target and permissions before accepting the approval control and saving. Saved Workflow autopilot settings require review too. A deliberate future save to a Workflow can affect later fires, while each admitted run records the definition it actually resolved. Authority changes require another review.
 
-Schedules uses the same provider and permission systems as ordinary Otto work. It does not provide an alternate credential store or bypass provider permissions. On an older host, existing agent scheduling stays available and the new target controls require a host update.
+Schedules uses the same provider and permission systems as ordinary Shaseo work. It does not provide an alternate credential store or bypass provider permissions. On an older host, existing agent scheduling stays available and the new target controls require a host update.
 
 ## Approval and failures
 
 A scheduled Workflow waits at its normal human approval gates. Open its result to review and approve it; scheduling never approves it for you. AI Workflows can remain in Planning while you discuss the work.
 
-Failed attempts wait until the next scheduled time. Otto does not retry between cadence fires. An uncertain outcome pauses for inspection; a missing target or changed authority requires deliberate repair. A cancellation request addresses the exact run, and an unconfirmed cancellation is not reported as success.
+Failed attempts wait until the next scheduled time. Shaseo does not retry between cadence fires. An uncertain outcome pauses for inspection; a missing target or changed authority requires deliberate repair. A cancellation request addresses the exact run, and an unconfirmed cancellation is not reported as success.
 
 Cron uses five fields and an IANA time zone. A nonexistent spring-forward time does not fire. Both matching instants of a repeated fall-back minute can fire. The preview shows absolute upcoming occurrences in the selected zone.
 
@@ -58,5 +58,5 @@ Open a Schedule to inspect its runs and follow the exact chat, Workflow, or Arti
 
 - **In the app**: open the Schedules view and create one with an agent, a cadence, a repo, and a prompt. This is the main way to create and manage schedules.
 - **[From chat](/docs/schedules-chat)**: ask the agent in a chat and it sets the schedule up for you.
-- **[From the CLI](/docs/schedules-cli)**: `otto schedule create`, for headless boxes and scripts.
+- **[From the CLI](/docs/schedules-cli)**: `shaseo schedule create`, for headless boxes and scripts.
 - **[Over MCP](/docs/mcp)**: agents create and manage schedules programmatically.

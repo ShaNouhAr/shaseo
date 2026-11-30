@@ -16,7 +16,7 @@ import { DeviceEditorForm } from "./device-form";
 import type { DeviceEditorDraft } from "./device-form";
 
 const modes = [
-  { value: "off", label: "Otto" },
+  { value: "off", label: "Shaseo" },
   { value: "vim", label: "Vim" },
   { value: "neovim", label: "Neovim" },
   { value: "custom", label: "Custom" },
@@ -89,7 +89,7 @@ function DeviceForm({ model }: { model: DeviceEditorForm }) {
           />
         )}
         <SettingsSwitch
-          label="Always edit Markdown in Otto"
+          label="Always edit Markdown in Shaseo"
           value={draft.alwaysUseOttoEditorForMarkdown}
           onValueChange={markdown}
         />

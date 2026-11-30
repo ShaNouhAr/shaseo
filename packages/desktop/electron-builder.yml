@@ -1,13 +1,13 @@
 npmRebuild: false
-# OTTO(identity): Otto app id, product name, and otto:// scheme.
-appId: ai.ottocode.desktop
-productName: Otto
-executableName: Otto
-copyright: "Copyright © 2026 Draekz. Licensed under AGPL-3.0-or-later."
+# FORK(identity): Shaseo app id, product name and shaseo:// scheme.
+appId: fr.shanouhar.shaseo.desktop
+productName: Shaseo
+executableName: Shaseo
+copyright: "Copyright © 2026 ShaNouhAr and contributors. Licensed under AGPL-3.0-or-later."
 protocols:
-  - name: Otto agent link
+  - name: Shaseo agent link
     schemes:
-      - otto
+      - shaseo
 afterPack: ./scripts/after-pack.js
 afterSign: ./scripts/after-sign.js
 directories:
@@ -45,13 +45,14 @@ extraResources:
     to: app-dist
   - from: assets/editor-targets
     to: editor-target-icons
-# OTTO(identity): updates come from Otto releases.
+# FORK(identity): updates come from the releases of ShaNouhAr/shaseo.
 publish:
   provider: github
-  owner: Draek2077
-  repo: otto-code
+  owner: ShaNouhAr
+  repo: shaseo
+  releaseType: release
 mac:
-  artifactName: "Otto-${version}-${arch}.${ext}" # OTTO(identity)
+  artifactName: "Shaseo-${version}-${arch}.${ext}" # FORK(identity)
   minimumSystemVersion: "13.0.0"
   category: public.app-category.developer-tools
   # An Icon Composer document, compiled by Xcode's actool (26 or later) at build time.
@@ -62,7 +63,7 @@ mac:
   entitlementsInherit: build/entitlements.mac.inherit.plist
   extraResources:
     - from: bin/paseo
-      to: bin/otto # OTTO(identity)
+      to: bin/shaseo # FORK(identity)
     - from: assets/icon.png
       to: icon.png
   target:
@@ -74,16 +75,16 @@ dmg:
 linux:
   category: Development
   icon: assets
-  artifactName: "Otto-${version}-${arch}.${ext}" # OTTO(identity)
-  maintainer: "Draekz <https://github.com/Draek2077>" # OTTO(identity)
-  vendor: "Otto"
+  artifactName: "Shaseo-${version}-${arch}.${ext}" # FORK(identity)
+  maintainer: "ShaNouhAr <https://github.com/ShaNouhAr>" # FORK(identity)
+  vendor: "Shaseo"
   extraResources:
     # OTTO(zoom-recorder): the native helper is built only on supported architectures.
     - from: resources/zoom-recorder/bin/${arch}
       to: zoom-recorder
       filter: ["otto-zoom-recorder"]
     - from: bin/paseo
-      to: bin/otto # OTTO(identity)
+      to: bin/shaseo # FORK(identity)
     - from: assets/icon.png
       to: icon.png
   target:
@@ -97,15 +98,15 @@ rpm:
   afterInstall: scripts/linux-sandbox/after-install.tpl
 appImage:
   # A nonempty argument list replaces builder's hardcoded --no-sandbox default.
-  executableArgs: ["--class=Otto"] # OTTO(identity)
+  executableArgs: ["--class=Shaseo"] # FORK(identity)
   # Keep the AppImage filename stable across versions (no ${version}) so
   # electron-updater overwrites the file in place instead of renaming it to a new
   # versioned path. A rename orphans the old binary, breaks desktop shortcuts, and
   # dangles the ~/.local/bin/paseo CLI symlink, which points at $APPIMAGE. The
   # version stays discoverable via the release tag and the in-app version.
-  artifactName: "Otto-${arch}.${ext}" # OTTO(identity)
+  artifactName: "Shaseo-${arch}.${ext}" # FORK(identity)
 win:
-  artifactName: "Otto-Setup-${version}-${arch}.${ext}" # OTTO(identity)
+  artifactName: "Shaseo-Setup-${version}-${arch}.${ext}" # FORK(identity)
   icon: assets/icon.ico
   extraResources:
     # OTTO(zoom-recorder): the native helper is built only on supported architectures.
@@ -113,7 +114,7 @@ win:
       to: zoom-recorder
       filter: ["otto-zoom-recorder.exe"]
     - from: bin/paseo.cmd
-      to: bin/otto.cmd # OTTO(identity)
+      to: bin/shaseo.cmd # FORK(identity)
   target:
     - target: nsis
       arch:
@@ -124,6 +125,8 @@ win:
         - x64
         - arm64
 nsis:
+  shortcutName: Shaseo # FORK(identity)
+  uninstallDisplayName: Shaseo
   oneClick: false
   perMachine: false
   allowToChangeInstallationDirectory: true

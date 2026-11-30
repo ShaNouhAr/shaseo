@@ -135,7 +135,7 @@ async function owner(root: string) {
     await new Promise<void>((resolve) => server.close(() => resolve()));
   });
   writeFileSync(
-    path.join(root, "otto-config.json"),
+    path.join(root, "shaseo-config.json"),
     JSON.stringify({
       brain: {
         enabled: true,
@@ -195,7 +195,7 @@ function archived(root: string, events: ProviderEvent[]) {
 test("Brain registration and disabled availability are inert and preserve an empty owning home", async () => {
   const root = home();
   const provider = createBrainProvider(root);
-  expect(provider).toMatchObject({ id: "otto-brain", label: "Otto Brain" });
+  expect(provider).toMatchObject({ id: "otto-brain", label: "Shaseo Brain" });
   expect(readdirSync(root)).toEqual([]);
   expect(await provider.status?.({})).toMatchObject({ available: false });
   expect(readdirSync(root)).toEqual([]);
@@ -204,7 +204,7 @@ test("Brain registration and disabled availability are inert and preserve an emp
 test("Brain discovers real owner metadata, invalidates catalog by owner revision and keeps native permission/history behavior", async () => {
   const root = home();
   const state = await owner(root);
-  const original = readFileSync(path.join(root, "otto-config.json"), "utf8");
+  const original = readFileSync(path.join(root, "shaseo-config.json"), "utf8");
   const provider = createBrainProvider(root);
   expect(await provider.status?.({})).toEqual({ available: true });
   const key = await provider.getCatalogCacheKey?.({ scope: "global" });
@@ -298,7 +298,7 @@ test("Brain discovers real owner metadata, invalidates catalog by owner revision
       context: { compaction: { summary: "Historical Brain context." } },
     },
   });
-  expect(readFileSync(path.join(root, "otto-config.json"), "utf8")).toBe(original);
+  expect(readFileSync(path.join(root, "shaseo-config.json"), "utf8")).toBe(original);
 });
 
 test.each(["otto-brain", "local-ai"])(
@@ -306,7 +306,7 @@ test.each(["otto-brain", "local-ai"])(
   async (id) => {
     const root = home();
     await owner(root);
-    const filename = path.join(root, "otto-config.json");
+    const filename = path.join(root, "shaseo-config.json");
     const original = JSON.parse(readFileSync(filename, "utf8"));
     original.agents = {
       providers: { "local-ai": { extends: "otto-brain", label: "My local AI", model: "model" } },
@@ -361,7 +361,7 @@ test.each(["otto-brain", "local-ai"])(
     const root = home();
     const state = await owner(root);
     state.reasoning = true;
-    const filename = path.join(root, "otto-config.json");
+    const filename = path.join(root, "shaseo-config.json");
     const preserved = JSON.parse(readFileSync(filename, "utf8"));
     preserved.agents = {
       providers: { "local-ai": { extends: "otto-brain", model: "model" } },
@@ -435,14 +435,14 @@ test.each(["otto-brain", "local-ai"])(
     });
     await prompt(resumed.connection, "resume-off", "Keep reasoning disabled");
     await expect.poll(() => state.requestedEfforts).toEqual(["off"]);
-    expect(readFileSync(path.join(root, "otto-config.json"), "utf8")).toBe(original);
+    expect(readFileSync(path.join(root, "shaseo-config.json"), "utf8")).toBe(original);
   },
 );
 
 test("an unavailable pinned Brain model cannot acquire invented capabilities or start inference", async () => {
   const root = home();
   const state = await owner(root);
-  const filename = path.join(root, "otto-config.json");
+  const filename = path.join(root, "shaseo-config.json");
   const preserved = JSON.parse(readFileSync(filename, "utf8"));
   preserved.agents = {
     providers: { "local-ai": { extends: "otto-brain", model: "missing-model" } },

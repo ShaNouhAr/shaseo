@@ -721,7 +721,7 @@ test("setup progress is adapted per socket without changing the canonical snapsh
         ...message.payload,
         status: "failed",
         error:
-          "Workspace setup is blocked pending approval of code from a fork pull request. Update Otto to review and run setup.",
+          "Workspace setup is blocked pending approval of code from a fork pull request. Update Shaseo to review and run setup.",
       },
     },
   ]);
@@ -734,7 +734,7 @@ test("setup progress is adapted per socket without changing the canonical snapsh
       payload: {
         ...message.payload,
         status: "failed",
-        error: expect.stringContaining("Update Otto"),
+        error: expect.stringContaining("Update Shaseo"),
         subscriptionId: expect.any(String),
       },
     },

@@ -1,7 +1,7 @@
 import type pino from "pino";
 import type { SessionInboundMessage, SessionOutboundMessage } from "../../messages.js";
 import type { ScheduleService } from "../../schedule/service.js";
-import { isPaseoSchedule } from "@getpaseo/plugin/otto/schedules"; // OTTO(schedules): extended targets use the gated Otto contract.
+import { isPaseoSchedule } from "@getpaseo/plugin/otto/schedules"; // OTTO(schedules): extended targets use the gated Shaseo contract.
 import { requirePaseoSchedule, legacyScheduleRuns } from "../../otto/schedules/legacy.js";
 
 export interface ScheduleSessionHost {

@@ -28,7 +28,7 @@ export function addOpenOptions(command: Command): Command {
   return (
     command
       // OTTO(identity)
-      .description("Open an existing agent in Otto Desktop")
+      .description("Open an existing agent in Shaseo Desktop")
       .argument("<agent-id>", "Existing agent ID")
       .option("--server <server-id>", "Server ID (defaults to the local daemon)")
   );
@@ -68,7 +68,7 @@ async function resolveAgentTarget(
         code: "AGENT_NOT_FOUND",
         message: `Agent not found: ${agentId}`,
         // OTTO(identity)
-        details: 'Use "otto ls" to list available agents',
+        details: 'Use "shaseo ls" to list available agents',
       };
       throw error;
     }

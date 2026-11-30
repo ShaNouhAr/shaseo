@@ -1,16 +1,16 @@
 ---
 title: Agent profiles
-description: Otto calls saved agent profiles Personalities.
+description: Shaseo calls saved agent profiles Personalities.
 nav: Agent profiles
 order: 32
 category: Orchestration
 ---
 
-<!-- OTTO(website): retain Otto public site and manual content. -->
+<!-- OTTO(website): retain Shaseo public site and manual content. -->
 
 # Agent profiles
 
-Otto calls saved agent profiles **Personalities**. Open **Settings → your host → Teams**
+Shaseo calls saved agent profiles **Personalities**. Open **Settings → your host → Teams**
 to configure a named identity with its provider, model, mode, effort, instructions, and delegation
 guidance. See [Personalities](/docs/personalities) for the current controls and launch behavior.
 

@@ -173,7 +173,7 @@ export class LanguageConnection {
     // mutate files. Do not turn unsolicited server messages into writes.
     rpc.onRequest("workspace/applyEdit", () => ({
       applied: false,
-      failureReason: "Review the edit in Otto first.",
+      failureReason: "Review the edit in Shaseo first.",
     }));
     rpc.onNotification("window/logMessage", () => undefined);
     rpc.listen();
@@ -184,7 +184,7 @@ export class LanguageConnection {
           {
             processId: process.pid,
             rootUri: fileUri(root),
-            clientInfo: { name: "Otto", version: "0.10.0" },
+            clientInfo: { name: "Shaseo", version: "0.10.0" },
             workspaceFolders: [{ uri: fileUri(root), name: root }],
             // Reading a project must not trigger npm installs in a global ATA
             // cache. Existing project declarations remain fully available.

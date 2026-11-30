@@ -20,7 +20,7 @@ import {
   creationChatProfileLabels,
 } from "./profile-binding";
 
-describe("released Otto chat identity", () => {
+describe("released Shaseo chat identity", () => {
   it.each([
     ["Siren", "2f4d49069fe71c641c81407ee937bcc575d783708a80c1e2761366d1ffae32b0"],
     ["SirenQuestion", "463dcb3eec7c697f24a5c0c21b42c34073ff96cdb59f29aaa2d806f801b41be7"],
@@ -129,7 +129,7 @@ describe("released Otto chat identity", () => {
     expect(readChatProfile("broken")).toBeNull();
     expect(readChatProfile('{"provider":"codex","model":"same-model"}')).toBeNull();
   });
-  it("preserves saved Otto Profile fields while allowing the basic editor to clear optional settings", () => {
+  it("preserves saved Shaseo Profile fields while allowing the basic editor to clear optional settings", () => {
     const before = AgentProfileSchema.parse({
       id: "same-id",
       name: "Before",

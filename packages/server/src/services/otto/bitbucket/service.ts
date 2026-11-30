@@ -89,7 +89,7 @@ export function createBitbucketService(
   function unsupported(): never {
     throw new BitbucketError(
       "unsupported",
-      "Bitbucket Cloud does not expose this operation through Otto's forge adapter.",
+      "Bitbucket Cloud does not expose this operation through Shaseo's forge adapter.",
     );
   }
   const service: BitbucketForgeService = {

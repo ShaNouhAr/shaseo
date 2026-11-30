@@ -40,7 +40,7 @@ export function createHostIntegrations(
     providers: connectorProviders,
     legacy: async () => {
       try {
-        return await readFile(path.join(home, "otto-config.json"), "utf8");
+        return await readFile(path.join(home, "shaseo-config.json"), "utf8");
       } catch (error) {
         if (error && typeof error === "object" && "code" in error && error.code === "ENOENT")
           return null;
@@ -60,7 +60,7 @@ export function createHostIntegrations(
     vault: () => (vault ??= createDaemonCredentialVault()),
     legacy: async () => {
       try {
-        return JSON.parse(await readFile(path.join(home, "otto-config.json"), "utf8")) as unknown;
+        return JSON.parse(await readFile(path.join(home, "shaseo-config.json"), "utf8")) as unknown;
       } catch (error) {
         if (error && typeof error === "object" && "code" in error && error.code === "ENOENT")
           return {};

@@ -52,7 +52,7 @@ async function pages<T>(
     if (total > limit)
       return failure(
         "read_limit",
-        "This Jira creation screen exceeds Otto's metadata selection limit.",
+        "This Jira creation screen exceeds Shaseo's metadata selection limit.",
       );
     rows.push(...data);
     if (rows.length > total)

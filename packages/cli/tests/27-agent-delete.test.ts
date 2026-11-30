@@ -99,11 +99,11 @@ try {
   }
 
   {
-    console.log("Test 7: otto --help shows delete command");
+    console.log("Test 7: shaseo --help shows delete command");
     const result = await runCli(["--help"]);
-    assert.strictEqual(result.exitCode, 0, "otto --help should exit 0");
+    assert.strictEqual(result.exitCode, 0, "shaseo --help should exit 0");
     assert(result.stdout.includes("delete"), "help should mention delete command");
-    console.log("✓ otto --help shows delete command\n");
+    console.log("✓ shaseo --help shows delete command\n");
   }
 
   {

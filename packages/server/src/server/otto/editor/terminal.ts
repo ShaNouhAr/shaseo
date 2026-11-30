@@ -122,7 +122,7 @@ export class TerminalEditorHost {
     if (!command)
       throw new EditorError(
         "unavailable",
-        `${launch.command} is not installed on this host. Choose Otto or install the editor on the selected host.`,
+        `${launch.command} is not installed on this host. Choose Shaseo or install the editor on the selected host.`,
       );
     // Revalidate after discovery: archiving while resolving must not launch a child.
     await this.scope(input);

@@ -144,7 +144,7 @@ function ContextReportBody({
   }, []);
   const options = useMemo(
     () => [
-      { value: "", label: "Current Otto instructions (not sent)" },
+      { value: "", label: "Current Shaseo instructions (not sent)" },
       ...(agents.data ?? []).map((agent) => ({
         value: agent.id,
         label: `${agent.label} (${agent.provider})`,

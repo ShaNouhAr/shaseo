@@ -41,7 +41,7 @@ const missingModeError = (): CommandError => ({
   code: "MISSING_ARGUMENT",
   message: "Mode argument required unless --list is specified",
   // OTTO(identity)
-  details: "Usage: otto agent mode <id> <mode> | otto agent mode --list <id>",
+  details: "Usage: shaseo agent mode <id> <mode> | shaseo agent mode --list <id>",
 });
 
 // This command returns two different data shapes (set result vs mode list).
@@ -72,7 +72,7 @@ export async function runModeCommand(
         code: "AGENT_NOT_FOUND",
         message: `No agent found matching: ${id}`,
         // OTTO(identity)
-        details: "Use `otto ls` to list available agents",
+        details: "Use `shaseo ls` to list available agents",
       };
       throw error;
     }
@@ -123,7 +123,7 @@ export async function runModeCommand(
         code: "DAEMON_NOT_RUNNING",
         message: `Cannot connect to daemon at ${host}: ${message}`,
         // OTTO(identity)
-        details: "Start the daemon with: otto daemon start",
+        details: "Start the daemon with: shaseo daemon start",
       };
       throw error;
     }

@@ -36,7 +36,7 @@ function requireCallerAgentId(): string {
   const agentId = process.env.PASEO_AGENT_ID?.trim();
   if (!agentId) {
     // OTTO(identity)
-    throw new Error("Heartbeat commands must run inside an Otto agent");
+    throw new Error("Heartbeat commands must run inside an Shaseo agent");
   }
   return agentId;
 }

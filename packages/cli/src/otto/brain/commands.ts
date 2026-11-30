@@ -247,7 +247,7 @@ function registerSettings(brain: Command): void {
 
 export function createOttoBrainCommand(): Command {
   const brain = new Command("brain").description(
-    "Manage Brain through the selected Otto daemon (including its Remote Brain)",
+    "Manage Brain through the selected Shaseo daemon (including its Remote Brain)",
   );
   const openTerminal = withGlobalOptions(async (options: CommandOptions, _command: Command) => {
     const { runDaemonBrainTui } = await import("./tui.js");

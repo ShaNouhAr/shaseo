@@ -62,7 +62,7 @@ import {
   type ProjectHostEntry,
   type ProjectSummary,
 } from "@/utils/projects";
-import { OTTO_WEBSITE_URL } from "@getpaseo/protocol/otto/identity";
+import { OTTO_DOCS_URL } from "@getpaseo/protocol/otto/identity";
 
 const SCRIPT_SERVICE_TYPE = "service";
 
@@ -96,7 +96,7 @@ const METADATA_PROMPT_FIELDS: Record<MetadataPromptKey, MetadataPromptField> = {
   },
 };
 
-const WORKTREE_DOCS_URL = `${OTTO_WEBSITE_URL}/docs/worktrees`; // OTTO(identity)
+const WORKTREE_DOCS_URL = `${OTTO_DOCS_URL}/worktrees.md`; // OTTO(identity)
 
 type ReadProjectConfigData = Awaited<ReturnType<DaemonClient["readProjectConfig"]>>;
 
@@ -161,7 +161,6 @@ function NoEditableTarget({ onBackToProjects }: { onBackToProjects: () => void }
   const isCompact = useIsCompactFormFactor();
   return (
     <View style={styles.noTargetContainer}>
-
       <Text style={styles.noTargetText}>{t("settings.project.noEditableTarget")}</Text>
       {isCompact ? null : (
         <Button
@@ -336,7 +335,7 @@ function ProjectSettingsBody({
         serverId={selectedHost.serverId}
         projectId={selectedHost.projectId}
       />
-      {/* OTTO(bitbucket): canonical Project Settings placement; forms and account ownership remain in Otto modules. */}
+      {/* OTTO(bitbucket): canonical Project Settings placement; forms and account ownership remain in Shaseo modules. */}
       <OttoBitbucketProjectSettings
         serverId={selectedHost.serverId}
         projectId={selectedHost.projectId}
@@ -819,7 +818,6 @@ function ProjectConfigForm({
           </Alert>
         </View>
       ) : null}
-
 
       {editingScript ? (
         <ScriptEditModal

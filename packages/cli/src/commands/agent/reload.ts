@@ -60,7 +60,7 @@ export async function reloadAgent(
       code: "MISSING_AGENT_ID",
       message: "Agent ID is required",
       // OTTO(identity)
-      details: "Usage: otto agent reload <id-or-name>",
+      details: "Usage: shaseo agent reload <id-or-name>",
     };
     throw error;
   }
@@ -74,7 +74,7 @@ export async function reloadAgent(
         code: "AGENT_NOT_FOUND",
         message: `Agent not found: ${agentIdArg}`,
         // OTTO(identity)
-        details: 'Use "otto ls" to list available agents',
+        details: 'Use "shaseo ls" to list available agents',
       };
       throw error;
     }

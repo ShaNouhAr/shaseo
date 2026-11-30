@@ -41,7 +41,7 @@ async function fixture() {
   return { file, record, registry, metadata: registry.ottoMetadata, bytes };
 }
 
-it("adds independent Workflow fields without rewriting other Otto settings", async () => {
+it("adds independent Workflow fields without rewriting other Shaseo settings", async () => {
   const f = await fixture();
   const before = await f.metadata.read("project-1");
   const saved = await f.metadata.update({

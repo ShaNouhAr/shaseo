@@ -38,7 +38,7 @@ async function fixture() {
     projectRoot: root,
     location: "repository",
     boundary: root,
-    base: path.join(root, ".otto"),
+    base: path.join(root, ".shaseo"),
     origin: { location: "repository", storeKey: viewDigest(root) },
   };
   const reference: ViewReference = { kind: "root", id: "architecture" };

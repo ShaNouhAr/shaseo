@@ -1,73 +1,73 @@
 ---
 title: Connectivity
-description: Connect an Otto client to your daemon through SSH, the relay, or Tailscale.
+description: Connect an Shaseo client to your daemon through SSH, the relay, or Tailscale.
 nav: Connectivity
 order: 4
 category: Getting started
 ---
 
-<!-- OTTO(website): retain Otto public site and manual content. -->
+<!-- OTTO(website): retain Shaseo public site and manual content. -->
 
 # Connectivity
 
-Your Otto app connects to the daemon running on your computer or server. Otto Desktop and the CLI can tunnel through SSH. Mobile clients can connect through the Otto relay or directly with Tailscale.
+Your Shaseo app connects to the daemon running on your computer or server. Shaseo Desktop and the CLI can tunnel through SSH. Mobile clients can connect through the Shaseo relay or directly with Tailscale.
 
 - [SSH](#ssh)
-- [Otto relay](#otto-relay)
+- [Shaseo relay](#otto-relay)
 - [Tailscale](#tailscale)
 
 ## SSH
 
-SSH transport connects to an existing daemon through your local OpenSSH client. It does not install, start, or configure Otto on the remote host.
+SSH transport connects to an existing daemon through your local OpenSSH client. It does not install, start, or configure Shaseo on the remote host.
 
 Before connecting:
 
-1. Start the Otto daemon on the remote host.
-2. Confirm `ssh user@host` works with a key or SSH agent. Otto uses non-interactive SSH and follows your OpenSSH config.
+1. Start the Shaseo daemon on the remote host.
+2. Confirm `ssh user@host` works with a key or SSH agent. Shaseo uses non-interactive SSH and follows your OpenSSH config.
 
 The CLI accepts an SSH URI as its host:
 
 ```bash
-otto --host ssh://user@host ls -a
+shaseo --host ssh://user@host ls -a
 ```
 
 The daemon is expected at `127.0.0.1:6868` on the remote host. The port in the SSH URL is the SSH server port:
 
 ```bash
-otto --host ssh://user@host:2222 ls -a
+shaseo --host ssh://user@host:2222 ls -a
 ```
 
 Set a different remote daemon port with `daemonPort`:
 
 ```bash
-otto --host 'ssh://user@host?daemonPort=7777' ls -a
+shaseo --host 'ssh://user@host?daemonPort=7777' ls -a
 ```
 
-Put `--host` before the command. `otto daemon status` checks only the local daemon; use `otto --host ssh://user@host ls` to verify a remote connection. `otto --host ssh://user@host run --cwd /path/on/remote ...` requires a working directory that exists on the remote host.
+Put `--host` before the command. `shaseo daemon status` checks only the local daemon; use `shaseo --host ssh://user@host ls` to verify a remote connection. `shaseo --host ssh://user@host run --cwd /path/on/remote ...` requires a working directory that exists on the remote host.
 
-In Otto Desktop, open **Settings → Add host → Remote SSH** and enter the same `ssh://` destination.
+In Shaseo Desktop, open **Settings → Add host → Remote SSH** and enter the same `ssh://` destination.
 
-## Otto relay
+## Shaseo relay
 
 The relay works without Tailscale, port forwarding, or network configuration. Traffic is end-to-end encrypted.
 
 Relay is disabled until you enable it.
 
-### Enable relay from Otto Desktop
+### Enable relay from Shaseo Desktop
 
 1. Open **Settings → your host → Pair a device**.
 2. Select **Enable relay**.
-3. Scan the QR code with Otto on your phone, or copy the pairing link and paste it into the phone app.
+3. Scan the QR code with Shaseo on your phone, or copy the pairing link and paste it into the phone app.
 
 ### Enable relay from the CLI
 
 Run:
 
 ```bash
-otto daemon pair
+shaseo daemon pair
 ```
 
-Confirm when prompted. Otto prints a QR code and pairing link. Scan the QR code with Otto on your phone, or choose **Paste pairing link** in the phone app.
+Confirm when prompted. Shaseo prints a QR code and pairing link. Scan the QR code with Shaseo on your phone, or choose **Paste pairing link** in the phone app.
 
 ## Tailscale
 
@@ -85,11 +85,11 @@ Copy the address it prints. The example below uses `100.101.102.103`.
 
 ### 2. Configure the daemon
 
-Open `~/.otto/config.json` and set `daemon.listen` to the Tailscale IP:
+Open `~/.shaseo/config.json` and set `daemon.listen` to the Tailscale IP:
 
 ```json
 {
-  "$schema": "https://otto-code.me/schemas/otto.config.v1.json",
+  "$schema": "https://raw.githubusercontent.com/ShaNouhAr/shaseo/main/public-docs/schemas/shaseo.config.v1.json",
   "version": 1,
   "daemon": {
     "listen": "100.101.102.103:6868"
@@ -104,25 +104,25 @@ To restrict access with a password, see [Password authentication](/docs/configur
 Restart the daemon:
 
 ```bash
-otto daemon restart
+shaseo daemon restart
 ```
 
-If Otto Desktop manages the daemon, use **Settings → your host → Overview → Restart daemon**.
+If Shaseo Desktop manages the daemon, use **Settings → your host → Overview → Restart daemon**.
 
 ### 3. Connect the phone app
 
 1. Connect Tailscale on your phone.
-2. Open Otto and go to **Settings → Add host → Direct connection**.
+2. Open Shaseo and go to **Settings → Add host → Direct connection**.
 3. Enter the Tailscale IP in **Host**.
 4. Enter `6868` in **Port**.
 5. Leave **Use SSL** off and select **Connect**.
 
-If the host was already paired through the relay, Otto adds the direct connection to the same host.
+If the host was already paired through the relay, Shaseo adds the direct connection to the same host.
 
 ## Troubleshooting
 
-- **SSH authentication failed:** Run `ssh user@host` in a terminal and fix the key, agent, host key, or `~/.ssh/config` entry there. Otto does not prompt for SSH passwords.
-- **SSH connects but Otto is refused:** Run `otto daemon status` on the remote host. SSH transport does not start the daemon.
+- **SSH authentication failed:** Run `ssh user@host` in a terminal and fix the key, agent, host key, or `~/.ssh/config` entry there. Shaseo does not prompt for SSH passwords.
+- **SSH connects but Shaseo is refused:** Run `shaseo daemon status` on the remote host. SSH transport does not start the daemon.
 - **Connection timed out:** Check that Tailscale is connected on both devices and that you used the daemon machine's Tailscale IP.
-- **Connection refused:** Run `otto daemon status` and confirm the daemon is running on the configured IP and port.
-- **Config change has no effect:** Run `otto reload`. `daemon.listen` is a startup setting, so restart when the command reports it.
+- **Connection refused:** Run `shaseo daemon status` and confirm the daemon is running on the configured IP and port.
+- **Config change has no effect:** Run `shaseo reload`. `daemon.listen` is a startup setting, so restart when the command reports it.

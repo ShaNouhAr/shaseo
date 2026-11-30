@@ -58,8 +58,8 @@ describe("OpenCode terminal agent hooks", () => {
       dispose();
 
       expect(commands).toEqual([
-        ["otto", "hooks", "opencode", "session.status.busy"],
-        ["otto", "hooks", "opencode", "session.status.idle"],
+        ["shaseo", "hooks", "opencode", "session.status.busy"],
+        ["shaseo", "hooks", "opencode", "session.status.idle"],
       ]);
     },
   );
@@ -81,11 +81,11 @@ describe("OpenCode terminal agent hooks", () => {
 
     expect(plugin.id).toBe("paseo-terminal-activity");
     expect(commands).toEqual([
-      ["otto", "hooks", "opencode", "session.status.busy"],
-      ["otto", "hooks", "opencode", "permission.asked"],
-      ["otto", "hooks", "opencode", "permission.replied"],
-      ["otto", "hooks", "opencode", "session.status.retry"],
-      ["otto", "hooks", "opencode", "session.status.idle"],
+      ["shaseo", "hooks", "opencode", "session.status.busy"],
+      ["shaseo", "hooks", "opencode", "permission.asked"],
+      ["shaseo", "hooks", "opencode", "permission.replied"],
+      ["shaseo", "hooks", "opencode", "session.status.retry"],
+      ["shaseo", "hooks", "opencode", "session.status.idle"],
     ]);
   });
 
@@ -103,8 +103,8 @@ describe("OpenCode terminal agent hooks", () => {
     dispose();
 
     expect(commands).toEqual([
-      ["otto", "hooks", "opencode", "permission.asked"],
-      ["otto", "hooks", "opencode", "permission.replied"],
+      ["shaseo", "hooks", "opencode", "permission.asked"],
+      ["shaseo", "hooks", "opencode", "permission.replied"],
     ]);
   });
 
@@ -123,13 +123,13 @@ describe("OpenCode terminal agent hooks", () => {
       event: { type: "session.status", properties: { status: { type: "idle" } } },
     });
     await Promise.resolve();
-    expect(commands).toEqual([["otto", "hooks", "opencode", "session.status.busy"]]);
+    expect(commands).toEqual([["shaseo", "hooks", "opencode", "session.status.busy"]]);
 
     finishFirstHook();
     await Promise.all([working, idle]);
     expect(commands).toEqual([
-      ["otto", "hooks", "opencode", "session.status.busy"],
-      ["otto", "hooks", "opencode", "session.status.idle"],
+      ["shaseo", "hooks", "opencode", "session.status.busy"],
+      ["shaseo", "hooks", "opencode", "session.status.idle"],
     ]);
   });
 

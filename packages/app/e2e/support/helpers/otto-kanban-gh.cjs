@@ -56,7 +56,7 @@ module.exports = function reply(args) {
       data: {
         node: {
           ...fixture.header(state),
-          title: "Otto fixture board",
+          title: "Shaseo fixture board",
           url: "https://github.com/orgs/paseo-e2e/projects/42",
           fields: {
             nodes: first ? fixture.fields().slice(0, 1) : fixture.fields().slice(1),

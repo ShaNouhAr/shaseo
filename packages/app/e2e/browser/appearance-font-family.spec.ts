@@ -53,7 +53,7 @@ test("opens settings with defaults when a malformed font was already saved", asy
   await expect(page.getByText("Theme", { exact: true }).first()).toHaveCSS("font-size", "12px");
 });
 
-test("upgrades Otto 0.9 settings without losing supported choices or dormant Otto preferences", async ({
+test("upgrades Shaseo 0.9 settings without losing supported choices or dormant Shaseo preferences", async ({
   page,
 }) => {
   const previous = {

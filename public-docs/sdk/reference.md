@@ -1,16 +1,16 @@
 ---
 title: SDK API reference
-description: Public configuration, methods, handles, results, defaults, and lifecycle behavior for @otto-code/client.
+description: Public configuration, methods, handles, results, defaults, and lifecycle behavior for @shaseo/client.
 nav: API reference
 order: 58
 category: TypeScript SDK
 ---
 
-<!-- OTTO(website): retain Otto public site and manual content. -->
+<!-- OTTO(website): retain Shaseo public site and manual content. -->
 
 # SDK API reference
 
-Import every supported runtime value and TypeScript type from `@otto-code/client`.
+Import every supported runtime value and TypeScript type from `@shaseo/client`.
 
 ## `createOttoClient(config)`
 
@@ -35,7 +35,7 @@ Common optional configuration:
 | `reconnect.maxDelayMs`  | `number`     | Client default | Maximum reconnect delay.                         |
 | `logger`                | `OttoLogger` | Unset          | Debug, info, warning, and error sink.            |
 
-Relay E2EE clients can also pass `e2ee.enabled` and `e2ee.daemonPublicKeyB64`. `appVersion`, `runtimeGeneration`, and runtime-metrics options exist for Otto client surfaces; ordinary integrations can omit them.
+Relay E2EE clients can also pass `e2ee.enabled` and `e2ee.daemonPublicKeyB64`. `appVersion`, `runtimeGeneration`, and runtime-metrics options exist for Shaseo client surfaces; ordinary integrations can omit them.
 
 ## Client lifecycle
 
@@ -127,7 +127,7 @@ To build a complete project cache without an initialization gap, subscribe and b
 | ------------------------ | ---------------------------- | --------------------------------------------------------------------------------- |
 | `list(options?)`         | `OttoWorkspaceListResult`    | Lists, filters, pages, or subscribes to the workspace directory.                  |
 | `open(cwd)`              | `OttoWorkspaceHandle`        | Reuses the active workspace for a directory or creates one.                       |
-| `create(options)`        | `OttoWorkspaceHandle`        | Always creates a fresh directory-backed or Otto-worktree workspace.               |
+| `create(options)`        | `OttoWorkspaceHandle`        | Always creates a fresh directory-backed or Shaseo-worktree workspace.             |
 | `ref(workspaceOrId)`     | `OttoWorkspaceHandle`        | Creates a local handle.                                                           |
 | `archive(workspaceOrId)` | `OttoWorkspaceArchiveResult` | Archives without first creating a handle.                                         |
 | `subscribe(handler)`     | Unsubscribe function         | Listens for connection-local workspace updates. Call `list({ subscribe })` first. |
@@ -172,7 +172,7 @@ Terminal handles expose:
 
 Capture accepts optional `start`, `end`, `stripAnsi`, and `requestId`. Line bounds are zero-based and inclusive across scrollback and the viewport. Negative bounds count from the end; omitted bounds capture all lines. `stripAnsi` defaults to `true`. A missing terminal returns empty lines.
 
-Use `workspace.terminals.create(options?)` and `workspace.terminals.list(options?)` to supply the workspace ID from a handle. Creation accepts the same options except `workspaceId`; listing accepts only `requestId`. Plugins get these methods through `useOtto()` and the handler's `otto` context.
+Use `workspace.terminals.create(options?)` and `workspace.terminals.list(options?)` to supply the workspace ID from a handle. Creation accepts the same options except `workspaceId`; listing accepts only `requestId`. Plugins get these methods through `useOtto()` and the handler's `shaseo` context.
 
 ## `client.providers`
 

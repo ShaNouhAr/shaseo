@@ -217,7 +217,7 @@ export function EditorRenderer(props: EditorRendererProps) {
   const failed = useCallback(() => {
     setSession(null);
     setError(
-      "The native editor stopped. Reload the file tab to recover; your draft remains in Otto.",
+      "The native editor stopped. Reload the file tab to recover; your draft remains in Shaseo.",
     );
   }, []);
   const webStyle = useMemo(

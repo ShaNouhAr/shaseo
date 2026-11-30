@@ -25,7 +25,7 @@ export const WIDGET_CONTRACT_MODULES = [
 
 export type WidgetContractModule = (typeof WIDGET_CONTRACT_MODULES)[number];
 
-const CORE = `# Otto widget contract
+const CORE = `# Shaseo widget contract
 
 A widget is a fragment of HTML or SVG rendered inline in the conversation,
 inside a sandboxed frame. Write the fragment into \`show_widget\`'s
@@ -85,7 +85,7 @@ ${WIDGET_ICON_NAMES.join(", ")}
   when the next step needs Claude to think. Do NOT use it for filtering,
   sorting, or arithmetic you can do in local JavaScript - a round trip the user
   pays for should buy reasoning, not a calculation.
-- \`openLink(url)\` opens a URL through Otto's link confirmation. Plain
+- \`openLink(url)\` opens a URL through Shaseo's link confirmation. Plain
   \`<a href>\` clicks are routed the same way automatically.
 
 Both are rate-limited and length-capped, and only work while the chat is on

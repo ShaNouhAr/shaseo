@@ -22,7 +22,7 @@ for (const compact of [false, true]) {
       .first()
       .click();
     await openKanban(page, compact);
-    await expect(page.getByText("Otto fixture board", { exact: true })).toBeVisible();
+    await expect(page.getByText("Shaseo fixture board", { exact: true })).toBeVisible();
     const issue = page.getByTestId("kanban-card-issue-1");
     await expect(issue.getByText("Coordinate the release", { exact: true })).toBeVisible();
     await expect(issue.getByText("Assigned to fixture-user", { exact: true })).toBeVisible();
@@ -62,13 +62,13 @@ for (const compact of [false, true]) {
     // Finish the initial provider sample before changing its data. The next
     // cursor must come from a scheduled poll, not mount-time invalidation.
     const priorCursor = await kanban.changeCursor(null);
-    await kanban.changeProviderTitle("draft-2", "Changed outside Otto");
+    await kanban.changeProviderTitle("draft-2", "Changed outside Shaseo");
     let nextCursor = priorCursor;
     for (let heartbeat = 0; heartbeat < 3 && nextCursor === priorCursor; heartbeat++)
       nextCursor = await kanban.changeCursor(nextCursor);
     expect(nextCursor).not.toBe(priorCursor);
     await expect(
-      page.getByTestId("kanban-card-draft-2").getByText("Changed outside Otto", { exact: true }),
+      page.getByTestId("kanban-card-draft-2").getByText("Changed outside Shaseo", { exact: true }),
     ).toBeVisible();
 
     await kanban.setProviderError("scope");
@@ -81,7 +81,7 @@ for (const compact of [false, true]) {
     ).toBeVisible();
     await kanban.setProviderError(null);
     await page.getByRole("button", { name: "Refresh", exact: true }).click();
-    await expect(page.getByText("Otto fixture board", { exact: true })).toBeVisible();
+    await expect(page.getByText("Shaseo fixture board", { exact: true })).toBeVisible();
     if (compact) {
       await expect(page.getByRole("button", { name: "Column: Done", exact: true })).toBeVisible();
       await expect(page.getByTestId("kanban-card-draft-2")).toBeVisible();

@@ -58,7 +58,7 @@ function confirmation(
   return {
     title: count === 1 ? "Clear 1 archived chat?" : `Clear ${count} archived chats?`,
     message: [
-      `Otto will remove the reviewed archive records across all projects on these hosts:\n${scope}${skippedCopy}${unavailableCopy}`,
+      `Shaseo will remove the reviewed archive records across all projects on these hosts:\n${scope}${skippedCopy}${unavailableCopy}`,
       "Active chats and provider transcripts stay on their hosts. This cannot be undone.",
     ].join("\n\n"),
     confirmLabel: "Clear archived",

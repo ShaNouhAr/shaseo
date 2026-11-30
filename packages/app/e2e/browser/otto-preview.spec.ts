@@ -190,10 +190,10 @@ for (const compact of [false, true]) {
       await expect
         .poll(() => evaluate("() => document.activeElement === document.querySelector('input')"))
         .toBe(true);
-      await page.keyboard.type("Otto");
+      await page.keyboard.type("Shaseo");
       await expect
         .poll(() => evaluate("() => document.querySelector('input').value"), { timeout: 10_000 })
-        .toBe("Otto");
+        .toBe("Shaseo");
       await page.screenshot({
         path: testInfo.outputPath(`host-browser-${compact ? "compact" : "wide"}.png`),
       });

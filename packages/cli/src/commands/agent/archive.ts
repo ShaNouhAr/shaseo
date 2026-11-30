@@ -65,7 +65,7 @@ export async function archiveAgent(
       code: "MISSING_AGENT_ID",
       message: "Agent ID is required",
       // OTTO(identity)
-      details: "Usage: otto agent archive <id-or-name>",
+      details: "Usage: shaseo agent archive <id-or-name>",
     };
     throw error;
   }
@@ -79,7 +79,7 @@ export async function archiveAgent(
         code: "AGENT_NOT_FOUND",
         message: `Agent not found: ${agentIdArg}`,
         // OTTO(identity)
-        details: 'Use "otto ls" to list available agents',
+        details: 'Use "shaseo ls" to list available agents',
       };
       throw error;
     }
@@ -102,7 +102,7 @@ export async function archiveAgent(
         message: `Agent ${agentId.slice(0, 7)} is currently running`,
         details:
           // OTTO(identity)
-          "Use --force to archive a running agent (it will interrupt the active run), or stop it first with: otto agent stop. Use otto agent delete to hard-delete it.",
+          "Use --force to archive a running agent (it will interrupt the active run), or stop it first with: shaseo agent stop. Use shaseo agent delete to hard-delete it.",
       };
       throw error;
     }

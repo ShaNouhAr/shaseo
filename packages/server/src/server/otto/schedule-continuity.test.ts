@@ -16,7 +16,7 @@ async function fixture() {
   roots.push(dir);
   const store = new ScheduleStore(dir, pino({ level: "silent" }));
   const schedule = await store.create({
-    name: "existing Otto schedule",
+    name: "existing Shaseo schedule",
     prompt: "Review",
     cadence: { type: "every", everyMs: 60000 },
     target: { type: "new-agent", config: { provider: "claude", cwd: dir } },
@@ -32,7 +32,7 @@ async function fixture() {
   });
   return { store, schedule, file: path.join(dir, `${schedule.id}.json`) };
 }
-it("preserves Otto schedule and run metadata on a supported schedule rewrite", async () => {
+it("preserves Shaseo schedule and run metadata on a supported schedule rewrite", async () => {
   const { store, schedule, file } = await fixture();
   const historicalRun = {
     id: "run-1",

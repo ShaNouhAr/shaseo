@@ -90,7 +90,7 @@ function readProviders(directory: string, filename: string): Record<string, unkn
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === "ENOENT") return {};
     throw new Error(
-      `Preserved Otto provider configuration in ${filename} is invalid. The file was left intact.`,
+      `Preserved Shaseo provider configuration in ${filename} is invalid. The file was left intact.`,
       { cause: error },
     );
   }
@@ -100,7 +100,7 @@ function readProviders(directory: string, filename: string): Record<string, unkn
   } catch {
     // Do not attach a JSON parser error: its source excerpt can contain a key.
     throw new Error(
-      `Preserved Otto provider configuration in ${filename} is invalid. The file was left intact.`,
+      `Preserved Shaseo provider configuration in ${filename} is invalid. The file was left intact.`,
     );
   }
 }
@@ -131,7 +131,7 @@ export class LegacyProviders {
   private current() {
     return {
       ...readProviders(this.home, "config.json"),
-      ...readProviders(this.home, "otto-config.json"),
+      ...readProviders(this.home, "shaseo-config.json"), // FORK(identity)
     };
   }
   ids(): string[] {
@@ -202,7 +202,7 @@ export class LegacyProviders {
     const url = object(original?.env).OPENAI_BASE_URL;
     if (typeof url !== "string" || !url.trim())
       throw new Error(
-        "The original Otto provider endpoint cannot be verified. Restore its preserved configuration before importing this conversation. Its history was left intact.",
+        "The original Shaseo provider endpoint cannot be verified. Restore its preserved configuration before importing this conversation. Its history was left intact.",
       );
     return endpoint(url.trim(), "chat/completions");
   }

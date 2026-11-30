@@ -155,7 +155,7 @@ async function expectProjectConfigSaved(project: ProjectsSettingsProject): Promi
 }
 
 async function readProjectConfigFile(project: ProjectsSettingsProject): Promise<string> {
-  return readFile(path.join(project.path, "otto.json"), "utf8");
+  return readFile(path.join(project.path, "shaseo.json"), "utf8");
 }
 
 async function expectScriptsRemoved(project: ProjectsSettingsProject): Promise<void> {
@@ -381,7 +381,7 @@ test.describe("Projects settings — error UX", () => {
     await expectProjectSettingsFormVisible(page);
   });
 
-  test("invalid otto.json shows read-error callout, reload after fix shows form", async ({
+  test("invalid shaseo.json shows read-error callout, reload after fix shows form", async ({
     page,
     editableProject,
   }) => {

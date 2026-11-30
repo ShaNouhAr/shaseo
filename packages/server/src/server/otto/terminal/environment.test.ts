@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import { ottoTerminalEnvironment } from "./environment.js";
-it("keeps Paseo identity while exposing the original Otto session names to user shell integrations", () => {
+it("keeps Paseo identity while exposing the original Shaseo session names to user shell integrations", () => {
   const source = {
     PASEO_WORKSPACE_ID: "workspace",
     PASEO_TERMINAL_ID: "terminal",

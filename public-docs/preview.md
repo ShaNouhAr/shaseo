@@ -17,7 +17,7 @@ Preview is two things working together:
 - **A dev server it can start and stop.** Configured once per project in `.claude/launch.json`, so the agent (or you) can spin it up on demand instead of you leaving a terminal running.
 - **A browser tab it can drive.** Once the server is up, the agent can take a snapshot of the page, inspect an element's computed styles, click a button, fill a form, resize the viewport for mobile/dark-mode checks, and take a screenshot, all without you touching anything.
 
-Every preview server gets one designated browser tab. That tab is tagged with a Play icon so it's easy to tell apart from tabs you opened yourself, and Otto keeps the agent pointed at that same tab rather than letting it wander off and open duplicates of your dev server in new tabs.
+Every preview server gets one designated browser tab. That tab is tagged with a Play icon so it's easy to tell apart from tabs you opened yourself, and Shaseo keeps the agent pointed at that same tab rather than letting it wander off and open duplicates of your dev server in new tabs.
 
 ## Setting up a project
 
@@ -60,15 +60,15 @@ A preview tab behaves like any other browser tab, you can navigate it, reload it
 
 - It's opened and reconnected by the dev-server lifecycle above rather than a URL you typed.
 - Its tab icon is always a Play icon, so it reads as "this is the dev server's surface" at a glance.
-- Otto keeps agents from accidentally opening a second, disconnected tab pointed at the same dev server. If an agent (or a "New Browser" click) tries to navigate to a URL that belongs to a running preview server, Otto redirects to the existing preview tab instead of spawning a duplicate.
+- Shaseo keeps agents from accidentally opening a second, disconnected tab pointed at the same dev server. If an agent (or a "New Browser" click) tries to navigate to a URL that belongs to a running preview server, Shaseo redirects to the existing preview tab instead of spawning a duplicate.
 
 You can still open ordinary browser tabs to anything else, including that same localhost port manually if you want a second, untracked view of it.
 
 ## Turning it on
 
-Preview's browser-driving half rides on Otto's browser tools, which are off by default because they let an agent see and interact with anything in that browser tab, including logged-in sessions. Turn on **Browser tools** under Settings → Host to enable it. Dev-server start/stop/logs work independently of that switch; it's specifically the snapshot/click/fill/screenshot half that needs it.
+Preview's browser-driving half rides on Shaseo's browser tools, which are off by default because they let an agent see and interact with anything in that browser tab, including logged-in sessions. Turn on **Browser tools** under Settings → Host to enable it. Dev-server start/stop/logs work independently of that switch; it's specifically the snapshot/click/fill/screenshot half that needs it.
 
-If you run multiple providers and want to hand Preview to some but not others, open a provider's details and look for its **Otto tools** section: "Preview servers" and "Browser control" can be unchecked per provider, independent of the global switch above (though the global switch always wins if it's off).
+If you run multiple providers and want to hand Preview to some but not others, open a provider's details and look for its **Shaseo tools** section: "Preview servers" and "Browser control" can be unchecked per provider, independent of the global switch above (though the global switch always wins if it's off).
 
 ## See also
 

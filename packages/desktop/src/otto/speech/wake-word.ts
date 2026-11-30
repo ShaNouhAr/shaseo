@@ -20,7 +20,7 @@ const MODEL_FILES = [
   "tokens.txt",
   "keywords.txt",
 ];
-const DEFAULT_PHRASE = "Hey Otto";
+const DEFAULT_PHRASE = "Hey Shaseo";
 
 interface WakeWordSession {
   spotter: NativeKeywordSpotter;
@@ -81,7 +81,7 @@ function createSession(
   const modelDir = getModelDir();
   if (!hasModel(modelDir)) {
     throw new Error(
-      `Desktop wake-word model is missing or incomplete at ${modelDir}. Reinstall Otto or set OTTO_WAKE_WORD_MODEL_DIR to a verified model directory.`,
+      `Desktop wake-word model is missing or incomplete at ${modelDir}. Reinstall Shaseo or set OTTO_WAKE_WORD_MODEL_DIR to a verified model directory.`,
     );
   }
 
@@ -128,7 +128,7 @@ function requireAppSender(event: Electron.IpcMainInvokeEvent): void {
     window.webContents !== event.sender ||
     event.senderFrame !== event.sender.mainFrame
   ) {
-    throw new Error("Wake-word control is restricted to the Otto app renderer.");
+    throw new Error("Wake-word control is restricted to the Shaseo app renderer.");
   }
 }
 
@@ -148,7 +148,7 @@ export function registerWakeWordHandlers(): void {
       modelVersion: "sherpa-onnx-kws-zipformer-gigaspeech-3.3M-2024-01-01",
       reason: available
         ? undefined
-        : "The local detector runtime or verified model is unavailable. Reinstall Otto to restore it.",
+        : "The local detector runtime or verified model is unavailable. Reinstall Shaseo to restore it.",
     };
   });
 
@@ -194,7 +194,7 @@ export function registerWakeWordHandlers(): void {
       if (typeof encoded !== "string") throw new Error("Invalid detector PCM chunk.");
       if (decodeWakePcm(session.spotter, session.stream, encoded)) {
         session.detected = true;
-        log.info(`[wake-word] detected Hey Otto for renderer ${event.sender.id}`);
+        log.info(`[wake-word] detected Hey Shaseo for renderer ${event.sender.id}`);
         event.sender.send("paseo:event:wake-word-detected", { phrase: DEFAULT_PHRASE });
       }
     } catch (error) {

@@ -1,30 +1,30 @@
 ---
 title: Configuration
-description: Configure Otto via config.json, environment variables, and CLI overrides.
+description: Configure Shaseo via config.json, environment variables, and CLI overrides.
 nav: Configuration
 order: 40
 category: Configuration
 ---
 
-<!-- OTTO(website): retain Otto public site and manual content. -->
+<!-- OTTO(website): retain Shaseo public site and manual content. -->
 
 # Configuration
 
-Otto loads configuration from a single JSON file in your Otto home directory, with optional environment variable and CLI overrides.
+Shaseo loads configuration from a single JSON file in your Shaseo home directory, with optional environment variable and CLI overrides.
 
 ## Where config lives
 
-By default, Otto uses `~/.otto` as its home directory. The configuration file is:
+By default, Shaseo uses `~/.shaseo` as its home directory. The configuration file is:
 
 ```bash
-~/.otto/config.json
+~/.shaseo/config.json
 ```
 
-You can change the home directory by setting `OTTO_HOME` or passing `--home` to `otto daemon start`.
+You can change the home directory by setting `SHASEO_HOME` or passing `--home` to `shaseo daemon start`.
 
 ## Precedence
 
-Otto merges configuration in this order:
+Shaseo merges configuration in this order:
 
 1. Defaults
 2. `config.json`
@@ -39,7 +39,7 @@ Minimal example that configures listening address, hostnames, and MCP:
 
 ```json
 {
-  "$schema": "https://otto-code.me/schemas/otto.config.v1.json",
+  "$schema": "https://raw.githubusercontent.com/ShaNouhAr/shaseo/main/public-docs/schemas/shaseo.config.v1.json",
   "version": 1,
   "daemon": {
     "listen": "127.0.0.1:6868",
@@ -56,13 +56,13 @@ Minimal example that configures listening address, hostnames, and MCP:
 After saving `config.json`, reload it:
 
 ```bash
-otto reload
+shaseo reload
 ```
 
 The daemon validates the complete file before applying anything. It applies runtime-safe changes and lists any settings that still need a restart. If it reports restart-required paths, run:
 
 ```bash
-otto daemon restart
+shaseo daemon restart
 ```
 
 Runtime-safe settings include relay enablement, MCP settings, browser tools, hostnames, CORS origins, trusted proxies, Git process limits, agent and terminal profiles, provider definitions, metadata generation, the app base URL, provider catalog timeout, and the global plugin switch. Removing one of these settings applies its omitted-field behavior; removing a provider removes it from future launches.
@@ -75,13 +75,13 @@ Environment variables and daemon start flags remain authoritative. Reload report
 
 ## Agent providers
 
-Agent providers, both the first-class ones Otto ships with and custom entries you add under `agents.providers`, are documented on their own page.
+Agent providers, both the first-class ones Shaseo ships with and custom entries you add under `agents.providers`, are documented on their own page.
 
-See [Providers](/docs/providers) for the mental model and [Supported providers](/docs/supported-providers) for the full list of agents Otto can launch. For pointing Claude at Anthropic-compatible endpoints (Z.AI, Alibaba/Qwen), multiple profiles, custom binaries, ACP agents, and the `additionalModels` merge behavior, see [Custom providers](/docs/custom-providers). The full field reference lives on GitHub at [docs/custom-providers.md](https://github.com/Draek2077/otto-code/blob/main/docs/custom-providers.md).
+See [Providers](/docs/providers) for the mental model and [Supported providers](/docs/supported-providers) for the full list of agents Shaseo can launch. For pointing Claude at Anthropic-compatible endpoints (Z.AI, Alibaba/Qwen), multiple profiles, custom binaries, ACP agents, and the `additionalModels` merge behavior, see [Custom providers](/docs/custom-providers). The full field reference lives on GitHub at [docs/custom-providers.md](https://github.com/ShaNouhAr/shaseo/blob/main/docs/custom-providers.md).
 
 ## Worktrees
 
-New worktrees are created under `$OTTO_HOME/worktrees` by default. To place new worktrees somewhere else, set `worktrees.root`:
+New worktrees are created under `$SHASEO_HOME/worktrees` by default. To place new worktrees somewhere else, set `worktrees.root`:
 
 ```json
 {
@@ -91,7 +91,7 @@ New worktrees are created under `$OTTO_HOME/worktrees` by default. To place new 
 }
 ```
 
-Relative paths are resolved against `OTTO_HOME`. Existing worktrees remain where they are; changing this setting only changes where Otto creates and discovers Otto-managed worktrees going forward.
+Relative paths are resolved against `SHASEO_HOME`. Existing worktrees remain where they are; changing this setting only changes where Shaseo creates and discovers Shaseo-managed worktrees going forward.
 
 ## Voice
 
@@ -106,13 +106,13 @@ The daemon can serve the browser web client from the same HTTP server. This is e
 Enable it from the CLI:
 
 ```bash
-otto daemon start --web-ui
+shaseo daemon start --web-ui
 ```
 
 Or set the environment variable:
 
 ```bash
-OTTO_WEB_UI_ENABLED=true otto daemon start
+SHASEO_WEB_UI_ENABLED=true shaseo daemon start
 ```
 
 Or persist it in `config.json`:
@@ -134,7 +134,7 @@ When enabled, open the daemon HTTP origin, for example `http://localhost:6868/`,
 Daemon logging uses separate console and file sinks by default:
 
 - Console: `info` and above
-- File (`$OTTO_HOME/daemon.log`): `trace` and above
+- File (`$SHASEO_HOME/daemon.log`): `trace` and above
 - File rotation: `10m` max file size, `2` retained files total (active + 1 rotated)
 
 ```json
@@ -165,15 +165,15 @@ You can require a password to connect to the daemon. When set, all HTTP and WebS
 The easiest way to set a password is with the CLI:
 
 ```bash
-otto daemon set-password
+shaseo daemon set-password
 ```
 
-This prompts for a password, writes the bcrypt hash to `config.json`, and tells you to restart the daemon. Authentication is a startup setting, so `otto reload` will also report it as restart-required.
+This prompts for a password, writes the bcrypt hash to `config.json`, and tells you to restart the daemon. Authentication is a startup setting, so `shaseo reload` will also report it as restart-required.
 
-Alternatively, set the `OTTO_PASSWORD` environment variable (plaintext, hashed automatically at startup):
+Alternatively, set the `SHASEO_PASSWORD` environment variable (plaintext, hashed automatically at startup):
 
 ```bash
-OTTO_PASSWORD=my-secret otto daemon start
+SHASEO_PASSWORD=my-secret shaseo daemon start
 ```
 
 Or write the hash directly in `config.json`:
@@ -197,23 +197,23 @@ The CLI picks up a password from, in order:
 1. The `password` query parameter on a `tcp://` host URI:
 
    ```bash
-   otto --host "tcp://192.168.1.10:6868?password=my-secret" ls
+   shaseo --host "tcp://192.168.1.10:6868?password=my-secret" ls
    ```
 
-2. The `OTTO_PASSWORD` environment variable, used as a fallback when the host carries no embedded password (works for `localhost:6868`, bare `host:port`, or `tcp://` hosts without a `password=` query):
+2. The `SHASEO_PASSWORD` environment variable, used as a fallback when the host carries no embedded password (works for `localhost:6868`, bare `host:port`, or `tcp://` hosts without a `password=` query):
 
    ```bash
-   OTTO_PASSWORD=my-secret otto ls
-   OTTO_PASSWORD=my-secret otto --host 192.168.1.10:6868 ls
+   SHASEO_PASSWORD=my-secret shaseo ls
+   SHASEO_PASSWORD=my-secret shaseo --host 192.168.1.10:6868 ls
    ```
 
-A `password=` in the URI always wins over the env var, so you can keep `OTTO_PASSWORD` set globally and still target a different daemon by spelling its password into the URI.
+A `password=` in the URI always wins over the env var, so you can keep `SHASEO_PASSWORD` set globally and still target a different daemon by spelling its password into the URI.
 
 In the mobile app, enter the password in the direct connection setup screen.
 
 ## Relay
 
-New homes write `daemon.relay.enabled: false`. Otto asks before enabling relay when you pair a device; existing homes keep their saved value. See [Connectivity](/docs/connectivity) to choose and configure a connection method, and [Security](/docs/security) for the relay encryption model.
+New homes write `daemon.relay.enabled: false`. Shaseo asks before enabling relay when you pair a device; existing homes keep their saved value. See [Connectivity](/docs/connectivity) to choose and configure a connection method, and [Security](/docs/security) for the relay encryption model.
 
 Set the persisted value in `config.json`:
 
@@ -227,41 +227,41 @@ Set the persisted value in `config.json`:
 }
 ```
 
-`OTTO_RELAY_ENABLED=true|false` overrides the persisted value for that daemon launch. The matching `otto daemon start --relay` and `--no-relay` flags have the same authority. Remove the launch override before changing relay from Otto Desktop or `otto daemon pair --relay`.
+`SHASEO_RELAY_ENABLED=true|false` overrides the persisted value for that daemon launch. The matching `shaseo daemon start --relay` and `--no-relay` flags have the same authority. Remove the launch override before changing relay from Shaseo Desktop or `shaseo daemon pair --relay`.
 
 ## Common env vars
 
-- `OTTO_HOME`, set Otto home directory
-- `OTTO_HOST`, set the daemon target for CLI commands
-- `OTTO_PASSWORD`, on the daemon, the password to require (plaintext, hashed at startup); on the CLI, the password used to connect when the host URI doesn't include one
-- `OTTO_LISTEN`, override `daemon.listen`
-- `OTTO_RELAY_ENABLED`, enable or disable the outbound relay for this daemon launch
-- `OTTO_HOSTNAMES`, override/extend `daemon.hostnames`
-- `OTTO_ALLOWED_HOSTS`, deprecated alias for `OTTO_HOSTNAMES`
-- `OTTO_WEB_UI_ENABLED`, enable or disable the daemon-served web UI
-- `OTTO_WEB_UI_DIST_DIR`, override the daemon web UI build directory
-- `OTTO_TRUSTED_PROXIES`, configure trusted reverse proxy ranges for `X-Forwarded-*` headers
-- `OTTO_LOG_CONSOLE_LEVEL`, override `log.console.level`
-- `OTTO_LOG_FILE_LEVEL`, override `log.file.level`
-- `OTTO_LOG_FILE_PATH`, override `log.file.path`
-- `OTTO_LOG_FILE_ROTATE_SIZE`, override `log.file.rotate.maxSize`
-- `OTTO_LOG_FILE_ROTATE_COUNT`, override `log.file.rotate.maxFiles`
-- `OTTO_LOG`, `OTTO_LOG_FORMAT`, legacy log overrides (still supported)
+- `SHASEO_HOME`, set Shaseo home directory
+- `SHASEO_HOST`, set the daemon target for CLI commands
+- `SHASEO_PASSWORD`, on the daemon, the password to require (plaintext, hashed at startup); on the CLI, the password used to connect when the host URI doesn't include one
+- `SHASEO_LISTEN`, override `daemon.listen`
+- `SHASEO_RELAY_ENABLED`, enable or disable the outbound relay for this daemon launch
+- `SHASEO_HOSTNAMES`, override/extend `daemon.hostnames`
+- `SHASEO_ALLOWED_HOSTS`, deprecated alias for `SHASEO_HOSTNAMES`
+- `SHASEO_WEB_UI_ENABLED`, enable or disable the daemon-served web UI
+- `SHASEO_WEB_UI_DIST_DIR`, override the daemon web UI build directory
+- `SHASEO_TRUSTED_PROXIES`, configure trusted reverse proxy ranges for `X-Forwarded-*` headers
+- `SHASEO_LOG_CONSOLE_LEVEL`, override `log.console.level`
+- `SHASEO_LOG_FILE_LEVEL`, override `log.file.level`
+- `SHASEO_LOG_FILE_PATH`, override `log.file.path`
+- `SHASEO_LOG_FILE_ROTATE_SIZE`, override `log.file.rotate.maxSize`
+- `SHASEO_LOG_FILE_ROTATE_COUNT`, override `log.file.rotate.maxFiles`
+- `SHASEO_LOG`, `SHASEO_LOG_FORMAT`, legacy log overrides (still supported)
 - `OPENAI_API_KEY`, override OpenAI provider key
 - `OPENAI_STT_API_KEY`, `OPENAI_STT_BASE_URL`, OpenAI speech-to-text endpoint (dictation + voice mode STT)
 - `OPENAI_TTS_API_KEY`, `OPENAI_TTS_BASE_URL`, OpenAI text-to-speech endpoint (voice mode TTS)
-- `OTTO_VOICE_LLM_PROVIDER`, override voice LLM provider (`claude`, `codex`, `opencode`)
-- `OTTO_DICTATION_STT_PROVIDER`, `OTTO_VOICE_STT_PROVIDER`, `OTTO_VOICE_TTS_PROVIDER`, override voice provider selection (`local` or `openai`)
-- `OTTO_LOCAL_MODELS_DIR`, control local model directory
-- `OTTO_DICTATION_LOCAL_STT_MODEL`, override local dictation STT model
-- `OTTO_VOICE_LOCAL_STT_MODEL`, `OTTO_VOICE_LOCAL_TTS_MODEL`, override local voice STT/TTS models
-- `OTTO_DICTATION_LANGUAGE`, `OTTO_VOICE_LANGUAGE`, override dictation and voice STT language
-- `OTTO_VOICE_LOCAL_TTS_SPEAKER_ID`, `OTTO_VOICE_LOCAL_TTS_SPEED`, optional local voice TTS tuning
+- `SHASEO_VOICE_LLM_PROVIDER`, override voice LLM provider (`claude`, `codex`, `opencode`)
+- `SHASEO_DICTATION_STT_PROVIDER`, `SHASEO_VOICE_STT_PROVIDER`, `SHASEO_VOICE_TTS_PROVIDER`, override voice provider selection (`local` or `openai`)
+- `SHASEO_LOCAL_MODELS_DIR`, control local model directory
+- `SHASEO_DICTATION_LOCAL_STT_MODEL`, override local dictation STT model
+- `SHASEO_VOICE_LOCAL_STT_MODEL`, `SHASEO_VOICE_LOCAL_TTS_MODEL`, override local voice STT/TTS models
+- `SHASEO_DICTATION_LANGUAGE`, `SHASEO_VOICE_LANGUAGE`, override dictation and voice STT language
+- `SHASEO_VOICE_LOCAL_TTS_SPEAKER_ID`, `SHASEO_VOICE_LOCAL_TTS_SPEED`, optional local voice TTS tuning
 
 ## Schema
 
 For editor autocomplete/validation, set `$schema` to:
 
 ```
-https://otto-code.me/schemas/otto.config.v1.json
+https://raw.githubusercontent.com/ShaNouhAr/shaseo/main/public-docs/schemas/shaseo.config.v1.json
 ```

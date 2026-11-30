@@ -359,9 +359,9 @@ test("managed runtime inventory preserves its human display name", () => {
   fs.writeFileSync(path.join(bin, "llama-server"), "");
   fs.writeFileSync(
     path.join(runtimeRoot, ".otto-runtime.json"),
-    JSON.stringify({ displayName: "CUDA 12.4 · b10265 (Otto managed)" }),
+    JSON.stringify({ displayName: "CUDA 12.4 · b10265 (Shaseo managed)" }),
   );
 
   const [runtime] = listManagedRuntimes(root, "linux");
-  assert.equal(runtime.displayName, "CUDA 12.4 · b10265 (Otto managed)");
+  assert.equal(runtime.displayName, "CUDA 12.4 · b10265 (Shaseo managed)");
 });

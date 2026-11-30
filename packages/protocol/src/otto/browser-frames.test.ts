@@ -37,7 +37,7 @@ test("paint-end rejects unknown versions, flags, payloads and non-v4 ticket iden
 test("the encrypted application frame uses a stable independent network-order header below the relay limit", () => {
   const encoded = encodeBrowserPaintFrame(frame);
   expect(Buffer.from(encoded).toString("hex")).toBe(
-    "200100000123456789ab4cde8fab0123456789ab01020304050002d000000004ffd8ffd9",
+    "e00100000123456789ab4cde8fab0123456789ab01020304050002d000000004ffd8ffd9",
   );
   const container = new Uint8Array(encoded.length + 19);
   container.set(encoded, 7);

@@ -15,7 +15,7 @@ export default async function paseoPlugin(input, options) {
     if (!response.ok) {
       const detail = formatErrorDetail(payload.issues ?? payload.details);
       // OTTO(identity)
-      const message = payload.error ?? `Otto OpenCode bridge failed: ${response.status}`;
+      const message = payload.error ?? `Shaseo OpenCode bridge failed: ${response.status}`;
       const error = new Error(detail ? `${message}: ${detail}` : message);
       error.status = response.status;
       if (detail) error.details = detail;

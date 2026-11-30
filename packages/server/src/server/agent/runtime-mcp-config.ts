@@ -10,13 +10,17 @@ export function stripInternalPaseoMcpServer(config: AgentSessionConfig): AgentSe
     return config;
   }
 
-  const paseoServer = mcpServers[PASEO_MCP_SERVER_NAME];
-  if (!paseoServer || !isInternalPaseoMcpServer(paseoServer)) {
+  // FORK(identity): chats recorded before the rename stored the daemon's own server as "otto".
+  const internalNames = [PASEO_MCP_SERVER_NAME, "otto"].filter((name) => {
+    const server = mcpServers[name];
+    return server !== undefined && isInternalPaseoMcpServer(server);
+  });
+  if (internalNames.length === 0) {
     return config;
   }
 
   const nextMcpServers = { ...mcpServers };
-  delete nextMcpServers[PASEO_MCP_SERVER_NAME];
+  for (const name of internalNames) delete nextMcpServers[name];
 
   const next = { ...config };
   if (Object.keys(nextMcpServers).length > 0) {

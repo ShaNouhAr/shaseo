@@ -1,4 +1,4 @@
-appId: me.ottocode.mobile # OTTO(identity)
+appId: fr.shanouhar.shaseo # OTTO(identity)
 ---
 - launchApp:
     clearState: false

@@ -21,6 +21,19 @@ describe("applyOttoEnvironment", () => {
     expect(env.PASEO_HOME).toBe("/spawned/agent/home");
   });
 
+  it("maps SHASEO_* onto PASEO_* and OTTO_* names, before OTTO_*", () => {
+    const env: Record<string, string | undefined> = {
+      SHASEO_HOME: "/data/shaseo",
+      OTTO_HOME: "/data/otto",
+      SHASEO_BRAIN_PORT: "7000",
+    };
+    applyOttoEnvironment(env);
+    expect(env.PASEO_HOME).toBe("/data/shaseo");
+    expect(env.OTTO_HOME).toBe("/data/otto");
+    expect(env.OTTO_BRAIN_PORT).toBe("7000");
+    expect(env.PASEO_BRAIN_PORT).toBe("7000");
+  });
+
   it("leaves unrelated and unset variables alone", () => {
     const env: Record<string, string | undefined> = { PATH: "/bin", OTTO_EMPTY: undefined };
     applyOttoEnvironment(env);

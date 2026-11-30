@@ -793,7 +793,7 @@ function AutoArchiveMergedWorkspacesCard({ serverId }: { serverId: string }) {
           <Text style={settingsStyles.rowTitle}>Archive merged PR workspaces</Text>
           <Text style={settingsStyles.rowHint}>
             {/* OTTO(identity) */}
-            Automatically archive clean Otto workspaces after their pull request is merged
+            Automatically archive clean Shaseo workspaces after their pull request is merged
           </Text>
         </View>
         <Switch

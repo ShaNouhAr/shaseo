@@ -45,7 +45,7 @@ export class HostCredentials {
         throw new Error("Credential file is too large.");
       data = fileSchema.parse(JSON.parse(body));
     } catch {
-      throw new Error("Otto provider credentials are invalid. The file was left intact.");
+      throw new Error("Shaseo provider credentials are invalid. The file was left intact.");
     }
     return { data, revision: createHash("sha256").update(body).digest("hex") };
   }

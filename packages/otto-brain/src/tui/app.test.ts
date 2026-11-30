@@ -23,7 +23,7 @@ function setup() {
 describe("original Brain terminal presentation over the owning host", () => {
   it("opens the model/configuration/budget/status workspace without a runtime", async () => {
     const fixture = setup();
-    expect(fixture.screen.text).toContain("Otto Brain");
+    expect(fixture.screen.text).toContain("Shaseo Brain");
     for (const label of ["Models", "Configuration", "VRAM budget", "Status", "not installed"])
       expect(fixture.screen.text).toContain(label);
     expect(fixture.host.actions).toEqual([]);

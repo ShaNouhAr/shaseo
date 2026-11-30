@@ -77,4 +77,4 @@ for (const file of [
 clearOwned(target);
 for (const file of readdirSync(source))
   cpSync(join(source, file), join(target, file), { recursive: true });
-console.log(`Otto .NET solution payload: ${target}`);
+console.log(`Shaseo .NET solution payload: ${target}`);

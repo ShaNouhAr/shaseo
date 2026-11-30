@@ -29,7 +29,7 @@ export function createViewStores(ports: {
         ...selected,
         location: "repository",
         boundary: project.rootPath,
-        base: path.join(project.rootPath, ".otto"),
+        base: path.join(project.rootPath, ".shaseo"),
       });
       const stores = [repository];
       const fields = knowledgeProjectFields.parse(project.record);

@@ -47,7 +47,7 @@ for (const compact of [false, true]) {
       git: false,
     });
     try {
-      const directory = path.join(project.repoPath, ".otto/knowledge");
+      const directory = path.join(project.repoPath, ".shaseo/knowledge");
       await mkdir(path.join(directory, "requirements"), { recursive: true });
       const file = path.join(directory, "requirements/reviewed-page.md");
       const raw = record();

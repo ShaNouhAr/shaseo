@@ -21,7 +21,7 @@ export interface KeyringEntry {
 export interface KeyringEntries {
   create(service: string, account: string): KeyringEntry;
 }
-const SERVICE = "Otto Integration Authorization";
+const SERVICE = "Shaseo Integration Authorization";
 const CHUNK_BYTES = 1024;
 const MAX_PARTS = 128;
 const Manifest = z.discriminatedUnion("version", [

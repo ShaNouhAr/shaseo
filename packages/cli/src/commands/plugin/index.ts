@@ -127,7 +127,7 @@ export async function runPluginInstallCommand(
 ): Promise<SingleResult<PluginListItem>> {
   process.stderr.write(
     // OTTO(identity)
-    "Trusting plugin code: server code and preparation commands run unsandboxed on the daemon host; client code runs inside Otto. Dependencies and future updates are part of the codebase you trust.\n",
+    "Trusting plugin code: server code and preparation commands run unsandboxed on the daemon host; client code runs inside Shaseo. Dependencies and future updates are part of the codebase you trust.\n",
   );
   const reference = parsePluginSourceReference(source);
   let resolvedSource = source;

@@ -16,7 +16,7 @@ function fixture() {
   let denial: string | null = null;
   const vault = new KeyringCredentialVault({
     create(service, name) {
-      expect(service).toBe("Otto Integration Authorization");
+      expect(service).toBe("Shaseo Integration Authorization");
       return {
         getPassword() {
           reads.push(name);

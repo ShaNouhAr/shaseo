@@ -41,13 +41,13 @@ describe("reviewed Workflow prompt rendering", () => {
     expect(
       await render(
         [
-          template("main", "<% if (enabled) { %><%- include('greet', {name:'Otto'}) %><% } %>"),
+          template("main", "<% if (enabled) { %><%- include('greet', {name:'Shaseo'}) %><% } %>"),
           template("greet", "<%= greeting %>, <%= name %>"),
         ],
         { enabled: true, greeting: "Hello" },
         true,
       ),
-    ).toBe("Hello, Otto");
+    ).toBe("Hello, Shaseo");
   });
   test("missing variables and unknown snippets are explicit errors, not literal instructions", async () => {
     await expect(render([template("main", "<%= missing %>")])).rejects.toThrow("not supplied");

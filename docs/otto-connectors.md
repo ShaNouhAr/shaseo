@@ -129,11 +129,11 @@ requirement are visible in Settings; codes are never relayed through the app.
 Existing remote-host account access remains usable from mobile after host sign-in.
 Fresh cross-device consent for Box and HubSpot uses the existing hosted service.
 
-Box and HubSpot retain `https://auth.otto-code.me`, the
+Box and HubSpot retain `https://auth.example.org`, the
 `OTTO_CONNECTOR_AUTH_URL` override, an explicitly empty override's disabled meaning,
 and the hosted `/v1/grants` protocol. The daemon keeps the possession proof and
 vendor tokens. The service keeps publisher client secrets. The service callback
-remains `https://auth.otto-code.me/v1/callback`.
+remains `https://auth.example.org/v1/callback`.
 
 `packages/auth-service` preserves the existing `otto-auth` Worker, Cloudflare
 account, domains, Durable Object class/migration, rate-limit namespaces and

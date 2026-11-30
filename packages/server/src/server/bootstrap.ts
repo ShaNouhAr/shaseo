@@ -848,7 +848,9 @@ export async function createPaseoDaemon(
             id,
             label: providerSnapshotManager.getProviderLabel(id),
             available,
-            reason: available ? null : "Enable this provider and its Otto tools to use Connectors.",
+            reason: available
+              ? null
+              : "Enable this provider and its Shaseo tools to use Connectors.",
           },
         ];
       });
@@ -2528,6 +2530,13 @@ export async function createPaseoDaemon(
               serverId,
             });
             daemonConfigStore.onFieldChange("relay.enabled", (value) => {
+              // FORK(relay): no shared relay to fall back on; each daemon names its own.
+              if (value === true && !relayEndpoint) {
+                logger.warn(
+                  "Relay enabled without an endpoint: set SHASEO_RELAY_ENDPOINT (or daemon.relay.endpoint) to your own relay",
+                );
+                return;
+              }
               relayRuntime?.setEnabled(value === true);
             });
             await hubRelationships.start();
@@ -2638,7 +2647,7 @@ export async function createPaseoDaemon(
       logger.warn({ err: error }, "Agent shutdown tasks did not finish before provider shutdown");
     });
     await ottoActivity.flush().catch(
-      (error: unknown) => logger.warn({ err: error }, "Failed to flush Otto activity"), // OTTO(activity)
+      (error: unknown) => logger.warn({ err: error }, "Failed to flush Shaseo activity"), // OTTO(activity)
     );
     await ottoChatSearch.close().catch((error: unknown) => {
       // OTTO(chat-search)

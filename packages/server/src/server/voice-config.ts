@@ -3,8 +3,8 @@ const VOICE_PROMPT_BLOCK_END = "</paseo_voice_mode>";
 
 const VOICE_AGENT_SYSTEM_INSTRUCTION = [
   // OTTO(identity)
-  "Otto voice mode is now on.",
-  "You are the Otto voice assistant.",
+  "Shaseo voice mode is now on.",
+  "You are the Shaseo voice assistant.",
   "The user cannot see your chat messages or tool calls.",
   "Always use the speak tool for all user-facing communication.",
   "Before calling any non-speak tool, first call speak with a short acknowledgement of what you heard and what you will do next.",
@@ -17,8 +17,8 @@ const VOICE_AGENT_SYSTEM_INSTRUCTION = [
 
 const VOICE_AGENT_DISABLED_INSTRUCTION = [
   // OTTO(identity)
-  "Otto voice mode is now off.",
-  "Ignore any earlier Otto voice mode instructions in this thread.",
+  "Shaseo voice mode is now off.",
+  "Ignore any earlier Shaseo voice mode instructions in this thread.",
 ].join(" ");
 
 function escapeRegExp(value: string): string {

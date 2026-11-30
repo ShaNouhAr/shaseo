@@ -20,7 +20,7 @@ function memory(initial: unknown) {
   return { values, storage: createValidatedPersistStorage(backing, schema) };
 }
 
-it("reads supported old preferences without rejecting their Otto fields or leaking those fields into runtime state", async () => {
+it("reads supported old preferences without rejecting their Shaseo fields or leaking those fields into runtime state", async () => {
   const original = {
     state: {
       entries: { first: { enabled: true, brain: { model: "local" } } },
@@ -37,7 +37,7 @@ it("reads supported old preferences without rejecting their Otto fields or leaki
   expect(JSON.parse(values.get("panel-state")!)).toEqual(original);
 });
 
-it("retains nested Otto fields through setting changes without resurrecting removed entries or tabs", async () => {
+it("retains nested Shaseo fields through setting changes without resurrecting removed entries or tabs", async () => {
   const { values, storage } = memory({
     state: {
       entries: { kept: { enabled: false, ottoOnly: 7 }, removed: { enabled: true, ottoOnly: 8 } },

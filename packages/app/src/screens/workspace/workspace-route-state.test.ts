@@ -189,7 +189,7 @@ describe("resolveWorkspaceRouteState", () => {
     ).toEqual({
       kind: "recoveryUnavailable",
       hostName: "Laptop",
-      message: "Update Otto to recover this workspace.",
+      message: "Update Shaseo to recover this workspace.",
     });
   });
 

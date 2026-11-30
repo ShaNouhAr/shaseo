@@ -8,7 +8,7 @@ category: Plugins
 
 # Migrate a plugin to runtime entries
 
-> **For the Paseo v0.8 API integrated into Otto.** The v0.7 guide is historical; the current Otto runtime requires the split entries.
+> **For the Paseo v0.8 API integrated into Shaseo.** The v0.7 guide is historical; the current Shaseo runtime requires the split entries.
 
 Give this page to a coding agent with the plugin directory as its working directory. Execute the
 steps in order. Do not keep a compatibility entry.
@@ -56,7 +56,7 @@ Apply these rules exactly:
 5. Preserve nested feature directories under the matching runtime directory.
 6. Update relative imports after every move.
 7. Keep `otto-plugin.json`, `package.json`, and `tsconfig.json` at the root.
-8. Delete the old root entry. Otto does not load it.
+8. Delete the old root entry. Shaseo does not load it.
 
 The directories are the compiler boundaries. A file beneath `client/` compiles only into the app
 bundle, a file beneath `server/` only into the daemon bundle, and `shared/` into both. Filename
@@ -67,32 +67,32 @@ is a compile error.
 
 Use this table as the complete registration checklist.
 
-| Old registration and location                                                                  | New registration and location                                                                                |
-| ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `plugin.handle(contract, handler)` in the old root entry                                       | `server.handle(contract, handler)` in `index.server.ts`                                                      |
-| `plugin.addSurface(id, Component)` in the old root entry                                       | `client.addSurface(id, Component)` in `index.client.tsx`                                                     |
-| `plugin.addSidebarItem(item)` in the old root entry                                            | `client.addSidebarItem(item)` in `index.client.tsx`                                                          |
-| `plugin.addWorkspacePanel(panel)` in the old root entry                                        | `client.addWorkspacePanel(panel)` in `index.client.tsx`                                                      |
-| `plugin.addCommandCenterItem(item)` in the old root entry                                      | `client.addCommandCenterItem(item)` in `index.client.tsx`                                                    |
-| `plugin.addClientSlashCommand(command)` in the old root entry                                  | `client.addSlashCommand(command)` in `index.client.tsx`                                                      |
-| `plugin.addClientSide(fn)` in the old root entry                                               | Delete the wrapper and move the body of `fn` into the default client entry function                          |
-| `client.addComposerPill(pill)` inside the old client callback                                  | `client.addComposerPill(pill)` inside `index.client.tsx` or an imported `client/` function                   |
-| New header contribution                                                                        | `client.addHeaderButton({ id, workspaceId, button })`                                                        |
-| `plugin.addAttachmentSource(source)` in the old root entry                                     | `client.addAttachmentSource(source)` in `index.client.tsx`                                                   |
-| New settings screen contribution                                                               | `client.addSettingsScreen(screen)` in `index.client.tsx`; see [settings screens](reference#settings-screens) |
-| `plugin.addTheme(theme)` in the old root entry                                                 | `client.addTheme(theme)` in `index.client.tsx`                                                               |
-| `plugin.addTimelineTransformer(transformer)` in the old root entry                             | `client.addTimelineTransformer(transformer)` in `index.client.tsx`                                           |
-| `plugin.addTimelineRenderer(renderer)` in the old root entry                                   | `client.addTimelineRenderer(renderer)` in `index.client.tsx`                                                 |
-| `import { defineRpc, defineAttachmentSource } from "@otto-code/plugin/server"` in shared files | `import { defineRpc, defineAttachmentSource } from "@otto-code/plugin"`                                      |
-| `ZodOutput<typeof contract.input>` handler parameter types                                     | `RpcInput<typeof contract>` from `@otto-code/plugin`; `RpcOutput` for return types                           |
+| Old registration and location                                                                 | New registration and location                                                                                |
+| --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `plugin.handle(contract, handler)` in the old root entry                                      | `server.handle(contract, handler)` in `index.server.ts`                                                      |
+| `plugin.addSurface(id, Component)` in the old root entry                                      | `client.addSurface(id, Component)` in `index.client.tsx`                                                     |
+| `plugin.addSidebarItem(item)` in the old root entry                                           | `client.addSidebarItem(item)` in `index.client.tsx`                                                          |
+| `plugin.addWorkspacePanel(panel)` in the old root entry                                       | `client.addWorkspacePanel(panel)` in `index.client.tsx`                                                      |
+| `plugin.addCommandCenterItem(item)` in the old root entry                                     | `client.addCommandCenterItem(item)` in `index.client.tsx`                                                    |
+| `plugin.addClientSlashCommand(command)` in the old root entry                                 | `client.addSlashCommand(command)` in `index.client.tsx`                                                      |
+| `plugin.addClientSide(fn)` in the old root entry                                              | Delete the wrapper and move the body of `fn` into the default client entry function                          |
+| `client.addComposerPill(pill)` inside the old client callback                                 | `client.addComposerPill(pill)` inside `index.client.tsx` or an imported `client/` function                   |
+| New header contribution                                                                       | `client.addHeaderButton({ id, workspaceId, button })`                                                        |
+| `plugin.addAttachmentSource(source)` in the old root entry                                    | `client.addAttachmentSource(source)` in `index.client.tsx`                                                   |
+| New settings screen contribution                                                              | `client.addSettingsScreen(screen)` in `index.client.tsx`; see [settings screens](reference#settings-screens) |
+| `plugin.addTheme(theme)` in the old root entry                                                | `client.addTheme(theme)` in `index.client.tsx`                                                               |
+| `plugin.addTimelineTransformer(transformer)` in the old root entry                            | `client.addTimelineTransformer(transformer)` in `index.client.tsx`                                           |
+| `plugin.addTimelineRenderer(renderer)` in the old root entry                                  | `client.addTimelineRenderer(renderer)` in `index.client.tsx`                                                 |
+| `import { defineRpc, defineAttachmentSource } from "@getpaseo/plugin/server"` in shared files | `import { defineRpc, defineAttachmentSource } from "@getpaseo/plugin"`                                       |
+| `ZodOutput<typeof contract.input>` handler parameter types                                    | `RpcInput<typeof contract>` from `@getpaseo/plugin`; `RpcOutput` for return types                            |
 
-Import `PluginClientContext` from `@otto-code/plugin/client` and `PluginServerContext` from
-`@otto-code/plugin/server`. Remove imports of the old context type. Client registrations return idempotent removal functions, except header buttons and composer pills, which return `{ update, remove }` handles. Preserve any remover the plugin calls before teardown; Otto removes outstanding
+Import `PluginClientContext` from `@getpaseo/plugin/client` and `PluginServerContext` from
+`@getpaseo/plugin/server`. Remove imports of the old context type. Client registrations return idempotent removal functions, except header buttons and composer pills, which return `{ update, remove }` handles. Preserve any remover the plugin calls before teardown; Shaseo removes outstanding
 registrations after the entry cleanup runs.
 
 ### Composer pills
 
-Update the plugin project's `@otto-code/plugin` dependency, then run `npm run typecheck`.
+Update the plugin project's `@getpaseo/plugin` dependency, then run `npm run typecheck`.
 The old contribution is missing the required `button` field, `PluginComposerPillProps` is no longer
 exported, and calling the new registration as a function is a TypeScript error. A project pinned
 to the old SDK still checks against the old contract; installing or reloading a plugin does not
@@ -127,23 +127,23 @@ show chevrons. See [buttons](./reference.md#button-descriptor) for menus, popove
 ## 4. Separate imports
 
 Move hooks (`useOtto`, `useRpc`, `useSettings`, `useAgent`, `useWorkspace`) and client contribution
-types from `@otto-code/plugin` to `@otto-code/plugin/client`. Move `Icon` to
-`@otto-code/plugin/client/react-native`. Import server contexts and lifecycle contracts from
-`@otto-code/plugin/server`. Shared helpers (`defineRpc`, `defineSettings`, `defineAttachmentSource`),
+types from `@getpaseo/plugin` to `@getpaseo/plugin/client`. Move `Icon` to
+`@getpaseo/plugin/client/react-native`. Import server contexts and lifecycle contracts from
+`@getpaseo/plugin/server`. Shared helpers (`defineRpc`, `defineSettings`, `defineAttachmentSource`),
 schemas, and plain data types stay on the root. These rules include type imports. See
 [Runtime modules](reference#runtime-modules) for the complete contract.
 
 Move the remaining SDK subpaths under their runtime owner:
 
-| Old entry                        | 0.8 entry                               |
-| -------------------------------- | --------------------------------------- |
-| `@otto-code/plugin/react-native` | `@otto-code/plugin/client/react-native` |
-| `@otto-code/plugin/ui`           | `@otto-code/plugin/client/ui`           |
-| `@otto-code/plugin/provider`     | `@otto-code/plugin/server/provider`     |
-| `@otto-code/plugin/acp`          | `@otto-code/plugin/server/acp`          |
+| Old entry                       | 0.8 entry                              |
+| ------------------------------- | -------------------------------------- |
+| `@getpaseo/plugin/react-native` | `@getpaseo/plugin/client/react-native` |
+| `@getpaseo/plugin/ui`           | `@getpaseo/plugin/client/ui`           |
+| `@getpaseo/plugin/provider`     | `@getpaseo/plugin/server/provider`     |
+| `@getpaseo/plugin/acp`          | `@getpaseo/plugin/server/acp`          |
 
 The old entries and the pre-0.8 `@paseo/plugin` scope are removed. `/client/host` is private to
-Otto's app integration and is never a plugin-author import.
+Shaseo's app integration and is never a plugin-author import.
 
 The client entry imports only `client/`, `shared/`, and client-safe packages. The server entry imports
 only `server/`, `shared/`, and server-safe packages. A `node:` import in the client entry or anything
@@ -179,7 +179,7 @@ local-plugin/
 
 ```ts
 // index.ts
-import type { PluginContext } from "@otto-code/plugin";
+import type { PluginContext } from "@getpaseo/plugin";
 import { contributeClient, ExamplePanel } from "./main.client";
 import { increment } from "./increment.server";
 import { incrementRpc } from "./increment.shared";
@@ -221,7 +221,7 @@ local-plugin/
 
 ```tsx
 // index.client.tsx
-import type { PluginClientContext } from "@otto-code/plugin/client";
+import type { PluginClientContext } from "@getpaseo/plugin/client";
 import { contributeClient, ExamplePanel } from "./client/main";
 
 export default function contribute(client: PluginClientContext) {
@@ -248,7 +248,7 @@ export default function contribute(client: PluginClientContext) {
 
 ```ts
 // index.server.ts
-import type { PluginServerContext } from "@otto-code/plugin/server";
+import type { PluginServerContext } from "@getpaseo/plugin/server";
 import { increment } from "./server/increment";
 import { incrementRpc } from "./shared/increment";
 
@@ -285,13 +285,13 @@ After migrating the entries and imports, add the minimum runtime version to `ott
 }
 ```
 
-Keep your existing ID and build commands. Otto accepts either `otto-plugin.json`
+Keep your existing ID and build commands. Shaseo accepts either `otto-plugin.json`
 or an upstream `paseo-plugin.json`, never both in the same directory.
 Missing `requirements.paseo` means `<0.8.0` and is rejected by the current runtime.
 Adding the field alone does not migrate the entrypoints or imports.
 
-The current integrated Paseo API is 0.8.0. This version is separate from Otto's
-package version: use a matching Otto `@otto-code/plugin` development dependency
+The current integrated Paseo API is 0.8.0. This version is separate from Shaseo's
+package version: use a matching Shaseo `@getpaseo/plugin` development dependency
 for typechecking and the required Paseo API range in the manifest. The corresponding
 `@getpaseo/plugin` split entries remain runtime aliases for upstream-authored code;
 they do not reinstate old mixed entries. See [requirements](reference#requirements).

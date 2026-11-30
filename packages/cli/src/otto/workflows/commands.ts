@@ -114,7 +114,7 @@ export function createWorkflowCommand(run: RequestRunner = runWorkflowRequest) {
   const register = (command: Command, build: RequestBuilder) =>
     registerConnected(command, build, run);
   const root = new Command("workflow").description(
-    "Durable AI/Graph Workflows over the selected Otto daemon",
+    "Durable AI/Graph Workflows over the selected Shaseo daemon",
   );
   root
     .command("operations [name]")

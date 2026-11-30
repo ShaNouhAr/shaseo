@@ -67,7 +67,7 @@ it("reads changes without rewriting any retained keys or secrets, and refuses ma
   await mkdir(parent, { recursive: true });
   const root = await mkdtemp(path.join(parent, "fixture-"));
   roots.push(root);
-  const file = path.join(root, "otto-config.json");
+  const file = path.join(root, "shaseo-config.json");
   const policy = createRetainedKanbanToolPolicy(root);
   expect(await policy("kanban_create_card")).toBe(true);
   const bytes = JSON.stringify({

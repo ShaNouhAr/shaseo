@@ -46,7 +46,7 @@ assert(bystander.pid, "bystander process should have a pid");
 try {
   const beforeThisBoot = new Date(Date.now() - uptime() * 1000 - 60 * 60_000);
   await writeFile(
-    join(paseoHome, "otto.pid"),
+    join(paseoHome, "shaseo.pid"),
     JSON.stringify({
       pid: bystander.pid,
       startedAt: beforeThisBoot.toISOString(),

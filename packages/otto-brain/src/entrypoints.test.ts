@@ -51,7 +51,7 @@ it("standalone help succeeds without reading or creating user configuration", ()
   });
   expect(child.stderr).toBe("");
   expect(child.status).toBe(0);
-  expect(child.stdout).toContain("Otto Brain standalone host");
+  expect(child.stdout).toContain("Shaseo Brain standalone host");
   for (const command of [
     "serve",
     "start",

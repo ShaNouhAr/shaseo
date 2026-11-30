@@ -1,8 +1,8 @@
-<!-- OTTO(identity): Otto container names, paths, configuration, and registry. -->
+<!-- OTTO(identity): Shaseo container names, paths, configuration, and registry. -->
 
-# Otto Docker Image
+# Shaseo Docker Image
 
-This directory contains the official Otto daemon image.
+This directory contains the official Shaseo daemon image.
 
 The image runs the daemon headless and serves the bundled web UI from the same
 HTTP origin. Start it, then open the daemon URL in a browser.
@@ -10,7 +10,7 @@ HTTP origin. Start it, then open the daemon URL in a browser.
 ```bash
 docker run -d --name otto \
   -p 6868:6868 \
-  -e OTTO_PASSWORD=change-me \
+  -e SHASEO_PASSWORD=change-me \
   -v "$PWD/otto-home:/home/otto" \
   -v "$PWD:/workspace" \
   ghcr.io/draek2077/otto:latest

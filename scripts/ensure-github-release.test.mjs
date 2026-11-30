@@ -4,7 +4,7 @@ import { ensureGitHubRelease } from "./ensure-github-release.mjs";
 import { getGitHubRelease, getReleaseLookupTag } from "./github-release.mjs";
 const notFound = () => Object.assign(new Error("missing"), { stderr: "HTTP 404" });
 const args = {
-  repo: "Draek2077/otto-code",
+  repo: "ShaNouhAr/shaseo",
   tag: "v0.9.10",
   mode: "create",
   draft: true,
@@ -13,14 +13,14 @@ const args = {
 };
 const quiet = { log() {} };
 
-test("draft lookup accepts exact Otto, historical Paseo and tag identities", () => {
+test("draft lookup accepts exact Shaseo, historical Paseo and tag identities", () => {
   const calls = [];
   const release = {
     id: 4,
     draft: true,
-    name: "Otto v0.9.10",
+    name: "Shaseo v0.9.10",
     tag_name: "untagged-4",
-    html_url: "https://github.com/Draek2077/otto-code/releases/tag/untagged-4",
+    html_url: "https://github.com/ShaNouhAr/shaseo/releases/tag/untagged-4",
   };
   const found = getGitHubRelease(args.repo, args.tag, (_cmd, argv) => {
     calls.push(argv);
@@ -29,10 +29,10 @@ test("draft lookup accepts exact Otto, historical Paseo and tag identities", () 
   });
   assert.deepEqual(found, release);
   assert.equal(getReleaseLookupTag(found), "untagged-4");
-  assert.deepEqual(calls[0], ["api", "repos/Draek2077/otto-code/releases/tags/v0.9.10"]);
+  assert.deepEqual(calls[0], ["api", "repos/ShaNouhAr/shaseo/releases/tags/v0.9.10"]);
   assert.equal(
     calls[1][3],
-    '[.[] | select(.draft == true and (.tag_name == "v0.9.10" or .name == "Otto v0.9.10" or .name == "Paseo v0.9.10"))] | sort_by(.id)',
+    '[.[] | select(.draft == true and (.tag_name == "v0.9.10" or .name == "Shaseo v0.9.10" or .name == "Paseo v0.9.10"))] | sort_by(.id)',
   );
 });
 
@@ -53,7 +53,7 @@ test("existing hidden draft never triggers another create", async () => {
   );
 });
 
-test("creator retains Otto identity and draft/prerelease flags", async () => {
+test("creator retains Shaseo identity and draft/prerelease flags", async () => {
   const calls = [];
   await ensureGitHubRelease(
     { ...args, prerelease: true },
@@ -71,9 +71,9 @@ test("creator retains Otto identity and draft/prerelease flags", async () => {
     "create",
     "v0.9.10",
     "--repo",
-    "Draek2077/otto-code",
+    "ShaNouhAr/shaseo",
     "--title",
-    "Otto v0.9.10",
+    "Shaseo v0.9.10",
     "--notes",
     "",
     "--prerelease",

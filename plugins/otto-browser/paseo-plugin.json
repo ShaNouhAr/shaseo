@@ -1,1 +1,1 @@
-{ "id": "otto-browser", "name": "Otto Browser", "requirements": { "paseo": ">=0.12.0" } }
+{ "id": "otto-browser", "name": "Shaseo Browser", "requirements": { "paseo": ">=0.12.0" } }

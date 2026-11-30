@@ -47,7 +47,7 @@ function describeRuntimeState({
 export function formatBrainRuntime(runtime: BrainRuntime): string {
   if (runtime.displayName) return runtime.displayName;
   if (runtime.source === "managed") {
-    return `${runtime.version || runtime.label} (Otto managed)`;
+    return `${runtime.version || runtime.label} (Shaseo managed)`;
   }
   const source = runtime.source === "lmstudio" ? "LM Studio" : runtime.source;
   return [runtime.label, runtime.version, source].filter(Boolean).join(" · ");

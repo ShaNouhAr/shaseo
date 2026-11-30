@@ -13,7 +13,6 @@ import { recoverLegacyRoster } from "./agent-profiles/legacy.js";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import type { z } from "zod";
-import { DEFAULT_RELAY_ENDPOINT } from "@getpaseo/protocol/daemon-endpoints";
 import { isOttoLegacyRelayEndpoint } from "@getpaseo/protocol/otto/legacy-relay";
 import { writePrivateFileAtomicSync } from "../private-files.js";
 import { ensureOttoHomeSnapshot } from "./home-snapshot.js";
@@ -23,7 +22,7 @@ import {
   LocalTtsModelIdSchema,
 } from "../speech/providers/local/sherpa/model-catalog.js";
 
-export const OTTO_CONFIG_FILENAME = "otto-config.json";
+export const OTTO_CONFIG_FILENAME = "shaseo-config.json"; // FORK(identity)
 export const OTTO_CONFIG_BACKUP_FILENAME = "config.json.otto-0.9.bak";
 
 const MAX_SPLIT_PASSES = 20;
@@ -197,14 +196,15 @@ function migrateOttoRelay(config: unknown): boolean {
     typeof relay.endpoint === "string" && isOttoLegacyRelayEndpoint(relay.endpoint);
   const publicEndpointMoved =
     typeof relay.publicEndpoint === "string" && isOttoLegacyRelayEndpoint(relay.publicEndpoint);
+  // FORK(relay): Otto 0.9's relay is gone and there is no shared one to move to; the setting is
+  // dropped, so the relay stays off until the daemon names its own.
   if (endpointMoved) {
-    relay.endpoint = DEFAULT_RELAY_ENDPOINT;
-    relay.useTls = true;
-    if (relay.publicEndpoint === undefined) relay.publicUseTls = true;
+    delete relay.endpoint;
+    delete relay.useTls;
   }
   if (publicEndpointMoved) {
-    relay.publicEndpoint = DEFAULT_RELAY_ENDPOINT;
-    relay.publicUseTls = true;
+    delete relay.publicEndpoint;
+    delete relay.publicUseTls;
   }
   return endpointMoved || publicEndpointMoved;
 }

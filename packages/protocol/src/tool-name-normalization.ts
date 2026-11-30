@@ -42,7 +42,8 @@ export function isLikelyNamespacedToolName(name: string): boolean {
 
 // OTTO(identity): the agent MCP server is named otto; Paseo-named tool calls stay recognized.
 function isOttoMcpServerSegment(segment: string): boolean {
-  return [OTTO_MCP_SERVER_NAME, "paseo"].some(
+  // FORK(identity): "otto" stays recognized for chats recorded before the rename.
+  return [OTTO_MCP_SERVER_NAME, "otto", "paseo"].some(
     (name) => segment === name || segment.startsWith(`${name}_`),
   );
 }
@@ -62,7 +63,7 @@ export function isPaseoToolName(name: string): boolean {
   }
   if (normalized.includes(".")) {
     const firstSegment = normalized.split(".")[0];
-    return isOttoMcpServerSegment(firstSegment) /* OTTO(identity) */;
+    return isOttoMcpServerSegment(firstSegment); /* OTTO(identity) */
   }
   return false;
 }

@@ -89,7 +89,7 @@ export function createVisualizerFeed(
     disconnectedChats = openChats;
     bridge.send({ type: "config", config: { paused: true } });
     if (connected)
-      bridge.send({ type: "connection-status", status: "disconnected", source: "Otto host" });
+      bridge.send({ type: "connection-status", status: "disconnected", source: "Shaseo host" });
     releaseDemand();
     owner = null;
     connected = false;
@@ -126,7 +126,7 @@ export function createVisualizerFeed(
       owner = session.viewedTimelineSync;
       generation = session.clientGeneration;
       resetFrame();
-      bridge.send({ type: "connection-status", status: "connected", source: "Otto host" });
+      bridge.send({ type: "connection-status", status: "connected", source: "Shaseo host" });
       bridge.send({ type: "config", config: { paused: false } });
       timelineRelease = owner?.subscribe(schedule) ?? null;
       connected = true;

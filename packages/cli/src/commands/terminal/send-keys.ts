@@ -46,7 +46,7 @@ async function executeSendKeysCommand(
         code: "TERMINAL_NOT_FOUND",
         message: `No terminal found matching: ${terminalId}`,
         // OTTO(identity)
-        details: "Use `otto terminal ls --all` to list available terminals.",
+        details: "Use `shaseo terminal ls --all` to list available terminals.",
       };
     }
 

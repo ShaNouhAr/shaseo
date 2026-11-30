@@ -9,8 +9,8 @@ function findDesktopApp(): string | null {
   if (process.platform === "darwin") {
     const candidates = [
       // OTTO(identity): the installed desktop app is named Otto.
-      "/Applications/Otto.app",
-      path.join(homedir(), "Applications", "Otto.app"),
+      "/Applications/Shaseo.app",
+      path.join(homedir(), "Applications", "Shaseo.app"),
     ];
 
     for (const candidate of candidates) {
@@ -25,9 +25,9 @@ function findDesktopApp(): string | null {
   if (process.platform === "linux") {
     const candidates = [
       // OTTO(identity): the installed desktop app is named Otto.
-      "/usr/bin/Otto",
-      "/opt/Otto/Otto",
-      path.join(homedir(), "Applications", "Otto.AppImage"),
+      "/usr/bin/Shaseo",
+      "/opt/Shaseo/Shaseo",
+      path.join(homedir(), "Applications", "Shaseo.AppImage"),
     ];
 
     for (const candidate of candidates) {
@@ -46,7 +46,7 @@ function findDesktopApp(): string | null {
     }
 
     // OTTO(identity)
-    const candidate = path.join(localAppData, "Programs", "Otto", "Otto.exe");
+    const candidate = path.join(localAppData, "Programs", "Shaseo", "Shaseo.exe");
     return existsSync(candidate) ? candidate : null;
   }
 
@@ -75,7 +75,7 @@ function spawnDetached(command: string, args: string[]): void {
 function launchDesktop(args: string[]): void {
   if (process.env.PASEO_DESKTOP_CLI === "1") {
     // OTTO(identity)
-    throw new Error("Cannot open Otto Desktop while running in desktop CLI passthrough mode.");
+    throw new Error("Cannot open Shaseo Desktop while running in desktop CLI passthrough mode.");
   }
 
   const desktopApp = findDesktopApp();

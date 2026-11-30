@@ -155,7 +155,7 @@ describe("daemon-owned OAuth callback lifecycle", () => {
     expect(response.status).toBe(200);
     expect(response.headers.get("cache-control")).toBe("no-store");
     expect(response.headers.get("content-security-policy")).toBe("default-src 'none'");
-    expect(await response.text()).toBe("Connected. Return to Otto.");
+    expect(await response.text()).toBe("Connected. Return to Shaseo.");
     expect(JSON.stringify(result)).not.toMatch(/fixture-access|fixture-refresh|fixture-code/);
     expect(host.writes()).toBe(1);
     expect(host.tokenRequests()).toBe(1);

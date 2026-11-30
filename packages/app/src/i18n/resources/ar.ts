@@ -389,7 +389,7 @@ export const ar: TranslationResources = {
       details: "تفاصيل",
     },
     dictation: {
-      insecureContext: "افتح Otto عبر HTTPS أو localhost لاستخدام الميكروفون.",
+      insecureContext: "افتح Shaseo عبر HTTPS أو localhost لاستخدام الميكروفون.",
       unsupported: "الإملاء غير متاح في هذا المتصفح.",
       noMicrophone: "صِل ميكروفونًا وحاول مرة أخرى.",
       permissionDenied: "اسمح بالوصول إلى الميكروفون وحاول مرة أخرى.",
@@ -976,7 +976,8 @@ export const ar: TranslationResources = {
           updateDirty: "التحديث غير متاح أثناء وجود تغييرات محلية، لذا قم بتنفيذها أو تخزينها أولاً",
           updateCurrent: "التحديث غير متاح لأن هذا الفرع محدث بالفعل باستخدام{{baseRef}}",
           mergePrNoGithub: "دمج PR غير متاح الآن لأن GitHub غير متصل",
-          archiveNotWorktree: "الأرشيف غير متاح هنا لأنه لم يتم إنشاء مساحة العمل هذه كشجرة عمل Otto",
+          archiveNotWorktree:
+            "الأرشيف غير متاح هنا لأنه لم يتم إنشاء مساحة العمل هذه كشجرة عمل Shaseo",
           mergePrNoForge: "دمج {{noun}} غير متاح الآن لأن {{brand}} غير متصل",
           mergePrMissing: "دمج PR غير متاح لأنه لا يوجد طلب سحب حتى الآن",
           mergePrDraft: "دمج PR غير متاح لأن طلب السحب لا يزال مسودة",
@@ -1347,7 +1348,7 @@ export const ar: TranslationResources = {
       discord: "Discord",
       github: "إنشاء مشكلة على GitHub",
       whatsNew: "ما الجديد",
-      appName: "Otto",
+      appName: "Shaseo",
     },
     sections: {
       sessions: "السجل",
@@ -1534,7 +1535,7 @@ export const ar: TranslationResources = {
       close: "إغلاق النافذة",
     },
     quitting: {
-      title: "جارٍ إنهاء Otto...",
+      title: "جارٍ إنهاء Shaseo...",
       detail: "إيقاف البرنامج الخفي المحلي.",
     },
     daemon: {
@@ -1549,20 +1550,20 @@ export const ar: TranslationResources = {
       },
       management: {
         title: "إدارة البرنامج الخفي المدمج",
-        hint: "اسمح لـ Otto ببدء تشغيل البرنامج الخفي المدمج وإيقافه",
+        hint: "اسمح لـ Shaseo ببدء تشغيل البرنامج الخفي المدمج وإيقافه",
         pauseTitle: "وقفة المدمج في البرنامج الخفي",
         pauseMessage:
           "سيؤدي هذا إلى إيقاف البرنامج الخفي المدمج على الفور. سيتم إيقاف تشغيل الوكلاء والمحطات الطرفية المتصلة بالبرنامج الخفي المدمج.",
         pauseAndStop: "وقفة وتوقف",
         registrationFailed:
-          "Built-in daemon started, but Otto could not save the localhost connection. Toggle daemon management off and on again, or add localhost manually.",
+          "Built-in daemon started, but Shaseo could not save the localhost connection. Toggle daemon management off and on again, or add localhost manually.",
         pausedStopFailed:
-          "تم إيقاف إدارة البرنامج الخفي المضمنة مؤقتًا، لكن لم يتمكن Otto من إيقاف البرنامج الخفي.",
+          "تم إيقاف إدارة البرنامج الخفي المضمنة مؤقتًا، لكن لم يتمكن Shaseo من إيقاف البرنامج الخفي.",
         updateFailed: "غير قادر على تحديث إدارة البرنامج الخفي المضمنة.",
       },
       keepRunning: {
         title: "استمر في تشغيل البرنامج الخفي بعد الإقلاع عن التدخين",
-        hint: "يستمر تشغيل Daemon عند إنهاء Otto",
+        hint: "يستمر تشغيل Daemon عند إنهاء Shaseo",
       },
       logs: {
         title: "ملف السجل",
@@ -1577,7 +1578,7 @@ export const ar: TranslationResources = {
       fullStatus: {
         title: "الوضع الكامل",
         modalTitle: "حالة Daemon",
-        hint: "يقوم بتشغيل`otto daemon status`ويظهر الإخراج",
+        hint: "يقوم بتشغيل`shaseo daemon status`ويظهر الإخراج",
         view: "عرض الحالة",
         copied: "تم نسخ الحالة إلى الحافظة.",
         fetchFailed: "فشل جلب حالة البرنامج الخفي:{{message}}",
@@ -1645,7 +1646,7 @@ export const ar: TranslationResources = {
     },
     rosetta: {
       title: "قم بتنزيل نسخة Apple Silicon",
-      runningIntel: "أنت تقوم بتشغيل إصدار Intel من Otto ضمن Rosetta على Apple Silicon.",
+      runningIntel: "أنت تقوم بتشغيل إصدار Intel من Shaseo ضمن Rosetta على Apple Silicon.",
       highCpu:
         "يؤدي هذا إلى ارتفاع استخدام وحدة المعالجة المركزية. قم بتنزيل إصدار Apple Silicon لإصلاحه.",
       download: "تحميل",
@@ -1688,7 +1689,7 @@ export const ar: TranslationResources = {
         microphone: "لم يتم التحقق من حالة الميكروفون بعد.",
       },
       testNotification: {
-        title: "اختبار الإخطار Otto",
+        title: "اختبار الإخطار Shaseo",
         body: "إذا كان بإمكانك رؤية ذلك، فهذا يعني أن إشعارات سطح المكتب تعمل.",
         notDelivered: "لم يتم تسليم الإخطار. تحقق من إعدادات النظام > الإشعارات.",
         failed: "فشل في إرسال الإخطار.",
@@ -1698,13 +1699,13 @@ export const ar: TranslationResources = {
       cli: {
         statusFailed: "غير قادر على التحقق من حالة تثبيت CLI.",
         installFailed: "غير قادر على تثبيت OttoCLI.",
-        uninstallFailed: "تعذر إلغاء تثبيت Otto CLI.",
-        keptForeign: "تم الإبقاء على أمر otto لم يثبته Otto. احذفه بنفسك لإلغاء تثبيته.",
+        uninstallFailed: "تعذر إلغاء تثبيت Shaseo CLI.",
+        keptForeign: "تم الإبقاء على أمر otto لم يثبته Shaseo. احذفه بنفسك لإلغاء تثبيته.",
       },
     },
   },
   rootError: {
-    title: "واجه Otto مشكلة.",
+    title: "واجه Shaseo مشكلة.",
     body: "جرّب مرة أخرى لإعادة تحميل التطبيق. إذا استمر حدوث ذلك، فأرفق التفاصيل أدناه عند الإبلاغ عنه.",
     details: "التفاصيل",
   },
@@ -1806,7 +1807,7 @@ export const ar: TranslationResources = {
   },
   onboarding: {
     setup: {
-      title: "Otto",
+      title: "Shaseo",
       stepCounter: "الخطوة {{current}} من {{total}}",
       skip: "تخطي الإعداد",
       continue: "متابعة",
@@ -1814,13 +1815,13 @@ export const ar: TranslationResources = {
       steps: {
         appearance: {
           label: "المظهر",
-          title: "مرحبًا بك في Otto",
+          title: "مرحبًا بك في Shaseo",
           description: "لنبدأ باختيار المظهر",
         },
         providers: {
           label: "المزوّدون",
           title: "مزوّدوك",
-          description: "يشغّل Otto أدوات CLI للوكلاء المثبتة على هذا الكمبيوتر",
+          description: "يشغّل Shaseo أدوات CLI للوكلاء المثبتة على هذا الكمبيوتر",
         },
         projects: {
           label: "المشاريع",
@@ -1840,20 +1841,20 @@ export const ar: TranslationResources = {
         },
         orchestration: {
           label: "التنسيق",
-          title: "اسمح للوكلاء باستخدام Otto",
+          title: "اسمح للوكلاء باستخدام Shaseo",
           description: "اسمح لوكلائك بإنشاء مساحات عمل والتحدث مع وكلاء آخرين",
         },
         phone: {
           label: "الجوال",
           title: "خذ وكلاءك معك",
           description:
-            "يتيح لك تطبيق الجوال الأصلي كامل الميزات التحكم في أي كمبيوتر يعمل عليه Otto من هاتفك",
+            "يتيح لك تطبيق الجوال الأصلي كامل الميزات التحكم في أي كمبيوتر يعمل عليه Shaseo من هاتفك",
           appStore: "App Store",
           googlePlay: "Google Play",
         },
       },
     },
-    title: "مرحبا بكم في Otto",
+    title: "مرحبا بكم في Shaseo",
     subtitle: "قم بتوصيل جهاز الكمبيوتر الخاص بك للبدء",
     actions: {
       settings: "إعدادات",
@@ -1997,7 +1998,7 @@ export const ar: TranslationResources = {
     },
     direct: {
       title: "اتصال مباشر",
-      helper: "أدخل عنوان خادم Otto.",
+      helper: "أدخل عنوان خادم Shaseo.",
       fields: {
         host: "Host",
         port: "ميناء",
@@ -2040,7 +2041,7 @@ export const ar: TranslationResources = {
     },
     remoteSsh: {
       title: "SSH عن بُعد",
-      helper: "الاتصال بخادم Otto يعمل على المضيف البعيد.",
+      helper: "الاتصال بخادم Shaseo يعمل على المضيف البعيد.",
       fields: {
         target: "مضيف SSH",
         password: "كلمة مرور الدايمون",
@@ -2101,7 +2102,7 @@ export const ar: TranslationResources = {
       enableDescription:
         "يتيح التتابع لهذا الجهاز الاتصال من أي مكان. حركة مرور الإقران مشفرة من طرف إلى طرف.",
       relayDocs: "كيفية عمل التتابع",
-      relayDocsAccessibility: "اقرأ كيفية عمل تتابع Otto",
+      relayDocsAccessibility: "اقرأ كيفية عمل تتابع Shaseo",
       enableRelay: "تمكين التتابع",
       enablingRelay: "جارٍ التمكين...",
       notNow: "ليس الآن",
@@ -2109,9 +2110,9 @@ export const ar: TranslationResources = {
         "بدون التتابع، اتصل مباشرة عبر TCP أو Tailscale أو شبكة VPN أخرى. لن يتم إنشاء رمز QR.",
       tailscaleDocs: "إعداد Tailscale",
       tailscaleDocsAccessibility: "اقرأ كيفية الاتصال عبر Tailscale",
-      updateRequired: "حدّث المضيف لتمكين التتابع من Otto Desktop.",
+      updateRequired: "حدّث المضيف لتمكين التتابع من Shaseo Desktop.",
       unavailable: "عرض الاقتران غير متاح.",
-      hint: "قم بمسح رمز QR هذا باستخدام Otto على هاتفك، أو انسخ الرابط أدناه.",
+      hint: "قم بمسح رمز QR هذا باستخدام Shaseo على هاتفك، أو انسخ الرابط أدناه.",
       securityWarning:
         "تعامل مع رابط الاقتران هذا ككلمة مرور. يمكن لأي شخص يملكه الوصول إلى هذا البرنامج الخفي.",
       qrUnavailable: "رمز QR غير متاح.",
@@ -2146,7 +2147,7 @@ export const ar: TranslationResources = {
   serviceUrl: {
     title: "افتح الخدمة URL",
     message: "افتح{{url}}؟",
-    inPaseo: "في Otto",
+    inPaseo: "في Shaseo",
     externalBrowser: "متصفح خارجي",
     dontAskAgain: "لا تسأل مرة أخرى",
   },
@@ -2200,7 +2201,7 @@ export const ar: TranslationResources = {
         alwaysUseFilename: "استخدام دائمًا لـ {{filename}}",
         option: "{{title}} — {{owner}}",
         builtin: {
-          owner: "Otto",
+          owner: "Shaseo",
           markdown: "Markdown",
           html: "HTML",
           image: "صورة",
@@ -2297,8 +2298,8 @@ export const ar: TranslationResources = {
       other: "استخدم {{count}} أدوات أخرى",
     },
     paseoCalls: {
-      one: "استدعى Otto {{count}} مرة",
-      other: "استدعى Otto {{count}} مرات",
+      one: "استدعى Shaseo {{count}} مرة",
+      other: "استدعى Shaseo {{count}} مرات",
     },
     and: "و",
   },
@@ -2502,7 +2503,7 @@ export const ar: TranslationResources = {
       backToHosts: "العودة إلى المضيفين",
       routesTitle: "كيف يتصل هذا الجهاز",
       routesInfo:
-        "المسارات المحفوظة التي يستخدمها هذا الجهاز للوصول إلى هذا المضيف. يختار Otto أسرع مسار متاح.",
+        "المسارات المحفوظة التي يستخدمها هذا الجهاز للوصول إلى هذا المضيف. يختار Shaseo أسرع مسار متاح.",
       addRoute: "إضافة مسار",
       activeRoute: "نشط",
     },
@@ -2573,7 +2574,7 @@ export const ar: TranslationResources = {
       send: "إرسال",
       sending: "جارٍ الإرسال...",
       sentTitle: "تم إرسال إشعار الاختبار",
-      sentDescription: "سلّم Otto الإشعار إلى نظام التشغيل.",
+      sentDescription: "سلّم Shaseo الإشعار إلى نظام التشغيل.",
       sendFailedTitle: "تعذر إرسال إشعار الاختبار",
     },
     hostSections: {
@@ -2597,14 +2598,14 @@ export const ar: TranslationResources = {
     metadataGeneration: {
       title: "إنشاء البيانات الوصفية",
       description:
-        "اختر النموذج والتعليمات التي يستخدمها Otto لعناوين مساحات العمل وأسماء الفروع ورسائل الالتزام ومسودات طلبات السحب",
+        "اختر النموذج والتعليمات التي يستخدمها Shaseo لعناوين مساحات العمل وأسماء الفروع ورسائل الالتزام ومسودات طلبات السحب",
       selection: "اختيار النموذج",
       automatic: "تلقائي",
       preferred: "يدوي",
-      automaticHint: "يختار Otto نموذجًا سريعًا متاحًا",
-      preferredHint: "اختر النموذج الذي يستخدمه Otto",
+      automaticHint: "يختار Shaseo نموذجًا سريعًا متاحًا",
+      preferredHint: "اختر النموذج الذي يستخدمه Shaseo",
       model: "النموذج",
-      modelHint: "يُستخدم هذا النموذج فقط. إذا فشل، لا يجرّب Otto نموذجًا آخر",
+      modelHint: "يُستخدم هذا النموذج فقط. إذا فشل، لا يجرّب Shaseo نموذجًا آخر",
       instructions: "التعليمات",
       instructionsHint: "تُطبَّق على جميع البيانات الوصفية المنشأة على هذا المضيف",
       instructionsPlaceholder:
@@ -2686,7 +2687,7 @@ export const ar: TranslationResources = {
       browserData: {
         title: "بيانات المتصفح",
         siteData: "ملفات تعريف الارتباط وبيانات المواقع",
-        description: "تتشارك علامات تبويب المتصفح تسجيلات الدخول وبيانات المواقع عبر Otto.",
+        description: "تتشارك علامات تبويب المتصفح تسجيلات الدخول وبيانات المواقع عبر Shaseo.",
         clear: "مسح بيانات المتصفح",
         clearing: "جارٍ المسح...",
         confirmTitle: "هل تريد مسح بيانات المتصفح؟",
@@ -2725,7 +2726,7 @@ export const ar: TranslationResources = {
       serviceUrls: {
         options: {
           ask: "بسأل",
-          inApp: "في Otto",
+          inApp: "في Shaseo",
           external: "متصفح خارجي",
         },
       },
@@ -2818,13 +2819,13 @@ export const ar: TranslationResources = {
         label: "تحديثات التطبيق",
         readyToInstall: "جاهز للتثبيت:{{version}}",
         downloadTitle: "تنزيل تحديث سطح المكتب",
-        downloadMessage: "سيؤدي هذا إلى تنزيل تحديث Otto وتثبيته على هذا الكمبيوتر",
+        downloadMessage: "سيؤدي هذا إلى تنزيل تحديث Shaseo وتثبيته على هذا الكمبيوتر",
         downloadConfirm: "تنزيل وتثبيت",
         download: "تنزيل",
         downloadTo: "تنزيل {{version}}",
         downloading: "جارٍ التنزيل...",
         installTitle: "تثبيت تحديث سطح المكتب",
-        installMessage: "يؤدي هذا إلى تحديث Otto على هذا الكمبيوتر",
+        installMessage: "يؤدي هذا إلى تحديث Shaseo على هذا الكمبيوتر",
         installConfirm: "تثبيت التحديث",
         update: "تحديث",
         updateTo: "التحديث إلى{{version}}",
@@ -2998,7 +2999,7 @@ export const ar: TranslationResources = {
       commandLine: {
         title: "سطر الأوامر",
         description: "وكلاء التحكم والبرنامج النصي من المحطة الطرفية الخاصة بك",
-        accessibilityLabel: "تثبيت Otto CLI",
+        accessibilityLabel: "تثبيت Shaseo CLI",
       },
     },
     permissions: {
@@ -3099,12 +3100,12 @@ export const ar: TranslationResources = {
         ...en.settings.host.skills,
         sectionTitle: "مهارات التنسيق",
         title: "مهارات التنسيق",
-        description: "علّم وكلاءك كيفية استخدام أدوات Otto",
+        description: "علّم وكلاءك كيفية استخدام أدوات Shaseo",
         updateAvailable: "التحديث متاح",
-        updateTitle: "تحديث مهارات Otto ؟",
-        uninstallTitle: "إلغاء تثبيت مهارات Otto ؟",
+        updateTitle: "تحديث مهارات Shaseo ؟",
+        uninstallTitle: "إلغاء تثبيت مهارات Shaseo ؟",
         uninstallMessage:
-          "يزيل جميع مهارات تنسيق Otto من ~/.agents و~/.claude و~/.codex و~/.gemini/config.",
+          "يزيل جميع مهارات تنسيق Shaseo من ~/.agents و~/.claude و~/.codex و~/.gemini/config.",
         choose: "اختيار المهارات",
         chooseAll: "كل المهارات",
         chooseAllHint: "أبقِ جميع المهارات المرفقة مثبتة، بما فيها ما يُضاف لاحقًا.",
@@ -3141,10 +3142,10 @@ export const ar: TranslationResources = {
         title: "التنسيق",
         unavailable: "اتصل بهذا المضيف لإدارة التنسيق",
         enableTools: {
-          title: "تمكين أدوات Otto",
+          title: "تمكين أدوات Shaseo",
           hint: "سيتمكن الوكلاء من إدارة أشجار العمل والوكلاء والجداول الزمنية",
-          accessibilityLabel: "حقن أدوات Otto",
-          updateFailed: "تعذر تحديث أدوات Otto.",
+          accessibilityLabel: "حقن أدوات Shaseo",
+          updateFailed: "تعذر تحديث أدوات Shaseo.",
         },
         systemPrompt: {
           title: "موجه النظام",
@@ -3290,10 +3291,10 @@ export const ar: TranslationResources = {
             "هذا المضيف غير متصل. انتظر حتى يصبح متصلاً بالإنترنت قبل إعادة التشغيل.",
           offlineTitle: "Host غير متصل",
           offlineMessage:
-            "هذا المضيف غير متصل.  يقوم Otto بإعادة الاتصال تلقائيًا - انتظر حتى يتم الاتصال بالإنترنت مرة أخرى قبل إعادة التشغيل.",
+            "هذا المضيف غير متصل.  يقوم Shaseo بإعادة الاتصال تلقائيًا - انتظر حتى يتم الاتصال بالإنترنت مرة أخرى قبل إعادة التشغيل.",
           requestFailedTitle: "خطأ",
           requestFailedMessage:
-            "فشل في إرسال طلب إعادة التشغيل.  يقوم Otto بإعادة الاتصال تلقائيًا - حاول مرة أخرى بمجرد ظهور المضيف على أنه متصل بالإنترنت.",
+            "فشل في إرسال طلب إعادة التشغيل.  يقوم Shaseo بإعادة الاتصال تلقائيًا - حاول مرة أخرى بمجرد ظهور المضيف على أنه متصل بالإنترنت.",
           closeTerminals: "إعادة التشغيل وإغلاق الطرفيات",
           closeTerminalsHint: "يعيد التشغيل ويغلق أيضًا كل الطرفيات المفتوحة على هذا المضيف.",
           closeTerminalsConfirmMessage:
@@ -3301,7 +3302,8 @@ export const ar: TranslationResources = {
           dialogFailedMessage: "غير قادر على فتح مربع حوار تأكيد إعادة التشغيل.",
         },
         update: {
-          desktopManagedHint: "يدير Otto Desktop هذا البرنامج الخفي. حدّث Otto Desktop على المضيف.",
+          desktopManagedHint:
+            "يدير Shaseo Desktop هذا البرنامج الخفي. حدّث Shaseo Desktop على المضيف.",
           title: "Update daemon",
           hint: "Update the daemon to the latest version and restart it",
           confirm: "Update",
@@ -3465,13 +3467,13 @@ export const ar: TranslationResources = {
         savedToast: "تم تحديث المشروع",
       },
       readFailures: {
-        invalidTitle: "تعذر تحليل otto.json",
+        invalidTitle: "تعذر تحليل shaseo.json",
         invalidDescription: "قم بإصلاح الملف على القرص، ثم أعد تحميله.",
         missingTitle: "هذا المضيف ليس لديه هذا المشروع",
         missingSingleHost: "المضيف المحدد ليس لديه سجل لهذا المشروع.",
-        transportTitle: "تعذر تحميل otto.json",
+        transportTitle: "تعذر تحميل shaseo.json",
         transportFallback: "المضيف لم يستجب.",
-        failedTitle: "تعذر تحميل otto.json",
+        failedTitle: "تعذر تحميل shaseo.json",
         failedDescription: "أعد التحميل للمحاولة مرة أخرى.",
       },
       worktree: {
@@ -3481,7 +3483,7 @@ export const ar: TranslationResources = {
         docsTooltip: "راجع المستندات لمزيد من التفاصيل ومتغيرات البيئة المتاحة لهذه الأوامر",
         setup: "يثبت",
         setupAccessibility: "أوامر إعداد شجرة العمل",
-        uncommittedTitle: "ثبّت تغييرات otto.json",
+        uncommittedTitle: "ثبّت تغييرات shaseo.json",
         uncommittedDescription:
           "تستخدم أشجار العمل الجديدة نص الإعداد البرمجي من الفرع الأساسي الذي تحدده.",
         teardown: "هدم",
@@ -3506,7 +3508,7 @@ export const ar: TranslationResources = {
         newScript: "نص جديد",
         editScript: "تحرير{{name}}",
         runAsService: "تشغيل كخدمة",
-        serviceHint: "يشرف Otto على العملية ويعين منفذًا عبر $PASEO_PORT",
+        serviceHint: "يشرف Shaseo على العملية ويعين منفذًا عبر $PASEO_PORT",
         actions: {
           add: "إضافة البرنامج النصي",
           edit: "يحرر",
@@ -3515,7 +3517,7 @@ export const ar: TranslationResources = {
       },
       metadata: {
         title: "توليد البيانات الوصفية",
-        info: "تعليمات خاصة بالمشروع يتم إدخالها في الذكاء الاصطناعي الذي يستخدمه Otto لإنشاء بيانات التعريف - استخدمها لفرض اصطلاحات فريقك مثل تسمية الفرع أو نمط الالتزام أو تنسيق PR",
+        info: "تعليمات خاصة بالمشروع يتم إدخالها في الذكاء الاصطناعي الذي يستخدمه Shaseo لإنشاء بيانات التعريف - استخدمها لفرض اصطلاحات فريقك مثل تسمية الفرع أو نمط الالتزام أو تنسيق PR",
         branchName: "اسماء الفروع",
         branchNamePlaceholder: "بادئة الفروع بـ fet/ أو Fix/, mb/ للفروع الشخصية",
         commitMessage: "ارتكاب الرسائل",
@@ -3525,8 +3527,8 @@ export const ar: TranslationResources = {
       },
       writeFailures: {
         staleTitle: "تم تغيير التكوين على القرص",
-        staleDescription: "أعد التحميل لجلب أحدث ملف otto.json قبل الحفظ.",
-        failedTitle: "تعذر حفظ otto.json",
+        staleDescription: "أعد التحميل لجلب أحدث ملف shaseo.json قبل الحفظ.",
+        failedTitle: "تعذر حفظ shaseo.json",
         failedDescription: "حاول مرة أخرى، أو أعد تحميل الإصدار الأحدث من القرص.",
       },
       actions: {

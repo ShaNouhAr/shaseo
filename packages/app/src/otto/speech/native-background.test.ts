@@ -47,10 +47,10 @@ describe("native background speech ownership", () => {
   it("uses generic system playback controls and clears them before releasing the existing player", async () => {
     const f = playerFixture();
     const playing = playFile(speechBackgroundPlayer(f.player), new AbortController().signal);
-    expect(f.calls).toEqual(["lock:Otto speech", "play"]);
+    expect(f.calls).toEqual(["lock:Shaseo speech", "play"]);
     f.status({ didJustFinish: true });
     expect(await playing).toBe(5);
-    expect(f.calls).toEqual(["lock:Otto speech", "play", "clear", "remove"]);
+    expect(f.calls).toEqual(["lock:Shaseo speech", "play", "clear", "remove"]);
   });
   it("cancels once and ignores completion arriving after cancellation", async () => {
     const f = playerFixture();
@@ -60,7 +60,7 @@ describe("native background speech ownership", () => {
     controller.abort();
     await stopped;
     f.status({ didJustFinish: true });
-    expect(f.calls).toEqual(["lock:Otto speech", "play", "clear", "remove"]);
+    expect(f.calls).toEqual(["lock:Shaseo speech", "play", "clear", "remove"]);
   });
   it("retains cleanup failure diagnostics while still removing the native player and settling playback", async () => {
     const f = playerFixture();

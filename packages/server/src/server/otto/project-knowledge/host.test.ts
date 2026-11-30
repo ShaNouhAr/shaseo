@@ -33,7 +33,7 @@ const parent = fileURLToPath(new URL("../../../../../../.tmp/knowledge-host/", i
 const roots: string[] = [];
 it("loads project settings independently of invalid article history without rewriting it", async () => {
   const f = await fixture();
-  const directory = path.join(f.repo, ".otto", "knowledge", "findings");
+  const directory = path.join(f.repo, ".shaseo", "knowledge", "findings");
   await mkdir(directory, { recursive: true });
   const file = path.join(directory, "invalid-history.md");
   const original = "An existing article with invalid history.\n";
@@ -43,7 +43,7 @@ it("loads project settings independently of invalid article history without rewr
   );
   expect(settings).toMatchObject({
     ok: true,
-    value: { projectId: "project-a", location: "repository", path: path.join(f.repo, ".otto") },
+    value: { projectId: "project-a", location: "repository", path: path.join(f.repo, ".shaseo") },
   });
   const catalog = readKnowledgeCatalog.output.parse(
     await f.host.invoke(readKnowledgeCatalog.name, f.catalogInput),
@@ -91,7 +91,7 @@ async function retainedMarker(input: {
 }
 async function hostDefault(f: Awaited<ReturnType<typeof fixture>>) {
   await writeFile(
-    path.join(f.home, "otto-config.json"),
+    path.join(f.home, "shaseo-config.json"),
     JSON.stringify({ projectKnowledge: { defaultStoreLocation: "host" }, untouched: true }),
   );
 }
@@ -160,7 +160,7 @@ it("proposes scoped changes without writing and applies only a human-accepted cu
     reason: "Human confirmation",
   });
   const original = await f.host.service.read(target);
-  const file = path.join(f.repo, ".otto/knowledge/requirements/fixture-page.md");
+  const file = path.join(f.repo, ".shaseo/knowledge/requirements/fixture-page.md");
   const bytes = await readFile(file);
   const input = {
     scope: f.scope,
@@ -222,7 +222,7 @@ it("proposes scoped changes without writing and applies only a human-accepted cu
 it("offers retained ownership by stable project ID or canonical root and reconnects without rewriting old bytes", async () => {
   const f = await fixture();
   await f.create();
-  const source = path.join(f.repo, ".otto/knowledge/requirements/fixture-page.md");
+  const source = path.join(f.repo, ".shaseo/knowledge/requirements/fixture-page.md");
   const raw = await readFile(source);
   const current = await f.registry.ottoMetadata.read("project-a");
   await f.registry.ottoMetadata.update({
@@ -270,7 +270,7 @@ it("lets a new project choose Repository instead of allocating a Host store unde
   const f = await fixture();
   await hostDefault(f);
   const plan = await storagePreview(f);
-  const original = await readFile(path.join(f.home, "otto-config.json"));
+  const original = await readFile(path.join(f.home, "shaseo-config.json"));
   expect(
     await f.host.invoke(bindKnowledgeStorage.name, {
       scope: f.scope,
@@ -288,9 +288,9 @@ it("lets a new project choose Repository instead of allocating a Host store unde
   expect(await readdir(f.home)).not.toContain("project-knowledge");
   expect(await f.create()).toMatchObject({ ok: true });
   expect(
-    await readFile(path.join(f.repo, ".otto/knowledge/requirements/fixture-page.md"), "utf8"),
+    await readFile(path.join(f.repo, ".shaseo/knowledge/requirements/fixture-page.md"), "utf8"),
   ).toContain("Verified fixture");
-  expect(await readFile(path.join(f.home, "otto-config.json"))).toEqual(original);
+  expect(await readFile(path.join(f.home, "shaseo-config.json"))).toEqual(original);
 });
 
 it.each(["project", "marker"] as const)(
@@ -398,7 +398,7 @@ it("publishes host defaults without redirecting initialized inherited stores or 
     future: "retained",
     providers: { key: "private-fixture" },
   });
-  await writeFile(path.join(f.home, "otto-config.json"), legacy);
+  await writeFile(path.join(f.home, "shaseo-config.json"), legacy);
   const origin = await f.registry.ottoMetadata.read("project-a");
   await f.registry.ottoMetadata.update({
     projectId: "project-a",
@@ -429,7 +429,7 @@ it("publishes host defaults without redirecting initialized inherited stores or 
   });
   expect((await f.host.resolver.resolve("project-a")).base).toBe(store.base);
   expect(await readFile(file, "utf8")).toBe(bytes);
-  expect(await readFile(path.join(f.home, "otto-config.json"), "utf8")).toBe(legacy);
+  expect(await readFile(path.join(f.home, "shaseo-config.json"), "utf8")).toBe(legacy);
   expect(
     await f.host.invoke(saveKnowledgeHostDefaults.name, {
       hostId: "host-a",
@@ -617,7 +617,7 @@ it("binds worktrees to the canonical project and keeps catalog metadata separate
   expect(await f.create()).toEqual({ ok: true, value: { changed: true } });
   expect(await readdir(f.worktree)).toEqual([]);
   expect(
-    await readFile(path.join(f.repo, ".otto/knowledge/requirements/fixture-page.md"), "utf8"),
+    await readFile(path.join(f.repo, ".shaseo/knowledge/requirements/fixture-page.md"), "utf8"),
   ).toContain("Verified fixture");
   const result = readKnowledgeCatalog.output.parse(
     await f.host.invoke(readKnowledgeCatalog.name, f.catalogInput),
@@ -672,7 +672,7 @@ it("publishes successful own writes and classifies a deleted selected page witho
   const f = await fixture();
   expect(await f.create()).toMatchObject({ ok: true });
   expect(f.notifications).toEqual(["project-a"]);
-  const file = path.join(f.repo, ".otto/knowledge/requirements/fixture-page.md");
+  const file = path.join(f.repo, ".shaseo/knowledge/requirements/fixture-page.md");
   await rm(file);
   expect(
     await f.host.invoke(readKnowledgePage.name, {
@@ -687,7 +687,7 @@ it("copies to host storage only after explicit CAS, retains repository recovery 
   const f = await fixture();
   await f.create();
   const before = await f.registry.ottoMetadata.read("project-a");
-  const source = path.join(f.repo, ".otto/knowledge/requirements/fixture-page.md");
+  const source = path.join(f.repo, ".shaseo/knowledge/requirements/fixture-page.md");
   const bytes = await readFile(source);
   const result = await f.host.invoke(setKnowledgeLocation.name, {
     scope: f.scope,
@@ -788,7 +788,7 @@ it("discovers custom host-owned Knowledge guidance without injecting its body an
   const f = await fixture();
   await f.create();
   const policy = "Specific project Knowledge guidance, not automatic system instructions.";
-  await writeFile(path.join(f.repo, ".otto/KNOWLEDGE.md"), policy);
+  await writeFile(path.join(f.repo, ".shaseo/KNOWLEDGE.md"), policy);
   const prompt = await f.host.sessionPrompt("workspace-a");
   expect(prompt).toContain("read_project_knowledge_policy");
   expect(prompt).not.toContain(policy);
@@ -800,7 +800,7 @@ it("discovers custom host-owned Knowledge guidance without injecting its body an
     ok: true,
     value: { body: policy, custom: true },
   });
-  expect(await readFile(path.join(f.repo, ".otto/KNOWLEDGE.md"), "utf8")).toBe(policy);
+  expect(await readFile(path.join(f.repo, ".shaseo/KNOWLEDGE.md"), "utf8")).toBe(policy);
 });
 
 it("requires the same revision and explicit no-writer verification for recovery through RPC and MCP", async () => {
@@ -877,7 +877,7 @@ it("shares revision-pinned read-only review counts across RPC and MCP and reject
     status: "confirmed",
     reason: "Explicit fixture agreement",
   });
-  const file = path.join(f.repo, ".otto/knowledge/requirements/fixture-page.md");
+  const file = path.join(f.repo, ".shaseo/knowledge/requirements/fixture-page.md");
   const before = await readFile(file);
   const notifications = [...f.notifications];
   const input = {
@@ -982,8 +982,8 @@ it("shares bounded link-health RPC and MCP results through the canonical workspa
 
 it("exposes explicit old-format inspection and approved conversion through the same RPC and MCP host", async () => {
   const f = await fixture();
-  await mkdir(path.join(f.repo, ".otto"));
-  const source = path.join(f.repo, ".otto/project-knowledge.json");
+  await mkdir(path.join(f.repo, ".shaseo"));
+  const source = path.join(f.repo, ".shaseo/project-knowledge.json");
   const raw = JSON.stringify({
     version: 1,
     records: [
@@ -1011,7 +1011,7 @@ it("exposes explicit old-format inspection and approved conversion through the s
     changes: [{ id: "legacy-page", action: "import-json" }],
   });
   expect(await readFile(source, "utf8")).toBe(raw);
-  expect(await readdir(path.join(f.repo, ".otto"))).toEqual(["project-knowledge.json"]);
+  expect(await readdir(path.join(f.repo, ".shaseo"))).toEqual(["project-knowledge.json"]);
   const tools = createKnowledgeTools(f.host, async () => f.scope);
   const inspect = tools.find((tool) => tool.name === "inspect_project_knowledge_format");
   const migrate = tools.find((tool) => tool.name === "migrate_project_knowledge_format");
@@ -1026,7 +1026,7 @@ it("exposes explicit old-format inspection and approved conversion through the s
     ok: false,
     error: { code: "invalid" },
   });
-  expect(await readdir(path.join(f.repo, ".otto"))).toEqual(["project-knowledge.json"]);
+  expect(await readdir(path.join(f.repo, ".shaseo"))).toEqual(["project-knowledge.json"]);
   expect(
     (await migrate.handler({ ...input, userApprovedMigration: true }, {})).structuredContent,
   ).toMatchObject({ ok: true, value: { converted: 1 } });

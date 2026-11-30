@@ -93,7 +93,7 @@ function fixture() {
     emit: (event: AgentStreamEvent) => listener?.(event),
   };
 }
-test("selected provider owns a fresh nonpersistent session without a user-chat or Otto tool catalog", async () => {
+test("selected provider owns a fresh nonpersistent session without a user-chat or Shaseo tool catalog", async () => {
   const f = fixture();
   const result = await f.generate({
     ...f.request,

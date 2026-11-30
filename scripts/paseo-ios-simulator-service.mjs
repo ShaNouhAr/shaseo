@@ -15,7 +15,7 @@ const worktreePath = process.env.PASEO_WORKTREE_PATH || rootDir;
 const worktreeName = process.env.PASEO_BRANCH_NAME || basename(worktreePath);
 const worktreeHash = createHash("sha1").update(worktreePath).digest("hex").slice(0, 8);
 const simulatorName =
-  process.env.PASEO_IOS_SIMULATOR_NAME || `Otto ${worktreeName} ${worktreeHash}`;
+  process.env.PASEO_IOS_SIMULATOR_NAME || `Shaseo ${worktreeName} ${worktreeHash}`;
 const daemonEndpoint =
   process.env.PASEO_DEV_DAEMON_ENDPOINT ||
   `localhost:${process.env.PASEO_SERVICE_DAEMON_PORT || "6788"}`;

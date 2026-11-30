@@ -36,9 +36,13 @@ export async function executeBrainCommand<T>(
       }
       const client = await connectToDaemon({ target: options.daemonTarget }).catch(
         (cause: unknown) => {
-          throw new BrainCliError("BRAIN_UNAVAILABLE", "The selected Otto daemon is unavailable.", {
-            cause,
-          });
+          throw new BrainCliError(
+            "BRAIN_UNAVAILABLE",
+            "The selected Shaseo daemon is unavailable.",
+            {
+              cause,
+            },
+          );
         },
       );
       try {

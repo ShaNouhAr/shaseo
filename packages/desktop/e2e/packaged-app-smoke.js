@@ -615,7 +615,7 @@ async function waitForPackagedAppPage(browser, deadline) {
     }
     await delay(250);
   }
-  throw new Error("Timed out waiting for the packaged Otto renderer");
+  throw new Error("Timed out waiting for the packaged Shaseo renderer");
 }
 
 async function assertPackagedRendererLoaded(page, deadline) {
@@ -1173,7 +1173,7 @@ if (require.main === module) {
   const appIndex = process.argv.indexOf("--app");
   const appPath = appIndex >= 0 ? process.argv[appIndex + 1] : null;
   if (!appPath) {
-    process.stderr.write("Usage: node smoke-packaged-desktop-app.js --app <Otto.app>\n");
+    process.stderr.write("Usage: node smoke-packaged-desktop-app.js --app <Shaseo.app>\n");
     process.exit(2);
   }
 

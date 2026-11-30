@@ -9535,7 +9535,7 @@ export class Session {
                     item: {
                       type: "assistant_message",
                       // OTTO(identity)
-                      text: "Please upgrade the Otto app to view this subagent conversation.",
+                      text: "Please upgrade the Shaseo app to view this subagent conversation.",
                     },
                   },
                 ],
@@ -10083,7 +10083,7 @@ export class Session {
       status: "failed" as const,
       error:
         // OTTO(identity)
-        "Workspace setup is blocked pending approval of code from a fork pull request. Update Otto to review and run setup.",
+        "Workspace setup is blocked pending approval of code from a fork pull request. Update Shaseo to review and run setup.",
     };
     return message.type === "workspace_setup_progress"
       ? { ...message, payload: { ...message.payload, ...legacySnapshot } }

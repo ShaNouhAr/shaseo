@@ -76,7 +76,8 @@ const seamCounts = new Map();
 const unmarked = [];
 let markedLines = 0;
 for (const file of modified) {
-  if (registry[file] || isForkFrozen(file)) { // FORK(seams)
+  if (registry[file] || isForkFrozen(file)) {
+    // FORK(seams)
     seamCounts.set("registry", (seamCounts.get("registry") ?? 0) + 1);
     continue;
   }
@@ -101,7 +102,7 @@ const stat = git("diff", "--shortstat", "--diff-filter=M", base.sha).trim();
 console.log(`Paseo base: v${base.version} (${base.sha.slice(0, 9)})`);
 console.log(`Paseo files modified: ${modified.length}  (${stat || "no changes"})`);
 console.log(`Paseo files deleted:  ${deleted.length}`);
-console.log(`Otto files added:     ${added.length}`);
+console.log(`Shaseo files added:     ${added.length}`);
 console.log(`OTTO markers:         ${markedLines}`);
 for (const [seam, count] of [...seamCounts].sort((a, b) => b[1] - a[1])) {
   console.log(`  ${seam.padEnd(20)} ${count} file(s)`);

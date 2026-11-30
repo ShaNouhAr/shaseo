@@ -47,7 +47,7 @@ describe("explicit Workflow transfer and recovery", () => {
     expect((await f.library.list(f.scope, "graph")).items.map((i) => i.ref)).toEqual([
       receipt.destination,
     ]);
-    const directory = path.join(f.repo, ".otto/workflows/definitions/.otto-recovery");
+    const directory = path.join(f.repo, ".shaseo/workflows/definitions/.otto-recovery");
     expect(
       JSON.parse(await readFile(path.join(directory, (await readdir(directory))[0]), "utf8")),
     ).toEqual(original.document.value);
@@ -140,7 +140,7 @@ describe("explicit Workflow transfer and recovery", () => {
   });
   test("explicit digest-pinned recovery preserves damaged bytes and rejects stale review", async () => {
     const original = await f.library.write(f.scope, graphDocument(), null);
-    const file = path.join(f.repo, ".otto/workflows/definitions/example.json");
+    const file = path.join(f.repo, ".shaseo/workflows/definitions/example.json");
     const damaged = "{broken";
     await writeFile(file, damaged);
     const review = await service.inspect(original.ref);

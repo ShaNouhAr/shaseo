@@ -113,7 +113,7 @@ export class ScheduleStores {
       boundary: location === "repository" ? project.rootPath : this.ports.home,
       directory:
         location === "repository"
-          ? path.join(project.rootPath, ".otto", "schedules")
+          ? path.join(project.rootPath, ".shaseo", "schedules")
           : path.join(this.ports.home, "project-schedules", directoryName),
       storeKey:
         location === "repository"

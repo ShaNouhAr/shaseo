@@ -160,7 +160,7 @@ class GoogleSession implements ConnectorBrowserSession {
     if (!registration)
       throw new ConnectorError(
         "unavailable",
-        "Google sign-in is not configured in this host build. Use an Otto host build with publisher-managed Google sign-in.",
+        "Google sign-in is not configured in this host build. Use an Shaseo host build with publisher-managed Google sign-in.",
       );
     return registration;
   }

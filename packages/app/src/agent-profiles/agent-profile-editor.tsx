@@ -65,7 +65,7 @@ function createProfileSavedToast(input: {
 }): ReactElement {
   return <ProfileSavedToastContent name={input.name} onEdit={input.onEdit} onUndo={input.onUndo} />;
 }
-import { mergeEditedProfile } from "@/otto/agent-profiles/edits"; // OTTO(profile-continuity): preserve stored Otto extensions when editing basic Paseo fields.
+import { mergeEditedProfile } from "@/otto/agent-profiles/edits"; // OTTO(profile-continuity): preserve stored Shaseo extensions when editing basic Paseo fields.
 
 export interface AgentProfileEditorControls {
   /** Save a profile immediately from a model row with defaults and show an Edit/Undo toast. */

@@ -116,7 +116,7 @@ describe("prompt attachments", () => {
       }),
     ).toBe(
       [
-        `Otto review attachment (${mode})`,
+        `Shaseo review attachment (${mode})`,
         "CWD: /tmp/repo",
         "Base: main",
         "",

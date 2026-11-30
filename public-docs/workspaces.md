@@ -1,22 +1,22 @@
 ---
 title: Workspaces
-description: Understand Otto's project, workspace, and session model before setting up agents or git worktrees.
+description: Understand Shaseo's project, workspace, and session model before setting up agents or git worktrees.
 nav: Workspaces
 order: 10
 category: Workspaces
 ---
 
-<!-- OTTO(website): retain Otto public site and manual content. -->
+<!-- OTTO(website): retain Shaseo public site and manual content. -->
 
 # Workspaces
 
-Otto is organized around workspaces, not chats.
+Shaseo is organized around workspaces, not chats.
 
 A workspace is the place where a task happens. It has a working directory and can contain multiple sessions running at the same time. In the app, each session opens as a tab.
 
 ## Projects contain workspaces
 
-The sidebar starts with projects. A project can be a git repository, a GitHub project, or any directory on a machine running the Otto daemon.
+The sidebar starts with projects. A project can be a git repository, a GitHub project, or any directory on a machine running the Shaseo daemon.
 
 Inside each project are workspaces. For example:
 
@@ -37,7 +37,7 @@ Agents run inside a workspace as sessions. A workspace can have one agent sessio
 
 That matters because real development rarely fits into one long chat. You might ask one agent to implement a feature, open a terminal to run a service, start another agent to review the diff, and keep the browser open next to both. Those belong together because they are all part of the same task.
 
-In Otto, the workspace is the stable container. The sessions are what you run inside it.
+In Shaseo, the workspace is the stable container. The sessions are what you run inside it.
 
 Use [Visualizer](/docs/visualizer) to follow those sessions in a graph, a floating
 picture in picture, or behind the conversation.
@@ -47,8 +47,8 @@ picture in picture, or behind the conversation.
 You can create a workspace in the app or from the CLI:
 
 ```bash
-otto workspace create --isolation local --path ~/dev/my-app --title main
-otto workspace create --isolation worktree --path ~/dev/my-app --base origin/main
+shaseo workspace create --isolation local --path ~/dev/my-app --title main
+shaseo workspace create --isolation worktree --path ~/dev/my-app --base origin/main
 ```
 
 You can also create a workspace without starting an agent right away. The workspace is still there with its working directory ready; you can open terminals, run services, or browse files, then start an agent later.
@@ -57,6 +57,6 @@ Either way, once the workspace exists you can add more sessions to it. Open a te
 
 ## Worktrees
 
-Every workspace in Otto is backed by a working directory. When that directory is a git worktree, you get a separate branch and isolated environment for each task.
+Every workspace in Shaseo is backed by a working directory. When that directory is a git worktree, you get a separate branch and isolated environment for each task.
 
 If you want the details on configuring setup hooks, scripts, and services, continue to [Git worktrees](/docs/worktrees).

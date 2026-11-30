@@ -73,7 +73,7 @@ export class KnowledgeChangeFeed {
       if (session.active)
         this.publish(
           this.ports.disconnectedMessage ??
-            "Live Knowledge refresh is disconnected. You can refresh manually while Otto reconnects.",
+            "Live Knowledge refresh is disconnected. You can refresh manually while Shaseo reconnects.",
         );
     } finally {
       // Release again after a late wait admission; an earlier release may have

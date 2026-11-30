@@ -12,7 +12,7 @@ The image source lives in [`docker/`](../docker/).
 
 The official image:
 
-- builds `@getpaseo/server` and `@otto-code/cli` from source-built workspace tarballs
+- builds `@getpaseo/server` and `@shaseo/cli` from source-built workspace tarballs
 - runs the daemon as the non-root `paseo` user
 - listens on `0.0.0.0:6868` inside the container
 - enables the bundled daemon web UI with `OTTO_WEB_UI_ENABLED=true`

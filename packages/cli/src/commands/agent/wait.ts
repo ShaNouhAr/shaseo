@@ -102,8 +102,8 @@ export function buildWaitResult(args: {
   if (state.status === "timeout") {
     // OTTO(identity)
     const timeoutMessage = timeoutLabel
-      ? `Agent did not finish within ${timeoutLabel}. Run \`otto wait ${resolvedAgentId}\` again to keep waiting.`
-      : `Agent wait timed out. Run \`otto wait ${resolvedAgentId}\` again to keep waiting.`;
+      ? `Agent did not finish within ${timeoutLabel}. Run \`shaseo wait ${resolvedAgentId}\` again to keep waiting.`
+      : `Agent wait timed out. Run \`shaseo wait ${resolvedAgentId}\` again to keep waiting.`;
     return {
       agentId: resolvedAgentId,
       status: "timeout",
@@ -161,7 +161,7 @@ export async function runWaitCommand(
       code: "MISSING_AGENT_ID",
       message: "Agent ID is required",
       // OTTO(identity)
-      details: "Usage: otto agent wait <id>",
+      details: "Usage: shaseo agent wait <id>",
     } satisfies CommandError;
   }
 

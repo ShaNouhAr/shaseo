@@ -107,7 +107,7 @@ export async function runCopilotGeneration(
     const created = sessionSchema.parse(
       await rpc.request("session.create", {
         sessionId: ownedId,
-        clientName: "Otto",
+        clientName: "Shaseo",
         model: input.model,
         workingDirectory: input.cwd,
         systemMessage: { mode: "replace", content: CONTEXT_GENERATION_SYSTEM_PROMPT },

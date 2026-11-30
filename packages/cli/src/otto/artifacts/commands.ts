@@ -103,7 +103,7 @@ function approve(command: Command) {
 }
 export function createArtifactsCommand(): Command {
   const root = new Command("artifact").description(
-    "Create and manage durable project Artifacts through their owning Otto daemon",
+    "Create and manage durable project Artifacts through their owning Shaseo daemon",
   );
   register(
     root.command("ls").option("--search <text>", "Filter names and descriptions"),

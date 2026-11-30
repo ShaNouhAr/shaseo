@@ -220,7 +220,7 @@ export function OttoCodeSettings({ serverId }: { serverId: string }) {
         label={
           connection.state === "disconnected"
             ? "Connect this host to manage Code settings"
-            : "Update this host to use Otto Code intelligence"
+            : "Update this host to use Shaseo Code intelligence"
         }
       />
     );

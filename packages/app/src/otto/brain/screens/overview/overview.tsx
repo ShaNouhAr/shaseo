@@ -945,7 +945,7 @@ function OverviewView({ view }: { view: OverviewViewState }) {
       <Alert
         variant="info"
         title="This host is not connected"
-        description="Otto cannot reach this host's daemon, so its brain status is unknown. Start the daemon on that machine and this page will fill in."
+        description="Shaseo cannot reach this host's daemon, so its brain status is unknown. Start the daemon on that machine and this page will fill in."
       />
     );
   }

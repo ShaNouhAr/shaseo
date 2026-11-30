@@ -4,7 +4,7 @@
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { OTTO_APP_BASE_URL } from "@getpaseo/protocol/otto/identity";
+import { OTTO_APP_BASE_URL, OTTO_APP_ORIGIN } from "@getpaseo/protocol/otto/identity";
 
 export const SHASEO_DESKTOP_HOME = path.join(os.homedir(), ".shaseo");
 export const SHASEO_DESKTOP_LISTEN = "127.0.0.1:6869";
@@ -21,7 +21,7 @@ if (path.resolve(process.env.PASEO_HOME) === SHASEO_DESKTOP_HOME) {
       version: 1,
       daemon: {
         listen: SHASEO_DESKTOP_LISTEN,
-        cors: { allowedOrigins: [OTTO_APP_BASE_URL] },
+        cors: { allowedOrigins: [OTTO_APP_ORIGIN] },
         relay: { enabled: false },
       },
       app: { baseUrl: OTTO_APP_BASE_URL },

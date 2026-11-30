@@ -76,7 +76,7 @@ function ownerEdit(owner: BrainOwnerRead, key: string, value: unknown) {
 export function daemonBrainSettings(client: BrainRpcClient): BrainSettingsCommandTarget {
   // COMPAT(ottoBrainSettingsCli): added in v0.10.0; remove after 2027-04-24 when floor >= v0.10.0.
   if (client.getLastServerInfoMessage()?.features?.ottoBrain !== true)
-    throw new BrainCliError("DAEMON_UPDATE_REQUIRED", "Update the host to configure Otto Brain.");
+    throw new BrainCliError("DAEMON_UPDATE_REQUIRED", "Update the host to configure Shaseo Brain.");
   async function invoke<T>(method: string, input: unknown, output: Decoder<T>): Promise<T> {
     try {
       return output.parse(
@@ -145,7 +145,7 @@ export function daemonBrainSettings(client: BrainRpcClient): BrainSettingsComman
       )
         throw new BrainCliError(
           "DAEMON_UPDATE_REQUIRED",
-          "Update the Otto daemon and Brain owner to save sharing settings.",
+          "Update the Shaseo daemon and Brain owner to save sharing settings.",
         );
       const current = await invoke("brain.connection.read", {}, BrainConnectionReadSchema);
       if (current.revision !== origin.connection.revision)

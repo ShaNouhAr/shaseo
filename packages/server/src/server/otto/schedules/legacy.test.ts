@@ -63,9 +63,9 @@ test("legacy mutation authority cannot modify an extended target", () => {
     update: { type: "data", json: "{}" },
   });
   expect(() => assertScheduleMutation(schedule, { legacyOnly: true })).toThrow(
-    "updated Otto client",
+    "updated Shaseo client",
   );
-  expect(() => requirePaseoSchedule(schedule)).toThrow("updated Otto client");
+  expect(() => requirePaseoSchedule(schedule)).toThrow("updated Shaseo client");
 });
 
 test("legacy native wire reads remain parseable but cannot bypass an explicit repair review", () => {

@@ -9,7 +9,7 @@ try {
     process.stderr.write(`${error.message}\n${error.details ?? ""}\n`);
   } else
     process.stderr.write(
-      "Otto Brain could not start. Check its configuration and host ownership.\n",
+      "Shaseo Brain could not start. Check its configuration and host ownership.\n",
     );
   process.exitCode = 1;
 }

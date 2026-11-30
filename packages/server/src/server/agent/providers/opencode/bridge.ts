@@ -293,17 +293,17 @@ export class OpenCodeBridge {
     const binding = this.sessions.get(input.sessionId);
     if (!binding) {
       // OTTO(identity)
-      sendJson(input.response, 404, { error: "OpenCode session is not bound to an Otto agent" });
+      sendJson(input.response, 404, { error: "OpenCode session is not bound to an Shaseo agent" });
       return;
     }
     if (!binding.tools) {
       // OTTO(identity)
-      sendJson(input.response, 403, { error: "Otto tools are disabled for this session" });
+      sendJson(input.response, 403, { error: "Shaseo tools are disabled for this session" });
       return;
     }
     if (!binding.tools.getTool(input.toolName)) {
       // OTTO(identity)
-      throw new OpenCodeBridgeClientError(404, `Otto tool not found: ${input.toolName}`);
+      throw new OpenCodeBridgeClientError(404, `Shaseo tool not found: ${input.toolName}`);
     }
     const body = await readJsonBody(input.request);
     const result = await binding.tools.executeTool(input.toolName, body, {

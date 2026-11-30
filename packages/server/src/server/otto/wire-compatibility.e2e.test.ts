@@ -44,7 +44,7 @@ class WirePeer {
   }
 }
 
-test("serves populated Otto 0.9 checkouts and keeps mixed socket RPC dialects separate", async () => {
+test("serves populated Shaseo 0.9 checkouts and keeps mixed socket RPC dialects separate", async () => {
   const daemon = await createTestPaseoDaemon({
     daemonVersion: "0.10.0",
     relayEnabled: false,

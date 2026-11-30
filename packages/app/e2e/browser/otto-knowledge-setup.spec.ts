@@ -59,7 +59,7 @@ async function seedRetained(project: SeededWorkspace) {
   if (
     !home ||
     !path.isAbsolute(home) ||
-    path.resolve(home) === path.join(os.homedir(), ".otto") ||
+    path.resolve(home) === path.join(os.homedir(), ".shaseo") ||
     !getServerId().startsWith("srv_e2e_worker_")
   )
     throw new Error("Retained fixtures require the isolated worker home");

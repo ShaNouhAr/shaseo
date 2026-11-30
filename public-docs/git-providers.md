@@ -8,9 +8,9 @@ category: Git
 
 # Git providers
 
-Otto's pull-request features use your project's Git server. You can save several accounts on a host, choose a default for each server, and choose a different account for individual projects.
+Shaseo's pull-request features use your project's Git server. You can save several accounts on a host, choose a default for each server, and choose a different account for individual projects.
 
-The Git remote identifies the provider: a repository on `github.com` uses GitHub and one on `bitbucket.org` uses Bitbucket Cloud. The account used for pull requests is separate from your Git commit identity and SSH keys. Otto keeps your existing Git commit, fetch and push setup.
+The Git remote identifies the provider: a repository on `github.com` uses GitHub and one on `bitbucket.org` uses Bitbucket Cloud. The account used for pull requests is separate from your Git commit identity and SSH keys. Shaseo keeps your existing Git commit, fetch and push setup.
 
 ## Connecting a provider
 
@@ -18,7 +18,7 @@ Open **Host settings → Workspaces → Git connections** and select **Add conne
 
 ### GitHub
 
-Choose **Existing GitHub CLI account** and enter the login name of an account already signed in on the host, or choose **API token**. The token form links to GitHub's token creation and permission instructions. Otto verifies the account and saves its credential securely on the host. Importing a CLI account leaves its globally active account unchanged. GitHub operations still require the GitHub CLI on the host.
+Choose **Existing GitHub CLI account** and enter the login name of an account already signed in on the host, or choose **API token**. The token form links to GitHub's token creation and permission instructions. Shaseo verifies the account and saves its credential securely on the host. Importing a CLI account leaves its globally active account unchanged. GitHub operations still require the GitHub CLI on the host.
 
 ### Bitbucket Cloud
 
@@ -26,7 +26,7 @@ Bitbucket Cloud uses an **Atlassian account email** and an **API token**:
 
 1. Select **API token**, then use **Create a token and check permissions** to open your Atlassian account settings.
 2. Enter your account email and paste the token. Give it access to the repositories and pull requests you need.
-3. Save the connection. Otto checks the account before saving.
+3. Save the connection. Shaseo checks the account before saving.
 
 Saved connection tokens live in the host's credential vault. A project stores only its connection selection. Existing Atlassian settings remain available for Jira and for Bitbucket projects that use the existing host configuration.
 
@@ -38,7 +38,7 @@ GitLab connections accept an API token and require `glab` on the host. Gitea, Fo
 
 Open **Project Settings → Git connections**. Each server offers **Use host default** and the accounts saved for that server. Choose an account or add a connection directly in the project. The choice applies to all of that project's worktrees, including worktrees outside its folder.
 
-If a selected connection is removed or stops working, Otto asks you to choose or reconnect it. It does not silently switch to a different account. Use **Reconnect** in host settings to replace an expired credential. Background lookups never open a sign-in window or ask for credentials in a terminal.
+If a selected connection is removed or stops working, Shaseo asks you to choose or reconnect it. It does not silently switch to a different account. Use **Reconnect** in host settings to replace an expired credential. Background lookups never open a sign-in window or ask for credentials in a terminal.
 
 This connection setup supports existing CLI logins and token entry. Browser OAuth sign-in is not available here yet. A successful account check confirms the identity; repository access still depends on that account's permissions.
 
@@ -51,11 +51,11 @@ The provider comes from the workspace's git remote:
 
 Both HTTPS and SSH remotes (including scp-style `git@…` and SSH hostname aliases) are understood. Other Forge providers use their registered host detection or an explicitly configured connection.
 
-For an unusual setup you can override the choice by adding `gitHosting.provider` to the repo's `otto.json`, but you'll rarely need to. The remote is almost always enough.
+For an unusual setup you can override the choice by adding `gitHosting.provider` to the repo's `shaseo.json`, but you'll rarely need to. The remote is almost always enough.
 
 ## What works on each provider
 
-Otto never fakes a feature a provider doesn't have. Each provider advertises what it supports, and the app only shows the actions that actually work there.
+Shaseo never fakes a feature a provider doesn't have. Each provider advertises what it supports, and the app only shows the actions that actually work there.
 
 | Feature                                  | GitHub |  Bitbucket Cloud   |
 | ---------------------------------------- | :----: | :----------------: |
@@ -73,10 +73,10 @@ Bitbucket Cloud's native issue tracker is deprecated, so issue features are GitH
 
 ## Merging is checked before it happens
 
-Whenever you merge a PR from Otto, the daemon re-checks the merge preconditions against the provider first. It confirms the PR is still open and mergeable before proceeding, rather than trusting a possibly-stale cached view. Merges only ever happen from an explicit action you take, never from background polling.
+Whenever you merge a PR from Shaseo, the daemon re-checks the merge preconditions against the provider first. It confirms the PR is still open and mergeable before proceeding, rather than trusting a possibly-stale cached view. Merges only ever happen from an explicit action you take, never from background polling.
 
 ## Where next
 
 - [Git worktrees](/docs/worktrees), check out a PR or a branch into an isolated working copy.
 - [Workspaces](/docs/workspaces), the project and workspace model these features attach to.
-- [Security](/docs/security), how Otto handles credentials and the daemon trust boundary.
+- [Security](/docs/security), how Shaseo handles credentials and the daemon trust boundary.

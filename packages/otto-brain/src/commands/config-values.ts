@@ -75,7 +75,7 @@ export function applyConfigKey(config: BrainConfig, key: string, raw: string): B
     throw new CommandError({
       code: "TOKEN_REQUIRED",
       message: "auth.mode=token requires auth.token to be set first",
-      details: "run `otto brain config set auth.token <token>` before enabling token auth",
+      details: "run `shaseo brain config set auth.token <token>` before enabling token auth",
     });
   }
   if (key === "runtime.source") parsed.data.runtime.path = null;

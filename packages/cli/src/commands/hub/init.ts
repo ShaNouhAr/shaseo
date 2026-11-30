@@ -173,7 +173,7 @@ export async function runHubGuidedSetup(
     log.success("Deployed");
   } else {
     // OTTO(identity)
-    reportMessage(environment, "Skipped deployment. Run `otto hub deploy` when ready.");
+    reportMessage(environment, "Skipped deployment. Run `shaseo hub deploy` when ready.");
   }
 
   const triggersUrl = new URL("/triggers", origin).toString();
@@ -222,7 +222,7 @@ export async function continueHubGuidedSetup(
       reportMessage(
         environment,
         // OTTO(identity)
-        "Daemon connected with no permissions.\n\nEnable Hub automations later:\n  otto hub permissions grant hub.execute",
+        "Daemon connected with no permissions.\n\nEnable Hub automations later:\n  shaseo hub permissions grant hub.execute",
       );
     }
   } else {
@@ -295,7 +295,7 @@ async function ensureDaemonConnection(
       throw new HubCommandError(
         "HUB_DAEMON_EXECUTION_NOT_ALLOWED",
         // OTTO(identity)
-        "This daemon is connected to Hub but cannot run Hub automations. Run `otto hub permissions grant hub.execute`, then run Hub init again.",
+        "This daemon is connected to Hub but cannot run Hub automations. Run `shaseo hub permissions grant hub.execute`, then run Hub init again.",
       );
     }
     return connection.daemonId;
@@ -368,7 +368,7 @@ async function waitForDaemonReady(
           throw new HubCommandError(
             "HUB_DAEMON_CONNECTION_TIMEOUT",
             // OTTO(identity)
-            "The daemon did not connect within 60 seconds. Check `otto hub status`, then run Hub init again.",
+            "The daemon did not connect within 60 seconds. Check `shaseo hub status`, then run Hub init again.",
           );
         }
         reporter.progress(`Daemon is ${resolution.state}`);
@@ -388,7 +388,7 @@ async function resolveStarterTriggerConnections(
   if (connections.length === 0) {
     throw new HubInitCancelledError(
       // OTTO(identity)
-      "No Hub app connection is ready for this trigger.\nConnect GitHub, Slack, or Discord in Hub → Apps, then run `otto hub init` again.",
+      "No Hub app connection is ready for this trigger.\nConnect GitHub, Slack, or Discord in Hub → Apps, then run `shaseo hub init` again.",
     );
   }
   return connections;
@@ -399,7 +399,7 @@ function reportStarterTriggerConnections(
   connections: readonly HubStarterTriggerConnection[],
 ): void {
   // OTTO(identity)
-  const details = `${connections.map(({ label }) => label).join("\n")}\n\nOnly configured connections are shown. To add another, open Hub → Apps, then run \`otto hub init\` again.`;
+  const details = `${connections.map(({ label }) => label).join("\n")}\n\nOnly configured connections are shown. To add another, open Hub → Apps, then run \`shaseo hub init\` again.`;
   if (environment.prompts === undefined) {
     note(details, "Hub app connections ready for this trigger");
     return;
@@ -425,7 +425,7 @@ async function chooseStarterTriggerConnection(
     throw new HubCommandError(
       "HUB_PROVIDER_CONNECTION_INVALID",
       // OTTO(identity)
-      "The selected Hub app connection is no longer available. Run otto hub init again.",
+      "The selected Hub app connection is no longer available. Run shaseo hub init again.",
     );
   }
   return connection;
@@ -444,7 +444,7 @@ async function chooseStarterAgentRuntime(
     throw new HubCommandError(
       "HUB_AGENT_RUNTIME_SELECTION_INVALID",
       // OTTO(identity)
-      "The selected starter agent runtime is no longer available. Run otto hub init again.",
+      "The selected starter agent runtime is no longer available. Run shaseo hub init again.",
     );
   }
   return { ...runtime, mode: runtime.mode };
@@ -466,21 +466,21 @@ async function waitForStarterAgentProviders(
           throw new HubCommandError(
             "HUB_AGENT_RUNTIME_REQUIRED",
             // OTTO(identity)
-            "No agent runtime with an execution mode is available from this daemon. Configure one, then run otto hub init again.",
+            "No agent runtime with an execution mode is available from this daemon. Configure one, then run shaseo hub init again.",
           );
         }
         if (state.kind === "unavailable") {
           throw new HubCommandError(
             "HUB_AGENT_RUNTIME_REQUIRED",
             // OTTO(identity)
-            "No usable agent runtime is available from this daemon. Configure an enabled provider with a selectable model, then run otto hub init again.",
+            "No usable agent runtime is available from this daemon. Configure an enabled provider with a selectable model, then run shaseo hub init again.",
           );
         }
         if (Date.now() >= deadline) {
           throw new HubCommandError(
             "HUB_AGENT_RUNTIME_TIMEOUT",
             // OTTO(identity)
-            "Agent runtime discovery did not finish within 60 seconds. Check the daemon's provider configuration, then run otto hub init again.",
+            "Agent runtime discovery did not finish within 60 seconds. Check the daemon's provider configuration, then run shaseo hub init again.",
           );
         }
         reporter.progress("Waiting for agent runtime discovery");
@@ -547,7 +547,7 @@ function invalidStarterAgentSelection(): HubCommandError {
   return new HubCommandError(
     "HUB_AGENT_RUNTIME_SELECTION_INVALID",
     // OTTO(identity)
-    "The selected starter agent runtime is no longer available. Run otto hub init again.",
+    "The selected starter agent runtime is no longer available. Run shaseo hub init again.",
   );
 }
 
@@ -778,7 +778,7 @@ function requireInteractiveTerminal(
 ): void {
   if (!(environment.isInteractive?.() ?? (process.stdin.isTTY && process.stdout.isTTY))) {
     // OTTO(identity)
-    throw new HubCommandError("HUB_INIT_INTERACTIVE_REQUIRED", "otto hub init requires a TTY.");
+    throw new HubCommandError("HUB_INIT_INTERACTIVE_REQUIRED", "shaseo hub init requires a TTY.");
   }
 }
 

@@ -446,7 +446,7 @@ async function resolveEntryPaths(directory: string): Promise<{
   if (legacyEntry) {
     throw new Error(
       // OTTO(identity)
-      "This plugin was made for a plugin API older than Paseo v0.8 and cannot run in Otto. Ask its author to update it. Plugin authors can follow the migration guide: https://otto-code.me/docs/plugins/migration",
+      "This plugin was made for a plugin API older than Paseo v0.8 and cannot run in Shaseo. Ask its author to update it. Plugin authors can follow the migration guide: https://github.com/ShaNouhAr/shaseo/blob/main/public-docs/plugins/migration.md",
     );
   }
   throw new Error(

@@ -62,7 +62,7 @@ async function fixture(extra: Record<string, unknown> = {}) {
 test("Schedule defaults are independent of Knowledge and existing repository directories", async () => {
   const f = await fixture();
   expect((await f.stores.selected(f.scope)).location).toBe("repository");
-  await mkdir(path.join(f.root, ".otto", "schedules"), { recursive: true });
+  await mkdir(path.join(f.root, ".shaseo", "schedules"), { recursive: true });
   const defaults = await f.stores.defaults();
   await f.stores.saveDefaults(defaults.revision, "host");
   expect((await f.stores.selected(f.scope)).location).toBe("host");
@@ -100,7 +100,7 @@ test("default saves preserve unknown preference fields and reject stale revision
 });
 test("retained Schedule host preference is read without rewriting config", async () => {
   const f = await fixture();
-  const file = path.join(f.home, "otto-config.json");
+  const file = path.join(f.home, "shaseo-config.json");
   const bytes = JSON.stringify({ projectSchedules: { defaultStoreLocation: "host" }, future: 1 });
   await writeFile(file, bytes);
   expect((await f.stores.defaults()).location).toBe("host");

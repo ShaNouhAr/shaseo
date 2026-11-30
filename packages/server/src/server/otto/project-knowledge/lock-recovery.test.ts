@@ -27,7 +27,7 @@ async function fixture() {
     projectRoot: root,
     location: "repository",
     boundary: root,
-    base: path.join(root, ".otto"),
+    base: path.join(root, ".shaseo"),
   };
   const directory = path.join(store.base, "knowledge");
   await mkdir(directory, { recursive: true });

@@ -3,15 +3,15 @@
   "version": "0.18.2",
   "private": true,
   "description": "Paseo desktop app (Electron wrapper)",
-  "homepage": "https://otto-code.me",
+  "homepage": "https://github.com/ShaNouhAr/shaseo",
   "license": "AGPL-3.0-or-later",
   "author": {
-    "name": "Draekz",
-    "url": "https://github.com/Draek2077"
+    "name": "ShaNouhAr",
+    "url": "https://github.com/ShaNouhAr"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/Draek2077/otto-code.git"
+    "url": "https://github.com/ShaNouhAr/shaseo.git"
   },
   "main": "dist/main.js",
   "scripts": {
@@ -48,5 +48,5 @@
     "vitest": "^4.1.6",
     "wait-on": "8.0.5"
   },
-  "desktopName": "Otto.desktop"
+  "desktopName": "Shaseo.desktop"
 }

@@ -68,7 +68,7 @@ async function body(response: Response): Promise<Result<unknown>> {
       bytes += part.value.byteLength;
       if (bytes > MAX_RESPONSE_BYTES) {
         await reader.cancel();
-        return failure("read_limit", "Jira returned more than Otto's 10 MiB response limit.");
+        return failure("read_limit", "Jira returned more than Shaseo's 10 MiB response limit.");
       }
       text += decoder.decode(part.value, { stream: true });
     }

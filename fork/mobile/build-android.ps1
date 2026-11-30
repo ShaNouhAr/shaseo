@@ -1,4 +1,4 @@
-# FORK(mobile-build): builds the Shaseo Android APK (APP_VARIANT=shaseo, package fr.shanouhar.shaseo)
+# FORK(mobile-build): builds the Shaseo Android APK (APP_VARIANT=production, package fr.shanouhar.shaseo)
 # on a Windows machine, after fork/desktop/build-windows.ps1 (it reuses that checkout, its Node 24
 # and its node_modules). Same Gradle steps as Otto's android-apk-release workflow: the JS bundle and
 # Hermes pass in their own Gradle run, then assembleRelease, signed with the fork's own key.
@@ -70,8 +70,8 @@ try {
   Run npm.cmd @("run", "eas-build-post-install", "--workspace=@getpaseo/app")
   # 3. Native project for the Shaseo variant.
   Push-Location "packages\app"
-  $env:APP_VARIANT = "shaseo"
-  Step "expo prebuild (APP_VARIANT=shaseo)"
+  $env:APP_VARIANT = "production"
+  Step "expo prebuild (APP_VARIANT=production)"
   Run npx.cmd @("expo", "prebuild", "--platform", "android", "--clean", "--non-interactive")
   Pop-Location
   # 4. Gradle, in two runs (the Hermes pass is the memory peak), native code for $Abis only.

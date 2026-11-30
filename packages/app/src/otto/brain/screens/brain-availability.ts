@@ -30,7 +30,7 @@ export function resolveBrainAvailability({
     return {
       title: "This host is not connected",
       description:
-        "Otto cannot reach this host's daemon, so the brain is unavailable. Start the daemon on that machine and try again.",
+        "Shaseo cannot reach this host's daemon, so the brain is unavailable. Start the daemon on that machine and try again.",
     };
   }
 
@@ -86,7 +86,7 @@ export function resolveBrainOverviewError({
   if (!isConnected) {
     return {
       title: "This host is not connected",
-      description: "Otto cannot reach this host's daemon, so the brain status is unavailable.",
+      description: "Shaseo cannot reach this host's daemon, so the brain status is unavailable.",
     };
   }
   if (error) {

@@ -95,7 +95,7 @@ export function createArchitecturalViewsCommand(): Command {
   const root = new Command("architectural-view")
     .alias("view")
     .description(
-      "Author, review and publish project Architectural Views through their owning Otto daemon",
+      "Author, review and publish project Architectural Views through their owning Shaseo daemon",
     );
   register(
     root.command("ls").option("--search <text>").option("--offset <number>", "Page offset", "0"),

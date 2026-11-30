@@ -191,7 +191,7 @@ export class AuthGrant {
       return page(
         statusContent(
           "Access approved",
-          "Return to Otto while your host finishes connecting. You can close this page. Otto will confirm when the tools are available.",
+          "Return to Shaseo while your host finishes connecting. You can close this page. Shaseo will confirm when the tools are available.",
         ),
       );
     }
@@ -224,7 +224,7 @@ export class AuthGrant {
         return page(
           statusContent(
             "Sign-in started",
-            "Finish the vendor approval in the browser where you started it, or start again in Otto.",
+            "Finish the vendor approval in the browser where you started it, or start again in Shaseo.",
           ),
         );
       return page(

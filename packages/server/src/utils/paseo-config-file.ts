@@ -1,5 +1,5 @@
 import { OTTO_PROJECT_CONFIG_FILE } from "@getpaseo/protocol/otto/identity";
-import { constants, existsSync, type Stats } from "node:fs"; // OTTO(identity): sync otto.json probe
+import { constants, existsSync, type Stats } from "node:fs"; // OTTO(identity): sync shaseo.json probe
 import { open, realpath, rename, rm, stat, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import pLimit from "p-limit";

@@ -31,7 +31,7 @@ export function createDenyCommand(connect: PermitClientConnector = connectToDaem
         code: "MISSING_ARGUMENT",
         message: "Request ID is required unless --all is specified",
         // OTTO(identity)
-        details: "Usage: otto permit deny <agent> <req_id> or otto permit deny <agent> --all",
+        details: "Usage: shaseo permit deny <agent> <req_id> or shaseo permit deny <agent> --all",
       };
       throw error;
     }
@@ -46,7 +46,7 @@ export function createDenyCommand(connect: PermitClientConnector = connectToDaem
           code: "AGENT_NOT_FOUND",
           message: `Agent not found: ${agentIdOrPrefix}`,
           // OTTO(identity)
-          details: 'Use "otto ls" to list available agents',
+          details: 'Use "shaseo ls" to list available agents',
         };
         throw error;
       }
@@ -100,7 +100,7 @@ export function createDenyCommand(connect: PermitClientConnector = connectToDaem
               code: "PERMISSION_RESPONSE_UNCONFIRMED",
               message: `Permission response unconfirmed for request ${permission.id}: ${message}`,
               // OTTO(identity)
-              details: 'Use "otto permit ls" to check whether the request is still pending',
+              details: 'Use "shaseo permit ls" to check whether the request is still pending',
             };
             throw error;
           }

@@ -120,7 +120,7 @@ function AvailablePreviewGutterMenu({
         () =>
           confirmDialog({
             title: "Stop Preview server?",
-            message: `Stop the Otto-owned ${server.name} process tree? Its browser tab stays open.`,
+            message: `Stop the Shaseo-owned ${server.name} process tree? Its browser tab stays open.`,
             confirmLabel: "Stop",
             destructive: true,
           }),

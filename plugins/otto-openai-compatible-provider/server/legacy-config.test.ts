@@ -37,7 +37,7 @@ test("preserved provider identities and keys remain host-owned, endpoint-bound a
       },
     },
   });
-  await writeFile(path.join(root, "otto-config.json"), original);
+  await writeFile(path.join(root, "shaseo-config.json"), original);
   await writeFile(path.join(root, "config.json.otto-0.9.bak"), original);
   const providers = new LegacyProviders(root);
   expect(providers.ids()).toEqual(["openai-compatible", "restrictive", "studio"]);
@@ -72,9 +72,9 @@ test("preserved provider identities and keys remain host-owned, endpoint-bound a
   ).toBeUndefined();
   expect(providers.profile("restrictive")?.diagnostic).toContain("actionBreaker");
   expect(providers.originalEndpoint("studio")).toBe("http://localhost:1234/v1/chat/completions");
-  expect(await readFile(path.join(root, "otto-config.json"), "utf8")).toBe(original);
+  expect(await readFile(path.join(root, "shaseo-config.json"), "utf8")).toBe(original);
   expect(await readFile(path.join(root, "config.json.otto-0.9.bak"), "utf8")).toBe(original);
-  await writeFile(path.join(root, "otto-config.json"), "not-json");
+  await writeFile(path.join(root, "shaseo-config.json"), "not-json");
   expect(() => providers.ids()).toThrow("left intact");
-  expect(await readFile(path.join(root, "otto-config.json"), "utf8")).toBe("not-json");
+  expect(await readFile(path.join(root, "shaseo-config.json"), "utf8")).toBe("not-json");
 });

@@ -1,1 +1,1 @@
-{ "id": "otto-workflows", "name": "Otto Workflows", "requirements": { "paseo": ">=0.12.0" } }
+{ "id": "otto-workflows", "name": "Shaseo Workflows", "requirements": { "paseo": ">=0.12.0" } }

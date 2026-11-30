@@ -61,7 +61,7 @@ export async function storesFor(home: string, project: ArtifactProject): Promise
   const result: ArtifactStore[] = [
     {
       boundary: project.rootPath,
-      directory: path.join(project.rootPath, ".otto", "artifacts"),
+      directory: path.join(project.rootPath, ".shaseo", "artifacts"),
       location: "repository",
       project,
     },

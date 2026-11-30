@@ -104,7 +104,7 @@ export function addBenchOptions(command: Command): Command {
 
 export function addShareOptions(cmd: Command): Command {
   return cmd
-    .description("Share this brain with other Otto hosts (off by default)")
+    .description("Share this brain with other Shaseo hosts (off by default)")
     .option("--on", "turn sharing on")
     .option("--off", "turn sharing off (bind loopback only)")
     .option("--bind <where>", "network to bind: tailscale, all, or an explicit IP/host")
@@ -142,7 +142,7 @@ export function addRuntimeInstallOptions(command: Command): Command {
 
 export function addRuntimeRemoveOptions(command: Command): Command {
   return command
-    .description("Remove an unused Otto-managed runtime")
+    .description("Remove an unused Shaseo-managed runtime")
     .argument("<name>", "host runtime id or runtime name");
 }
 

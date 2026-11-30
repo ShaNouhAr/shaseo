@@ -8,19 +8,29 @@
 // that more specific value must not be overwritten by a user's shell-wide
 // `OTTO_*` setting inherited alongside it.
 
-const OTTO_PREFIX = "OTTO_";
+// FORK(identity): users configure Shaseo with `SHASEO_*`; `OTTO_*` is still read (internal
+// plumbing between Otto modules, and setups that predate the rename). SHASEO_ wins over OTTO_.
+const USER_PREFIXES = ["SHASEO_", "OTTO_"] as const;
 const PASEO_PREFIX = "PASEO_";
 
 type MutableEnvironment = Record<string, string | undefined>;
 
 export function applyOttoEnvironment(env: MutableEnvironment): void {
+  // Some Otto modules read their own OTTO_* names directly: SHASEO_* feeds those too.
   for (const [key, value] of Object.entries(env)) {
-    if (value === undefined || !key.startsWith(OTTO_PREFIX)) {
-      continue;
-    }
-    const paseoKey = PASEO_PREFIX + key.slice(OTTO_PREFIX.length);
-    if (env[paseoKey] === undefined) {
-      env[paseoKey] = value;
+    if (value === undefined || !key.startsWith(USER_PREFIXES[0])) continue;
+    const ottoKey = USER_PREFIXES[1] + key.slice(USER_PREFIXES[0].length);
+    if (env[ottoKey] === undefined) env[ottoKey] = value;
+  }
+  for (const prefix of USER_PREFIXES) {
+    for (const [key, value] of Object.entries(env)) {
+      if (value === undefined || !key.startsWith(prefix)) {
+        continue;
+      }
+      const paseoKey = PASEO_PREFIX + key.slice(prefix.length);
+      if (env[paseoKey] === undefined) {
+        env[paseoKey] = value;
+      }
     }
   }
 }

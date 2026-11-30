@@ -49,7 +49,7 @@ function port() {
     resume: vi.fn(async () => {}),
   };
 }
-describe("Otto host Profile binding", () => {
+describe("Shaseo host Profile binding", () => {
   it("offers the historical Crew on an untouched host without activating it or restoring deleted members", () => {
     const fresh = initialRoster(undefined, undefined);
     expect(fresh.agentProfiles.map((p) => p.name)).toEqual([
@@ -60,7 +60,7 @@ describe("Otto host Profile binding", () => {
       "Dash",
       "Sprocket",
     ]);
-    expect(fresh.agentTeams?.teams?.[0].name).toBe("The Otto Crew");
+    expect(fresh.agentTeams?.teams?.[0].name).toBe("The Shaseo Crew");
     expect(activeTeam(fresh.agentTeams)).toBeUndefined();
     expect(initialRoster([], { teams: [] })).toEqual({
       agentProfiles: [],
@@ -232,7 +232,7 @@ describe("Otto host Profile binding", () => {
     expect(adapter.setModel).not.toHaveBeenCalled();
     expect(adapter.writeBinding).not.toHaveBeenCalled();
   });
-  it("respects Otto 0.9's own migration marker when a retained legacy list contains a deleted Profile", () => {
+  it("respects Shaseo 0.9's own migration marker when a retained legacy list contains a deleted Profile", () => {
     const config = { daemon: { agentProfiles: [] } };
     const old = {
       daemon: { agentProfilesImportedPersonalities: true },
@@ -249,7 +249,7 @@ describe("Otto host Profile binding", () => {
   it("recovers a previously split roster once, preserving newer values and unrelated config", () => {
     const dir = mkdtempSync(path.join(tmpdir(), "otto-profile-recovery-"));
     try {
-      const side = path.join(dir, "otto.json");
+      const side = path.join(dir, "shaseo.json");
       writeFileSync(
         side,
         JSON.stringify({

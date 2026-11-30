@@ -68,7 +68,7 @@ export async function createPaseoWorktreeCommand<Result extends CreatePaseoWorkt
   try {
     if (!dependencies.createPaseoWorktreeWorkflow) {
       // OTTO(identity)
-      throw new Error("Otto worktree service is not configured");
+      throw new Error("Shaseo worktree service is not configured");
     }
 
     const createdWorktree = await dependencies.createPaseoWorktreeWorkflow({
@@ -136,7 +136,7 @@ export async function archiveCommand(
         ok: false,
         code: "NOT_ALLOWED",
         // OTTO(identity)
-        message: "Worktree is not an Otto-owned worktree",
+        message: "Worktree is not an Shaseo-owned worktree",
         removedAgents: [],
       };
     }
@@ -198,7 +198,7 @@ async function resolveArchiveTarget(
     const match = worktrees.find((entry) => entry.branchName === input.branchName);
     if (!match) {
       // OTTO(identity)
-      throw new Error(`Otto worktree not found for branch ${input.branchName}`);
+      throw new Error(`Shaseo worktree not found for branch ${input.branchName}`);
     }
     return match.path;
   }

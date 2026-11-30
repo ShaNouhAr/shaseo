@@ -4,7 +4,7 @@ import {
   OTTO_DEFAULT_DAEMON_PORT,
   OTTO_PRODUCT_NAME,
   OTTO_RELEASES_LATEST_URL,
-  OTTO_WEBSITE_URL,
+  OTTO_DOCS_URL,
 } from "@getpaseo/protocol/otto/identity";
 import { cancel, confirm, intro, isCancel, log, note, outro } from "@clack/prompts";
 import { Command, Option } from "commander";
@@ -127,15 +127,15 @@ function printNextSteps(pairingUrl: string | null, paseoHome: string, richUi: bo
       : `1. Open ${OTTO_PRODUCT_NAME} and connect to your daemon.`,
     `2. Web app: ${OTTO_APP_BASE_URL}`,
     `3. Desktop app: ${OTTO_RELEASES_LATEST_URL}`,
-    `4. Docs: ${OTTO_WEBSITE_URL}/docs`,
-    `5. Example: otto run --home ${JSON.stringify(paseoHome)} --output-schema schema.json "extract fields"`,
+    `4. Docs: ${OTTO_DOCS_URL}/index.md`,
+    `5. Example: shaseo run --home ${JSON.stringify(paseoHome)} --output-schema schema.json "extract fields"`,
   ];
   const quickReferenceLines = [
     // OTTO(identity)
-    "1. otto --help",
-    `2. otto ls --home ${JSON.stringify(paseoHome)}`,
-    `3. otto run --home ${JSON.stringify(paseoHome)} "your prompt"`,
-    `4. otto status --home ${JSON.stringify(paseoHome)}`,
+    "1. shaseo --help",
+    `2. shaseo ls --home ${JSON.stringify(paseoHome)}`,
+    `3. shaseo run --home ${JSON.stringify(paseoHome)} "your prompt"`,
+    `4. shaseo status --home ${JSON.stringify(paseoHome)}`,
     `5. Daemon logs: ${daemonLogPath}`,
   ];
 
@@ -246,7 +246,7 @@ export async function runOnboard(options: OnboardOptions): Promise<void> {
   const richUi = process.stdin.isTTY && process.stdout.isTTY;
   if (richUi) {
     // OTTO(identity)
-    intro("Welcome to Otto");
+    intro("Welcome to Shaseo");
   }
 
   if (options.listen && options.port) {
@@ -262,7 +262,7 @@ export async function runOnboard(options: OnboardOptions): Promise<void> {
   persistSetupChoices(paseoHome, options);
   if (richUi) {
     // OTTO(identity)
-    renderNote(paseoHome, "Otto home");
+    renderNote(paseoHome, "Shaseo home");
   }
 
   const voiceEnabled = await resolveAndPersistVoice(paseoHome, options);
@@ -290,7 +290,7 @@ export async function runOnboard(options: OnboardOptions): Promise<void> {
     log.message("Relay pairing skipped because --no-relay was provided.");
     printNextSteps(null, paseoHome, richUi);
     // OTTO(identity)
-    if (richUi) outro("Otto daemon is running.");
+    if (richUi) outro("Shaseo daemon is running.");
     return;
   }
 
@@ -305,7 +305,7 @@ export async function runOnboard(options: OnboardOptions): Promise<void> {
       printDirectConnectionGuidance();
       printNextSteps(null, paseoHome, richUi);
       // OTTO(identity)
-      if (richUi) outro("Otto daemon is running.");
+      if (richUi) outro("Shaseo daemon is running.");
       return;
     }
     pairing = await resolveLocalPairingOffer({ paseoHome, enableRelay: true });
@@ -317,7 +317,7 @@ export async function runOnboard(options: OnboardOptions): Promise<void> {
     printNextSteps(null, paseoHome, richUi);
     if (richUi) {
       // OTTO(identity)
-      outro("Otto daemon is running.");
+      outro("Shaseo daemon is running.");
     }
     return;
   }
@@ -332,6 +332,6 @@ export async function runOnboard(options: OnboardOptions): Promise<void> {
   printNextSteps(pairing.url, paseoHome, richUi);
   if (richUi) {
     // OTTO(identity)
-    outro("Otto is ready!");
+    outro("Shaseo is ready!");
   }
 }

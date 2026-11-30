@@ -93,7 +93,7 @@ function sendMissingCatalogResult(
     toOmpHostToolErrorResult(
       request.id,
       // OTTO(identity)
-      `Host tool "${request.toolName}" was called before Otto tools were registered`,
+      `Host tool "${request.toolName}" was called before Shaseo tools were registered`,
     ),
   );
 }

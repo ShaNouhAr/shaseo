@@ -104,7 +104,7 @@ export function rejectRemovedLaunchFlags(command: Command): Command {
       throw {
         code: "REMOVED_LAUNCH_OPTION",
         // OTTO(identity)
-        message: `${flag.split(" ")[0]} was removed. ${configPath ? `Use otto daemon config set ${configPath} <value> --home <path>, then start or restart.` : "Use otto daemon run --home <path> for foreground deployment."} Deployment environment overrides belong to otto daemon run.`,
+        message: `${flag.split(" ")[0]} was removed. ${configPath ? `Use shaseo daemon config set ${configPath} <value> --home <path>, then start or restart.` : "Use shaseo daemon run --home <path> for foreground deployment."} Deployment environment overrides belong to shaseo daemon run.`,
       };
     }
   });

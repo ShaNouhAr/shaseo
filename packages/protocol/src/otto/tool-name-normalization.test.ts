@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { getPaseoToolLeafName, isPaseoToolName } from "../tool-name-normalization.js";
 
-describe("Otto MCP tool names", () => {
+describe("Shaseo MCP tool names", () => {
   it("recognizes tools served by the otto MCP server", () => {
-    expect(isPaseoToolName("mcp__otto__create_agent")).toBe(true);
+    expect(isPaseoToolName("mcp__shaseo__create_agent")).toBe(true);
     expect(isPaseoToolName("otto.create_agent")).toBe(true);
-    expect(getPaseoToolLeafName("mcp__otto__list_agents")).toBe("list_agents");
+    expect(getPaseoToolLeafName("mcp__shaseo__list_agents")).toBe("list_agents");
   });
 
   it("does not claim tools from other MCP servers", () => {

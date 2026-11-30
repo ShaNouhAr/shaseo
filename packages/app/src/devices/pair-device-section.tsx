@@ -20,9 +20,9 @@ import {
   EditingTextInput as TextInput,
   type EditingTextInputHandle,
 } from "@/components/ui/text-input";
-import { OTTO_WEBSITE_URL } from "@getpaseo/protocol/otto/identity";
+import { OTTO_DOCS_URL } from "@getpaseo/protocol/otto/identity";
 
-const RELAY_DOCS_URL = `${OTTO_WEBSITE_URL}/docs/security`; // OTTO(identity)
+const RELAY_DOCS_URL = `${OTTO_DOCS_URL}/security.md`; // OTTO(identity)
 export const CONNECTIVITY_DOCS_URL = "https://paseo.sh/docs/connectivity";
 const TAILSCALE_DOCS_URL = `${CONNECTIVITY_DOCS_URL}#tailscale`;
 const FLEX_ONE_STYLE = { flex: 1 } as const;

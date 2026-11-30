@@ -60,7 +60,7 @@ async function fixture() {
     status: "confirmed",
     reason: "Approved original [[purged-page]] reference.",
   });
-  const background = path.join(root, ".otto/knowledge/background.md");
+  const background = path.join(root, ".shaseo/knowledge/background.md");
   await service.writeRoot({
     projectId: "project",
     slug: "background",
@@ -83,9 +83,9 @@ async function fixture() {
 }
 it("purges canonical history, repairs live links and preserves peer historical entries/review and unrelated files", async () => {
   const f = await fixture();
-  const index = path.join(f.root, ".otto/knowledge/index.md");
+  const index = path.join(f.root, ".shaseo/knowledge/index.md");
   await writeFile(index, "# Index\n- [[purged-page]]\n- [[retained-page]]\n");
-  const unrelated = path.join(f.root, ".otto/knowledge/notes.txt");
+  const unrelated = path.join(f.root, ".shaseo/knowledge/notes.txt");
   await writeFile(unrelated, "Original bytes [[purged-page]]");
   const statement = f.confirmed.statement;
   await f.service.purge({

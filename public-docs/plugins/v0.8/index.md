@@ -1,6 +1,6 @@
 ---
 title: Plugin quickstart
-description: Build, install, share, and update a trusted Otto plugin.
+description: Build, install, share, and update a trusted Shaseo plugin.
 nav: Paseo v0.8 (historical)
 order: 46
 category: Plugins
@@ -8,14 +8,14 @@ category: Plugins
 
 # Plugin quickstart
 
-> **For the Paseo v0.8 API integrated into Otto.** Use the [current guide](/docs/plugins) for the Paseo 0.12 API. Use the [v0.7 docs](/docs/plugins/v0.7)
+> **For the Paseo v0.8 API integrated into Shaseo.** Use the [current guide](/docs/plugins) for the Paseo 0.12 API. Use the [v0.7 docs](/docs/plugins/v0.7)
 > only when maintaining the historical mixed-entry API.
 
 > **Experimental:** The plugin API is still evolving, so expect breaking changes and updates to
-> your plugins as Otto evolves. See the [plugin roadmap](https://github.com/getpaseo/paseo/labels/plugins)
+> your plugins as Shaseo evolves. See the [plugin roadmap](https://github.com/getpaseo/paseo/labels/plugins)
 > for planned contribution surfaces.
 
-A plugin is a TypeScript project installed into one Otto daemon. It can add
+A plugin is a TypeScript project installed into one Shaseo daemon. It can add
 [surfaces and sidebar items](/docs/plugins/v0.8/reference#surfaces-and-sidebar-items),
 [workspace panels](/docs/plugins/v0.8/reference#workspace-panels),
 [Command Center items](/docs/plugins/v0.8/reference#command-center-items),
@@ -26,13 +26,13 @@ A plugin is a TypeScript project installed into one Otto daemon. It can add
 [attachment sources](/docs/plugins/v0.8/reference#add-a-composer-attachment-source), and
 [daemon-side RPCs](/docs/plugins/v0.8/reference#add-plugin-specific-backend-behavior). It can also
 [connect a coding agent as a provider](/docs/plugins/v0.8/providers). Client
-contributions run on every Otto client connected to that daemon, including mobile.
+contributions run on every Shaseo client connected to that daemon, including mobile.
 
 This guide scaffolds a plugin, runs it, and adds a workspace panel to it.
 
 The manifest uses `requirements.paseo` for the integrated API range, currently
-`0.8.0`; it does not use Otto's package release number. Otto scaffolds
-`otto-plugin.json` and `@otto-code/plugin` imports. An upstream `paseo-plugin.json`
+`0.8.0`; it does not use Shaseo's package release number. Shaseo scaffolds
+`otto-plugin.json` and `@getpaseo/plugin` imports. An upstream `paseo-plugin.json`
 and supported `@getpaseo/plugin` imports may be kept; never place both manifest
 filenames in one directory. See [requirements and aliases](/docs/plugins/v0.8/reference#requirements).
 
@@ -41,13 +41,13 @@ filenames in one directory. See [requirements and aliases](/docs/plugins/v0.8/re
 Use an absolute path on the daemon machine:
 
 ```bash
-otto plugin init /absolute/path/to/workspace-plugin
+shaseo plugin init /absolute/path/to/workspace-plugin
 cd /absolute/path/to/workspace-plugin
 npm install
 ```
 
 `init` writes a strict TypeScript project and does not run the package manager. `npm install` adds
-development dependencies for typechecking and tests only; Otto supplies the plugin SDK, React,
+development dependencies for typechecking and tests only; Shaseo supplies the plugin SDK, React,
 React Native, TanStack Query, and Zod at runtime.
 
 The scaffold is a working plugin: a sidebar surface with a button that asks the daemon for a
@@ -56,7 +56,7 @@ greeting through an RPC.
 ```text
 workspace-plugin/
   otto-plugin.json      # plugin ID and supported Paseo API range
-  index.client.tsx       # runs in the Otto app
+  index.client.tsx       # runs in the Shaseo app
   index.server.ts        # runs in a daemon subprocess
   client/greeting.tsx    # the surface component
   client/web.ts          # the only file allowed to touch browser APIs
@@ -70,7 +70,7 @@ Each entry default-exports one function that registers contributions and returns
 function. `index.client.tsx` registers the surface and the sidebar item that opens it:
 
 ```tsx
-import type { PluginClientContext } from "@otto-code/plugin/client";
+import type { PluginClientContext } from "@getpaseo/plugin/client";
 import { GreetingSurface } from "./client/greeting";
 
 export default function contribute(client: PluginClientContext) {
@@ -88,7 +88,7 @@ export default function contribute(client: PluginClientContext) {
 `index.server.ts` registers the handler for the contract in `shared/greeting.ts`:
 
 ```ts
-import type { PluginServerContext } from "@otto-code/plugin/server";
+import type { PluginServerContext } from "@getpaseo/plugin/server";
 import { createGreeting } from "./server/greeting";
 import { greetingRpc } from "./shared/greeting";
 
@@ -112,28 +112,28 @@ API behind `Platform.OS` with a native fallback. See
 ## Install and try it
 
 Plugins are trusted, unsandboxed code: server code and Git preparation commands run with the daemon
-user's access on the daemon machine, and client code runs inside the Otto app. Installing a plugin
+user's access on the daemon machine, and client code runs inside the Shaseo app. Installing a plugin
 means you trust that codebase, its dependencies, and its future updates.
 
 Turn on **Enable plugins** under **Settings → Plugins** on the daemon you are installing into. It is
 the global switch for every plugin on that daemon. It is also the root `pluginsEnabled` field in the
-daemon's `config.json`; after editing the file, apply it with `otto reload --json`. An automated
+daemon's `config.json`; after editing the file, apply it with `shaseo reload --json`. An automated
 tool must read the current value and get your explicit permission before turning it on.
 
 Then typecheck and install:
 
 ```bash
 npm run typecheck
-otto plugin install /absolute/path/to/workspace-plugin
-otto plugin ls
+shaseo plugin install /absolute/path/to/workspace-plugin
+shaseo plugin ls
 ```
 
-`otto plugin ls` should report the plugin as `running`. Open Otto, choose **Greeting** in the
+`shaseo plugin ls` should report the plugin as `running`. Open Shaseo, choose **Greeting** in the
 sidebar, and press **Create greeting**. The message comes back from the daemon subprocess through
 the RPC.
 
 If the sidebar item is missing, check that **Enable plugins** is on, the plugin is `running`, and
-the client is viewing the host you installed into. `otto plugin logs workspace-plugin` shows the
+the client is viewing the host you installed into. `shaseo plugin logs workspace-plugin` shows the
 daemon-side output, including load errors.
 
 ## Add a workspace panel
@@ -141,7 +141,7 @@ daemon-side output, including load errors.
 A workspace panel opens as a tab next to agents, terminals, and files. Create `client/overview.tsx`:
 
 ```tsx
-import { type PluginWorkspacePanelProps, useWorkspace } from "@otto-code/plugin/client";
+import { type PluginWorkspacePanelProps, useWorkspace } from "@getpaseo/plugin/client";
 import { useMemo } from "react";
 import { Text, View } from "react-native";
 
@@ -177,7 +177,7 @@ export function WorkspaceOverview({ theme, layout, workspaceId }: PluginWorkspac
 
 `useWorkspace` reads the fields the panel renders from the app's cached state, without an RPC and
 without re-rendering when unrelated fields change. Every `Text` takes its color from
-`theme.colors`, and `layout.compact` drives spacing, so the panel works in every Otto theme and on
+`theme.colors`, and `layout.compact` drives spacing, so the panel works in every Shaseo theme and on
 phones. See [Theme and layout](/docs/plugins/v0.8/reference#theme-and-layout) for the token list.
 
 Register the panel and a Command Center item that opens it by adding to `index.client.tsx`:
@@ -213,11 +213,11 @@ Source changes take effect only when you reload the plugin:
 
 ```bash
 npm run typecheck
-otto plugin reload workspace-plugin
+shaseo plugin reload workspace-plugin
 ```
 
 A reload stops the old plugin, runs its cleanup, compiles the current source, and starts it again.
-A failed reload stays failed and reports its error in `otto plugin ls`; fix the source and reload
+A failed reload stays failed and reports its error in `shaseo plugin ls`; fix the source and reload
 again.
 
 Open a workspace, press **⌘K** on macOS or **Ctrl+K** on Windows and Linux, and choose **Open
@@ -228,25 +228,25 @@ workspace overview**. The panel opens as a workspace tab.
 Plugins published in a Git repository install by shorthand or URL:
 
 ```bash
-otto plugin add owner/repository
-otto plugin add https://gitlab.com/group/repository.git
-otto plugin add owner/monorepo:plugins/workspace
-otto plugin add owner/repository --ref main
+shaseo plugin add owner/repository
+shaseo plugin add https://gitlab.com/group/repository.git
+shaseo plugin add owner/monorepo:plugins/workspace
+shaseo plugin add owner/repository --ref main
 ```
 
 Append `:relative/path` when the plugin lives below the repository root. Without `--ref`, the
 default branch is tracked; a branch tracks updates, while a tag or commit stays pinned.
 
 ```bash
-otto plugin ls
-otto plugin update workspace-plugin
-otto plugin update --all
+shaseo plugin ls
+shaseo plugin update workspace-plugin
+shaseo plugin update --all
 ```
 
 `ls` reports runtime state, source details, and the installed commit without contacting the remote.
 
-Otto compiles TypeScript itself, so most plugins need no build step. A repository that must
-install a dependency Otto does not provide, or generate files, declares
+Shaseo compiles TypeScript itself, so most plugins need no build step. A repository that must
+install a dependency Shaseo does not provide, or generate files, declares
 [`build` commands](/docs/plugins/v0.8/reference#cli-reference) in its manifest.
 
 ## Read backend logs
@@ -261,8 +261,8 @@ console.error("Issue refresh failed", error);
 Read the recent output from **Settings → Plugins → Logs** or the CLI:
 
 ```bash
-otto plugin logs workspace-plugin
-otto plugin logs workspace-plugin --json
+shaseo plugin logs workspace-plugin
+shaseo plugin logs workspace-plugin --json
 ```
 
 The tail includes `[otto]` loading, ready, stopping, and stopped entries, plus compilation and load
@@ -278,5 +278,5 @@ log.
   modules, hosts, and the CLI.
 - [Migrate a plugin to runtime entries](/docs/plugins/v0.8/migration): move a plugin written against the
   single `index.ts` entry, step by step.
-- [TypeScript SDK](/docs/sdk): the workspace, agent, provider, and config API available as `otto`
+- [TypeScript SDK](/docs/sdk): the workspace, agent, provider, and config API available as `shaseo`
   in client and server code.

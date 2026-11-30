@@ -102,7 +102,7 @@ export class WorkflowStores {
         project,
         location,
         boundary: project.rootPath,
-        directory: path.join(project.rootPath, ".otto", "workflows"),
+        directory: path.join(project.rootPath, ".shaseo", "workflows"),
         storeKey: `workflows:repository:${scope.projectId}`,
       };
     const directoryName = name ?? this.newDirectory(project);

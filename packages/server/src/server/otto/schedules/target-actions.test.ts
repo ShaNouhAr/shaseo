@@ -75,7 +75,7 @@ async function fixture() {
       return { candidate, saved };
     },
     async artifactTarget() {
-      const directory = path.join(f.repo, ".otto", "artifacts");
+      const directory = path.join(f.repo, ".shaseo", "artifacts");
       await mkdir(directory, { recursive: true });
       await writeFile(path.join(directory, "report.html"), html);
       await writeFile(

@@ -32,7 +32,7 @@ function useSearchHosts(enabled: boolean): SearchHost[] {
   const support = useSessionStore(
     useShallow((state) =>
       enabled
-        ? // COMPAT(chatContentSearch): Otto v0.9.20; remove after 2027-05-11.
+        ? // COMPAT(chatContentSearch): Shaseo v0.9.20; remove after 2027-05-11.
           hosts.map(
             (host) =>
               state.sessions[host.serverId]?.serverInfo?.features?.chatContentSearch === true,

@@ -46,7 +46,7 @@ export class KnowledgeHostDefaultsStore {
     if (!path.isAbsolute(home)) throw new Error("Knowledge defaults require the owning host home");
     this.directory = path.join(home, "project-knowledge");
     this.file = path.join(this.directory, "settings.json");
-    this.legacyFile = path.join(home, "otto-config.json");
+    this.legacyFile = path.join(home, "shaseo-config.json");
   }
   private exclusive<T>(run: () => Promise<T>): Promise<T> {
     const key = process.platform === "win32" ? this.file.toLowerCase() : this.file;

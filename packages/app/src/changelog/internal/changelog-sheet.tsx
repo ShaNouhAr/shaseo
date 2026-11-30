@@ -24,9 +24,9 @@ import {
   type ChangelogRelease,
   type ChangelogSection,
 } from "./parse-changelog";
-import { OTTO_WEBSITE_URL } from "@getpaseo/protocol/otto/identity";
+import { OTTO_RELEASES_URL } from "@getpaseo/protocol/otto/identity";
 
-const WEBSITE_CHANGELOG_URL = `${OTTO_WEBSITE_URL}/changelog`; // OTTO(identity)
+const WEBSITE_CHANGELOG_URL = `${OTTO_RELEASES_URL}`; // OTTO(identity)
 
 const ThemedGift = withUnistyles(Gift);
 const ThemedLoadingSpinner = withUnistyles(LoadingSpinner);

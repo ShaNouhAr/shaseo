@@ -3,7 +3,7 @@ const path = require("node:path");
 
 // Keep one pre-Chromium entrypoint for AppRun, desktop entries, updates, and tarballs.
 exports.installLinuxLauncher = function installLinuxLauncher(appOutDir) {
-  const launcher = path.join(appOutDir, "Otto") /* OTTO(identity) */;
+  const launcher = path.join(appOutDir, "Shaseo") /* OTTO(identity) */;
   if (!fs.existsSync(`${launcher}.bin`)) {
     fs.renameSync(launcher, `${launcher}.bin`);
   }

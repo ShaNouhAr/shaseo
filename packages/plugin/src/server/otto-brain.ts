@@ -31,7 +31,7 @@ export function createBrainProvider(
   identity: { id?: string; label?: string } = {},
 ): ReturnType<typeof createOpenAiProvider> {
   if (!path.isAbsolute(home)) throw new Error("Brain requires the owning daemon's resolved home");
-  const connection = new BrainConnectionStore(path.join(home, "otto-config.json"));
+  const connection = new BrainConnectionStore(path.join(home, "shaseo-config.json"));
   const env = { ...process.env, OTTO_HOME: home };
   const id = identity.id ?? "otto-brain";
   const legacy = new LegacyProviders(home);
@@ -74,7 +74,7 @@ export function createBrainProvider(
   }
   const provider = createOpenAiProvider(readSettings, {
     id,
-    label: identity.label ?? "Otto Brain",
+    label: identity.label ?? "Shaseo Brain",
     home,
     imageDirectory: path.join(home, "otto-brain", "agent-images"),
     sessionDirectory: path.join(home, "otto-brain", "agent-sessions"),
@@ -102,7 +102,7 @@ export function createBrainProvider(
   });
   return {
     ...provider,
-    description: "Use this host's local or Remote Brain with Otto's full agent tools.",
+    description: "Use this host's local or Remote Brain with Shaseo's full agent tools.",
     async status() {
       try {
         await readSettings();

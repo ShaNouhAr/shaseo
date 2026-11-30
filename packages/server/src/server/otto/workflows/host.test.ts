@@ -172,7 +172,7 @@ describe("Workflow host over isolated real persistence and injected agent bounda
   });
   test("persistence conflict revokes work and retains last durable record/journal for recovery", async () => {
     const entry = await f.start();
-    const file = path.join(f.repo, ".otto/workflows/runs", `${entry.ref.id}.json`);
+    const file = path.join(f.repo, ".shaseo/workflows/runs", `${entry.ref.id}.json`);
     const peer = JSON.stringify({ ...entry.document.value, title: "Peer edit" });
     await writeFile(file, peer);
     await expect(f.host.declarePlan(entry.ref, plan)).rejects.toMatchObject({ kind: "conflict" });

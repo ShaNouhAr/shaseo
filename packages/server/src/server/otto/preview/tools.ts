@@ -75,7 +75,7 @@ export function createPreviewTools(ports: {
     ),
     tool(
       "preview_stop",
-      "Explicitly stop an Otto-owned Preview process tree in this chat workspace. Use a serverId from preview_list. Adopted external processes have no stop authority and are refused; never infer or kill a PID from a port. Closing a browser does not stop a server.",
+      "Explicitly stop an Shaseo-owned Preview process tree in this chat workspace. Use a serverId from preview_list. Adopted external processes have no stop authority and are refused; never infer or kill a PID from a port. Closing a browser does not stop a server.",
       server,
       (binding, input) => ports.host.stop(binding, input.serverId),
     ),

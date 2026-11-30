@@ -20,7 +20,7 @@ export function createArtifactGeneration(ports: ArtifactCompletionPorts): Artifa
     schemaName: "OttoArtifact",
     title: "Artifact generation",
     systemPrompt:
-      "Return only the requested HTML document as JSON. Do not use tools, modify files, start processes, or perform external actions. Otto persists the returned document.",
+      "Return only the requested HTML document as JSON. Do not use tools, modify files, start processes, or perform external actions. Shaseo persists the returned document.",
   });
   return async (request) => {
     const result = await complete(request);

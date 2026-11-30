@@ -62,7 +62,7 @@ export function KnowledgeFormat({ scope, active }: { scope: KnowledgeScope; acti
     if (
       !(await confirmDialog({
         title: "Convert older Knowledge formats?",
-        message: `Convert ${state.plan?.count ?? 0} records in the selected owning-host store. Otto verifies byte recovery copies first, retains original JSON, and preserves identities, review status, roots and history. An interrupted conversion requires a fresh inspection.`,
+        message: `Convert ${state.plan?.count ?? 0} records in the selected owning-host store. Shaseo verifies byte recovery copies first, retains original JSON, and preserves identities, review status, roots and history. An interrupted conversion requires a fresh inspection.`,
         confirmLabel: "Convert formats",
       }))
     )

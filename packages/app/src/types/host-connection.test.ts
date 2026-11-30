@@ -55,7 +55,7 @@ describe("orderHostsLocalFirst", () => {
 
 describe("normalizeStoredHostProfile", () => {
   // OTTO(relay-migration): existing pairings keep their identity on Paseo's relay.
-  it("moves Otto's saved relay pairing to Paseo without losing the preferred connection", () => {
+  it("moves Shaseo's saved relay pairing to Paseo without losing the preferred connection", () => {
     const profile = normalizeStoredHostProfile({
       serverId: "srv_otto",
       password: "saved-password",

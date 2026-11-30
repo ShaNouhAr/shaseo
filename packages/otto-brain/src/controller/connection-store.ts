@@ -91,7 +91,7 @@ function record(value: unknown): Record<string, unknown> {
   if (!value || typeof value !== "object" || Array.isArray(value))
     throw new BrainConnectionError(
       "unavailable",
-      "Preserved Otto configuration needs repair; it was left unchanged",
+      "Preserved Shaseo configuration needs repair; it was left unchanged",
     );
   return value as Record<string, unknown>;
 }

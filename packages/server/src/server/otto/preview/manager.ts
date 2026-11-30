@@ -283,7 +283,7 @@ export class PreviewManager {
     return this.serial(root, async () => {
       const record = this.owned(root, id);
       if (!record.view.managed)
-        throw new Error("Otto did not start this server. Stop it from its owning terminal.");
+        throw new Error("Shaseo did not start this server. Stop it from its owning terminal.");
       record.monitor.abort();
       try {
         await record.process?.stop();

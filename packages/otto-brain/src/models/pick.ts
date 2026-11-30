@@ -31,7 +31,7 @@ export function pickModel<T extends Pick<Model, "id" | "displayName">>(
     throw new CommandError({
       code: "NO_MATCH",
       message: `no model matches "${needle}"`,
-      details: "run `otto brain scan` to list them",
+      details: "run `shaseo brain scan` to list them",
     });
   }
   if (matches.length > 1) {
@@ -55,7 +55,7 @@ export function pickAutoModel(catalog: Model[], ranked: RankedModel[] = rankMode
     throw new CommandError({
       code: "NO_MODEL",
       message: "no models installed",
-      details: "run `otto brain pull <model>` to download one, or point at an LM Studio install",
+      details: "run `shaseo brain pull <model>` to download one, or point at an LM Studio install",
     });
   }
   for (const entry of ranked) {

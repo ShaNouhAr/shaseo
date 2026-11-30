@@ -120,7 +120,7 @@ function ConnectionActions({
       await confirmDialog({
         title: "Remove connector?",
         message:
-          "Remove this connection and its tool access from Otto. This does not delete content in the provider account.",
+          "Remove this connection and its tool access from Shaseo. This does not delete content in the provider account.",
         confirmLabel: "Remove connector",
         destructive: true,
       })
@@ -135,7 +135,7 @@ function ConnectionActions({
     <SettingsCard>
       <SettingsSwitch
         label="Enable tools"
-        hint="Available to supported agent providers when their Otto tools are enabled. Existing chats may need a tool refresh or a new chat."
+        hint="Available to supported agent providers when their Shaseo tools are enabled. Existing chats may need a tool refresh or a new chat."
         value={connection.enabled}
         onValueChange={enable}
         disabled={disabled || connection.verification.state !== "verified"}

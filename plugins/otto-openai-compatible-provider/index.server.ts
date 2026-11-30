@@ -86,7 +86,8 @@ export default function contribute(server: PluginServerContext) {
         endpoint(old.settings.baseUrl, "chat/completions") ===
           endpoint(profile.settings.baseUrl, "chat/completions")
       ) {
-        if (!old.enabled) throw new Error("This provider is disabled in preserved Otto settings.");
+        if (!old.enabled)
+          throw new Error("This provider is disabled in preserved Shaseo settings.");
         if (old.diagnostic) throw new Error(old.diagnostic);
       }
       return (
@@ -110,10 +111,10 @@ export default function contribute(server: PluginServerContext) {
           const profile = legacy!.profile(alias.id);
           if (!profile)
             throw new Error(
-              "Restore this provider's preserved Otto configuration before continuing.",
+              "Restore this provider's preserved Shaseo configuration before continuing.",
             );
           if (!profile.enabled)
-            throw new Error("This provider is disabled in preserved Otto settings.");
+            throw new Error("This provider is disabled in preserved Shaseo settings.");
           if (profile.diagnostic) throw new Error(profile.diagnostic);
           return profile.settings;
         },

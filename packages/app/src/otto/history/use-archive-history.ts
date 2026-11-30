@@ -147,7 +147,7 @@ function summarizeCleanup(outcome: Exclude<ArchiveCleanupOutcome, { status: "can
     outcome.changed ? `${outcome.changed} need a new review.` : "",
     outcome.failed ? `${outcome.failed} could not be removed.` : "",
     outcome.retainedTimelines
-      ? `${outcome.retainedTimelines} Otto timelines could not be reclaimed.`
+      ? `${outcome.retainedTimelines} Shaseo timelines could not be reclaimed.`
       : "",
     outcome.uncertain.length
       ? `Outcome unknown on ${outcome.uncertain.join(", ")}. Refresh before reviewing again.`

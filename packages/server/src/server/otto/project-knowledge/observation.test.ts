@@ -27,7 +27,7 @@ async function fixture() {
     projectId: "project-a",
     projectRoot: root,
     boundary: root,
-    base: path.join(root, ".otto"),
+    base: path.join(root, ".shaseo"),
     location: "repository",
   };
   const callbacks: FileObserverCallback[] = [];

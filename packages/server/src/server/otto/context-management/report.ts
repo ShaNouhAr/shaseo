@@ -176,7 +176,7 @@ function explanation(
   blocked: boolean,
 ): string {
   if (category === "otto_injected" && prepared)
-    return "Otto, Knowledge and MCP instructions are included in Remaining system text. No separate count is added twice.";
+    return "Shaseo, Knowledge and MCP instructions are included in Remaining system text. No separate count is added twice.";
   if (!measurable)
     return agent && !prepared
       ? "No prepared request is available from this provider. This is unknown, not zero."
@@ -186,7 +186,7 @@ function explanation(
   if (category === "context_files")
     return agent
       ? "Exact instruction text captured when the request was prepared; token count is a characters/4 estimate."
-      : "Prospective instruction text from the same resolver the Otto harness uses. It has not been sent to a model.";
+      : "Prospective instruction text from the same resolver the Shaseo harness uses. It has not been sent to a model.";
   if (category === "mcp_tools")
     return "Exact prepared native and MCP tool schemas together. No server credentials or transport configuration are included.";
   return "Exact remaining prepared system text, including daemon/Knowledge and MCP instructions. It is counted once, not duplicated as a second injection total.";

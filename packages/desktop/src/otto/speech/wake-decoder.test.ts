@@ -9,7 +9,7 @@ function fixture() {
     decode: () => {
       step++;
     },
-    getResult: () => ({ keyword: step === 1 ? "Hey Otto" : "" }),
+    getResult: () => ({ keyword: step === 1 ? "Hey Shaseo" : "" }),
   };
   return { stream, spotter };
 }

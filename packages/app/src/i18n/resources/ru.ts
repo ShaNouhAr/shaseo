@@ -393,7 +393,7 @@ export const ru: TranslationResources = {
       details: "Подробности",
     },
     dictation: {
-      insecureContext: "Чтобы использовать микрофон, откройте Otto по HTTPS или на localhost.",
+      insecureContext: "Чтобы использовать микрофон, откройте Shaseo по HTTPS или на localhost.",
       unsupported: "Диктовка недоступна в этом браузере.",
       noMicrophone: "Подключите микрофон и попробуйте снова.",
       permissionDenied: "Разрешите доступ к микрофону и попробуйте снова.",
@@ -994,7 +994,7 @@ export const ru: TranslationResources = {
           updateCurrent: "Обновление недоступно: эта ветка уже синхронизирована с {{baseRef}}.",
           mergePrNoGithub: "Слияние PR сейчас недоступно: GitHub не подключён.",
           archiveNotWorktree:
-            "Архивирование недоступно: это рабочее пространство не было создано как worktree Otto.",
+            "Архивирование недоступно: это рабочее пространство не было создано как worktree Shaseo.",
           mergePrNoForge: "Слияние {{noun}} сейчас недоступно: {{brand}} не подключён.",
           mergePrMissing: "Слияние PR недоступно: PR ещё не создан.",
           mergePrDraft: "Слияние PR недоступно: PR всё ещё является черновиком.",
@@ -1368,7 +1368,7 @@ export const ru: TranslationResources = {
       discord: "Discord",
       github: "Создать issue на GitHub",
       whatsNew: "Что нового",
-      appName: "Otto",
+      appName: "Shaseo",
     },
     sections: {
       sessions: "История",
@@ -1556,7 +1556,7 @@ export const ru: TranslationResources = {
       close: "Закрыть окно",
     },
     quitting: {
-      title: "Завершение работы Otto...",
+      title: "Завершение работы Shaseo...",
       detail: "Остановка локального демона.",
     },
     daemon: {
@@ -1571,20 +1571,20 @@ export const ru: TranslationResources = {
       },
       management: {
         title: "Управление встроенным демоном",
-        hint: "Разрешить Otto запускать и останавливать встроенный демон",
+        hint: "Разрешить Shaseo запускать и останавливать встроенный демон",
         pauseTitle: "Приостановить встроенный демон",
         pauseMessage:
           "Это немедленно остановит встроенный демон. Запущенные агенты и терминалы, подключенные к встроенному демону, будут остановлены.",
         pauseAndStop: "Приостановить управление и остановить демон",
         registrationFailed:
-          "Встроенный демон запущен, но Otto не удалось сохранить подключение к localhost. Выключите и снова включите управление демоном или добавьте localhost вручную.",
+          "Встроенный демон запущен, но Shaseo не удалось сохранить подключение к localhost. Выключите и снова включите управление демоном или добавьте localhost вручную.",
         pausedStopFailed:
-          "Встроенное управление демоном было приостановлено, но Otto не смог остановить демон.",
+          "Встроенное управление демоном было приостановлено, но Shaseo не смог остановить демон.",
         updateFailed: "Не удалось изменить настройки управления встроенным демоном.",
       },
       keepRunning: {
         title: "Продолжать работу демона после выхода",
-        hint: "Демон продолжит работать после выхода из Otto",
+        hint: "Демон продолжит работать после выхода из Shaseo",
       },
       logs: {
         title: "Файл журнала",
@@ -1599,7 +1599,7 @@ export const ru: TranslationResources = {
       fullStatus: {
         title: "Полный статус",
         modalTitle: "Статус демона",
-        hint: "Выполняет команду `otto daemon status` и показывает результат",
+        hint: "Выполняет команду `shaseo daemon status` и показывает результат",
         view: "Посмотреть статус",
         copied: "Статус скопирован в буфер обмена.",
         fetchFailed: "Не удалось получить статус демона: {{message}}",
@@ -1673,7 +1673,7 @@ export const ru: TranslationResources = {
     },
     rosetta: {
       title: "Загрузите сборку Apple Silicon",
-      runningIntel: "Вы используете сборку Otto для Intel через Rosetta на Apple Silicon.",
+      runningIntel: "Вы используете сборку Shaseo для Intel через Rosetta на Apple Silicon.",
       highCpu:
         "Из-за этого процессор сильно загружен. Чтобы устранить проблему, скачайте сборку для Apple Silicon.",
       download: "Скачать",
@@ -1718,7 +1718,7 @@ export const ru: TranslationResources = {
         microphone: "Состояние микрофона ещё не проверялось.",
       },
       testNotification: {
-        title: "Тест уведомлений Otto",
+        title: "Тест уведомлений Shaseo",
         body: "Если вы это видите, уведомления на рабочем столе работают.",
         notDelivered:
           "Уведомление не доставлено. Проверьте раздел «Уведомления» в системных настройках.",
@@ -1728,15 +1728,15 @@ export const ru: TranslationResources = {
     integrations: {
       cli: {
         statusFailed: "Не удалось проверить состояние установки CLI.",
-        installFailed: "Не удалось установить Otto CLI.",
-        uninstallFailed: "Не удалось удалить Otto CLI.",
+        installFailed: "Не удалось установить Shaseo CLI.",
+        uninstallFailed: "Не удалось удалить Shaseo CLI.",
         keptForeign:
-          "Команда otto, установленная не Otto, оставлена. Чтобы удалить её, сделайте это вручную.",
+          "Команда otto, установленная не Shaseo, оставлена. Чтобы удалить её, сделайте это вручную.",
       },
     },
   },
   rootError: {
-    title: "В Otto возникла проблема.",
+    title: "В Shaseo возникла проблема.",
     body: "Попробуйте перезагрузить приложение. Если ошибка повторится, приложите приведённые ниже сведения к отчёту.",
     details: "Подробности",
   },
@@ -1840,7 +1840,7 @@ export const ru: TranslationResources = {
   },
   onboarding: {
     setup: {
-      title: "Otto",
+      title: "Shaseo",
       stepCounter: "Шаг {{current}} из {{total}}",
       skip: "Пропустить настройку",
       continue: "Продолжить",
@@ -1848,13 +1848,13 @@ export const ru: TranslationResources = {
       steps: {
         appearance: {
           label: "Оформление",
-          title: "Добро пожаловать в Otto",
+          title: "Добро пожаловать в Shaseo",
           description: "Начнём с выбора оформления",
         },
         providers: {
           label: "Провайдеры",
           title: "Ваши провайдеры",
-          description: "Otto использует CLI агентов, уже установленные на этом компьютере",
+          description: "Shaseo использует CLI агентов, уже установленные на этом компьютере",
         },
         projects: {
           label: "Проекты",
@@ -1874,7 +1874,7 @@ export const ru: TranslationResources = {
         },
         orchestration: {
           label: "Оркестрация",
-          title: "Дайте агентам доступ к Otto",
+          title: "Дайте агентам доступ к Shaseo",
           description:
             "Разрешите агентам создавать рабочие пространства и общаться с другими агентами",
         },
@@ -1882,13 +1882,13 @@ export const ru: TranslationResources = {
           label: "Мобильный",
           title: "Агенты всегда под рукой",
           description:
-            "Полнофункциональное нативное мобильное приложение позволяет управлять любым компьютером с Otto с телефона",
+            "Полнофункциональное нативное мобильное приложение позволяет управлять любым компьютером с Shaseo с телефона",
           appStore: "App Store",
           googlePlay: "Google Play",
         },
       },
     },
-    title: "Добро пожаловать в Otto",
+    title: "Добро пожаловать в Shaseo",
     subtitle: "Подключите компьютер, чтобы начать",
     actions: {
       settings: "Настройки",
@@ -2035,7 +2035,7 @@ export const ru: TranslationResources = {
     },
     direct: {
       title: "Прямое подключение",
-      helper: "Введите адрес сервера Otto.",
+      helper: "Введите адрес сервера Shaseo.",
       fields: {
         host: "Хост",
         port: "Порт",
@@ -2078,7 +2078,7 @@ export const ru: TranslationResources = {
     },
     remoteSsh: {
       title: "Удалённый SSH",
-      helper: "Подключитесь к демону Otto на удалённом хосте.",
+      helper: "Подключитесь к демону Shaseo на удалённом хосте.",
       fields: {
         target: "Хост SSH",
         password: "Пароль демона",
@@ -2142,7 +2142,7 @@ export const ru: TranslationResources = {
       enableDescription:
         "Ретранслятор позволяет этому устройству подключаться откуда угодно. Трафик сопряжения защищён сквозным шифрованием.",
       relayDocs: "Как работает ретранслятор",
-      relayDocsAccessibility: "Узнать, как работает ретранслятор Otto",
+      relayDocsAccessibility: "Узнать, как работает ретранслятор Shaseo",
       enableRelay: "Включить ретранслятор",
       enablingRelay: "Включение ретранслятора...",
       notNow: "Не сейчас",
@@ -2150,9 +2150,9 @@ export const ru: TranslationResources = {
         "Без ретранслятора подключайтесь напрямую через TCP, Tailscale или другую VPN. QR-код создаваться не будет.",
       tailscaleDocs: "Настроить Tailscale",
       tailscaleDocsAccessibility: "Узнать, как подключиться через Tailscale",
-      updateRequired: "Обновите хост, чтобы включить ретранслятор из Otto Desktop.",
+      updateRequired: "Обновите хост, чтобы включить ретранслятор из Shaseo Desktop.",
       unavailable: "Данные для сопряжения недоступны.",
-      hint: "Отсканируйте этот QR-код с помощью Otto на телефоне или скопируйте ссылку ниже.",
+      hint: "Отсканируйте этот QR-код с помощью Shaseo на телефоне или скопируйте ссылку ниже.",
       securityWarning:
         "Обращайтесь с этой ссылкой для сопряжения как с паролем. Любой, у кого она есть, может получить доступ к этому демону.",
       qrUnavailable: "QR-код недоступен.",
@@ -2187,7 +2187,7 @@ export const ru: TranslationResources = {
   serviceUrl: {
     title: "Открыть URL сервиса",
     message: "Открыть {{url}}?",
-    inPaseo: "В Otto",
+    inPaseo: "В Shaseo",
     externalBrowser: "Внешний браузер",
     dontAskAgain: "Больше не спрашивать",
   },
@@ -2241,7 +2241,7 @@ export const ru: TranslationResources = {
         alwaysUseFilename: "Всегда использовать для {{filename}}",
         option: "{{title}} — {{owner}}",
         builtin: {
-          owner: "Otto",
+          owner: "Shaseo",
           markdown: "Markdown",
           html: "HTML",
           image: "Изображение",
@@ -2339,8 +2339,8 @@ export const ru: TranslationResources = {
       other: "использованы другие инструменты ({{count}})",
     },
     paseoCalls: {
-      one: "выполнен {{count}} вызов Otto",
-      other: "выполнены вызовы Otto ({{count}})",
+      one: "выполнен {{count}} вызов Shaseo",
+      other: "выполнены вызовы Shaseo ({{count}})",
     },
     and: "и",
   },
@@ -2508,7 +2508,7 @@ export const ru: TranslationResources = {
       backToHosts: "Назад к хостам",
       routesTitle: "Как подключается это устройство",
       routesInfo:
-        "Сохранённые маршруты, по которым это устройство подключается к хосту. Otto выбирает самый быстрый.",
+        "Сохранённые маршруты, по которым это устройство подключается к хосту. Shaseo выбирает самый быстрый.",
       addRoute: "Добавить маршрут",
       activeRoute: "Активный",
     },
@@ -2581,7 +2581,7 @@ export const ru: TranslationResources = {
       send: "Отправить",
       sending: "Отправка...",
       sentTitle: "Тестовое уведомление отправлено",
-      sentDescription: "Otto передал уведомление операционной системе.",
+      sentDescription: "Shaseo передал уведомление операционной системе.",
       sendFailedTitle: "Не удалось отправить тестовое уведомление",
     },
     hostSections: {
@@ -2605,15 +2605,15 @@ export const ru: TranslationResources = {
     metadataGeneration: {
       title: "Генерация метаданных",
       description:
-        "Выберите модель и инструкции, которые Otto будет использовать для названий рабочих пространств и веток, сообщений коммитов и черновиков PR",
+        "Выберите модель и инструкции, которые Shaseo будет использовать для названий рабочих пространств и веток, сообщений коммитов и черновиков PR",
       selection: "Выбор модели",
       automatic: "Автоматически",
       preferred: "Вручную",
-      automaticHint: "Otto выбирает быструю доступную модель",
-      preferredHint: "Выберите модель, которую использует Otto",
+      automaticHint: "Shaseo выбирает быструю доступную модель",
+      preferredHint: "Выберите модель, которую использует Shaseo",
       model: "Модель",
       modelHint:
-        "Используется только эта модель. Если она не сработает, Otto не будет пробовать другую модель",
+        "Используется только эта модель. Если она не сработает, Shaseo не будет пробовать другую модель",
       instructions: "Инструкции",
       instructionsHint: "Применяются ко всем метаданным, создаваемым на этом хосте",
       instructionsPlaceholder:
@@ -2696,7 +2696,7 @@ export const ru: TranslationResources = {
       browserData: {
         title: "Данные браузера",
         siteData: "Файлы cookie и данные сайтов",
-        description: "Вкладки браузера в Otto используют общие данные входа и данные сайтов.",
+        description: "Вкладки браузера в Shaseo используют общие данные входа и данные сайтов.",
         clear: "Очистить данные браузера",
         clearing: "Очистка...",
         confirmTitle: "Очистить данные браузера?",
@@ -2739,7 +2739,7 @@ export const ru: TranslationResources = {
       serviceUrls: {
         options: {
           ask: "Спрашивать",
-          inApp: "В Otto",
+          inApp: "В Shaseo",
           external: "Внешний браузер",
         },
       },
@@ -2814,7 +2814,7 @@ export const ru: TranslationResources = {
       releaseChannel: {
         label: "Канал выпуска",
         description:
-          "Переключитесь на бета-канал, чтобы раньше получать обновления и помогать развивать Otto.",
+          "Переключитесь на бета-канал, чтобы раньше получать обновления и помогать развивать Shaseo.",
         stable: "Стабильный",
         beta: "Бета",
       },
@@ -2835,13 +2835,13 @@ export const ru: TranslationResources = {
         label: "Обновления приложения",
         readyToInstall: "Версия {{version}} готова к установке",
         downloadTitle: "Загрузить обновление настольного приложения",
-        downloadMessage: "Это загрузит и установит обновление Otto на этом компьютере.",
+        downloadMessage: "Это загрузит и установит обновление Shaseo на этом компьютере.",
         downloadConfirm: "Загрузить и установить",
         download: "Загрузить",
         downloadTo: "Загрузить {{version}}",
         downloading: "Загрузка...",
         installTitle: "Установить обновление настольного приложения",
-        installMessage: "Это обновит Otto на этом компьютере.",
+        installMessage: "Это обновит Shaseo на этом компьютере.",
         installConfirm: "Установить обновление",
         update: "Обновить",
         updateTo: "Обновить до {{version}}",
@@ -3017,7 +3017,7 @@ export const ru: TranslationResources = {
       commandLine: {
         title: "Командная строка",
         description: "Управляйте агентами и автоматизируйте их работу из терминала",
-        accessibilityLabel: "Установить Otto CLI",
+        accessibilityLabel: "Установить Shaseo CLI",
       },
     },
     permissions: {
@@ -3117,17 +3117,17 @@ export const ru: TranslationResources = {
       },
       skills: {
         sectionTitle: "Навыки",
-        title: "Навыки Otto",
+        title: "Навыки Shaseo",
         description: "Установить встроенные навыки справки, плагинов и оркестрации",
         docs: "Навыки",
         openDocs: "Открыть документацию по навыкам",
         unavailable: "Подключитесь к этому хосту, чтобы управлять навыками оркестрации",
         unsupported: "Обновите этот хост, чтобы управлять навыками оркестрации",
         updateAvailable: "Доступно обновление",
-        updateTitle: "Обновить навыки Otto?",
-        uninstallTitle: "Удалить навыки Otto?",
+        updateTitle: "Обновить навыки Shaseo?",
+        uninstallTitle: "Удалить навыки Shaseo?",
         uninstallMessage:
-          "Удаляет все навыки оркестрации Otto из ~/.agents, ~/.claude, ~/.codex и ~/.gemini/config на этом хосте.",
+          "Удаляет все навыки оркестрации Shaseo из ~/.agents, ~/.claude, ~/.codex и ~/.gemini/config на этом хосте.",
         choose: "Выбрать навыки",
         chooseAll: "Все навыки",
         chooseAllHint: "Устанавливать все встроенные навыки, включая добавленные позже.",
@@ -3164,10 +3164,10 @@ export const ru: TranslationResources = {
         title: "Оркестрация",
         unavailable: "Подключитесь к этому хосту, чтобы управлять оркестрацией.",
         enableTools: {
-          title: "Включить инструменты Otto",
+          title: "Включить инструменты Shaseo",
           hint: "Агенты смогут управлять worktree, агентами и расписаниями.",
-          accessibilityLabel: "Добавить инструменты Otto",
-          updateFailed: "Не удалось обновить инструменты Otto.",
+          accessibilityLabel: "Добавить инструменты Shaseo",
+          updateFailed: "Не удалось обновить инструменты Shaseo.",
         },
         systemPrompt: {
           title: "Системный промпт",
@@ -3316,10 +3316,10 @@ export const ru: TranslationResources = {
             "Этот хост не подключён. Дождитесь его появления в сети перед перезапуском.",
           offlineTitle: "Хост не в сети",
           offlineMessage:
-            "Этот хост не в сети. Otto переподключится автоматически. Дождитесь подключения перед перезапуском.",
+            "Этот хост не в сети. Shaseo переподключится автоматически. Дождитесь подключения перед перезапуском.",
           requestFailedTitle: "Ошибка",
           requestFailedMessage:
-            "Не удалось отправить запрос на перезапуск. Otto переподключается автоматически. Повторите попытку, когда хост появится в сети.",
+            "Не удалось отправить запрос на перезапуск. Shaseo переподключается автоматически. Повторите попытку, когда хост появится в сети.",
           closeTerminals: "Перезапустить и закрыть терминалы",
           closeTerminalsHint: "Перезапускает демон и закрывает все терминалы на этом хосте.",
           closeTerminalsConfirmMessage:
@@ -3328,7 +3328,7 @@ export const ru: TranslationResources = {
         },
         update: {
           desktopManagedHint:
-            "Этот демон управляется Otto Desktop. Обновите Otto Desktop на хосте.",
+            "Этот демон управляется Shaseo Desktop. Обновите Shaseo Desktop на хосте.",
           title: "Обновить демон",
           hint: "Обновить демон до последней версии и перезапустить его",
           confirm: "Обновить",
@@ -3495,13 +3495,13 @@ export const ru: TranslationResources = {
         savedToast: "Проект обновлён",
       },
       readFailures: {
-        invalidTitle: "Не удалось разобрать otto.json",
+        invalidTitle: "Не удалось разобрать shaseo.json",
         invalidDescription: "Исправьте файл на диске, затем загрузите его заново.",
         missingTitle: "У этого хоста нет этого проекта",
         missingSingleHost: "У выбранного хоста нет записей об этом проекте.",
-        transportTitle: "Не удалось загрузить otto.json.",
+        transportTitle: "Не удалось загрузить shaseo.json.",
         transportFallback: "Хост не ответил.",
-        failedTitle: "Не удалось загрузить otto.json.",
+        failedTitle: "Не удалось загрузить shaseo.json.",
         failedDescription: "Загрузите данные заново, чтобы повторить попытку.",
       },
       worktree: {
@@ -3512,7 +3512,7 @@ export const ru: TranslationResources = {
           "Дополнительную информацию и переменные среды, доступные для этих команд, см. в документации.",
         setup: "Настройка",
         setupAccessibility: "Команды настройки worktree",
-        uncommittedTitle: "Закоммитьте изменения в otto.json",
+        uncommittedTitle: "Закоммитьте изменения в shaseo.json",
         uncommittedDescription:
           "Новые worktree используют скрипт настройки из выбранной базовой ветки.",
         teardown: "Удаление",
@@ -3537,7 +3537,7 @@ export const ru: TranslationResources = {
         newScript: "Новый скрипт",
         editScript: "Изменить {{name}}",
         runAsService: "Запускать как сервис",
-        serviceHint: "Otto управляет процессом и назначает порт через переменную $PASEO_PORT.",
+        serviceHint: "Shaseo управляет процессом и назначает порт через переменную $PASEO_PORT.",
         actions: {
           add: "Добавить скрипт",
           edit: "Редактировать",
@@ -3546,7 +3546,7 @@ export const ru: TranslationResources = {
       },
       metadata: {
         title: "Генерация метаданных",
-        info: "Инструкции для этого проекта, добавляемые в промпты ИИ, с помощью которых Otto генерирует метаданные. Используйте их, чтобы соблюдать принятые в команде правила именования веток, оформления коммитов и формата PR.",
+        info: "Инструкции для этого проекта, добавляемые в промпты ИИ, с помощью которых Shaseo генерирует метаданные. Используйте их, чтобы соблюдать принятые в команде правила именования веток, оформления коммитов и формата PR.",
         branchName: "Названия веток",
         branchNamePlaceholder:
           "Добавляйте к веткам префиксы feat/ или fix/, а к личным веткам — mb/",
@@ -3558,9 +3558,9 @@ export const ru: TranslationResources = {
       },
       writeFailures: {
         staleTitle: "Конфигурация изменена на диске",
-        staleDescription: "Перед сохранением загрузите с диска последнюю версию otto.json.",
-        failedTitle: "Не удалось сохранить otto.json.",
-        failedDescription: "Повторите попытку или загрузите с диска последнюю версию otto.json.",
+        staleDescription: "Перед сохранением загрузите с диска последнюю версию shaseo.json.",
+        failedTitle: "Не удалось сохранить shaseo.json.",
+        failedDescription: "Повторите попытку или загрузите с диска последнюю версию shaseo.json.",
       },
       actions: {
         reload: "Загрузить заново",

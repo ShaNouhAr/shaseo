@@ -72,7 +72,7 @@ describe("createSidebarWorkspaceEntry forge threading", () => {
   });
 });
 
-describe("Otto workspace status and independent activity", () => {
+describe("Shaseo workspace status and independent activity", () => {
   it.each(["needs_input", "failed"] as const)(
     "keeps %s visible alongside another chat's activity",
     (status) => {

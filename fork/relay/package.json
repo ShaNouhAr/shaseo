@@ -1,0 +1,16 @@
+{
+  "name": "shaseo-relay",
+  "private": true,
+  "description": "Self-hosted relay for Shaseo (FORK(relay)): pairs app and daemon sockets, forwards end-to-end encrypted frames.",
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "ws": "8.20.0"
+  }
+}

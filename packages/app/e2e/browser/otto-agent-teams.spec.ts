@@ -186,7 +186,7 @@ test("Host settings restore a missing Crew member and persist four editable voic
   const original = config.agentProfiles ?? [];
   const p = { id: "voice-author", name: "Authoring fixture", provider: "mock", roles: ["writer"] };
   try {
-    expect(config.agentTeams?.teams?.some((t) => t.name === "The Otto Crew")).toBe(true);
+    expect(config.agentTeams?.teams?.some((t) => t.name === "The Shaseo Crew")).toBe(true);
     expect(original.some((item) => item.name === "Vera")).toBe(true);
     await client.patchDaemonConfig({
       agentProfiles: [...original.filter((item) => item.name !== "Vera"), p],

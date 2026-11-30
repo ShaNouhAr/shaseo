@@ -210,6 +210,6 @@ export function createPaseoWorkflowRuntime(
 }
 function roleInstructions(request: WorkflowAgentRequest) {
   if (request.role === "conductor")
-    return "You conduct this dedicated Otto Workflow. Keep clarifying questions in this chat. For an AI Workflow, declare a bounded plan with start_workflow. For a declared Graph, explain actual node results; never invent nodes or launch a parallel plan. The daemon owns worker creation, caps and gates.";
-  return "You are a dedicated Otto Workflow worker. Complete only your assigned task and return its concrete result. Do not change models, permission modes or workspace. Use managed Workflow delegation only when it is offered. Structured output belongs in submit_output when present.";
+    return "You conduct this dedicated Shaseo Workflow. Keep clarifying questions in this chat. For an AI Workflow, declare a bounded plan with start_workflow. For a declared Graph, explain actual node results; never invent nodes or launch a parallel plan. The daemon owns worker creation, caps and gates.";
+  return "You are a dedicated Shaseo Workflow worker. Complete only your assigned task and return its concrete result. Do not change models, permission modes or workspace. Use managed Workflow delegation only when it is offered. Structured output belongs in submit_output when present.";
 }

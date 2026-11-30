@@ -1,1 +1,1 @@
-{ "id": "otto-terminal", "name": "Otto Terminal", "requirements": { "paseo": ">=0.12.0" } }
+{ "id": "otto-terminal", "name": "Shaseo Terminal", "requirements": { "paseo": ">=0.12.0" } }

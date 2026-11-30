@@ -32,7 +32,7 @@ export function resolveProjectName(input: { name?: string; reset?: boolean }): s
       code: "MISSING_NAME",
       message: "Project name cannot be empty",
       // OTTO(identity)
-      details: "Usage: otto project rename <project-id> <name> | --reset",
+      details: "Usage: shaseo project rename <project-id> <name> | --reset",
     } satisfies CommandError;
   }
   return name;

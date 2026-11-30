@@ -99,7 +99,17 @@ function parseArgs(argv) {
 }
 
 function createRelease(tag, repo, { draft, prerelease }, execFileSync) {
-  const args = ["release", "create", tag, "--repo", repo, "--title", `Otto ${tag}`, "--notes", ""];
+  const args = [
+    "release",
+    "create",
+    tag,
+    "--repo",
+    repo,
+    "--title",
+    `Shaseo ${tag}`,
+    "--notes",
+    "",
+  ];
   if (prerelease) args.push("--prerelease");
   if (draft) args.push("--draft");
   execFileSync("gh", args, { stdio: "inherit" });

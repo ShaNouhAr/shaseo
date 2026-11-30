@@ -21,7 +21,7 @@ const otto09Projects = [
   { projectId: "p1", kanban: { adapter: "github", boardId: "7" }, knowledgeLocation: "repo" },
 ];
 
-describe("Otto 0.9 home snapshot", () => {
+describe("Shaseo 0.9 home snapshot", () => {
   it("copies Paseo-owned stores unchanged before the first load", () => {
     const home = tempRoot();
     writeFileSync(path.join(home, "config.json"), '{ "version": 1 }\n');

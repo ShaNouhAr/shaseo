@@ -155,10 +155,10 @@ export const DEFAULT_AGENT_PROFILES: readonly AgentProfile[] = [
 export const DEFAULT_AGENT_TEAMS: readonly AgentTeam[] = [
   {
     id: "team_builtin_otto_crew",
-    name: "The Otto Crew",
+    name: "The Shaseo Crew",
     avatar: { color: "#4F46E5" },
     teamPrompt:
-      "You are part of the Otto Crew, a coordinated team of specialists working one project " +
+      "You are part of the Shaseo Crew, a coordinated team of specialists working one project " +
       "together under Atlas's lead. Stay in your lane and trust your teammates' lanes: do your " +
       "own role's work well, hand off cleanly with the context the next specialist needs, and " +
       "flag anything you notice outside your remit instead of fixing it yourself.",

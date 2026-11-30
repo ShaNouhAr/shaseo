@@ -18,7 +18,7 @@ describe("host Code settings continuity", () => {
           dotnetSolutionManagement: { enabled: true, maxRunningProbes: 30, idleMinutes: 400 },
         },
       });
-      writeFileSync(path.join(home, "otto-config.json"), legacy);
+      writeFileSync(path.join(home, "shaseo-config.json"), legacy);
       expect(new EditorSettingsStore(home).read().preferences).toMatchObject({
         maxRunningServers: 16,
         idleMinutes: 120,
@@ -27,7 +27,7 @@ describe("host Code settings continuity", () => {
         solutionMaxProbes: 8,
         solutionIdleMinutes: 120,
       });
-      expect(readFileSync(path.join(home, "otto-config.json"), "utf8")).toBe(legacy);
+      expect(readFileSync(path.join(home, "shaseo-config.json"), "utf8")).toBe(legacy);
     } finally {
       rmSync(home, { recursive: true, force: true });
     }
@@ -41,7 +41,7 @@ describe("host Code settings continuity", () => {
           brain: { enabled: true },
         },
       });
-      writeFileSync(path.join(home, "otto-config.json"), legacy);
+      writeFileSync(path.join(home, "shaseo-config.json"), legacy);
       const store = new EditorSettingsStore(home);
       const initial = store.read();
       expect(initial.preferences).toMatchObject({
@@ -50,7 +50,7 @@ describe("host Code settings continuity", () => {
         languages: { python: false, future: true },
       });
       store.save(initial.revision, { enabled: true });
-      expect(readFileSync(path.join(home, "otto-config.json"), "utf8")).toBe(legacy);
+      expect(readFileSync(path.join(home, "shaseo-config.json"), "utf8")).toBe(legacy);
       const file = path.join(home, "editor", "settings.json");
       const document = JSON.parse(readFileSync(file, "utf8"));
       writeFileSync(file, JSON.stringify({ ...document, futureField: { retained: true } }));

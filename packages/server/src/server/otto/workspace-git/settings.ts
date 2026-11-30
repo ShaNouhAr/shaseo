@@ -49,7 +49,7 @@ export class GitFetchSettingsStore {
   constructor(home: string) {
     if (!path.isAbsolute(home)) throw new Error("Git settings require their owning host home.");
     this.file = path.join(home, "workspace-git", "settings.json");
-    this.legacy = path.join(home, "otto-config.json");
+    this.legacy = path.join(home, "shaseo-config.json");
   }
   private load() {
     try {

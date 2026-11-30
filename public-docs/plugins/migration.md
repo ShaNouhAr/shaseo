@@ -6,7 +6,7 @@ order: 47
 category: Plugins
 ---
 
-<!-- OTTO(plugins): current Paseo 0.12 SDK contract with Otto CLI identity. -->
+<!-- OTTO(plugins): current Paseo 0.12 SDK contract with Shaseo CLI identity. -->
 
 # Migrate a plugin to runtime entries
 
@@ -58,7 +58,7 @@ Apply these rules exactly:
 5. Preserve nested feature directories under the matching runtime directory.
 6. Update relative imports after every move.
 7. Keep `paseo-plugin.json`, `package.json`, and `tsconfig.json` at the root.
-8. Delete the old root entry. Otto does not load it.
+8. Delete the old root entry. Shaseo does not load it.
 
 The directories are the compiler boundaries. A file beneath `client/` compiles only into the app
 bundle, a file beneath `server/` only into the daemon bundle, and `shared/` into both. Filename
@@ -94,7 +94,7 @@ working. A `/plugin/<plugin>/sidebar/<id>` link, and the older `/plugin/<plugin>
 `addSidebarItem` with that `id`, or else the screen with that `id`.
 
 Import `PluginClientContext` from `@getpaseo/plugin/client` and `PluginServerContext` from
-`@getpaseo/plugin/server`. Remove imports of the old context type. Client registrations return idempotent removal functions, except header buttons and composer pills, which return `{ update, remove }` handles. Preserve any remover the plugin calls before teardown; Otto removes outstanding
+`@getpaseo/plugin/server`. Remove imports of the old context type. Client registrations return idempotent removal functions, except header buttons and composer pills, which return `{ update, remove }` handles. Preserve any remover the plugin calls before teardown; Shaseo removes outstanding
 registrations after the entry cleanup runs.
 
 ### Composer pills
@@ -150,7 +150,7 @@ Move the remaining SDK subpaths under their runtime owner:
 | `@getpaseo/plugin/acp`          | `@getpaseo/plugin/server/acp`          |
 
 The old entries and the pre-0.8 `@paseo/plugin` scope are removed. `/client/host` is private to
-Otto's app integration and is never a plugin-author import.
+Shaseo's app integration and is never a plugin-author import.
 
 The client entry imports only `client/`, `shared/`, and client-safe packages. The server entry imports
 only `server/`, `shared/`, and server-safe packages. A `node:` import in the client entry or anything
@@ -281,7 +281,7 @@ Import path changes inside the moved files:
 calls it directly and returns its cleanup. A plugin whose `addClientSide` callback also registered
 pills or subscriptions keeps that code; only the wrapper goes away.
 
-## 7. Declare the Otto requirement
+## 7. Declare the Shaseo requirement
 
 After migrating the entries and imports, add the minimum runtime version to `paseo-plugin.json`:
 

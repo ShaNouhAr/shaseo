@@ -924,7 +924,7 @@ function createToolCatalog(
       const tool = tools.get(name);
       if (!tool) {
         // OTTO(identity)
-        throw new PaseoToolInputError(`Otto tool not found: ${name}`);
+        throw new PaseoToolInputError(`Shaseo tool not found: ${name}`);
       }
       return tool.handler(await parseToolInput(tool, input), context);
     },
@@ -1550,7 +1550,7 @@ function createToolCatalog(
       title: "Create workspace",
       description:
         // OTTO(identity)
-        "Create a workspace using an existing local checkout or a new Otto-managed worktree.",
+        "Create a workspace using an existing local checkout or a new Shaseo-managed worktree.",
       inputSchema: {
         isolation: z.enum(["local", "worktree"]),
         path: z
@@ -2665,11 +2665,11 @@ function createToolCatalog(
       title: "Start workspace script",
       description:
         // OTTO(identity)
-        "Start one configured workspace script through Otto's managed workspace-script launcher.",
+        "Start one configured workspace script through Shaseo's managed workspace-script launcher.",
       inputSchema: {
         workspaceId: z.string().describe("Workspace ID containing the configured script."),
         // OTTO(identity)
-        scriptName: z.string().min(1).describe("Configured otto.json script name to start."),
+        scriptName: z.string().min(1).describe("Configured shaseo.json script name to start."),
       },
       outputSchema: {
         script: WorkspaceScriptPayloadSchema,
@@ -2696,7 +2696,7 @@ function createToolCatalog(
       inputSchema: {
         workspaceId: z.string().describe("Workspace ID containing the running script."),
         // OTTO(identity)
-        scriptName: z.string().min(1).describe("Configured otto.json script name to stop."),
+        scriptName: z.string().min(1).describe("Configured shaseo.json script name to stop."),
       },
       outputSchema: {
         script: WorkspaceScriptPayloadSchema,

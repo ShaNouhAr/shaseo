@@ -197,14 +197,14 @@ export function registerBrainCommands(
   addRuntimeSelectOptions(runtime.command("select")).action(withOutput(runRuntimeSelectCommand));
 }
 export function createBrainCommand(registration: BrainCliRegistration = {}): Command {
-  const program = new Command("brain").description("Manage Otto Brain");
+  const program = new Command("brain").description("Manage Shaseo Brain");
   registerBrainCommands(program, registration);
   return program;
 }
 export async function runBrainCli(argv: string[]): Promise<void> {
   const program = new Command("otto-brain")
     .version(resolveVersion())
-    .description("Otto Brain standalone host");
+    .description("Shaseo Brain standalone host");
   registerBrainCommands(program);
   await program.parseAsync(argv, { from: "user" });
 }

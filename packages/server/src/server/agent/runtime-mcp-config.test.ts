@@ -18,7 +18,7 @@ describe("withRuntimePaseoMcpServer", () => {
       mcpAuthToken: "cap-token",
     });
 
-    expect(result.mcpServers?.otto).toEqual({
+    expect(result.mcpServers?.shaseo).toEqual({
       type: "http",
       url: "http://127.0.0.1:6767/mcp/agents?callerAgentId=agent-1",
       headers: { Authorization: "Bearer cap-token" },
@@ -33,7 +33,7 @@ describe("withRuntimePaseoMcpServer", () => {
       mcpAuthToken: null,
     });
 
-    expect(result.mcpServers?.otto).toEqual({
+    expect(result.mcpServers?.shaseo).toEqual({
       type: "http",
       url: "http://127.0.0.1:6767/mcp/agents?callerAgentId=agent-1",
     });

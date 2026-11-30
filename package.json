@@ -1,8 +1,8 @@
 {
-  "name": "otto-code",
+  "name": "shaseo",
   "version": "0.18.2",
   "private": true,
-  "description": "Otto: an autonomous AI coding IDE for driving local AI coding agents from anywhere",
+  "description": "Shaseo: a self-hosted workspace for driving AI coding agents on your own machines, from anywhere",
   "keywords": [
     "development",
     "mcp",
@@ -10,15 +10,15 @@
     "voice",
     "voice-assistant"
   ],
-  "homepage": "https://otto-code.me",
+  "homepage": "https://github.com/ShaNouhAr/shaseo",
   "license": "AGPL-3.0-or-later",
   "author": {
-    "name": "Draekz",
-    "url": "https://github.com/Draek2077"
+    "name": "ShaNouhAr",
+    "url": "https://github.com/ShaNouhAr"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/Draek2077/otto-code.git"
+    "url": "https://github.com/ShaNouhAr/shaseo.git"
   },
   "workspaces": [
     "plugins",
@@ -35,7 +35,6 @@
     "packages/server",
     "packages/app",
     "packages/relay",
-    "packages/website",
     "packages/desktop",
     "packages/cli"
   ],
@@ -50,7 +49,6 @@
     "dev:ios": "npm run dev:ios --workspace=@getpaseo/app",
     "test:e2e:mobile": "./scripts/test-mobile-agent-device.sh",
     "test:e2e:composer-keyboard:android": "./packages/app/e2e/mobile/composer-keyboard/android.sh",
-    "dev:website": "npm run dev --workspace=@getpaseo/website",
     "postinstall": "node scripts/postinstall-patches.mjs",
     "prepare": "lefthook install --force",
     "build": "npm run build --workspaces --if-present",

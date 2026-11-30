@@ -19,7 +19,7 @@ export function ConnectionScreen({ host }: PluginSurfaceProps) {
     return (
       <SettingsSection title="Connections">
         <SettingsCard>
-          <SettingsRow label="Update the Otto app to manage connections." />
+          <SettingsRow label="Update the Shaseo app to manage connections." />
         </SettingsCard>
       </SettingsSection>
     );

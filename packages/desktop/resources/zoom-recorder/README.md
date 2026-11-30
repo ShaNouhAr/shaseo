@@ -1,10 +1,10 @@
-# Otto Zoom Recorder helper
+# Shaseo Zoom Recorder helper
 
 This is the capture and transcription engine imported from the local
-zoom-recorder project. Otto replaces its standalone tray and installer with
+zoom-recorder project. Shaseo replaces its standalone tray and installer with
 the Desktop title-bar surface and packages the helper with its Python runtime.
 
-The helper has one Otto-specific command:
+The helper has one Shaseo-specific command:
 
     otto-zoom-recorder otto-download-models
 

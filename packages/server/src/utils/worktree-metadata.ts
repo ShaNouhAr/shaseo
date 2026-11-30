@@ -488,7 +488,7 @@ export async function requirePaseoWorktreeBaseRefName(worktreeRoot: string): Pro
   const metadata = await readPaseoWorktreeMetadata(worktreeRoot);
   if (!metadata) {
     // OTTO(identity)
-    throw new Error(`Missing Otto worktree base metadata: ${metadataPath}`);
+    throw new Error(`Missing Shaseo worktree base metadata: ${metadataPath}`);
   }
   return metadata.baseRefName;
 }

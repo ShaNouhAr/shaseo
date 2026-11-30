@@ -388,7 +388,7 @@ export const en = {
       details: "Details",
     },
     dictation: {
-      insecureContext: "Open Otto over HTTPS or localhost to use the microphone.",
+      insecureContext: "Open Shaseo over HTTPS or localhost to use the microphone.",
       unsupported: "Dictation is unavailable in this browser.",
       noMicrophone: "Connect a microphone and try again.",
       permissionDenied: "Allow microphone access and try again.",
@@ -986,7 +986,7 @@ export const en = {
             "Update isn't available because this branch is already up to date with {{baseRef}}",
           mergePrNoGithub: "Merge PR isn't available right now because GitHub isn't connected",
           archiveNotWorktree:
-            "Archive isn't available here because this workspace was not created as an Otto worktree",
+            "Archive isn't available here because this workspace was not created as an Shaseo worktree",
           mergePrNoForge:
             "Merge {{noun}} isn't available right now because {{brand}} isn't connected",
           mergePrMissing: "Merge PR isn't available because there isn't a pull request yet",
@@ -1359,7 +1359,7 @@ export const en = {
       discord: "Discord",
       github: "Create GitHub issue",
       whatsNew: "What's new",
-      appName: "Otto",
+      appName: "Shaseo",
     },
     sections: {
       sessions: "History",
@@ -1546,7 +1546,7 @@ export const en = {
       close: "Close window",
     },
     quitting: {
-      title: "Quitting Otto...",
+      title: "Quitting Shaseo...",
       detail: "Stopping the local daemon.",
     },
     daemon: {
@@ -1577,20 +1577,20 @@ export const en = {
       },
       management: {
         title: "Manage built-in daemon",
-        hint: "Let Otto start and stop the built-in daemon",
+        hint: "Let Shaseo start and stop the built-in daemon",
         pauseTitle: "Pause built-in daemon",
         pauseMessage:
           "This will stop the built-in daemon immediately. Running agents and terminals connected to the built-in daemon will be stopped.",
         pauseAndStop: "Pause and stop",
         registrationFailed:
-          "Built-in daemon started, but Otto could not save the localhost connection. Toggle daemon management off and on again, or add localhost manually.",
+          "Built-in daemon started, but Shaseo could not save the localhost connection. Toggle daemon management off and on again, or add localhost manually.",
         pausedStopFailed:
-          "Built-in daemon management was paused, but Otto could not stop the daemon.",
+          "Built-in daemon management was paused, but Shaseo could not stop the daemon.",
         updateFailed: "Unable to update built-in daemon management.",
       },
       keepRunning: {
         title: "Keep daemon running after quit",
-        hint: "Daemon keeps running when you quit Otto",
+        hint: "Daemon keeps running when you quit Shaseo",
       },
       logs: {
         title: "Log file",
@@ -1605,7 +1605,7 @@ export const en = {
       fullStatus: {
         title: "Full status",
         modalTitle: "Daemon status",
-        hint: "Runs `otto daemon status` and shows the output",
+        hint: "Runs `shaseo daemon status` and shows the output",
         view: "View status",
         copied: "Status copied to clipboard.",
         fetchFailed: "Failed to fetch daemon status: {{message}}",
@@ -1674,7 +1674,7 @@ export const en = {
     },
     rosetta: {
       title: "Download the Apple Silicon build",
-      runningIntel: "You're running the Intel build of Otto under Rosetta on Apple Silicon.",
+      runningIntel: "You're running the Intel build of Shaseo under Rosetta on Apple Silicon.",
       highCpu: "This causes high CPU usage. Download the Apple Silicon build to fix it.",
       download: "Download",
     },
@@ -1716,7 +1716,7 @@ export const en = {
         microphone: "Microphone status has not been checked yet.",
       },
       testNotification: {
-        title: "Otto notification test",
+        title: "Shaseo notification test",
         body: "If you can see this, desktop notifications work.",
         notDelivered: "Notification was not delivered. Check System Settings > Notifications.",
         failed: "Failed to send notification.",
@@ -1725,15 +1725,15 @@ export const en = {
     integrations: {
       cli: {
         statusFailed: "Unable to check CLI install status.",
-        installFailed: "Unable to install the Otto CLI.",
-        uninstallFailed: "Unable to uninstall the Otto CLI.",
+        installFailed: "Unable to install the Shaseo CLI.",
+        uninstallFailed: "Unable to uninstall the Shaseo CLI.",
         keptForeign:
-          "Kept an otto command that Otto didn't install. Remove it yourself to uninstall it.",
+          "Kept an otto command that Shaseo didn't install. Remove it yourself to uninstall it.",
       },
     },
   },
   rootError: {
-    title: "Otto ran into a problem.",
+    title: "Shaseo ran into a problem.",
     body: "Try again to reload the app. If this keeps happening, include the details below when you report it.",
     details: "Details",
   },
@@ -1836,7 +1836,7 @@ export const en = {
   },
   onboarding: {
     setup: {
-      title: "Otto",
+      title: "Shaseo",
       stepCounter: "Step {{current}} of {{total}}",
       skip: "Skip setup",
       continue: "Continue",
@@ -1844,13 +1844,13 @@ export const en = {
       steps: {
         appearance: {
           label: "Appearance",
-          title: "Welcome to Otto",
+          title: "Welcome to Shaseo",
           description: "Let's start by picking a look",
         },
         providers: {
           label: "Providers",
           title: "Your providers",
-          description: "Otto runs the agent CLIs already on this computer",
+          description: "Shaseo runs the agent CLIs already on this computer",
         },
         projects: {
           label: "Projects",
@@ -1870,20 +1870,20 @@ export const en = {
         },
         orchestration: {
           label: "Orchestration",
-          title: "Let agents use Otto",
+          title: "Let agents use Shaseo",
           description: "Let your agents create workspaces and talk to other agents",
         },
         phone: {
           label: "Mobile",
           title: "Take your agents with you",
           description:
-            "The fully featured native mobile app allows you to control any Otto computer from your phone",
+            "The fully featured native mobile app allows you to control any Shaseo computer from your phone",
           appStore: "App Store",
           googlePlay: "Google Play",
         },
       },
     },
-    title: "Welcome to Otto",
+    title: "Welcome to Shaseo",
     subtitle: "Connect your computer to get started",
     actions: {
       settings: "Settings",
@@ -2028,7 +2028,7 @@ export const en = {
     },
     direct: {
       title: "Direct connection",
-      helper: "Enter the address of an Otto server.",
+      helper: "Enter the address of an Shaseo server.",
       fields: {
         host: "Host",
         port: "Port",
@@ -2070,7 +2070,7 @@ export const en = {
     },
     remoteSsh: {
       title: "Remote SSH",
-      helper: "Connect to an Otto daemon running on the remote host.",
+      helper: "Connect to an Shaseo daemon running on the remote host.",
       fields: {
         target: "SSH host",
         password: "Daemon password",
@@ -2132,7 +2132,7 @@ export const en = {
       enableDescription:
         "Relay lets this device connect from anywhere. Pairing traffic is end-to-end encrypted.",
       relayDocs: "How relay works",
-      relayDocsAccessibility: "Read how Otto relay works",
+      relayDocsAccessibility: "Read how Shaseo relay works",
       enableRelay: "Enable relay",
       enablingRelay: "Enabling...",
       notNow: "Not now",
@@ -2140,9 +2140,9 @@ export const en = {
         "Without relay, connect directly over TCP, Tailscale, or another VPN. No QR code is created.",
       tailscaleDocs: "Set up Tailscale",
       tailscaleDocsAccessibility: "Read how to connect over Tailscale",
-      updateRequired: "Update the host to enable relay from Otto Desktop.",
+      updateRequired: "Update the host to enable relay from Shaseo Desktop.",
       unavailable: "Pairing offer unavailable.",
-      hint: "Scan this QR code with Otto on your phone, or copy the link below.",
+      hint: "Scan this QR code with Shaseo on your phone, or copy the link below.",
       securityWarning:
         "Treat this pairing link like a password. Anyone with it can access this daemon.",
       qrUnavailable: "QR code unavailable.",
@@ -2177,7 +2177,7 @@ export const en = {
   serviceUrl: {
     title: "Open service URL",
     message: "Open {{url}}?",
-    inPaseo: "In Otto",
+    inPaseo: "In Shaseo",
     externalBrowser: "External browser",
     dontAskAgain: "Don't ask again",
   },
@@ -2231,7 +2231,7 @@ export const en = {
         alwaysUseFilename: "Always use for {{filename}}",
         option: "{{title}} — {{owner}}",
         builtin: {
-          owner: "Otto",
+          owner: "Shaseo",
           markdown: "Markdown",
           html: "HTML",
           image: "Image",
@@ -2328,8 +2328,8 @@ export const en = {
       other: "used {{count}} other tools",
     },
     paseoCalls: {
-      one: "called Otto {{count}} time",
-      other: "called Otto {{count}} times",
+      one: "called Shaseo {{count}} time",
+      other: "called Shaseo {{count}} times",
     },
     and: "and",
   },
@@ -2497,7 +2497,7 @@ export const en = {
       backToHosts: "Back to hosts",
       routesTitle: "How this device connects",
       routesInfo:
-        "Saved routes this device uses to reach this host. Otto picks the fastest available route.",
+        "Saved routes this device uses to reach this host. Shaseo picks the fastest available route.",
       addRoute: "Add route",
       activeRoute: "Active",
     },
@@ -2607,7 +2607,7 @@ export const en = {
       send: "Send",
       sending: "Sending...",
       sentTitle: "Test notification sent",
-      sentDescription: "Otto handed the notification to the operating system.",
+      sentDescription: "Shaseo handed the notification to the operating system.",
       sendFailedTitle: "Unable to send test notification",
     },
     hostSections: {
@@ -2696,14 +2696,14 @@ export const en = {
     metadataGeneration: {
       title: "Metadata generation",
       description:
-        "Choose the model and instructions Otto uses for workspace titles, branch names, commit messages, and pull request drafts",
+        "Choose the model and instructions Shaseo uses for workspace titles, branch names, commit messages, and pull request drafts",
       selection: "Model selection",
       automatic: "Automatic",
       preferred: "Manual",
-      automaticHint: "Otto picks a fast available model",
-      preferredHint: "Choose the model Otto uses",
+      automaticHint: "Shaseo picks a fast available model",
+      preferredHint: "Choose the model Shaseo uses",
       model: "Model",
-      modelHint: "Only this model is used. If it fails, Otto does not try another model",
+      modelHint: "Only this model is used. If it fails, Shaseo does not try another model",
       instructions: "Instructions",
       instructionsHint: "Applied to all generated metadata on this host",
       instructionsPlaceholder:
@@ -2785,7 +2785,7 @@ export const en = {
       browserData: {
         title: "Browser data",
         siteData: "Cookies and site data",
-        description: "Browser tabs share sign-ins and site data across Otto.",
+        description: "Browser tabs share sign-ins and site data across Shaseo.",
         clear: "Clear browser data",
         clearing: "Clearing...",
         confirmTitle: "Clear browser data?",
@@ -2824,7 +2824,7 @@ export const en = {
       serviceUrls: {
         options: {
           ask: "Ask",
-          inApp: "In Otto",
+          inApp: "In Shaseo",
           external: "External browser",
         },
       },
@@ -2917,13 +2917,13 @@ export const en = {
         label: "App updates",
         readyToInstall: "Ready to install: {{version}}",
         downloadTitle: "Download desktop update",
-        downloadMessage: "This downloads and installs the Otto update on this computer",
+        downloadMessage: "This downloads and installs the Shaseo update on this computer",
         downloadConfirm: "Download & install",
         download: "Download",
         downloadTo: "Download {{version}}",
         downloading: "Downloading...",
         installTitle: "Install desktop update",
-        installMessage: "This updates Otto on this computer",
+        installMessage: "This updates Shaseo on this computer",
         installConfirm: "Install update",
         update: "Update",
         updateTo: "Update to {{version}}",
@@ -3096,7 +3096,7 @@ export const en = {
       commandLine: {
         title: "Command line",
         description: "Control and script agents from your terminal",
-        accessibilityLabel: "Install the Otto CLI",
+        accessibilityLabel: "Install the Shaseo CLI",
       },
     },
     permissions: {
@@ -3195,7 +3195,7 @@ export const en = {
       },
       skills: {
         sectionTitle: "Skills",
-        title: "Otto skills",
+        title: "Shaseo skills",
         description: "Install bundled help, plugin, and orchestration skills",
         docs: "Skills",
         openDocs: "Open skills documentation",
@@ -3206,10 +3206,10 @@ export const en = {
         uninstallFailed: "Unable to uninstall orchestration skills.",
         saveSelectionFailed: "Unable to save the orchestration skills selection.",
         updateAvailable: "Update available",
-        updateTitle: "Update Otto skills?",
-        uninstallTitle: "Uninstall Otto skills?",
+        updateTitle: "Update Shaseo skills?",
+        uninstallTitle: "Uninstall Shaseo skills?",
         uninstallMessage:
-          "Removes all Otto orchestration skills from ~/.agents, ~/.claude, ~/.codex, and ~/.gemini/config on this host.",
+          "Removes all Shaseo orchestration skills from ~/.agents, ~/.claude, ~/.codex, and ~/.gemini/config on this host.",
         choose: "Choose skills",
         chooseAll: "All skills",
         chooseAllHint: "Keep every bundled skill installed, including ones added later.",
@@ -3242,10 +3242,10 @@ export const en = {
         title: "Orchestration",
         unavailable: "Connect to this host to manage orchestration",
         enableTools: {
-          title: "Enable Otto tools",
+          title: "Enable Shaseo tools",
           hint: "Agents will be able to manage worktrees, agents and schedules",
-          accessibilityLabel: "Inject Otto tools",
-          updateFailed: "Unable to update Otto tools.",
+          accessibilityLabel: "Inject Shaseo tools",
+          updateFailed: "Unable to update Shaseo tools.",
         },
         systemPrompt: {
           title: "System prompt",
@@ -3392,10 +3392,10 @@ export const en = {
             "This host is not connected. Wait for it to come online before restarting.",
           offlineTitle: "Host offline",
           offlineMessage:
-            "This host is offline. Otto reconnects automatically-wait until it's back online before restarting.",
+            "This host is offline. Shaseo reconnects automatically-wait until it's back online before restarting.",
           requestFailedTitle: "Error",
           requestFailedMessage:
-            "Failed to send the restart request. Otto reconnects automatically-try again once the host shows as online.",
+            "Failed to send the restart request. Shaseo reconnects automatically-try again once the host shows as online.",
           closeTerminals: "Restart and close terminals",
           closeTerminalsHint: "Restart and also close every terminal running on this host.",
           closeTerminalsConfirmMessage:
@@ -3404,7 +3404,7 @@ export const en = {
         },
         update: {
           desktopManagedHint:
-            "This daemon is managed by Otto Desktop. Update Otto Desktop on the host.",
+            "This daemon is managed by Shaseo Desktop. Update Shaseo Desktop on the host.",
           title: "Update daemon",
           hint: "Update the daemon to the latest version and restart it",
           confirm: "Update",
@@ -3568,13 +3568,13 @@ export const en = {
         savedToast: "Project updated",
       },
       readFailures: {
-        invalidTitle: "otto.json couldn't be parsed",
+        invalidTitle: "shaseo.json couldn't be parsed",
         invalidDescription: "Fix the file on disk, then reload.",
         missingTitle: "This host doesn't have this project",
         missingSingleHost: "The selected host has no record of this project.",
-        transportTitle: "Couldn't load otto.json",
+        transportTitle: "Couldn't load shaseo.json",
         transportFallback: "The host didn't respond.",
-        failedTitle: "Couldn't load otto.json",
+        failedTitle: "Couldn't load shaseo.json",
         failedDescription: "Reload to try again.",
       },
       worktree: {
@@ -3585,7 +3585,7 @@ export const en = {
           "See docs for more details and the environment variables available to these commands",
         setup: "Setup",
         setupAccessibility: "Worktree setup commands",
-        uncommittedTitle: "Commit otto.json changes",
+        uncommittedTitle: "Commit shaseo.json changes",
         uncommittedDescription:
           "New worktrees use the setup script from the base branch you select.",
         teardown: "Teardown",
@@ -3610,7 +3610,7 @@ export const en = {
         newScript: "New script",
         editScript: "Edit {{name}}",
         runAsService: "Run as a service",
-        serviceHint: "Otto supervises the process and assigns a port via $PASEO_PORT",
+        serviceHint: "Shaseo supervises the process and assigns a port via $PASEO_PORT",
         actions: {
           add: "Add script",
           edit: "Edit",
@@ -3619,7 +3619,7 @@ export const en = {
       },
       metadata: {
         title: "Metadata generation",
-        info: "Project-specific instructions injected into the AI prompts Otto uses to generate metadata - use them to enforce your team's conventions like branch naming, commit style, or PR format",
+        info: "Project-specific instructions injected into the AI prompts Shaseo uses to generate metadata - use them to enforce your team's conventions like branch naming, commit style, or PR format",
         branchName: "Branch names",
         branchNamePlaceholder: "Prefix branches with feat/ or fix/, mb/ for personal branches",
         commitMessage: "Commit messages",
@@ -3629,8 +3629,8 @@ export const en = {
       },
       writeFailures: {
         staleTitle: "Config changed on disk",
-        staleDescription: "Reload to fetch the latest otto.json before saving.",
-        failedTitle: "Couldn't save otto.json",
+        staleDescription: "Reload to fetch the latest shaseo.json before saving.",
+        failedTitle: "Couldn't save shaseo.json",
         failedDescription: "Try again, or reload the latest version from disk.",
       },
       actions: {

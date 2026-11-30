@@ -613,7 +613,7 @@ describe("OpenCodeBridge", () => {
       await expect(
         tools.get("paseo_echo_context")!.execute({ value: "blocked" }, { sessionID: "disabled" }),
       ).rejects.toMatchObject({
-        message: "Otto tools are disabled for this session",
+        message: "Shaseo tools are disabled for this session",
         status: 403,
       });
       await dispose();
@@ -999,7 +999,7 @@ describe("OpenCodeBridge", () => {
         { method: "POST", headers, body: "{}" },
       );
       expect(unknownTool.status).toBe(404);
-      expect(await unknownTool.json()).toEqual({ error: "Otto tool not found: missing" });
+      expect(await unknownTool.json()).toEqual({ error: "Shaseo tool not found: missing" });
 
       const malformedBody = await fetch(
         `${plugin.baseUrl}/_internal/opencode/sessions/ses_errors/tools/echo_context`,

@@ -148,7 +148,7 @@ export class KnowledgeStorageSetupService {
     const defaults = await this.ports.defaults();
     const location =
       fields.knowledgeLocation ??
-      ((await repositoryStoreExists(path.join(project.rootPath, ".otto")))
+      ((await repositoryStoreExists(path.join(project.rootPath, ".shaseo")))
         ? "repository"
         : defaults.defaultStoreLocation);
     const required = location === "host" && !fields.knowledgeDirectoryName;

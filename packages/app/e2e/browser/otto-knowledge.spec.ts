@@ -210,7 +210,7 @@ async function proveFormatConversion(
   const jsonId = `${id}-json-format`;
   const oldFile = path.join(catalog.value.settings.path, "knowledge/requirements", `${oldId}.md`);
   const oldRaw = `---\nid: ${oldId}\nkind: requirement\ntitle: Older Markdown fixture\nstatus: confirmed\ntags: []\ncreated_at: "2026-01-01T00:00:00.000Z"\nupdated_at: "2026-01-01T00:00:00.000Z"\nfuture: { retained: true }\n---\n# Older Markdown fixture\n\n## Current truth\n\nRetained older truth.\n\n## Evidence\n\nRetained older evidence.\n\n## Timeline\n\n- 2026-01-01T00:00:00.000Z [decision] Original record\n`;
-  const jsonFile = path.join(project.repoPath, ".otto/project-knowledge.json");
+  const jsonFile = path.join(project.repoPath, ".shaseo/project-knowledge.json");
   const jsonRaw = JSON.stringify({
     version: 1,
     records: [
@@ -370,7 +370,7 @@ for (const compact of [false, true]) {
         ok: true,
         value: { statement: "Original source-backed draft." },
       });
-      const sourcePath = path.join(project.repoPath, ".otto/knowledge/requirements", `${id}.md`);
+      const sourcePath = path.join(project.repoPath, ".shaseo/knowledge/requirements", `${id}.md`);
       const beforeExternal = await readFile(sourcePath, "utf8");
       await writeFile(
         sourcePath,

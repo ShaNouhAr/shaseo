@@ -31,7 +31,7 @@ export interface CuratedRepo {
 export const CURATED_REPOS: CuratedRepo[] = [
   {
     name: "protocol",
-    workspace: "@otto-code/protocol",
+    workspace: "@shaseo/protocol",
     workspaceDir: "packages/protocol",
     ref: "origin/main",
     maxTasks: 3,
@@ -39,7 +39,7 @@ export const CURATED_REPOS: CuratedRepo[] = [
   },
   {
     name: "brain",
-    workspace: "@otto-code/brain",
+    workspace: "@shaseo/brain",
     workspaceDir: "packages/brain",
     ref: "origin/main",
     maxTasks: 3,

@@ -99,7 +99,7 @@ async function fields(
     rows.push(...node.fields.nodes);
     after = cursor(node.fields.pageInfo, seen);
     if (rows.length > 500 || (rows.length >= 500 && after))
-      return failure("read_limit", "This board exceeds Otto's 500-field editing limit.");
+      return failure("read_limit", "This board exceeds Shaseo's 500-field editing limit.");
     if (after && !node.fields.nodes.length) return invalid();
   } while (after);
   if (new Set(rows.map((row) => row.id)).size !== rows.length) return invalid();
@@ -134,12 +134,12 @@ async function card(
     )
       return failure(
         "read_limit",
-        "This card exceeds Otto's 100-assignee or 100-label editing limit.",
+        "This card exceeds Shaseo's 100-assignee or 100-label editing limit.",
       );
     values.push(...node.fieldValues.nodes);
     after = cursor(node.fieldValues.pageInfo, seen);
     if (values.length > 500 || (values.length >= 500 && after))
-      return failure("read_limit", "This card exceeds Otto's 500-field editing limit.");
+      return failure("read_limit", "This card exceeds Shaseo's 500-field editing limit.");
     if (after && !node.fieldValues.nodes.length) return invalid();
   } while (after);
   if (!content) return invalid();
@@ -189,7 +189,7 @@ async function choices(
     if (result.people.length > 5000 || result.labels.length > 5000)
       return failure(
         "read_limit",
-        "The repository exceeds Otto's 5,000-person or label editing limit.",
+        "The repository exceeds Shaseo's 5,000-person or label editing limit.",
       );
   } while (!peopleDone || !labelsDone);
   if (

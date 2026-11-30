@@ -37,12 +37,12 @@ Roles decide **where a personality shows up**. A personality can have as many ro
 | **Artificer**    | Creating and managing artifacts                                                                   | The artifact create sheet             |
 | **Scheduler**    | Creating and managing [schedules](/docs/schedules)                                                | The schedule form                     |
 | **Writer**       | Fast, cheap small-text generation: commit messages, summaries, branch and workspace names         | Automatically, for those mini-tasks   |
-| **Coder**        | Doing focused coding sub-tasks spawned by another agent                                           | Via skills and Otto tooling           |
+| **Coder**        | Doing focused coding sub-tasks spawned by another agent                                           | Via skills and Shaseo tooling         |
 | **Judger**       | Reviewing and judging work                                                                        | Via review / committee skills         |
 | **Advisor**      | Giving a second opinion, read-only, never edits                                                   | Via the advisor / committee skills    |
 | **Orchestrator** | Running multi-agent workflows: a semantic label; any agent can list and spawn other personalities | Via committee / handoff / loop skills |
 
-Chatter, Artificer, and Scheduler surface directly in the app's pickers. Coder, Judger, Advisor, and Orchestrator are used by [orchestration skills](/docs/skills): a skill can say "spawn a Coder and a Judger" and Otto resolves those to your personalities, so a multi-agent workflow never has to hardcode a provider. **Writer** is used automatically: when Otto needs a commit message, a summary, or a branch name, it routes that mini-task to an available Writer personality before falling back to a built-in default, so those little bits of text are written by the fast, cheap model you picked. (Writer and Coder replaced the old single **Worker** role; a personality you tagged Worker before still works and now counts as a Coder.)
+Chatter, Artificer, and Scheduler surface directly in the app's pickers. Coder, Judger, Advisor, and Orchestrator are used by [orchestration skills](/docs/skills): a skill can say "spawn a Coder and a Judger" and Shaseo resolves those to your personalities, so a multi-agent workflow never has to hardcode a provider. **Writer** is used automatically: when Shaseo needs a commit message, a summary, or a branch name, it routes that mini-task to an available Writer personality before falling back to a built-in default, so those little bits of text are written by the fast, cheap model you picked. (Writer and Coder replaced the old single **Worker** role; a personality you tagged Worker before still works and now counts as a Coder.)
 
 Roles also fall into two **tiers**. **Coordinators** (Chatter, Artificer, Scheduler, Advisor, Orchestrator) converse, plan, and delegate: they can see the whole roster and launch other agents. **Focused workers** (Writer, Coder, Judger) are spawned to finish one thing someone's waiting on and stay on that task. Every agent can still _see_ every personality; the tier just shapes whether an agent is expected to delegate or to keep its head down. When an agent lists the roster, each personality comes with a one-line "why you'd choose me" so agents can pick the right teammate on their own.
 
@@ -79,7 +79,7 @@ Pick a personality at the top of a model picker and it fills in the provider, mo
 - You can **hand-edit any field** and the agent keeps the personality's identity (its name, colors, and prompt) with your override layered on top.
 - Only **clearing the personality** detaches it back to a plain provider/model choice.
 - A running agent shows its personality's identity (the provider icon tinted with the personality's two colors, its name, and a spinner glow in those colors) instead of a raw provider/model/effort readout.
-- Otto **remembers** your last-used personality per role, so the next create form reopens with it preselected (as long as it's still available).
+- Shaseo **remembers** your last-used personality per role, so the next create form reopens with it preselected (as long as it's still available).
 
 Edits to a personality never disturb an agent that's already running. A live agent keeps the settings it was born with until it finishes. New runs pick up your changes; to bring edits into a running chat, re-select the personality from its model picker (see below).
 
@@ -97,7 +97,7 @@ This needs an up-to-date host; older daemons simply don't offer the switcher.
 
 ## Spawning personalities from agents and skills
 
-Personalities are first-class in Otto's agent-management tooling, so an orchestrating agent can build a team by role:
+Personalities are first-class in Shaseo's agent-management tooling, so an orchestrating agent can build a team by role:
 
 - `create_chat` accepts an `agentProfile` (its name, or its id) and expands it to the right provider, model, effort, mode, features, and prompt.
 - `list_agent_profiles` enumerates the roster with roles and availability, available to any agent, so every personality can see the others and spawn them by name.

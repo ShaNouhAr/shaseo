@@ -17,7 +17,7 @@ function expandHomeDir(input: string): string {
 }
 
 export function resolveOttoHome(env: NodeJS.ProcessEnv = process.env): string {
-  const raw = env.OTTO_HOME ?? "~/.otto";
+  const raw = env.OTTO_HOME ?? "~/.shaseo";
   const resolved = path.resolve(expandHomeDir(raw));
   ensurePrivateDirectory(resolved);
   return resolved;

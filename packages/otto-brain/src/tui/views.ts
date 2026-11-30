@@ -387,7 +387,7 @@ function drawLogs(app: App, cols: number): void {
 }
 
 function renderHeader(app: App, cols: number): string {
-  const title = `${style.bold}${style.brightCyan}Otto Brain${style.reset}${style.grey} v${app.snapshot.version}${style.reset}`;
+  const title = `${style.bold}${style.brightCyan}Shaseo Brain${style.reset}${style.grey} v${app.snapshot.version}${style.reset}`;
   const rt = `${style.grey}llama.cpp ${app.snapshot.runtime?.label ?? "not installed"} v${app.snapshot.runtime?.version ?? ""}${style.reset}`;
   const g = app.gpuInfo
     ? `${style.grey}${app.gpuInfo.name} · ${app.gpuInfo.usedBytes === null ? "usage unavailable" : `${formatGiB(app.gpuInfo.usedBytes)}/`}${formatGiB(app.gpuInfo.totalBytes)}${style.reset}`
@@ -668,7 +668,7 @@ function drawHelp(app: App, cols: number): void {
   item("r", "after a failed save, confirm discarding the draft and reload");
   section("Anywhere");
   item("Esc", "leave logs / help / the current mode");
-  item("q  Ctrl-C", "quit Otto Brain");
+  item("q  Ctrl-C", "quit Shaseo Brain");
 
   const lines = [renderHeader(app, cols), ""];
   lines.push(

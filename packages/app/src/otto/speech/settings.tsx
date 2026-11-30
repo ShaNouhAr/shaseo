@@ -58,7 +58,7 @@ function Preview({ form }: { form: SpeechForm }) {
       playback?.speak({
         hostId: state.origin.hostId,
         key,
-        text: "Hello, this is Otto and this is your selected voice.",
+        text: "Hello, this is Shaseo and this is your selected voice.",
         selection: state.draft.voice.tts,
       });
   }, [playing, playback, state.origin.hostId, key, state.draft.voice.tts]);

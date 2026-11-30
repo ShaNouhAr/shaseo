@@ -56,7 +56,7 @@ export function OttoProviderSettingsMenu({ serverId }: { serverId: string }) {
     <SettingsCard>
       <SettingsRow label="OpenAI Compatible Provider" hint="Host endpoints, models and API keys.">
         <Button variant="outline" size="sm" onPress={open}>
-          Configure Otto provider
+          Configure Shaseo provider
         </Button>
       </SettingsRow>
     </SettingsCard>

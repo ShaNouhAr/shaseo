@@ -105,7 +105,7 @@ export class EditorSettingsStore {
     assertSettingsDirectory(path.dirname(this.file));
     const stored = read(this.file);
     // COMPAT(editor09Settings): added v0.10.0, remove after 2027-05-04 once users have explicit replacements.
-    const legacy = stored === null ? read(path.join(this.home, "otto-config.json")) : null;
+    const legacy = stored === null ? read(path.join(this.home, "shaseo-config.json")) : null;
     const inherited = inheritLegacy(legacy);
     const document = stored === null ? {} : Document.parse(JSON.parse(stored));
     const preferences = EditorPreferences.parse({ ...defaults, ...inherited, ...document });

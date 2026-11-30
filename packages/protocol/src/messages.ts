@@ -4073,7 +4073,7 @@ export const ServerInfoStatusPayloadSchema = z
         ottoTerminal: z.boolean().optional(), // OTTO(terminal): host-owned preferences and explicit diagnostics.
         ottoFileHistory: z.boolean().optional(), // OTTO(file-history)
         ottoStructuralDiff: z.boolean().optional(), // OTTO(structural-diff)
-        ottoActivity: z.boolean().optional(), // OTTO(activity) COMPAT(activity): Otto 0.10, remove gate after 2027-05-21.
+        ottoActivity: z.boolean().optional(), // OTTO(activity) COMPAT(activity): Shaseo 0.10, remove gate after 2027-05-21.
         ottoWorkspaceRefine: z.boolean().optional(), // OTTO(refine)
         ottoWorkspaceLifecycle: z.boolean().optional(), // OTTO(workspace-lifecycle)
         ottoGitFetch: z.boolean().optional(), // OTTO(git-fetch): owning-host policy and explicit workspace fetch.
@@ -4220,7 +4220,7 @@ export const ServerInfoStatusPayloadSchema = z
         agentHistorySearch: z.boolean().optional(),
         // OTTO(history). COMPAT(historyArchiveCleanup): added in v0.10.0; remove gate after 2027-05-11.
         historyArchiveCleanup: z.boolean().optional(),
-        chatContentSearch: z.boolean().optional(), // OTTO(chat-search): existing Otto 0.9 capability.
+        chatContentSearch: z.boolean().optional(), // OTTO(chat-search): existing Shaseo 0.9 capability.
         // COMPAT(checkoutRefresh): added in v0.1.86, remove gate after 2026-11-29.
         checkoutRefresh: z.boolean().optional(),
         // COMPAT(workspaceMultiplicity): added in v0.1.97, drop the gate when floor >= v0.1.97

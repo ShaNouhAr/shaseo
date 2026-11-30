@@ -106,7 +106,7 @@ function rescoreError(code: "NO_ARCHIVE" | "UNKNOWN_RUN"): CommandError {
   return new CommandError({
     code,
     message: "no archived transcripts yet",
-    details: "run `otto brain bench --model <name>` first",
+    details: "run `shaseo brain bench --model <name>` first",
   });
 }
 

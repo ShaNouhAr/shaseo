@@ -1,16 +1,16 @@
 ---
 title: Voice
-description: Otto voice architecture, local-first model execution, and provider configuration.
+description: Shaseo voice architecture, local-first model execution, and provider configuration.
 nav: Voice
 order: 41
 category: Configuration
 ---
 
-<!-- OTTO(website): retain Otto public site and manual content. -->
+<!-- OTTO(website): retain Shaseo public site and manual content. -->
 
 # Voice
 
-Otto has first-class voice support for dictation and voice mode conversations with your coding environment.
+Shaseo has first-class voice support for dictation and voice mode conversations with your coding environment.
 
 ## Configuring voice in Host settings
 
@@ -26,7 +26,7 @@ Everything below documents the same settings as `config.json` and environment va
 
 ## Philosophy
 
-Voice is local-first. You can run speech fully on-device, or choose OpenAI for speech features. For voice reasoning/orchestration, Otto reuses agent providers already installed and authenticated on your machine.
+Voice is local-first. You can run speech fully on-device, or choose OpenAI for speech features. For voice reasoning/orchestration, Shaseo reuses agent providers already installed and authenticated on your machine.
 
 This keeps credentials and execution in your environment and avoids introducing a separate cloud-only voice stack.
 
@@ -41,7 +41,7 @@ This keeps credentials and execution in your environment and avoids introducing 
 
 Local speech defaults to model IDs `parakeet-tdt-0.6b-v2-int8` (STT) and `kokoro-multi-lang-v1_0` (TTS, "Kokoro v1.0", default voice `af_heart`).
 
-Missing models are downloaded at daemon startup into `$OTTO_HOME/models/local-speech`. Downloads happen only for missing files.
+Missing models are downloaded at daemon startup into `$SHASEO_HOME/models/local-speech`. Downloads happen only for missing files.
 
 ### Local TTS models (voices)
 
@@ -82,7 +82,7 @@ Pick a voice by name (e.g. `af_heart`) rather than a numeric speaker id; the Hos
   },
   "providers": {
     "local": {
-      "modelsDir": "~/.otto/models/local-speech"
+      "modelsDir": "~/.shaseo/models/local-speech"
     }
   }
 }
@@ -101,7 +101,7 @@ For multilingual local dictation, set the model to v3, which auto-detects the la
 }
 ```
 
-The `language` field applies only to the OpenAI STT provider: set `features.dictation.stt.language` for dictation and `features.voiceMode.stt.language` for voice mode. If voice language is omitted, Otto uses the dictation language before falling back to `en`. It has no effect on the local Parakeet models.
+The `language` field applies only to the OpenAI STT provider: set `features.dictation.stt.language` for dictation and `features.voiceMode.stt.language` for voice mode. If voice language is omitted, Shaseo uses the dictation language before falling back to `en`. It has no effect on the local Parakeet models.
 
 ## OpenAI Voice Option
 
@@ -132,9 +132,9 @@ You can switch dictation, voice STT, and voice TTS to OpenAI by setting provider
 }
 ```
 
-`providers.openai.stt` covers dictation and voice mode speech-to-text, and `providers.openai.tts` covers voice mode text-to-speech. Because they resolve independently, you can point STT and TTS at different endpoints. Each falls back to `providers.openai.apiKey`/`baseUrl`, then `OPENAI_API_KEY`/`OPENAI_BASE_URL`, when unset. These settings configure only Otto OpenAI speech traffic, without changing Codex or other OpenAI-backed tools.
+`providers.openai.stt` covers dictation and voice mode speech-to-text, and `providers.openai.tts` covers voice mode text-to-speech. Because they resolve independently, you can point STT and TTS at different endpoints. Each falls back to `providers.openai.apiKey`/`baseUrl`, then `OPENAI_API_KEY`/`OPENAI_BASE_URL`, when unset. These settings configure only Shaseo OpenAI speech traffic, without changing Codex or other OpenAI-backed tools.
 
-Otto uses these paths under the configured OpenAI base URL:
+Shaseo uses these paths under the configured OpenAI base URL:
 
 - dictation STT: `/v1/audio/transcriptions`
 - voice mode STT: `/v1/audio/transcriptions`
@@ -142,16 +142,16 @@ Otto uses these paths under the configured OpenAI base URL:
 
 ## Environment Variables
 
-- `OTTO_VOICE_LLM_PROVIDER`, voice agent provider override
-- `OTTO_DICTATION_STT_PROVIDER`, `OTTO_VOICE_STT_PROVIDER`, `OTTO_VOICE_TTS_PROVIDER`, speech provider selection (`local` or `openai`)
+- `SHASEO_VOICE_LLM_PROVIDER`, voice agent provider override
+- `SHASEO_DICTATION_STT_PROVIDER`, `SHASEO_VOICE_STT_PROVIDER`, `SHASEO_VOICE_TTS_PROVIDER`, speech provider selection (`local` or `openai`)
 - `OPENAI_STT_API_KEY`, `OPENAI_STT_BASE_URL`, OpenAI speech-to-text endpoint (dictation + voice mode STT)
 - `OPENAI_TTS_API_KEY`, `OPENAI_TTS_BASE_URL`, OpenAI text-to-speech endpoint (voice mode TTS)
-- `OTTO_LOCAL_MODELS_DIR`, local model storage directory
-- `OTTO_DICTATION_LOCAL_STT_MODEL`, local dictation STT model ID
-- `OTTO_VOICE_LOCAL_STT_MODEL`, `OTTO_VOICE_LOCAL_TTS_MODEL`, local voice STT/TTS model IDs
-- `OTTO_DICTATION_LANGUAGE`, dictation STT language (OpenAI STT only; ignored by local Parakeet)
-- `OTTO_VOICE_LANGUAGE`, voice mode STT language; falls back to `OTTO_DICTATION_LANGUAGE` when unset (OpenAI STT only; ignored by local Parakeet)
-- `OTTO_VOICE_LOCAL_TTS_SPEAKER_ID`, `OTTO_VOICE_LOCAL_TTS_SPEED`, optional local voice TTS tuning
+- `SHASEO_LOCAL_MODELS_DIR`, local model storage directory
+- `SHASEO_DICTATION_LOCAL_STT_MODEL`, local dictation STT model ID
+- `SHASEO_VOICE_LOCAL_STT_MODEL`, `SHASEO_VOICE_LOCAL_TTS_MODEL`, local voice STT/TTS model IDs
+- `SHASEO_DICTATION_LANGUAGE`, dictation STT language (OpenAI STT only; ignored by local Parakeet)
+- `SHASEO_VOICE_LANGUAGE`, voice mode STT language; falls back to `SHASEO_DICTATION_LANGUAGE` when unset (OpenAI STT only; ignored by local Parakeet)
+- `SHASEO_VOICE_LOCAL_TTS_SPEAKER_ID`, `SHASEO_VOICE_LOCAL_TTS_SPEED`, optional local voice TTS tuning
 
 ## Operational Notes
 

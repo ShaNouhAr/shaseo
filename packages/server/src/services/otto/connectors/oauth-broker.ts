@@ -351,7 +351,7 @@ export class ConnectorOAuthBroker {
         { connected: true },
         () => !this.closed && this.generations.get(flow.id) === flow.attempt,
       );
-      this.reply(response, 200, "Connected. Return to Otto.");
+      this.reply(response, 200, "Connected. Return to Shaseo.");
     } catch {
       if (!this.closed && this.generations.get(flow.id) === flow.attempt) {
         try {
@@ -368,7 +368,11 @@ export class ConnectorOAuthBroker {
           this.ports.warn?.("Connector sign-in failure could not be recorded.");
         }
       }
-      this.reply(response, 400, "Sign-in did not finish. Return to Otto to review the connection.");
+      this.reply(
+        response,
+        400,
+        "Sign-in did not finish. Return to Shaseo to review the connection.",
+      );
     } finally {
       flow.controller.abort();
       if (this.flows.get(flow.id) === flow) this.flows.delete(flow.id);

@@ -226,7 +226,7 @@ export class InstructionSource {
         if (!contains(this.root, file) && !contains(this.home, file))
           throw new InstructionLoadError(
             "outside",
-            `Instruction file is outside the workspace and Otto home: ${candidate}`,
+            `Instruction file is outside the workspace and Shaseo home: ${candidate}`,
           );
         if (seen.has(file)) return;
         if (seen.size >= MAX_FILES)

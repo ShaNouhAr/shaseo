@@ -25,7 +25,7 @@ export function assertInteractiveTerminal(terminal: UiTerminalEnvironment): void
       code: "NO_TTY",
       message: "the bundled Windows CLI cannot run the interactive UI",
       details:
-        "Otto.exe is a GUI-subsystem binary with no console input. For the interactive UI, use the standalone npm CLI on Node.js: npm i -g @otto-code/cli. Non-interactive commands remain available: scan, serve, calibrate, sweep.",
+        "Shaseo.exe is a GUI-subsystem binary with no console input. For the interactive UI, use the standalone npm CLI on Node.js: npm i -g @shaseo/cli. Non-interactive commands remain available: scan, serve, calibrate, sweep.",
     });
   }
   throw new CommandError({

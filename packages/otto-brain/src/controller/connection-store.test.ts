@@ -11,7 +11,7 @@ afterEach(() => {
 function fixture(document?: unknown) {
   const root = mkdtempSync(path.join(fixtureRoot(), "otto-brain-connection-"));
   roots.push(root);
-  const file = path.join(root, "otto-config.json");
+  const file = path.join(root, "shaseo-config.json");
   if (document !== undefined) writeFileSync(file, JSON.stringify(document));
   const store = new BrainConnectionStore(file);
   return { root, file, store };

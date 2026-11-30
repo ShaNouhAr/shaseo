@@ -22,7 +22,7 @@ function create(published: PublishedDiagnostics[]) {
   });
 }
 
-describe("Otto language-server connection", () => {
+describe("Shaseo language-server connection", () => {
   it("uses advertised capabilities without requiring serverInfo; mirrors latest drafts and closes them", async () => {
     const published: PublishedDiagnostics[] = [];
     const connection = create(published);

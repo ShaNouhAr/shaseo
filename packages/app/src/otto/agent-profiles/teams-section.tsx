@@ -307,7 +307,7 @@ export function TeamsSection({ serverId }: { serverId: string }) {
         )}
         {missing.teams.length + missing.profiles.length > 0 && (
           <SettingsRow
-            label="The Otto Crew"
+            label="The Shaseo Crew"
             hint="Restore missing starter Profiles and Team membership. Existing Profiles and Teams keep your edits."
           >
             <Button size="sm" variant="outline" onPress={restore} disabled={restoring}>

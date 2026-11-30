@@ -176,7 +176,7 @@ test("a Git failure returns useful recovery without exposing raw host diagnostic
 test("unreadable inherited settings disable automatic fetch without resetting the file", () => {
   const f = prepare(),
     report = vi.fn();
-  writeFileSync(path.join(f.home, "otto-config.json"), "invalid-private-settings");
+  writeFileSync(path.join(f.home, "shaseo-config.json"), "invalid-private-settings");
   expect(initialGitFetchPolicy(f.store, report)).toEqual({ enabled: false, intervalSeconds: 180 });
   expect(report).toHaveBeenCalledTimes(1);
   expect(f.fetch).not.toHaveBeenCalled();

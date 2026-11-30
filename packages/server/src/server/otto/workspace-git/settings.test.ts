@@ -12,7 +12,7 @@ function prepare() {
   return {
     home,
     file,
-    legacy: path.join(home, "otto-config.json"),
+    legacy: path.join(home, "shaseo-config.json"),
     store: new GitFetchSettingsStore(home),
   };
 }

@@ -270,8 +270,8 @@ export function WelcomeScreen() {
             <Text style={styles.subtitle}>{t("onboarding.subtitle")}</Text>
             {isNative ? (
               <Pressable style={styles.setupLink} onPress={handleOpenPaseoSite}>
-                <Text style={styles.setupLinkText}>otto-code.me</Text>
-                {/* OTTO(identity) */}
+                <Text style={styles.setupLinkText}>github.com/ShaNouhAr/shaseo</Text>
+                {/* FORK(identity) */}
                 <ExternalLink size={14} color={theme.colors.accent} />
               </Pressable>
             ) : null}

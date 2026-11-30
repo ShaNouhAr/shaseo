@@ -1,23 +1,23 @@
 ---
 title: Docker
-description: Run the Otto daemon and bundled web UI with the official Docker image.
+description: Run the Shaseo daemon and bundled web UI with the official Docker image.
 nav: Docker
 order: 6
 category: Getting started
 ---
 
-<!-- OTTO(website): retain Otto public site and manual content. -->
+<!-- OTTO(website): retain Shaseo public site and manual content. -->
 
 # Docker
 
-The official Otto Docker image runs the daemon and serves the bundled browser UI from the same HTTP origin. It is meant for servers, dev boxes, NAS devices, homelab hosts, and other places where you want Otto running without the desktop app.
+The official Shaseo Docker image runs the daemon and serves the bundled browser UI from the same HTTP origin. It is meant for servers, dev boxes, NAS devices, homelab hosts, and other places where you want Shaseo running without the desktop app.
 
-Docker images follow the stable Otto release cadence. `ghcr.io/draek2077/otto:latest` points at the latest stable release, not an arbitrary `main` build.
+Docker images follow the stable Shaseo release cadence. `ghcr.io/draek2077/otto:latest` points at the latest stable release, not an arbitrary `main` build.
 
 ```bash
 docker run -d --name otto \
   -p 6868:6868 \
-  -e OTTO_PASSWORD=change-me \
+  -e SHASEO_PASSWORD=change-me \
   -v "$PWD/otto-home:/home/otto" \
   -v "$PWD:/workspace" \
   ghcr.io/draek2077/otto:latest
@@ -29,17 +29,17 @@ Then open:
 http://localhost:6868
 ```
 
-If you set `OTTO_PASSWORD`, use that same password when adding the direct daemon connection in the web UI, mobile app, or CLI.
+If you set `SHASEO_PASSWORD`, use that same password when adding the direct daemon connection in the web UI, mobile app, or CLI.
 
 ## What the image includes
 
 The image:
 
-- installs the Otto daemon and CLI
+- installs the Shaseo daemon and CLI
 - serves the bundled web UI
 - listens on `0.0.0.0:6868` inside the container
-- stores daemon state under `/home/otto/.otto`
-- runs the daemon and launched agents as the non-root `otto` user
+- stores daemon state under `/home/otto/.shaseo`
+- runs the daemon and launched agents as the non-root `shaseo` user
 
 The image does not bundle agent CLIs such as Claude Code, Codex, OpenCode, Copilot, or Pi. Add the agents you use with a small child image.
 
@@ -54,8 +54,8 @@ services:
     ports:
       - "6868:6868"
     environment:
-      OTTO_PASSWORD: "change-me"
-      # OTTO_HOSTNAMES: "otto.example.com,.lan"
+      SHASEO_PASSWORD: "change-me"
+      # SHASEO_HOSTNAMES: "otto.example.com,.lan"
     volumes:
       - ./otto-home:/home/otto
       - ./workspace:/workspace
@@ -86,7 +86,7 @@ docker build -t otto-with-agents .
 
 Then use `image: otto-with-agents` in Compose.
 
-Leave the child image user as root. The base entrypoint uses root only for first-run mounted-volume setup, then drops the daemon and launched agents to the non-root `otto` user.
+Leave the child image user as root. The base entrypoint uses root only for first-run mounted-volume setup, then drops the daemon and launched agents to the non-root `shaseo` user.
 
 You can authenticate agents either by passing provider environment variables or by running the provider login flow inside the container:
 
@@ -101,12 +101,12 @@ Agent credentials persist in `/home/otto`.
 
 Mount two paths for most deployments:
 
-| Mount        | Purpose                                                                  |
-| ------------ | ------------------------------------------------------------------------ |
-| `/home/otto` | Otto state plus agent config and credentials such as `.codex`, `.claude` |
-| `/workspace` | Code that Otto and launched agents can read and write                    |
+| Mount        | Purpose                                                                    |
+| ------------ | -------------------------------------------------------------------------- |
+| `/home/otto` | Shaseo state plus agent config and credentials such as `.codex`, `.claude` |
+| `/workspace` | Code that Shaseo and launched agents can read and write                    |
 
-On Linux, the built-in `otto` user is uid/gid `1000:1000`. Make mounted directories writable by that user, or run the container with Docker's `--user` / Compose `user:` option.
+On Linux, the built-in `shaseo` user is uid/gid `1000:1000`. Make mounted directories writable by that user, or run the container with Docker's `--user` / Compose `user:` option.
 
 ## Reverse proxy
 
@@ -138,18 +138,18 @@ server {
 }
 ```
 
-If you reach Otto by DNS name, allow that host:
+If you reach Shaseo by DNS name, allow that host:
 
 ```yaml
 environment:
-  OTTO_HOSTNAMES: "otto.example.com,.lan"
+  SHASEO_HOSTNAMES: "otto.example.com,.lan"
 ```
 
 IPs and `localhost` are allowed by default.
 
 ## Security
 
-Set `OTTO_PASSWORD` for any published port or network-reachable deployment. Use HTTPS at your reverse proxy for browser access outside localhost.
+Set `SHASEO_PASSWORD` for any published port or network-reachable deployment. Use HTTPS at your reverse proxy for browser access outside localhost.
 
 The static web UI is public on the daemon origin. The daemon API and WebSocket are protected by password auth when configured.
 
@@ -159,8 +159,8 @@ See [Security](/docs/security) for the full daemon trust model.
 
 ## Troubleshooting
 
-- **The UI loads but cannot connect:** if `OTTO_PASSWORD` is set, add a direct connection with the same password.
-- **403 Host not allowed:** set `OTTO_HOSTNAMES` to the DNS names you use.
+- **The UI loads but cannot connect:** if `SHASEO_PASSWORD` is set, add a direct connection with the same password.
+- **403 Host not allowed:** set `SHASEO_HOSTNAMES` to the DNS names you use.
 - **Provider not available:** install that agent CLI in a child image or make sure the binary is on `PATH`.
 - **Permission errors in `/workspace`:** make the mounted directory writable by uid/gid `1000:1000`, or run the container as the host uid/gid.
-- **Logs:** run `docker logs otto`, or inspect `/home/otto/.otto/daemon.log` inside the container.
+- **Logs:** run `docker logs otto`, or inspect `/home/otto/.shaseo/daemon.log` inside the container.

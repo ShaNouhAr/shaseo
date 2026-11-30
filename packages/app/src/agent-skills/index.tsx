@@ -16,7 +16,7 @@ import { SkillSelectionSheet } from "./selection-sheet";
 import { useAgentSkills, type AgentSkillsController } from "./use-agent-skills";
 
 export { useAgentSkills, type AgentSkillsController } from "./use-agent-skills";
-import { OTTO_WEBSITE_URL } from "@getpaseo/protocol/otto/identity";
+import { OTTO_DOCS_URL } from "@getpaseo/protocol/otto/identity";
 
 const OP_KIND_ORDER: Record<AgentSkillOperation["kind"], number> = {
   add: 0,
@@ -24,7 +24,7 @@ const OP_KIND_ORDER: Record<AgentSkillOperation["kind"], number> = {
   delete: 2,
 };
 const ThemedSettings = withUnistyles(Settings2);
-const SKILLS_DOCS_URL = `${OTTO_WEBSITE_URL}/docs/skills`; // OTTO(identity)
+const SKILLS_DOCS_URL = `${OTTO_DOCS_URL}/skills.md`; // OTTO(identity)
 const mutedMapping = (theme: Theme) => ({ color: theme.colors.foregroundMuted });
 
 function formatUpdateMessage(ops: readonly AgentSkillOperation[], t: TFunction): string {

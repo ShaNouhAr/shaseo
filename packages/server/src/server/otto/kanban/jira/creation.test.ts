@@ -66,7 +66,7 @@ function fixture() {
         return Response.json({
           startAt: 0,
           total: state.partial ? 2 : 1,
-          values: [{ id: "10", key: "OTTO", name: "Otto" }],
+          values: [{ id: "10", key: "OTTO", name: "Shaseo" }],
         });
       if (url.pathname.endsWith("/issuetypes"))
         return Response.json({
@@ -149,7 +149,11 @@ it("discovers explicit board projects and non-subtask issue types without writin
   expect(await readJiraCreation(f.context, {})).toMatchObject({
     ok: true,
     value: {
-      options: { projects: [{ id: "10", label: "OTTO: Otto" }], issueTypes: [], available: false },
+      options: {
+        projects: [{ id: "10", label: "OTTO: Shaseo" }],
+        issueTypes: [],
+        available: false,
+      },
     },
   });
   expect(await readJiraCreation(f.context, { projectId: "10" })).toMatchObject({

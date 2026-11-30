@@ -26,18 +26,18 @@ function createFakeMacBundle(options: { includeHelper: boolean }): {
   shimPath: string;
 } {
   const root = mkdtempSync(join(tmpdir(), "paseo-cli-shim-test-"));
-  const appPath = join(root, "Otto.app");
+  const appPath = join(root, "Shaseo.app");
   const contentsPath = join(appPath, "Contents");
   const resourcesPath = join(contentsPath, "Resources");
   const shimPath = join(resourcesPath, "bin", "paseo");
-  const mainPath = join(contentsPath, "MacOS", "Otto");
+  const mainPath = join(contentsPath, "MacOS", "Shaseo");
   const helperPath = join(
     contentsPath,
     "Frameworks",
-    "Otto Helper.app",
+    "Shaseo Helper.app",
     "Contents",
     "MacOS",
-    "Otto Helper",
+    "Shaseo Helper",
   );
 
   mkdirSync(dirname(shimPath), { recursive: true });
@@ -120,10 +120,10 @@ describe("desktop packaging", () => {
     expect(runtimeTrace).toContain('"packages/server/dist/server/skills/**"');
   });
 
-  it("registers Otto agent links with the operating system", () => {
+  it("registers Shaseo agent links with the operating system", () => {
     const config = readFileSync(join(packageRoot, "electron-builder.yml"), "utf8");
 
-    expect(config).toContain("name: Otto agent link");
+    expect(config).toContain("name: Shaseo agent link");
     expect(config).toContain("- otto");
   });
 
@@ -171,7 +171,7 @@ describe("desktop packaging", () => {
       const result = spawnSync(bundle.shimPath, ["--version"], { encoding: "utf8" });
 
       expect(result.status).toBe(1);
-      expect(result.stderr).toContain("Bundled Otto Helper executable not found");
+      expect(result.stderr).toContain("Bundled Shaseo Helper executable not found");
       expect(result.stdout).not.toContain("main-executable");
     } finally {
       rmSync(bundle.root, { recursive: true, force: true });

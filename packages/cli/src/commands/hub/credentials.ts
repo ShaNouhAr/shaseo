@@ -160,7 +160,7 @@ function invalidCredentialFile(): HubCommandError {
   return new HubCommandError(
     "HUB_CREDENTIALS_INVALID",
     // OTTO(identity)
-    "Stored Hub login is invalid. Run `otto hub login <origin>` to replace it.",
+    "Stored Hub login is invalid. Run `shaseo hub login <origin>` to replace it.",
   );
 }
 

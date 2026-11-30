@@ -14,11 +14,11 @@ import {
 const DISCORD_DESTINATION =
   /^https:\/\/(?:discord\.gg\/jz8T2uahpH|discord\.com\/invite\/jz8T2uahpH)(?:[/?#]|$)/;
 const GITHUB_ISSUE_DESTINATION =
-  /^https:\/\/github\.com\/(?:Draek2077\/otto-code\/issues\/new(?:\/choose)?(?:[/?#]|$)|login\?return_to=https%3A%2F%2Fgithub\.com%2FDraek2077%2Fotto-code%2Fissues%2Fnew$)/;
-const CHANGELOG_DESTINATION = /^https:\/\/otto-code\.me\/changelog(?:[/?#]|$)/;
+  /^https:\/\/github\.com\/(?:ShaNouhAr\/shaseo\/issues\/new(?:\/choose)?(?:[/?#]|$)|login\?return_to=https%3A%2F%2Fgithub\.com%2FDraek2077%2Fotto-code%2Fissues%2Fnew$)/;
+const CHANGELOG_DESTINATION = /^https:\/\/github\.com\/ShaNouhAr\/shaseo\/releases(?:[/?#]|$)/;
 // The name and the version are separate cells of a key/value row, so they meet with no space
 // between them in the row's text content.
-const APP_VERSION = /^Otto\s*v\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
+const APP_VERSION = /^Shaseo\s*v\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
 
 async function openHelpMenu(page: Page): Promise<void> {
   await page.getByTestId("sidebar-help").click();

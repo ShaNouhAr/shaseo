@@ -81,7 +81,7 @@ test("built output compiles and starts every listed built-in", async () => {
           .getProviderRegistrations(id)
           .find((entry) => entry.id === "otto-brain");
         assert.ok(provider, "The packaged Brain plugin must register its stable provider ID");
-        assert.equal(provider.label, "Otto Brain");
+        assert.equal(provider.label, "Shaseo Brain");
         assert.equal(provider.iconPath, "brain.svg");
         assert.equal(provider.hasStatus, true);
         assert.equal(provider.hasCatalogCacheKey, true);

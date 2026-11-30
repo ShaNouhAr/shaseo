@@ -18,7 +18,7 @@ export async function openBrainCommandHost(client: BrainRpcClient): Promise<Host
   if (!bootstrap.connection.config.enabled)
     throw new BrainCliError(
       "BRAIN_DISABLED",
-      "Enable Brain in the selected Otto host before running its model commands.",
+      "Enable Brain in the selected Shaseo host before running its model commands.",
     );
   const rpc = new BrainOwnerRpc(client, bootstrap.connection.revision);
   if (bootstrap.connection.config.mode === "local" && !bootstrap.localRunning) {

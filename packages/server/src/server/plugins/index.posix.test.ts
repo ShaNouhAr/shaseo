@@ -1710,7 +1710,7 @@ export default function contribute(plugin: unknown) {
       "Plugin entry points are missing",
     );
     await expect(service.installDirectory({ path: legacy })).rejects.toThrow(
-      "This plugin was made for a plugin API older than Paseo v0.8 and cannot run in Otto. Ask its author to update it. Plugin authors can follow the migration guide: https://otto-code.me/docs/plugins/migration",
+      "This plugin was made for a plugin API older than Paseo v0.8 and cannot run in Shaseo. Ask its author to update it. Plugin authors can follow the migration guide: https://github.com/ShaNouhAr/shaseo/blob/main/public-docs/plugins/migration.md",
     );
     await expect(service.installDirectory({ path: startupFailure })).rejects.toThrow(
       "startup exploded",
@@ -1720,7 +1720,7 @@ export default function contribute(plugin: unknown) {
         id: "legacy-plugin",
         status: "failed",
         error:
-          "This plugin was made for a plugin API older than Paseo v0.8 and cannot run in Otto. Ask its author to update it. Plugin authors can follow the migration guide: https://otto-code.me/docs/plugins/migration",
+          "This plugin was made for a plugin API older than Paseo v0.8 and cannot run in Shaseo. Ask its author to update it. Plugin authors can follow the migration guide: https://github.com/ShaNouhAr/shaseo/blob/main/public-docs/plugins/migration.md",
       }),
       expect.objectContaining({
         id: "missing-entry",

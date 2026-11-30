@@ -1576,7 +1576,7 @@ async function deletePaseoWorktreeAtRepositoryRoot({
     resolvedWorktreesRoot = await getPaseoWorktreesRoot(cwd, paseoHome, worktreesBaseRoot);
   } else {
     // OTTO(identity)
-    throw new Error("cwd or worktreesRoot is required to delete an Otto worktree");
+    throw new Error("cwd or worktreesRoot is required to delete an Shaseo worktree");
   }
 
   const requestedPath = worktreePath ?? join(resolvedWorktreesRoot, worktreeSlug!);
@@ -1595,7 +1595,7 @@ async function deletePaseoWorktreeAtRepositoryRoot({
     resolvedWorktree = ownership.worktreePath;
   } else {
     // OTTO(identity)
-    throw new Error("Refusing to delete non-Otto worktree");
+    throw new Error("Refusing to delete non-Shaseo worktree");
   }
 
   if (cwd) {
@@ -2933,11 +2933,11 @@ function normalizeRequiredBaseBranch(baseBranch: string): string {
   const normalizedBaseBranch = normalizeBaseRefName(baseBranch);
   if (!normalizedBaseBranch) {
     // OTTO(identity)
-    throw new Error("Base branch is required when creating an Otto worktree");
+    throw new Error("Base branch is required when creating an Shaseo worktree");
   }
   if (normalizedBaseBranch === "HEAD") {
     // OTTO(identity)
-    throw new Error("Base branch cannot be HEAD when creating an Otto worktree");
+    throw new Error("Base branch cannot be HEAD when creating an Shaseo worktree");
   }
   return normalizedBaseBranch;
 }

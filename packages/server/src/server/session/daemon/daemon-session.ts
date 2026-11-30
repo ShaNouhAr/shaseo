@@ -348,7 +348,7 @@ export class DaemonSession {
         payload: {
           requestId: msg.requestId,
           // OTTO(identity)
-          diagnostic: `Otto diagnostics\n  Error: ${
+          diagnostic: `Shaseo diagnostics\n  Error: ${
             error instanceof Error ? error.message : String(error)
           }`,
         },

@@ -1,26 +1,26 @@
 ---
 title: Codex
-description: Run Codex in Otto using the official Codex CLI and your existing OpenAI account.
+description: Run Codex in Shaseo using the official Codex CLI and your existing OpenAI account.
 nav: Codex
 order: 24
 category: Providers
 ---
 
-<!-- OTTO(website): retain Otto public site and manual content. -->
+<!-- OTTO(website): retain Shaseo public site and manual content. -->
 
 # Codex
 
-Otto runs Codex through the official `codex` CLI and its app-server interface.
+Shaseo runs Codex through the official `codex` CLI and its app-server interface.
 
-## Does Codex cost extra in Otto?
+## Does Codex cost extra in Shaseo?
 
-No. Otto does not add a charge for Codex. Sign in to the Codex CLI with ChatGPT to use the access included with your ChatGPT plan, or sign in with an API key for usage billed through your OpenAI Platform account.
+No. Shaseo does not add a charge for Codex. Sign in to the Codex CLI with ChatGPT to use the access included with your ChatGPT plan, or sign in with an API key for usage billed through your OpenAI Platform account.
 
 Your plan's normal Codex limits and OpenAI's standard API pricing still apply.
 
 ## Getting started
 
-Install the [Codex CLI](https://learn.chatgpt.com/docs/codex/cli) on the machine running Otto:
+Install the [Codex CLI](https://learn.chatgpt.com/docs/codex/cli) on the machine running Shaseo:
 
 ```bash
 npm install -g @openai/codex
@@ -50,11 +50,11 @@ Then confirm the CLI starts:
 codex
 ```
 
-Otto uses this installation and its existing authentication when you start a Codex agent.
+Shaseo uses this installation and its existing authentication when you start a Codex agent.
 
-## Codex is missing in Otto
+## Codex is missing in Shaseo
 
-The ChatGPT desktop app and the Codex CLI are separate installs. Installing the desktop app does not make the `codex` command available to Otto.
+The ChatGPT desktop app and the Codex CLI are separate installs. Installing the desktop app does not make the `codex` command available to Shaseo.
 
 Check whether the CLI is on your `PATH`:
 
@@ -70,17 +70,17 @@ If the command is not found:
 
 1. Install the [Codex CLI](https://learn.chatgpt.com/docs/codex/cli).
 2. Sign in with ChatGPT or an API key using the commands above. See [Codex authentication](https://learn.chatgpt.com/docs/auth).
-3. Restart Otto if its daemon was already running when you installed the CLI.
-4. In Otto, open **Settings → Providers → Codex** and select **Refresh**.
+3. Restart Shaseo if its daemon was already running when you installed the CLI.
+4. In Shaseo, open **Settings → Providers → Codex** and select **Refresh**.
 
-The provider should become available once Otto can find and start the `codex` command.
+The provider should become available once Shaseo can find and start the `codex` command.
 
-## Use Codex in the Otto terminal
+## Use Codex in the Shaseo terminal
 
-Codex also works inside the Otto terminal. Open a terminal in your workspace and run `codex` for the standard CLI experience while keeping access to your workspace, git changes, and other Otto tools.
+Codex also works inside the Shaseo terminal. Open a terminal in your workspace and run `codex` for the standard CLI experience while keeping access to your workspace, git changes, and other Shaseo tools.
 
 ## See also
 
 - [Supported providers](/docs/supported-providers), for other agents you can run alongside Codex.
 - [Custom providers](/docs/custom-providers), for custom binaries, third-party endpoints, or multiple Codex profiles.
-- [Otto vs Codex app](/alternatives/codex-app), for a feature comparison.
+- [Shaseo vs Codex app](/alternatives/codex-app), for a feature comparison.

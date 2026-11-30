@@ -1,16 +1,16 @@
 ---
 title: Supported providers
-description: Every coding agent Otto can launch, natively supported providers and the ACP catalog.
+description: Every coding agent Shaseo can launch, natively supported providers and the ACP catalog.
 nav: Supported providers
 order: 21
 category: Providers
 ---
 
-<!-- OTTO(website): retain Otto public site and manual content. -->
+<!-- OTTO(website): retain Shaseo public site and manual content. -->
 
 # Supported providers
 
-For the concept and how Otto manages providers, see [Providers](/docs/providers). To add or configure your own, see [Custom providers](/docs/custom-providers).
+For the concept and how Shaseo manages providers, see [Providers](/docs/providers). To add or configure your own, see [Custom providers](/docs/custom-providers).
 
 ## Native support
 
@@ -68,7 +68,7 @@ The in-app catalog is the canonical, version-pinned source. Anything not listed 
 
 ## Local & OpenAI-compatible endpoints
 
-No CLI required, Otto talks to these directly as an HTTP endpoint. See [Local models](/docs/local-models) for how this mechanism works.
+No CLI required, Shaseo talks to these directly as an HTTP endpoint. See [Local models](/docs/local-models) for how this mechanism works.
 
 - [LM Studio](https://lmstudio.ai), run open models locally with a one-click GUI. Its default port is what the in-app "OpenAI Compatible" featured preset points at.
 - [Ollama](https://ollama.com), run open models locally from the command line.

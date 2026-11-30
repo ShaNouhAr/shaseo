@@ -65,7 +65,7 @@ async function issues(http: AtlassianHttp, boardId: string): Promise<Result<Jira
       rows.push(issue);
     }
     if (rows.length > 2000 || (rows.length >= 2000 && !parsed.data.isLast))
-      return failure("read_limit", "This board exceeds Otto's 2,000-card read limit.");
+      return failure("read_limit", "This board exceeds Shaseo's 2,000-card read limit.");
     if (parsed.data.isLast) break;
     next = parsed.data.nextPageToken;
     if (!next || seen.has(next) || !parsed.data.issues.length)

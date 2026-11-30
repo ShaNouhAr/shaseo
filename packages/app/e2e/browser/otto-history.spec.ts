@@ -26,7 +26,7 @@ async function confirmArchive(page: Page, action: "dismiss" | "accept") {
   return message;
 }
 
-test.describe("Otto History restoration", () => {
+test.describe("Shaseo History restoration", () => {
   test.describe.configure({ timeout: 180_000 });
 
   test("search finds a message across chats and opens its timeline", async ({ page }) => {

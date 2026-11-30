@@ -196,7 +196,7 @@ export class ActivityStore {
     if (this.pending.length < 5000) {
       this.pending.push(activity);
       if (this.pending.length === 5000) {
-        this.logger.warn("Otto activity buffer full. Inspect the local activity store.");
+        this.logger.warn("Shaseo activity buffer full. Inspect the local activity store.");
       }
     }
     this.scheduleFlush();
@@ -207,7 +207,7 @@ export class ActivityStore {
     this.timer = setTimeout(() => {
       this.timer = undefined;
       void this.flush().catch((error: unknown) => {
-        this.logger.warn({ err: error }, "Failed to persist Otto activity");
+        this.logger.warn({ err: error }, "Failed to persist Shaseo activity");
       });
     }, flushDelay);
     this.timer.unref();

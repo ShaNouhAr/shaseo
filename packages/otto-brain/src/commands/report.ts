@@ -80,7 +80,7 @@ function noResults(): CommandError {
   return new CommandError({
     code: "NO_RESULTS",
     message: "no results yet",
-    details: "run `otto brain bench --model <name>` first",
+    details: "run `shaseo brain bench --model <name>` first",
   });
 }
 

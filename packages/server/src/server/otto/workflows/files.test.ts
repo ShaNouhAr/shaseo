@@ -36,12 +36,12 @@ describe("Workflow file ownership", () => {
     await rm(root, { recursive: true, force: true });
   });
   test("read discovery creates no directory", async () => {
-    const directory = path.join(root, ".otto", "workflows");
+    const directory = path.join(root, ".shaseo", "workflows");
     expect(await workflowDirectory(root, directory)).toBe(false);
     expect(await readdir(root)).toEqual([]);
   });
   test("creates only descendants of a trusted root", async () => {
-    expect(await workflowDirectory(root, path.join(root, ".otto", "workflows"), true)).toBe(true);
+    expect(await workflowDirectory(root, path.join(root, ".shaseo", "workflows"), true)).toBe(true);
     await expect(workflowDirectory(root, path.dirname(root), true)).rejects.toMatchObject({
       kind: "invalid",
     });

@@ -19,7 +19,7 @@ export function ottoPluginEnvironment({
     path.basename(settingsDirectory) !== pluginId ||
     path.basename(path.dirname(settingsDirectory)) !== "plugin-settings"
   )
-    throw new Error("The Otto provider requires the daemon's resolved host settings directory.");
+    throw new Error("The Shaseo provider requires the daemon's resolved host settings directory.");
   return {
     OTTO_PROVIDER_HOST_HOME: path.dirname(path.dirname(settingsDirectory)),
     OTTO_PROVIDER_RESERVED_IDS: JSON.stringify(BUILTIN_PROVIDER_IDS),

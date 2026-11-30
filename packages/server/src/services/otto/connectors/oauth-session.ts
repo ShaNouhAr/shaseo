@@ -167,8 +167,8 @@ export class McpOAuthSession implements OAuthClientProvider {
   }
   get clientMetadata(): OAuthClientMetadata {
     return {
-      client_name: "Otto",
-      client_uri: "https://otto-code.me",
+      client_name: "Shaseo",
+      client_uri: "https://github.com/ShaNouhAr/shaseo",
       redirect_uris: [this.redirectUrl],
       grant_types: ["authorization_code", "refresh_token"],
       response_types: ["code"],
@@ -304,7 +304,7 @@ export class McpOAuthSession implements OAuthClientProvider {
     )
       throw new ConnectorError(
         "authorization",
-        "The vendor's endpoints no longer match Otto's public client registration.",
+        "The vendor's endpoints no longer match Shaseo's public client registration.",
       );
     this.grant = { ...this.grant, discovery: Discovery.parse(value) };
   }

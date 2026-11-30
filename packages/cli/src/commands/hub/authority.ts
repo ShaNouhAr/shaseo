@@ -30,6 +30,6 @@ export function resolveHubCredential(input: ResolveHubInput & { origin: string }
   throw new HubCommandError(
     "HUB_API_KEY_REQUIRED",
     // OTTO(identity)
-    `No stored Hub login matches ${input.origin}. Run \`otto hub login ${input.origin}\`, pass --api-key <secret>, or set PASEO_HUB_API_KEY.`,
+    `No stored Hub login matches ${input.origin}. Run \`shaseo hub login ${input.origin}\`, pass --api-key <secret>, or set PASEO_HUB_API_KEY.`,
   );
 }

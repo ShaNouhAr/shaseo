@@ -85,7 +85,7 @@ export class BrainDaemonService {
   constructor(home: string, env: NodeJS.ProcessEnv = process.env) {
     this.env = { ...env, OTTO_HOME: home, PASEO_HOME: home };
     this.controller = createBrainController({
-      connectionFile: path.join(home, "otto-config.json"),
+      connectionFile: path.join(home, "shaseo-config.json"),
       env: this.env,
       decodeStatus: (value) => BrainStatusSchema.parse(value),
     });

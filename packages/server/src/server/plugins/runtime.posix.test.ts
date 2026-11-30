@@ -1691,7 +1691,7 @@ export default function contribute(server: { registerProvider(provider: Provider
     const runtime = createTestRuntime();
 
     await expect(runtime.startPlugin("legacy", directory)).rejects.toThrow(
-      "This plugin was made for a plugin API older than Paseo v0.8 and cannot run in Otto. Ask its author to update it. Plugin authors can follow the migration guide: https://otto-code.me/docs/plugins/migration",
+      "This plugin was made for a plugin API older than Paseo v0.8 and cannot run in Shaseo. Ask its author to update it. Plugin authors can follow the migration guide: https://github.com/ShaNouhAr/shaseo/blob/main/public-docs/plugins/migration.md",
     );
   });
 

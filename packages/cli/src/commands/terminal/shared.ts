@@ -48,7 +48,7 @@ export async function connectTerminalClient(target: DaemonTarget) {
       code: "DAEMON_NOT_RUNNING",
       message: `Cannot connect to daemon at ${daemonHost}: ${message}`,
       // OTTO(identity)
-      details: "Start the daemon with: otto daemon start",
+      details: "Start the daemon with: shaseo daemon start",
     };
     throw error;
   }

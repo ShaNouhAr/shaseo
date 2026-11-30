@@ -52,7 +52,7 @@ export async function runCloneCommand(
       "UNSUPPORTED_BY_HOST",
       "This daemon does not support cloning GitHub repos.",
       // OTTO(identity)
-      "Update the host to a newer Otto version.",
+      "Update the host to a newer Shaseo version.",
     );
   }
 

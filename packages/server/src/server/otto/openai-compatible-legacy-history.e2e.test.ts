@@ -9,7 +9,7 @@ import { BuiltinPluginLoader } from "../plugins/builtin/index.js";
 import { DaemonClient } from "../test-utils/daemon-client.js";
 import { createTestPaseoDaemon } from "../test-utils/paseo-daemon.js";
 
-test("an existing Otto 0.9 conversation imports once, retains images and instructions, and resumes without rerunning tools", async () => {
+test("an existing Shaseo 0.9 conversation imports once, retains images and instructions, and resumes without rerunning tools", async () => {
   const root = await mkdtemp(
     path.join(
       fileURLToPath(new URL("../../../../../.tmp/", import.meta.url)),
@@ -48,7 +48,7 @@ test("an existing Otto 0.9 conversation imports once, retains images and instruc
       },
     },
   });
-  await writeFile(path.join(home, "otto-config.json"), config);
+  await writeFile(path.join(home, "shaseo-config.json"), config);
   await writeFile(path.join(home, "config.json.otto-0.9.bak"), config);
   const image = {
     data: "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",

@@ -62,7 +62,7 @@ function terminalPasswordPrompt(): PromptPassword {
     throw createCommandError(
       "PASSWORD_TTY_REQUIRED",
       // OTTO(identity)
-      "otto daemon set-password needs a terminal to read the password",
+      "shaseo daemon set-password needs a terminal to read the password",
       "Run it in an interactive terminal, or set PASEO_PASSWORD in the daemon's environment instead.",
     );
   }
@@ -113,8 +113,8 @@ export async function setDaemonPasswordInConfig(
     action: "password_set",
     configPath,
     // OTTO(identity)
-    restartCommand: `otto daemon restart --home ${JSON.stringify(paseoHome)}`,
-    message: `Password written to ${configPath}\nRestart the daemon for the change to take effect.\nRun: otto daemon restart --home ${JSON.stringify(paseoHome)}`,
+    restartCommand: `shaseo daemon restart --home ${JSON.stringify(paseoHome)}`,
+    message: `Password written to ${configPath}\nRestart the daemon for the change to take effect.\nRun: shaseo daemon restart --home ${JSON.stringify(paseoHome)}`,
   };
 }
 

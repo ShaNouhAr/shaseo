@@ -5,7 +5,7 @@ import test from "node:test";
 const root = new URL("../../", import.meta.url);
 const source = readFileSync(new URL(".github/workflows/otto-app-acceptance.yml", root), "utf8");
 
-test("Otto acceptance builds fresh declarations and partitions every Otto spec with one worker per shard", () => {
+test("Shaseo acceptance builds fresh declarations and partitions every Shaseo spec with one worker per shard", () => {
   const command =
     "npm run test:e2e --workspace=@getpaseo/app -- 'e2e/browser/otto-.*\\.spec\\.ts$' --workers=1 --retries=0 --max-failures=1";
   assert.ok(source.includes(command));
@@ -34,7 +34,7 @@ test("Otto acceptance builds fresh declarations and partitions every Otto spec w
   assert.ok(ci.includes("scripts/otto/app-acceptance.test.mjs"));
 });
 
-test("Otto acceptance remains read-only CI over an exact source with retained success/failure evidence", () => {
+test("Shaseo acceptance remains read-only CI over an exact source with retained success/failure evidence", () => {
   assert.match(source, /permissions:\s*\n\s+contents: read/);
   assert.doesNotMatch(
     source,

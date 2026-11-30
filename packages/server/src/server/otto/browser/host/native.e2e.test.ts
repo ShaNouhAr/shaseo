@@ -134,7 +134,7 @@ test("native Host Browser executes against the streamed page and preserves its o
     const browserId = created.result.browserId;
     await execute({
       command: "fill",
-      args: { browserId, ref: await ref(browserId, "Name"), value: "Otto" },
+      args: { browserId, ref: await ref(browserId, "Name"), value: "Shaseo" },
     });
     await execute({
       command: "click",
@@ -146,7 +146,7 @@ test("native Host Browser executes against the streamed page and preserves its o
         modifiers: [],
       },
     });
-    await execute({ command: "wait", args: { browserId, text: "Hello Otto", timeoutMs: 5000 } });
+    await execute({ command: "wait", args: { browserId, text: "Hello Shaseo", timeoutMs: 5000 } });
     await execute({
       command: "select",
       args: { browserId, ref: await ref(browserId, "Choice"), value: "two" },

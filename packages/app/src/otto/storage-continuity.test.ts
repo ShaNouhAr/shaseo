@@ -13,7 +13,7 @@ beforeEach(async () => {
 });
 const recoveryKey = (key: string) => `${OTTO_APP_RECOVERY_PREFIX}${encodeURIComponent(key)}`;
 
-it("restores 0.9 browser tabs through the real strict validator and retains their Otto metadata on disk", async () => {
+it("restores 0.9 browser tabs through the real strict validator and retains their Shaseo metadata on disk", async () => {
   const browser = createBrowserRecord({
     browserId: "existing",
     initialUrl: "https://example.com",

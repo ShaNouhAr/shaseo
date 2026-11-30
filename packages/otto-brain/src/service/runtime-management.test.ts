@@ -187,7 +187,7 @@ it("removes only an unselected unused managed runtime and rejects client paths",
   });
   expect(() => value.manager.remove(runtimeIdentity(runtimes[0]!))).toThrow("Select another");
   expect(() => value.manager.remove(runtimeIdentity(runtimes[1]!))).toThrow("resident");
-  expect(() => value.manager.remove(runtimeIdentity(runtimes[2]!))).toThrow("Otto-managed");
+  expect(() => value.manager.remove(runtimeIdentity(runtimes[2]!))).toThrow("Shaseo-managed");
   expect(() => value.manager.remove("/fixture/first")).toThrow("not found");
   expect(value.removals).toEqual([]);
 });

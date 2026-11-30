@@ -17,7 +17,7 @@
 
 import { execFileSync } from "node:child_process";
 
-const REPO = "Draek2077/otto-code";
+const REPO = "ShaNouhAr/shaseo";
 const WORKFLOW = "CI";
 // Paseo's CI runs format and lint inside `quality`.
 const GATE_JOBS = ["quality", "typecheck"];
@@ -42,7 +42,7 @@ function isDocsOnlyPath(path) {
     path.endsWith(".md") ||
     path.startsWith("docs/") ||
     path.startsWith("public-docs/") ||
-    path.startsWith(".otto/knowledge/")
+    path.startsWith(".shaseo/knowledge/")
   );
 }
 

@@ -97,7 +97,7 @@ it("preserves every source byte and reports a fresh result after an external edi
 it("does not initialize an absent store and refuses malformed records rather than reporting false health", async () => {
   const f = await fixture();
   expect(await f.service.linkHealth("project")).toEqual([]);
-  await expect(readFile(path.join(f.root, ".otto/knowledge/index.md"))).rejects.toMatchObject({
+  await expect(readFile(path.join(f.root, ".shaseo/knowledge/index.md"))).rejects.toMatchObject({
     code: "ENOENT",
   });
   const source = await f.page("source", "Original");

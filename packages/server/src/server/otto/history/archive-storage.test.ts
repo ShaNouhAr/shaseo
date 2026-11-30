@@ -48,7 +48,7 @@ async function recordPath(directory: string, agentId: string): Promise<string> {
   return join(directory, match);
 }
 
-test("clears the reviewed Otto record and preserves provider transcripts", async () => {
+test("clears the reviewed Shaseo record and preserves provider transcripts", async () => {
   await fixture(async ({ directory, storage, transcript, agentId }) => {
     const review = await storage.inspectReviewedArchive(agentId);
     if (!review) throw new Error("Expected the archived record");

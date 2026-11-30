@@ -70,8 +70,8 @@ async function fixture(location: "repository" | "host" = "repository") {
   const context = async () => ({ store, projectRevision: "project-revision" });
   const service = new KnowledgeService({ resolver, now: () => new Date(time) });
   const writeJson = async (records = [record()]) => {
-    await mkdir(path.join(repo, ".otto"), { recursive: true });
-    const file = path.join(repo, ".otto/project-knowledge.json");
+    await mkdir(path.join(repo, ".shaseo"), { recursive: true });
+    const file = path.join(repo, ".shaseo/project-knowledge.json");
     const raw =
       JSON.stringify({ version: 1, records, futureEnvelope: { retained: true } }, null, 2) + "\r\n";
     await writeFile(file, raw);
@@ -165,7 +165,7 @@ it("does not initialize an empty project on inspection or change host-default re
   const json = await f.writeJson();
   const plan = await inspectKnowledgeFormat(await f.context());
   await f.apply(plan.revision);
-  expect(await readdir(path.join(f.repo, ".otto"))).toEqual(["project-knowledge.json"]);
+  expect(await readdir(path.join(f.repo, ".shaseo"))).toEqual(["project-knowledge.json"]);
   expect(await readFile(json.file, "utf8")).toBe(json.raw);
   expect(await knowledgeCatalogPrompt(f.service, f.store)).toContain("[[json-page]]");
 });

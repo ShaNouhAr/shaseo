@@ -289,7 +289,7 @@ export async function startDaemonInstance(input: {
         throw new DaemonInstanceError(
           "DAEMON_NOT_READY",
           // OTTO(identity)
-          `Supervisor PID ${child.pid} remains running but has not published its lock for ${input.home}. Logs: ${daemonLogPath(input.home)}. Check otto daemon status --home ${JSON.stringify(input.home)}. Stop with otto daemon stop --home ${JSON.stringify(input.home)} once its lock is published, or signal this PID.`,
+          `Supervisor PID ${child.pid} remains running but has not published its lock for ${input.home}. Logs: ${daemonLogPath(input.home)}. Check shaseo daemon status --home ${JSON.stringify(input.home)}. Stop with shaseo daemon stop --home ${JSON.stringify(input.home)} once its lock is published, or signal this PID.`,
         );
       }
       await delay(100, undefined, { signal });

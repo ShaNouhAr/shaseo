@@ -21,8 +21,18 @@ describe("daemon relay config", () => {
     await Promise.all(roots.splice(0).map((root) => rm(root, { recursive: true, force: true })));
   });
 
+  // FORK(relay): Shaseo has no shared relay, so these homes name their own.
+  test("without an endpoint the relay stays off, whatever enabled says", async () => {
+    const home = await createPaseoHome({ version: 1, daemon: { relay: { enabled: true } } });
+    expect(loadConfig(home, { env: { PASEO_RELAY_ENABLED: "true" } }).relayEnabled).toBe(false);
+    expect(loadConfig(home, { env: {} }).relayEndpoint).toBe("");
+  });
+
   test("preserves implicit relay-on for a legacy config without enabled", async () => {
-    const home = await createPaseoHome({ version: 1, daemon: { relay: {} } });
+    const home = await createPaseoHome({
+      version: 1,
+      daemon: { relay: { endpoint: "relay.example.com:443" } },
+    });
     expect(loadConfig(home, { env: {} }).relayEnabled).toBe(true);
   });
 
@@ -55,11 +65,14 @@ describe("daemon relay config", () => {
   });
 
   test("legacy configs retain relay-on compatibility when enabled remains absent", async () => {
-    const home = await createPaseoHome({ version: 1, daemon: { relay: {} } });
+    const home = await createPaseoHome({
+      version: 1,
+      daemon: { relay: { endpoint: "relay.example.com:443" } },
+    });
     const startup = loadConfig(home, { env: {} });
     const reloaded = resolveConfigFromPersisted(
       home,
-      { version: 1, daemon: { relay: {} } },
+      { version: 1, daemon: { relay: { endpoint: "relay.example.com:443" } } },
       {
         env: startup.configReload?.env,
         relayEnabledFallback: startup.configReload?.relayEnabledFallback,
@@ -74,7 +87,9 @@ describe("daemon relay config", () => {
       version: 1,
       daemon: { relay: { enabled: false } },
     });
-    const config = loadConfig(home, { env: { PASEO_RELAY_ENABLED: "true" } });
+    const config = loadConfig(home, {
+      env: { PASEO_RELAY_ENABLED: "true", PASEO_RELAY_ENDPOINT: "relay.example.com:443" },
+    });
     expect(config.relayEnabled).toBe(true);
     expect(config.relayEnabledMutable).toBe(false);
   });
@@ -115,16 +130,20 @@ describe("daemon relay config", () => {
     });
     expect(loadConfig(envHome, { env: { PASEO_RELAY_USE_TLS: "true" } }).relayUseTls).toBe(true);
 
-    const hostedHome = await createPaseoHome({
+    // A relay on port 443 sits behind TLS unless told otherwise.
+    const ownHome = await createPaseoHome({
       version: 1,
-      daemon: { relay: {} },
+      daemon: { relay: { endpoint: "relay.example.com:443" } },
     });
-    expect(loadConfig(hostedHome, { env: {} }).relayUseTls).toBe(true);
+    expect(loadConfig(ownHome, { env: {} }).relayUseTls).toBe(true);
   });
 
   test("relayPublicUseTls falls back to relayUseTls when unset", async () => {
-    const home = await createPaseoHome({ version: 1, daemon: { relay: {} } });
-    // Default: both true (hosted relay)
+    const home = await createPaseoHome({
+      version: 1,
+      daemon: { relay: { endpoint: "relay.example.com:443" } },
+    });
+    // Default: both true (relay on 443)
     expect(loadConfig(home, { env: {} }).relayPublicUseTls).toBe(true);
   });
 

@@ -167,7 +167,7 @@ function parseAgentChanges(options: AgentUpdateOptions): AgentChanges {
       message: "--thinking cannot be empty",
       details:
         // OTTO(identity)
-        'Provide a thinking option ID. Use "otto provider models <provider> --thinking" to list valid IDs.',
+        'Provide a thinking option ID. Use "shaseo provider models <provider> --thinking" to list valid IDs.',
     } satisfies CommandError;
   }
 
@@ -210,7 +210,7 @@ export async function runUpdateCommand(
       code: "MISSING_AGENT_ID",
       message: "Agent ID is required",
       // OTTO(identity)
-      details: "Usage: otto agent update <id> [--name <name>] [--label <key=value>]",
+      details: "Usage: shaseo agent update <id> [--name <name>] [--label <key=value>]",
     };
     throw error;
   }
@@ -226,7 +226,7 @@ export async function runUpdateCommand(
         code: "AGENT_NOT_FOUND",
         message: `Agent not found: ${agentIdArg}`,
         // OTTO(identity)
-        details: 'Use "otto ls" to list available agents',
+        details: 'Use "shaseo ls" to list available agents',
       };
       throw error;
     }

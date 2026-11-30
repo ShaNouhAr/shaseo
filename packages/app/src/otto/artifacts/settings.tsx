@@ -20,7 +20,7 @@ import {
 } from "./storage-model";
 import { styles } from "./styles";
 const locations = [
-  { value: "repository", label: "Repository (.otto/artifacts)" },
+  { value: "repository", label: "Repository (.shaseo/artifacts)" },
   { value: "host", label: "Selected daemon host" },
 ];
 const projectLocations = [

@@ -57,7 +57,7 @@ export class HostBrowserService<P extends HostCapturePage> {
     if (this.unregister) throw new Error("Host Browser is already registered.");
     this.unregister = this.ports.broker.registerClient({
       id: OTTO_BROWSER_HOST_ID,
-      hostKind: "Otto Host Browser",
+      hostKind: "Shaseo Host Browser",
       // Cold profile startup (30 s) plus initial navigation (15 s), below the
       // existing client's 60 s RPC deadline. Warm page actions remain bounded separately.
       defaultTimeoutMs: 55_000,

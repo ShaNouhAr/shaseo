@@ -44,12 +44,12 @@ export function ottoProviderHistory<Snapshot>({
   ) {
     if (!home)
       throw new Error(
-        "The Otto conversation archive has no bound host. Saved history was left intact.",
+        "The Shaseo conversation archive has no bound host. Saved history was left intact.",
       );
     const pointer = z.object({ id: z.uuid() }).parse(data);
     const file = path.join(home, "otto-openai-compatible", "sessions", `${pointer.id}.json`);
     if (statSync(file).size > 128 * 1024 * 1024)
-      throw new Error("The Otto conversation archive exceeds 128 MiB.");
+      throw new Error("The Shaseo conversation archive exceeds 128 MiB.");
     data = z.json().parse(JSON.parse(readFileSync(file, "utf8")));
   }
   if (
@@ -67,7 +67,8 @@ export function ottoProviderHistory<Snapshot>({
       sessionId: "otto-replay",
       item: raw,
     });
-    if (event.type !== "timeline.item") throw new Error("Invalid Otto provider timeline snapshot.");
+    if (event.type !== "timeline.item")
+      throw new Error("Invalid Shaseo provider timeline snapshot.");
     const item = mapItem(event.item, snapshots);
     return item
       ? [{ type: "timeline", provider, item, timestamp: saved.timelineTimestamps?.[event.item.id] }]

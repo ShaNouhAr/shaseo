@@ -23,10 +23,10 @@ import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 export const PASEO_SCOPE = "@getpaseo/";
-export const OTTO_SCOPE = "@otto-code/";
-export const OTTO_REPOSITORY_URL = "git+https://github.com/Draek2077/otto-code.git";
-export const OTTO_HOMEPAGE = "https://otto-code.me";
-export const OTTO_BUGS_URL = "https://github.com/Draek2077/otto-code/issues";
+export const OTTO_SCOPE = "@shaseo/";
+export const OTTO_REPOSITORY_URL = "git+https://github.com/ShaNouhAr/shaseo.git";
+export const OTTO_HOMEPAGE = "https://github.com/ShaNouhAr/shaseo";
+export const OTTO_BUGS_URL = "https://github.com/ShaNouhAr/shaseo/issues";
 
 // Package-relative directories holding plugin-author source. Never rewritten.
 export const AUTHOR_SOURCE_DIRECTORIES = ["dist/server/builtin-plugins/"];
@@ -140,7 +140,7 @@ export function rewritePackageJson(manifest, { directory, license } = {}) {
     if (Array.isArray(out[field])) out[field] = out[field].map(toOttoPackageName);
   }
   if (typeof out.description === "string") {
-    out.description = out.description.replace(/\bPaseo\b/g, "Otto");
+    out.description = out.description.replace(/\bPaseo\b/g, "Shaseo");
   }
   out.homepage = OTTO_HOMEPAGE;
   out.bugs = { url: OTTO_BUGS_URL };

@@ -59,7 +59,7 @@ export function ViewChangeLease({
         },
         unused: () => owner.delete(key),
         disconnectedMessage:
-          "Live View refresh is disconnected. Refresh manually while Otto reconnects.",
+          "Live View refresh is disconnected. Refresh manually while Shaseo reconnects.",
       });
       feeds.set(key, current);
     }

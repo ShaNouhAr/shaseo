@@ -1,20 +1,20 @@
 ---
 title: Getting started
-description: Install Otto and start running coding agents from anywhere.
+description: Install Shaseo and start running coding agents from anywhere.
 nav: Getting started
 order: 1
 category: Getting started
 ---
 
-<!-- OTTO(website): retain Otto public site and manual content. -->
+<!-- OTTO(website): retain Shaseo public site and manual content. -->
 
 # Getting started
 
-Otto runs your coding agents on your machine and gives you a mobile, desktop, web, and CLI client to drive them from anywhere. Three common ways to install.
+Shaseo runs your coding agents on your machine and gives you a mobile, desktop, web, and CLI client to drive them from anywhere. Three common ways to install.
 
 ## Desktop app (recommended)
 
-Download from [otto-code.me/download](https://otto-code.me/download) or the [GitHub releases page](https://github.com/Draek2077/otto-code/releases). Open it and you're done.
+Download from the [GitHub releases page](https://github.com/ShaNouhAr/shaseo/releases). Open it and you're done.
 
 The desktop app bundles its own daemon and starts it automatically, no separate install required. On first launch you'll see a brief startup screen, then connect from your phone using **Settings → your host → Pair Device**.
 
@@ -23,15 +23,17 @@ The desktop app bundles its own daemon and starts it automatically, no separate 
 For headless machines, dev boxes, or any setup where you want the daemon running without the desktop UI:
 
 ```bash
-npm install -g @otto-code/cli
+# the `shaseo` CLI ships in the Docker image and with the desktop app (Settings > CLI);
+# from source: fork/build-image.sh packs it as shaseo-cli-<version>.tgz, then
+npm install -g ./shaseo-cli-<version>.tgz
 otto
 ```
 
-Otto starts the daemon locally, then asks whether to enable the end-to-end encrypted relay and print a pairing QR code. If you decline, enter the daemon address manually over TCP, Tailscale, or another VPN.
+Shaseo starts the daemon locally, then asks whether to enable the end-to-end encrypted relay and print a pairing QR code. If you decline, enter the daemon address manually over TCP, Tailscale, or another VPN.
 
 The daemon can also serve the browser web app itself, so you can use the full UI without the hosted app. See [Self-hosting the web UI](/docs/web-ui).
 
-Configuration and local state live under `OTTO_HOME` (defaults to `~/.otto`).
+Configuration and local state live under `SHASEO_HOME` (defaults to `~/.shaseo`).
 
 ## Docker
 
@@ -40,7 +42,7 @@ For servers, dev boxes, NAS devices, or homelab hosts, run the official image:
 ```bash
 docker run -d --name otto \
   -p 6868:6868 \
-  -e OTTO_PASSWORD=change-me \
+  -e SHASEO_PASSWORD=change-me \
   -v "$PWD/otto-home:/home/otto" \
   -v "$PWD:/workspace" \
   ghcr.io/draek2077/otto:latest
@@ -54,21 +56,21 @@ The image runs the daemon and serves the bundled web UI. It does not bundle agen
 
 - [Connectivity](/docs/connectivity), connect through the relay or Tailscale.
 - [Docker](/docs/docker), run the daemon and bundled web UI in a container.
-- [Workspaces](/docs/workspaces), the project, workspace, and session model Otto is built around.
-- [Providers](/docs/providers), what a provider is and how Otto wraps existing CLIs.
+- [Workspaces](/docs/workspaces), the project, workspace, and session model Shaseo is built around.
+- [Providers](/docs/providers), what a provider is and how Shaseo wraps existing CLIs.
 - [Artifacts](/docs/artifacts), create and manage durable project deliverables.
 - [Workflows](/docs/workflows), understand AI and Graph Workflow limits, recovery, and CLI support.
-- [Workspaces](/docs/workspaces), the project, workspace, and session model Otto is built around.
-- [Providers](/docs/providers), what a provider is and how Otto wraps existing CLIs.
+- [Workspaces](/docs/workspaces), the project, workspace, and session model Shaseo is built around.
+- [Providers](/docs/providers), what a provider is and how Shaseo wraps existing CLIs.
 - [Orchestration](/docs/orchestration), let one agent delegate work to other providers and models.
 - [Plugins](/docs/plugins), add trusted local surfaces, sidebar actions, daemon behavior, and composer attachments.
 - [CLI reference](/docs/cli), every command.
 - [Self-hosting the web UI](/docs/web-ui), serve the browser app from your own daemon.
-- [GitHub repo](https://github.com/Draek2077/otto-code)
-- [Report an issue](https://github.com/Draek2077/otto-code/issues)
+- [GitHub repo](https://github.com/ShaNouhAr/shaseo)
+- [Report an issue](https://github.com/ShaNouhAr/shaseo/issues)
 
 ## Prerequisites
 
-Otto manages other agents, it doesn't ship one. Before it's useful, install at least one provider CLI yourself and make sure it works with your credentials. See [Supported providers](/docs/supported-providers) for the full list.
+Shaseo manages other agents, it doesn't ship one. Before it's useful, install at least one provider CLI yourself and make sure it works with your credentials. See [Supported providers](/docs/supported-providers) for the full list.
 
-You'll also want the [GitHub CLI](https://cli.github.com/) (`gh`) installed and authenticated, Otto uses it for PR-aware worktrees and a few orchestration features.
+You'll also want the [GitHub CLI](https://cli.github.com/) (`gh`) installed and authenticated, Shaseo uses it for PR-aware worktrees and a few orchestration features.

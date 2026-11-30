@@ -4,12 +4,12 @@
 # a container with a hard memory limit instead of an unbounded `docker build`.
 #
 #   1. source        `git archive HEAD` into a clean build tree (no local node_modules)
-#   2. .NET payload  Otto's C# probe, published in a dotnet SDK container   (≤ 3 GB)
+#   2. .NET payload  the editor's C# probe, published in a dotnet SDK container (≤ 3 GB)
 #   3. packages      npm ci + `publish-release-packages.mjs --pack-only`     (≤ $SHASEO_BUILD_MEMORY)
 #   4. image         fork/docker/runtime.Dockerfile installs those packages  (light)
 #
 # Tags: shaseo:<version>, shaseo:<version>-<commit>, shaseo:latest.
-# The Otto stack (/opt/stacks/otto/Dockerfile) builds FROM shaseo:latest and adds the agents.
+# A stack (fork/stack/) builds FROM shaseo:<tag> and adds the agent CLIs.
 #
 # Usage: fork/build-image.sh            (from the repository; commit first)
 # Env:   SHASEO_BUILD_DIR    work directory, must be under /opt/stacks (same path on the host)
@@ -67,13 +67,13 @@ log "3/4 npm ci + pack (memory limit ${memory})"
 docker run --rm --memory="${memory}" --memory-swap="${memory}" --cpus=3 \
   -e ONNXRUNTIME_NODE_INSTALL=skip -e ELECTRON_SKIP_BINARY_DOWNLOAD=1 \
   -e PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 -e PUPPETEER_SKIP_DOWNLOAD=1 \
-  -e OTTO_DOTNET_PROBE_PAYLOAD=/payload -e OTTO_VERSION="${version}" \
+  -e OTTO_DOTNET_PROBE_PAYLOAD=/payload -e SHASEO_VERSION="${version}" \
   -e NODE_OPTIONS=--max-old-space-size=4608 -e npm_config_cache=/npm-cache \
   -v "${work}/src:/src" -v "${work}/packs:/out" -v "${work}/npm-cache:/npm-cache" \
   -v "${work}/dotnet-probe/out:/payload:ro" -w /src \
   "${node_image}" bash -c '
     set -euo pipefail
-    test "$(node -p "require(\"./package.json\").version")" = "${OTTO_VERSION}"
+    test "$(node -p "require(\"./package.json\").version")" = "${SHASEO_VERSION}"
     node -e "const fs=require(\"node:fs\"); const p=JSON.parse(fs.readFileSync(\"package.json\",\"utf8\")); delete p.scripts.prepare; fs.writeFileSync(\"package.json\", JSON.stringify(p)+\"\n\");"
     npm ci --no-audit --no-fund
     node scripts/publish-release-packages.mjs --pack-only --out /out
@@ -84,7 +84,7 @@ cp -r "${work}/packs" "${work}/context/packs"
 cp docker/base/rootfs/usr/local/bin/paseo-docker-entrypoint "${work}/context/entrypoint"
 docker build \
   -f fork/docker/runtime.Dockerfile \
-  --label org.opencontainers.image.title="Shaseo (fork Otto de ShaNouhAr)" \
+  --label org.opencontainers.image.title="Shaseo" \
   --label org.opencontainers.image.version="${version}" \
   --label org.opencontainers.image.revision="${commit}" \
   --label org.opencontainers.image.created="$(date -u +%Y-%m-%dT%H:%M:%SZ)" \

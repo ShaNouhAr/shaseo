@@ -46,7 +46,7 @@ async function withPluginHost(
   }
 }
 
-it("checks plugin compatibility against the Paseo base while reporting Otto's product version", async () => {
+it("checks plugin compatibility against the Paseo base while reporting Shaseo's product version", async () => {
   await withPluginHost({ daemonVersion: "99.0.0" }, async (client, directory) => {
     expect(client.getLastServerInfoMessage()?.version).toBe("99.0.0");
     await expect(client.installDirectoryPlugin(directory)).rejects.toThrow(

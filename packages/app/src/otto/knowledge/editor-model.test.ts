@@ -39,7 +39,7 @@ function settings(): KnowledgeCatalog["settings"] {
     location: "repository",
     override: null,
     directoryName: null,
-    path: "/repo/.otto",
+    path: "/repo/.shaseo",
   };
 }
 

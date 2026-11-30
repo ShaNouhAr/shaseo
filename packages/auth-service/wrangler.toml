@@ -1,5 +1,4 @@
-name = "otto-auth"
-account_id = "3910072adb29ec7ee1bdcc37d532765d"
+name = "shaseo-auth"
 main = "src/worker.ts"
 compatibility_date = "2026-05-01"
 workers_dev = false
@@ -14,10 +13,10 @@ tag = "v1"
 new_sqlite_classes = ["AuthGrant"]
 
 [env.staging]
-name = "otto-auth-staging"
-routes = [{ pattern = "auth-staging.otto-code.me", custom_domain = true }]
+name = "shaseo-auth-staging"
+routes = [{ pattern = "auth-staging.example.org", custom_domain = true }]
 [env.staging.vars]
-PUBLIC_ORIGIN = "https://auth-staging.otto-code.me"
+PUBLIC_ORIGIN = "https://auth-staging.example.org"
 [[env.staging.durable_objects.bindings]]
 name = "GRANTS"
 class_name = "AuthGrant"
@@ -27,10 +26,10 @@ namespace_id = "1001"
 simple = { limit = 120, period = 60 }
 
 [env.production]
-name = "otto-auth"
-routes = [{ pattern = "auth.otto-code.me", custom_domain = true }]
+name = "shaseo-auth"
+routes = [{ pattern = "auth.example.org", custom_domain = true }]
 [env.production.vars]
-PUBLIC_ORIGIN = "https://auth.otto-code.me"
+PUBLIC_ORIGIN = "https://auth.example.org"
 [[env.production.durable_objects.bindings]]
 name = "GRANTS"
 class_name = "AuthGrant"

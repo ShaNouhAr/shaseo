@@ -1,22 +1,22 @@
 ---
 title: Updates
-description: How Otto releases work, the difference between stable and beta channels, and how to opt in to earlier updates.
+description: How Shaseo releases work, the difference between stable and beta channels, and how to opt in to earlier updates.
 nav: Updates
 order: 5
 category: Getting started
 ---
 
-<!-- OTTO(website): retain Otto public site and manual content. -->
+<!-- OTTO(website): retain Shaseo public site and manual content. -->
 
 # Updates
 
-Otto ships updates through two channels: **Stable** and **Beta**.
+Shaseo ships updates through two channels: **Stable** and **Beta**.
 
 Most releases go out on the stable channel. Betas are release candidates that let you test what's coming next before it rolls out to everyone.
 
 ## Version numbers
 
-Otto follows [Semantic Versioning](https://semver.org) with prerelease tags.
+Shaseo follows [Semantic Versioning](https://semver.org) with prerelease tags.
 
 A stable release looks like this:
 
@@ -66,7 +66,7 @@ The app will check for beta updates from then on.
 
 Desktop releases and the CLI are usually available first. App Store and Play Store releases can lag behind because they go through review.
 
-There is no beta channel in the app stores right now; only stable builds are submitted. If you want early Android builds, download the APK from the [GitHub releases page](https://github.com/Draek2077/otto-code/releases).
+There is no beta channel in the app stores right now; only stable builds are submitted. If you want early Android builds, download the APK from the [GitHub releases page](https://github.com/ShaNouhAr/shaseo/releases).
 
 ## What to do if something breaks
 

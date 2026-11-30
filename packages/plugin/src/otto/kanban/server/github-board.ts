@@ -122,7 +122,7 @@ async function readFields(input: {
   let header: BoardHeader | undefined;
   const fields = await collectPages<Field>({
     limit: 500,
-    limitMessage: "This board exceeds Otto's 500-field read limit.",
+    limitMessage: "This board exceeds Shaseo's 500-field read limit.",
     async load(cursor) {
       const response = await input.query(input.binding, readFieldsDocument, {
         id: input.id,
@@ -184,7 +184,7 @@ function cardColumn(item: Item, layout: BoardLayout): Result<string> {
 function projectCard(item: Item, layout: BoardLayout): Result<Board["cards"][number]> {
   const content = item.content;
   if (content?.assignees.pageInfo.hasNextPage)
-    return failure("read_limit", "A card exceeds Otto's 100-assignee read limit.");
+    return failure("read_limit", "A card exceeds Shaseo's 100-assignee read limit.");
   const column = cardColumn(item, layout);
   if (!column.ok) return column;
   return {
@@ -220,7 +220,7 @@ async function readCards(input: {
 }): Promise<Result<Board["cards"]>> {
   return collectPages<Board["cards"][number]>({
     limit: 2000,
-    limitMessage: "This board exceeds Otto's 2,000-item read limit.",
+    limitMessage: "This board exceeds Shaseo's 2,000-item read limit.",
     async load(cursor) {
       const response = await input.query(input.binding, readItemsDocument, {
         id: input.header.id,

@@ -44,7 +44,7 @@ async function snapshot(store: KnowledgeStore): Promise<LockSnapshot> {
         revision: digest(identity),
         state: "unsupported",
         message:
-          "The write-lock path is not a directory. Inspect it on the owning host; Otto will not move it.",
+          "The write-lock path is not a directory. Inspect it on the owning host; Shaseo will not move it.",
       },
     };
   const entries = (await readdir(lock)).sort();

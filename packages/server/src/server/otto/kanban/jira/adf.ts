@@ -24,7 +24,7 @@ export function jiraDescription(value: unknown): Result<string> {
     if (++count > 10_000 || row.depth > 64)
       return failure(
         "read_limit",
-        "This Jira description exceeds Otto's document depth or node limit.",
+        "This Jira description exceeds Shaseo's document depth or node limit.",
       );
     const node = NodeSchema.safeParse(row.value);
     if (!node.success)

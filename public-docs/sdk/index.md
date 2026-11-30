@@ -1,18 +1,21 @@
 ---
 title: TypeScript SDK
-description: Run Otto coding agents from a TypeScript program.
+description: Run Shaseo coding agents from a TypeScript program.
 nav: Overview
 order: 50
 category: TypeScript SDK
 ---
 
-<!-- OTTO(website): retain Otto public site and manual content. -->
+<!-- OTTO(website): retain Shaseo public site and manual content. -->
 
 # TypeScript SDK
 
-`@otto-code/client` is a TypeScript library that drives a Otto daemon from your own program. You pick a provider and model, give an agent a prompt and a directory, and wait for the answer.
+`@shaseo/client` is a TypeScript library that drives a Shaseo daemon from your own program. You pick a provider and model, give an agent a prompt and a directory, and wait for the answer.
 
-The daemon does the work: it launches the provider CLI, keeps the session alive, and streams it to the Otto app. Your program is a client. Agents you create show up in Otto next to the ones you started by hand, and they stay there after your program exits.
+> Shaseo publishes no npm packages. `fork/build-image.sh` packs the client as
+> `shaseo-client-<version>.tgz` (in its `packs/` directory): `npm install ./shaseo-client-<version>.tgz`.
+
+The daemon does the work: it launches the provider CLI, keeps the session alive, and streams it to the Shaseo app. Your program is a client. Agents you create show up in Shaseo next to the ones you started by hand, and they stay there after your program exits.
 
 Use it to:
 
@@ -24,7 +27,7 @@ Use it to:
 ## Start a daemon
 
 ```bash
-npx @otto-code/cli
+npx ./shaseo-cli-<version>.tgz
 ```
 
 It listens on `ws://127.0.0.1:6868/ws`.
@@ -32,7 +35,7 @@ It listens on `ws://127.0.0.1:6868/ws`.
 ## Run an agent
 
 ```ts
-import { createOttoClient } from "@otto-code/client";
+import { createOttoClient } from "@shaseo/client";
 
 const client = createOttoClient({ url: "ws://127.0.0.1:6868/ws" });
 await client.connect();

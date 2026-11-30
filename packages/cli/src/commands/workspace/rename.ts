@@ -43,7 +43,7 @@ export function resolveWorkspaceTitle(input: { title?: string; reset?: boolean }
       code: "MISSING_TITLE",
       message: "Title cannot be empty",
       // OTTO(identity)
-      details: "Usage: otto workspace rename <workspace-id> <title> | --reset",
+      details: "Usage: shaseo workspace rename <workspace-id> <title> | --reset",
     } satisfies CommandError;
   }
   return title;
@@ -64,7 +64,7 @@ export async function runRenameCommand(
       code: "DAEMON_NOT_RUNNING",
       message: `Cannot connect to daemon at ${host}: ${message}`,
       // OTTO(identity)
-      details: "Start the daemon with: otto daemon start",
+      details: "Start the daemon with: shaseo daemon start",
     } satisfies CommandError;
   });
   try {

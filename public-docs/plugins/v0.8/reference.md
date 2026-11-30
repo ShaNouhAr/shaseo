@@ -8,27 +8,27 @@ category: Plugins
 
 # Plugin reference
 
-> **For the Paseo v0.8 API integrated into Otto.** Return to the [v0.8 quickstart](/docs/plugins/v0.8).
+> **For the Paseo v0.8 API integrated into Shaseo.** Return to the [v0.8 quickstart](/docs/plugins/v0.8).
 
 Migrating an existing plugin? Follow the standalone [runtime-entry migration guide](/docs/plugins/v0.8/migration).
 
-Local plugins are directory sources installed into one Otto daemon. A plugin can contribute:
+Local plugins are directory sources installed into one Shaseo daemon. A plugin can contribute:
 
-- React Native surfaces and sidebar items to Otto clients;
+- React Native surfaces and sidebar items to Shaseo clients;
 - workspace and agent panels opened as workspace tabs;
 - global, workspace, and agent actions in the Command Center;
 - slash commands in the message composer;
 - transformed and daemon-pushed agent timeline rows;
 - light and dark themes in Settings → Appearance;
 - schema-validated RPC handlers running beside the daemon;
-- normal Otto operations through the TypeScript SDK;
+- normal Shaseo operations through the TypeScript SDK;
 - searchable external resources in the message composer.
 
-Plugin code is trusted and unsandboxed. Client surfaces run in the Otto app. Backend contributions run in a subprocess with access to the daemon machine, including its files, processes, credentials, and network.
+Plugin code is trusted and unsandboxed. Client surfaces run in the Shaseo app. Backend contributions run in a subprocess with access to the daemon machine, including its files, processes, credentials, and network.
 
 ## Project files
 
-`otto plugin init /absolute/path/to/my-plugin` creates:
+`shaseo plugin init /absolute/path/to/my-plugin` creates:
 
 ```text
 my-plugin/
@@ -55,7 +55,7 @@ The root manifest is `otto-plugin.json`. An upstream plugin may instead keep
 containing both. Keep one manifest with the same ID and build commands.
 
 `requirements` is optional. Its supported key is `paseo`, an npm semver range for
-the integrated **Paseo plugin API**, not the Otto package release. The current
+the integrated **Paseo plugin API**, not the Shaseo package release. The current
 app and daemon expose API version `0.8.0`. An omitted `requirements.paseo` means
 `<0.8.0`, so the current runtime rejects it with migration guidance. Empty strings,
 invalid ranges and unknown manifest requirement keys are rejected.
@@ -69,8 +69,8 @@ invalid ranges and unknown manifest requirement keys are rejected.
 Prereleases also match ranges satisfied by their stable core: `0.8.0-beta.1`
 satisfies `>=0.8.0` but not `<0.8.0`.
 
-`otto plugin init` writes `>=0.8.0` from the integrated API version and pins
-`@otto-code/plugin` to the CLI's Otto package version for local typechecking.
+`shaseo plugin init` writes `>=0.8.0` from the integrated API version and pins
+`@getpaseo/plugin` to the CLI's Shaseo package version for local typechecking.
 Those versions are independent. Raise the API floor only when using a newer API;
 an upper bound can exclude a future incompatible API release.
 
@@ -82,14 +82,14 @@ without a client entry needs no client evaluation.
 
 Compatibility diagnostics retain the upstream API name, for example:
 `Plugin "review" requires Paseo >=0.8.0. Your daemon is 0.7.2.` The displayed number
-is the runtime's Paseo API version, not its Otto package version.
+is the runtime's Paseo API version, not its Shaseo package version.
 
 ### Runtime entries
 
-| Entry              | Runtime              | Receives              | Required                                                                        |
-| ------------------ | -------------------- | --------------------- | ------------------------------------------------------------------------------- |
-| `index.client.tsx` | Otto app, per client | `PluginClientContext` | When the plugin has any UI, callback, theme, or attachment source               |
-| `index.server.ts`  | Daemon subprocess    | `PluginServerContext` | When the plugin contributes handlers, hooks, settings persistence, or providers |
+| Entry              | Runtime                | Receives              | Required                                                                        |
+| ------------------ | ---------------------- | --------------------- | ------------------------------------------------------------------------------- |
+| `index.client.tsx` | Shaseo app, per client | `PluginClientContext` | When the plugin has any UI, callback, theme, or attachment source               |
+| `index.server.ts`  | Daemon subprocess      | `PluginServerContext` | When the plugin contributes handlers, hooks, settings persistence, or providers |
 
 At least one entry is required; both accept `.ts` or `.tsx`. A directory that still has only the
 old `index.ts` fails to load and points at the [migration guide](/docs/plugins/v0.8/migration).
@@ -97,8 +97,8 @@ old `index.ts` fails to load and points at the [migration guide](/docs/plugins/v
 Plugin, surface, sidebar-item, workspace-panel, Command Center item, attachment-source, and
 slash-command IDs start with a lowercase letter and contain lowercase letters, numbers, or hyphens.
 
-The generated `package.json` installs `@otto-code/plugin` and the other host modules as development
-dependencies for local typechecking and tests. Otto supplies their runtime instances. Consumers do
+The generated `package.json` installs `@getpaseo/plugin` and the other host modules as development
+dependencies for local typechecking and tests. Shaseo supplies their runtime instances. Consumers do
 not install them when adding the plugin.
 
 Every other module lives in one of three directories. Nesting inside them is fine; a module at the
@@ -112,31 +112,31 @@ plugin root is a compile error.
 
 ## Runtime modules
 
-Otto builds each bundle from its matching entry. An import from `client/` into the daemon bundle,
+Shaseo builds each bundle from its matching entry. An import from `client/` into the daemon bundle,
 from `server/` into the app bundle, or of a Node module anywhere in the app bundle is a compile
 error. Server imports of React, React Native, or client SDK entries also fail. Shared code imports
 only shared code: no Node, React, runtime-specific SDK entries, or runtime-specific types.
 
-The SDK root (`@otto-code/plugin`) contains shared data, schemas, and runtime-neutral helpers only.
+The SDK root (`@getpaseo/plugin`) contains shared data, schemas, and runtime-neutral helpers only.
 Import client contexts and hooks from `/client`, server contexts and lifecycle contracts from
 `/server`, and UI from `/client/react-native` or `/client/ui`. These rules include type imports and transitive
 dependencies. `/client/host` is private to the app host; plugins cannot import it.
 
 ### Client runtime
 
-Otto provides these modules to client code:
+Shaseo provides these modules to client code:
 
-| Module                                  | Use it for                                                                                        |
-| --------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| `@otto-code/plugin`                     | Shared data, `defineRpc`, `defineSettings`, `defineAttachmentSource`, `RpcInput`, and `RpcOutput` |
-| `@otto-code/plugin/client/ui`           | Named, composable settings components                                                             |
-| `@otto-code/plugin/client/react-native` | Otto UI components and UI hooks                                                                   |
-| `@otto-code/plugin/client`              | Client contribution contexts, `useOtto`, `useRpc`, `useSettings`, and data hooks                  |
-| `@tanstack/react-query`                 | Request state and caching                                                                         |
-| `react`                                 | Components and hooks                                                                              |
-| `react/jsx-runtime`                     | Compiled JSX                                                                                      |
-| `react-native`                          | Cross-platform UI                                                                                 |
-| `zod`                                   | Shared schemas                                                                                    |
+| Module                                 | Use it for                                                                                        |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `@getpaseo/plugin`                     | Shared data, `defineRpc`, `defineSettings`, `defineAttachmentSource`, `RpcInput`, and `RpcOutput` |
+| `@getpaseo/plugin/client/ui`           | Named, composable settings components                                                             |
+| `@getpaseo/plugin/client/react-native` | Shaseo UI components and UI hooks                                                                 |
+| `@getpaseo/plugin/client`              | Client contribution contexts, `useOtto`, `useRpc`, `useSettings`, and data hooks                  |
+| `@tanstack/react-query`                | Request state and caching                                                                         |
+| `react`                                | Components and hooks                                                                              |
+| `react/jsx-runtime`                    | Compiled JSX                                                                                      |
+| `react-native`                         | Cross-platform UI                                                                                 |
+| `zod`                                  | Shared schemas                                                                                    |
 
 The host owns its paired React and renderer versions. The SDK's React peer range permits patch
 versions for tooling and Node consumers; it does not change the app's pinned React version or
@@ -144,16 +144,16 @@ guarantee compatibility with another host's renderer.
 
 These exact module specifiers use the host's runtime instances. A client bundle that requests another host module fails with `Module "<name>" is not available in plugin client code`.
 
-Do not import `lucide-react-native`, `react-native-svg`, or DOM libraries. Set contribution `icon` fields to a [Lucide icon name](https://lucide.dev/icons/); Otto validates the name and renders the icon.
+Do not import `lucide-react-native`, `react-native-svg`, or DOM libraries. Set contribution `icon` fields to a [Lucide icon name](https://lucide.dev/icons/); Shaseo validates the name and renders the icon.
 
 ### Upstream import compatibility
 
-Otto-authored plugins use the `@otto-code/plugin` entries above. The compiler and
+Shaseo-authored plugins use the `@getpaseo/plugin` entries above. The compiler and
 host runtime also recognize the corresponding `@getpaseo/plugin` entries:
 shared root, `/client`, `/client/ui`, `/client/react-native`, `/server`,
 `/server/provider` and `/server/acp`. Both namespaces follow the same runtime
-boundaries and resolve through Otto's host-owned modules. Upstream `usePaseo`
-and callback `paseo` aliases address the same host API as `useOtto` and `otto`.
+boundaries and resolve through Shaseo's host-owned modules. Upstream `usePaseo`
+and callback `paseo` aliases address the same host API as `useOtto` and `shaseo`.
 The provider boundary adapts upstream provider records explicitly.
 
 Aliases do not restore obsolete root hooks, old `/ui` or `/provider` entrypoints,
@@ -205,8 +205,8 @@ Use `openSettings`, `openSurface`, and `openPanel` for your own registered contr
 
 ### Server runtime
 
-Otto provides `@otto-code/plugin`, `@otto-code/plugin/server`,
-`@otto-code/plugin/server/provider`, `@otto-code/plugin/server/acp`, and `zod` to server code. Backend
+Shaseo provides `@getpaseo/plugin`, `@getpaseo/plugin/server`,
+`@getpaseo/plugin/server/provider`, `@getpaseo/plugin/server/acp`, and `zod` to server code. Backend
 contributions run in a daemon subprocess with Node access to the host machine. Keep filesystem,
 process, credential, and other machine-local work under `server/`. A plugin without
 `index.server.ts` starts no subprocess.
@@ -217,7 +217,7 @@ Follow [Build a provider plugin](/docs/plugins/v0.8/providers) for direct and AC
 session lifecycle, composer settings, timeline renderers, testing, and distribution.
 
 Call `server.registerProvider()` with a `ProviderRegistration` from
-`@otto-code/plugin/server/provider`. Its connection accepts inputs with `send()` and emits complete state
+`@getpaseo/plugin/server/provider`. Its connection accepts inputs with `send()` and emits complete state
 snapshots through `onEvent()`. `send()` reports acceptance only; prompt disposition, turns,
 configuration, persistence, permissions, and failures are events.
 
@@ -225,31 +225,31 @@ Use the single `session.prompt` input for messages, structured commands, steerin
 effects. Repeat `clientMessageId` on the live user timeline item and publish exactly one matching
 `session.prompt_result`. Publish provider-created children as sessions with `parentSessionId`.
 
-Provider settings are toggle/select descriptors that Otto renders in the composer. Keep
+Provider settings are toggle/select descriptors that Shaseo renders in the composer. Keep
 provider-private JSON under `providerOptions`. Host tools arrive as MCP servers in the complete
 session config.
 
-Otto refreshes an agent by closing its current provider session and opening it with current
+Shaseo refreshes an agent by closing its current provider session and opening it with current
 configuration and persistence. Providers re-read external state during `session.open`.
 
-Use `runAcpProvider()` from `@otto-code/plugin/server/acp` to adapt a command-backed ACP. Add transformer
+Use `runAcpProvider()` from `@getpaseo/plugin/server/acp` to adapt a command-backed ACP. Add transformer
 hooks only for a vendor's discovery, configuration, notification, or tool-call differences.
 
 `ProviderRegistration.icon` is a file path relative to the plugin directory, such as `icon.svg`.
 It must resolve inside that directory to a regular SVG file no larger than 64 KiB. The SVG must be
 self-contained: scripts, styles, `foreignObject`, event-handler attributes, JavaScript URLs, and
 external `href` or `xlink:href` references are rejected. Fragment references such as `#mark` are
-allowed. Otto reads and sanitizes the file when the plugin starts; the string is never an inline
+allowed. Shaseo reads and sanitizes the file when the plugin starts; the string is never an inline
 SVG or URL.
 
 ## Entry point and cleanup
 
 Each present entry default-exports one contribution function and returns cleanup. Client entries
 receive `PluginClientContext`; server entries receive `PluginServerContext`. Client registration methods return idempotent removers, except header buttons and composer pills,
-which return `{ update, remove }` handles. The entry cleanup runs before Otto removes remaining registrations.
+which return `{ update, remove }` handles. The entry cleanup runs before Shaseo removes remaining registrations.
 
 ```ts
-import type { PluginClientContext } from "@otto-code/plugin/client";
+import type { PluginClientContext } from "@getpaseo/plugin/client";
 import { Main } from "./client/main";
 
 export default function contribute(client: PluginClientContext) {
@@ -258,14 +258,14 @@ export default function contribute(client: PluginClientContext) {
 }
 ```
 
-Cleanup can be async. Release timers, watchers, sockets, and other resources created by the plugin. Otto also removes registrations, unmounts surfaces, rejects pending RPCs, closes the plugin's daemon session, and stops its subprocess on reload, disable, removal, disconnect, or daemon shutdown.
+Cleanup can be async. Release timers, watchers, sockets, and other resources created by the plugin. Shaseo also removes registrations, unmounts surfaces, rejects pending RPCs, closes the plugin's daemon session, and stops its subprocess on reload, disable, removal, disconnect, or daemon shutdown.
 
 ## Lifecycle hooks
 
 In `index.server.ts`:
 
 ```ts
-import type { PluginServerContext } from "@otto-code/plugin/server";
+import type { PluginServerContext } from "@getpaseo/plugin/server";
 
 export default function contribute(server: PluginServerContext) {
   server.on("agent.turn_ended", (event) => {
@@ -366,12 +366,12 @@ and directory lookup/import operations are unaffected.
 ### Send a follow-up when a turn ends
 
 Copy [server/inspect.ts](https://github.com/getpaseo/paseo/blob/v0.8.0/plugin-examples/lifecycle-actions/server/inspect.ts)
-into your plugin. The helper imports types from `@otto-code/protocol/agent-types`; add
-`@otto-code/protocol` at the same version as your plugin SDK to your development dependencies
+into your plugin. The helper imports types from `@shaseo/protocol/agent-types`; add
+`@shaseo/protocol` at the same version as your plugin SDK to your development dependencies
 and install them before loading the plugin. `latestOutputText` joins text chunks after the latest user message.
 
 ```ts
-import type { PluginServerContext } from "@otto-code/plugin/server";
+import type { PluginServerContext } from "@getpaseo/plugin/server";
 import { latestOutputText } from "./server/inspect";
 
 export default function contribute(server: PluginServerContext) {
@@ -404,7 +404,7 @@ add limits or delays in your plugin when needed. Attachments and tool effects ar
 Using `shellCommand` from the same [helper file](https://github.com/getpaseo/paseo/blob/v0.8.0/plugin-examples/lifecycle-actions/server/inspect.ts):
 
 ```ts
-import type { PluginServerContext } from "@otto-code/plugin/server";
+import type { PluginServerContext } from "@getpaseo/plugin/server";
 import { shellCommand } from "./server/inspect";
 
 export default function contribute(server: PluginServerContext) {
@@ -461,7 +461,7 @@ plans, and mode changes; requesting permission does not end the turn.
 Agent events exclude internal utility agents. Archive events can precede runtime/worktree cleanup;
 `workspace.created` is not a setup barrier before agent startup.
 
-**Shared payload shapes** (`@otto-code/plugin/server`):
+**Shared payload shapes** (`@getpaseo/plugin/server`):
 
 ```ts
 interface PluginHookAgent {
@@ -542,7 +542,7 @@ type PluginTurnOutcome =
 Creation request
   → agent.create hooks (plugin-ID order; registration order within each plugin)
   → resolve defaults and validate provider configuration
-  → derive launch configuration with Otto runtime tools and daemon prompt
+  → derive launch configuration with Shaseo runtime tools and daemon prompt
   → agent.session_open hooks (same ordering; env only)
   → set PASEO_AGENT_ID and PASEO_AGENT_CWD
   → open provider session and save agent configuration
@@ -581,7 +581,7 @@ saved; environment overrides are not persisted with it.
 | [lifecycle-actions](https://github.com/getpaseo/paseo/tree/v0.8.0/plugin-examples/lifecycle-actions)     | Follow-ups, permissions, environment, provider switching, worktree selection |
 | [agent-configuration](https://github.com/getpaseo/paseo/tree/v0.8.0/plugin-examples/agent-configuration) | MCP injection and Codex sandbox/approval options                             |
 
-Read logger output with `otto plugin logs lifecycle-logger` or the host's `daemon.log`.
+Read logger output with `shaseo plugin logs lifecycle-logger` or the host's `daemon.log`.
 
 ## Surfaces and sidebar items
 
@@ -590,7 +590,7 @@ Register a component, then point a sidebar item at its surface ID:
 `client/main.tsx`:
 
 ```tsx
-import type { PluginSurfaceProps } from "@otto-code/plugin/client";
+import type { PluginSurfaceProps } from "@getpaseo/plugin/client";
 import { useMemo } from "react";
 import { Text, View } from "react-native";
 
@@ -619,7 +619,7 @@ export function Main({ theme, host, layout }: PluginSurfaceProps) {
 `index.client.tsx`:
 
 ```ts
-import type { PluginClientContext } from "@otto-code/plugin/client";
+import type { PluginClientContext } from "@getpaseo/plugin/client";
 import { Main } from "./client/main";
 
 export default function contribute(client: PluginClientContext) {
@@ -638,21 +638,21 @@ export default function contribute(client: PluginClientContext) {
 
 | Field        | Meaning                                                                                                                      |
 | ------------ | ---------------------------------------------------------------------------------------------------------------------------- |
-| `theme`      | Typed `PluginTheme` color tokens for the active Otto theme.                                                                  |
+| `theme`      | Typed `PluginTheme` color tokens for the active Shaseo theme.                                                                |
 | `host`       | Selected host `id` and display `label`.                                                                                      |
 | `layout`     | `compact` and the `ios`, `android`, or `web` platform.                                                                       |
 | `navigation` | Optional client navigation. `openAgent({ agentId })` and `openWorkspace({ workspaceId })` open targets on the selected host. |
 
-Otto owns the route, header, close action, host picker, error boundary, and query client. The plugin owns the surface body.
+Shaseo owns the route, header, close action, host picker, error boundary, and query client. The plugin owns the surface body.
 
 ## Host UI
 
-Import Otto-owned UI from `@otto-code/plugin/client/react-native` in client code. This example
+Import Shaseo-owned UI from `@getpaseo/plugin/client/react-native` in client code. This example
 opens a controlled modal, renders a host icon, and confirms the action with a toast:
 
 ```tsx
-import type { PluginSurfaceProps } from "@otto-code/plugin/client";
-import { Icon, Modal, useToast } from "@otto-code/plugin/client/react-native";
+import type { PluginSurfaceProps } from "@getpaseo/plugin/client";
+import { Icon, Modal, useToast } from "@getpaseo/plugin/client/react-native";
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 
@@ -731,8 +731,8 @@ Modal children keep the plugin runtime context. `useOtto`, `useRpc`, `useWorkspa
 
 ### Scrolling
 
-Import `ScrollView` and `FlatList` from `@otto-code/plugin/client/react-native` when content can appear in a
-Otto modal. They accept React Native props and refs and integrate with the sheet's gestures. Outside
+Import `ScrollView` and `FlatList` from `@getpaseo/plugin/client/react-native` when content can appear in a
+Shaseo modal. They accept React Native props and refs and integrate with the sheet's gestures. Outside
 a sheet they use ordinary React Native scrolling. Do not import bottom-sheet libraries directly.
 
 Use one vertical scroll owner: either the default modal body, or your own list with
@@ -745,7 +745,7 @@ container without changing these gestures. Expand the sheet before using list me
 `scrollToEnd`; the sheet locks list offsets below its largest height.
 
 ```tsx
-import { FlatList, Modal } from "@otto-code/plugin/client/react-native";
+import { FlatList, Modal } from "@getpaseo/plugin/client/react-native";
 import { Text } from "react-native";
 
 // Inside your controlled Modal:
@@ -775,7 +775,7 @@ user action and await it before reporting success. It rejects if the platform de
 clipboard is unavailable; browser permissions and secure-context requirements still apply.
 
 ```tsx
-import { copyText, useToast } from "@otto-code/plugin/client/react-native";
+import { copyText, useToast } from "@getpaseo/plugin/client/react-native";
 
 // Inside your component:
 const toast = useToast();
@@ -790,7 +790,7 @@ async function copyResult() {
 ```
 
 Programmatic copying and native text selection are separate interactions. Use `<Text selectable>`
-for long-press selection and OS Copy. Import `TextInput` from `@otto-code/plugin/client/react-native` for modal forms. It accepts React Native
+for long-press selection and OS Copy. Import `TextInput` from `@getpaseo/plugin/client/react-native` for modal forms. It accepts React Native
 input props and refs, supports OS Paste, and registers focus with the native sheet so the keyboard
 can raise the form. Outside a sheet it uses the ordinary input. A plain React Native input supports
 Paste too, but does not register focus with the sheet; the keyboard can cover it. No clipboard read
@@ -820,7 +820,7 @@ Showing another toast replaces the currently visible toast. An empty message is 
 
 ### Icons
 
-`Icon` renders a [Lucide icon](https://lucide.dev/icons/) from Otto's installed icon set. Plugin bundles do not import
+`Icon` renders a [Lucide icon](https://lucide.dev/icons/) from Shaseo's installed icon set. Plugin bundles do not import
 `lucide-react-native` or `react-native-svg`.
 
 | Prop    | Type     | Required | Behavior                                        |
@@ -832,11 +832,11 @@ Showing another toast replaces the currently visible toast. An empty message is 
 ## Timeline items
 
 A plugin can replace an agent timeline entry with its own data and React Native renderer. Both
-registrations are client contributions. Otto applies the transformer while building the render
+registrations are client contributions. Shaseo applies the transformer while building the render
 model, including every live streaming update.
 
 ```tsx
-import type { PluginClientContext, PluginTimelineItemProps } from "@otto-code/plugin/client";
+import type { PluginClientContext, PluginTimelineItemProps } from "@getpaseo/plugin/client";
 import { Text } from "react-native";
 import { z } from "zod";
 
@@ -877,14 +877,14 @@ export default function contribute(client: PluginClientContext) {
 provider- or tool-specific recognition. Returning `undefined` keeps the original entry. Returning
 `items` replaces it; an empty array removes it. Item `data` must be JSON-compatible. The `phase`
 input is `"streaming"` for running tool calls and loading reasoning, and `"complete"` otherwise.
-Each replacement may set an optional plugin-local `id`; otherwise Otto uses its index within that
+Each replacement may set an optional plugin-local `id`; otherwise Shaseo uses its index within that
 source item's output.
 
-Renderers receive `agentId`, `item`, `timestamp`, `theme`, `host`, and `layout`. Otto validates
+Renderers receive `agentId`, `item`, `timestamp`, `theme`, `host`, and `layout`. Shaseo validates
 `item.data` with the registered schema before rendering. Keep transformers synchronous and
-deterministic. Otto memoizes results by source-item reference and derives replacement identity from
+deterministic. Shaseo memoizes results by source-item reference and derives replacement identity from
 the source row, so updates to one streaming item do not remount its renderer. Use the exported
-`useRevealedText(text, phase)` hook when a renderer should pace streaming text like Otto's built-in
+`useRevealedText(text, phase)` hook when a renderer should pace streaming text like Shaseo's built-in
 assistant rows.
 
 ### Append a timeline row from the daemon
@@ -892,7 +892,7 @@ assistant rows.
 A server handler can add a plugin-owned row to canonical history:
 
 ```ts
-import type { PluginHandlerContext } from "@otto-code/plugin/server";
+import type { PluginHandlerContext } from "@getpaseo/plugin/server";
 
 async function publishReview(agentId: string, { otto }: PluginHandlerContext) {
   await otto.agents.ref(agentId).timeline.append({
@@ -915,13 +915,13 @@ async function publishReview(agentId: string, { otto }: PluginHandlerContext) {
 
 The daemon stamps `pluginId` from the calling plugin session and rejects this RPC from non-plugin
 sessions. The row appears live, survives timeline refetches, and keeps only the latest value for the
-same plugin and `id`. If its renderer is missing, Otto shows the existing unavailable row. Daemons
+same plugin and `id`. If its renderer is missing, Shaseo shows the existing unavailable row. Daemons
 reject `data` over the limit rather than truncating it. Daemons that support this operation
 advertise `server_info.features.pluginTimelineItems`.
 
 ## Theme and layout
 
-Plugin UI runs on desktop, browser, iOS, and Android, across every Otto theme. `theme` is a typed `PluginTheme` mapped from the active host theme. Color and spacing must come from those props. Hardcoded colors and unstyled `Text` break when the host theme changes.
+Plugin UI runs on desktop, browser, iOS, and Android, across every Shaseo theme. `theme` is a typed `PluginTheme` mapped from the active host theme. Color and spacing must come from those props. Hardcoded colors and unstyled `Text` break when the host theme changes.
 
 Recreate styles when `theme` or `layout.compact` changes.
 
@@ -951,7 +951,7 @@ Workspace and agent panels receive the same `theme`, `layout`, and optional `nav
 `name`. A theme is data, so it needs no component file:
 
 ```ts
-import type { PluginClientContext } from "@otto-code/plugin/client";
+import type { PluginClientContext } from "@getpaseo/plugin/client";
 
 export default function contribute(client: PluginClientContext) {
   client.addTheme({
@@ -973,7 +973,7 @@ export default function contribute(client: PluginClientContext) {
 }
 ```
 
-Every color is a hex string; anything else fails to load. Otto expands the palette into the full
+Every color is a hex string; anything else fails to load. Shaseo expands the palette into the full
 token set the matching built-in appearance uses, so a contributed theme covers panels, menus, diffs, status
 colors, and the terminal without listing them.
 
@@ -988,13 +988,13 @@ colors, and the terminal without listing them.
 | `mutedForeground` | Secondary text                                                                 |
 | `ring`            | Extra-muted text and raised-surface tint; terminal bright black in dark themes |
 
-Otto derives focus feedback from the accent colors and retains its built-in scrollbar palette.
+Shaseo derives focus feedback from the accent colors and retains its built-in scrollbar palette.
 
-`appearance` is `"light"` or `"dark"`. Otto uses it to select the matching surface, status,
+`appearance` is `"light"` or `"dark"`. Shaseo uses it to select the matching surface, status,
 diff, syntax, terminal, and shadow derivation.
 
 Only one contributed theme is active at a time. Selecting one persists the choice; if the plugin is
-later disabled or removed, Otto falls back to the default theme rather than leaving the app
+later disabled or removed, Shaseo falls back to the default theme rather than leaving the app
 unpainted.
 
 Themes need a host that supports them. A client released before `addTheme` cannot evaluate that client entry and reports
@@ -1011,19 +1011,19 @@ Call `client.openSettings(id)` or a Command Center callback's `openSettings(id)`
 of your own screens. Each installation has its own values and route, even when several hosts
 install the same plugin.
 
-The component receives `PluginSurfaceProps`. Otto owns the header, back navigation, safe areas,
+The component receives `PluginSurfaceProps`. Shaseo owns the header, back navigation, safe areas,
 scrolling, and the centered settings column. Compact windows push a full-screen detail; wide
 windows keep the settings sidebar. Render content inside that frame using React Native components.
 A disabled or removed plugin leaves an unavailable screen with working Back navigation.
 
 ### Named UI components
 
-Import settings components from `@otto-code/plugin/client/ui`. They work with your own state and RPCs;
+Import settings components from `@getpaseo/plugin/client/ui`. They work with your own state and RPCs;
 no form wrapper or storage binding is required.
 
 ```tsx
 import { useState } from "react";
-import { SettingsCard, SettingsSection, SettingsSwitch } from "@otto-code/plugin/client/ui";
+import { SettingsCard, SettingsSection, SettingsSwitch } from "@getpaseo/plugin/client/ui";
 
 export function DisplaySettings() {
   const [visible, setVisible] = useState(true);
@@ -1037,15 +1037,15 @@ export function DisplaySettings() {
 }
 ```
 
-| Component                          | Props and behavior                                                                                                                      |
-| ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `SettingsGroup`, `SettingsSection` | Required `title`, `children`; optional `info` tooltip, `trailing` content, `testID`. Own section spacing and headings.                  |
-| `SettingsCard`                     | `children`, optional `testID`. Owns the card surface and dividers between direct children. Give mapped rows stable React keys.          |
-| `SettingsRow`                      | Required `label`; optional `hint`, `error`, `children`, `testID`. Wrap any custom control or content.                                   |
-| `SettingsSwitch`                   | Row props plus required `value: boolean`, `onValueChange`; optional `disabled`.                                                         |
-| `SettingsSelect`                   | Row props plus required string `value`, `options: { label, value }[]`, `onValueChange`; optional `disabled`. Uses Otto's adaptive menu. |
-| `SettingsInput`                    | Row props plus required `onChangeText`; optional `initialValue`, `placeholder`, `disabled`, `secureTextEntry`, `ref`.                   |
-| `SettingsAction`                   | Row props plus required `actionLabel`, `onPress`; optional `disabled`.                                                                  |
+| Component                          | Props and behavior                                                                                                                        |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `SettingsGroup`, `SettingsSection` | Required `title`, `children`; optional `info` tooltip, `trailing` content, `testID`. Own section spacing and headings.                    |
+| `SettingsCard`                     | `children`, optional `testID`. Owns the card surface and dividers between direct children. Give mapped rows stable React keys.            |
+| `SettingsRow`                      | Required `label`; optional `hint`, `error`, `children`, `testID`. Wrap any custom control or content.                                     |
+| `SettingsSwitch`                   | Row props plus required `value: boolean`, `onValueChange`; optional `disabled`.                                                           |
+| `SettingsSelect`                   | Row props plus required string `value`, `options: { label, value }[]`, `onValueChange`; optional `disabled`. Uses Shaseo's adaptive menu. |
+| `SettingsInput`                    | Row props plus required `onChangeText`; optional `initialValue`, `placeholder`, `disabled`, `secureTextEntry`, `ref`.                     |
+| `SettingsAction`                   | Row props plus required `actionLabel`, `onPress`; optional `disabled`.                                                                    |
 
 `SettingsInput` owns in-progress text. `initialValue` seeds it when mounted. Its ref exposes
 `focus()`, `blur()`, `getText()`, and `replaceText(text)` for explicit programmatic changes.
@@ -1057,7 +1057,7 @@ can sit beside or inside these components.
 Define a settings document in `shared/`:
 
 ```ts
-import { defineSettings } from "@otto-code/plugin";
+import { defineSettings } from "@getpaseo/plugin";
 import { z } from "zod";
 
 export const preferences = defineSettings({
@@ -1122,7 +1122,7 @@ Register one panel for workspace or agent context:
 `client/review.tsx`:
 
 ```tsx
-import { type PluginAgentPanelProps, useAgent, useWorkspace } from "@otto-code/plugin/client";
+import { type PluginAgentPanelProps, useAgent, useWorkspace } from "@getpaseo/plugin/client";
 import { useMemo } from "react";
 import { Text, View } from "react-native";
 
@@ -1153,7 +1153,7 @@ export function ReviewPanel({ theme, layout, workspaceId, agentId }: PluginAgent
 `index.client.tsx`:
 
 ```ts
-import type { PluginClientContext } from "@otto-code/plugin/client";
+import type { PluginClientContext } from "@getpaseo/plugin/client";
 import { ReviewPanel } from "./client/review";
 
 export default function contribute(client: PluginClientContext) {
@@ -1182,7 +1182,7 @@ export default function contribute(client: PluginClientContext) {
 
 A workspace panel receives `PluginWorkspacePanelProps`: `context: "workspace"`, `theme`, `host`, `layout`, and `workspaceId`. An agent panel receives `PluginAgentPanelProps`: `context: "agent"`, the same common fields and `workspaceId`, plus `agentId`.
 
-Read cached state with `useWorkspace(workspaceId, selector)` and `useAgent(agentId, selector)`. A selector is required. Otto compares its result shallowly, so selecting `{ name, status }` does not re-render when unrelated fields change. Select every field the component renders in one call; do not select the whole snapshot.
+Read cached state with `useWorkspace(workspaceId, selector)` and `useAgent(agentId, selector)`. A selector is required. Shaseo compares its result shallowly, so selecting `{ name, status }` does not re-render when unrelated fields change. Select every field the component renders in one call; do not select the whole snapshot.
 
 Both hooks return `null` when the record is unavailable. Otherwise they run synchronously against normalized client state. Snapshot DTOs and their nested values are deeply readonly and frozen at runtime. Do not call plugin RPC to discover the current workspace or agent. Fetch optional or vendor-specific enrichment after the component renders.
 
@@ -1225,7 +1225,7 @@ Agent snapshot fields:
 | `parentAgentId`     | `string \| null`                                               |
 | `labels`            | `Record<string, string>`                                       |
 
-Otto owns tab focus, splitting, closing, persistence, query state, the API/RPC providers, and the render error boundary. A restored tab whose plugin, panel, context, workspace, or agent is unavailable stays open with an unavailable message instead of crashing the workspace.
+Shaseo owns tab focus, splitting, closing, persistence, query state, the API/RPC providers, and the render error boundary. A restored tab whose plugin, panel, context, workspace, or agent is unavailable stays open with an unavailable message instead of crashing the workspace.
 
 ## Command Center items
 
@@ -1234,7 +1234,7 @@ Open the Command Center with **⌘K** on macOS or **Ctrl+K** on Windows and Linu
 Register an action and open a panel from the callback:
 
 ```tsx
-import { defineRpc } from "@otto-code/plugin";
+import { defineRpc } from "@getpaseo/plugin";
 import { z } from "zod";
 
 const refreshReview = defineRpc({
@@ -1275,18 +1275,18 @@ Every callback receives:
 | Field                     | Context             | Meaning                                                                                                         |
 | ------------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- |
 | `context`                 | All                 | Matching discriminator.                                                                                         |
-| `otto`                    | All                 | Selected host's existing `OttoApi`.                                                                             |
+| `shaseo`                  | All                 | Selected host's existing `OttoApi`.                                                                             |
 | `rpc(contract, input)`    | All                 | Typed call to this installation's daemon-side plugin handler.                                                   |
 | `openSurface(id)`         | All                 | Opens one of this plugin's registered global surfaces.                                                          |
 | `workspace`               | Workspace and agent | Synchronous workspace snapshot.                                                                                 |
 | `agent`                   | Agent               | Synchronous matching agent snapshot.                                                                            |
 | `openPanel(id, options?)` | Workspace and agent | Opens a registered panel in the callback's current context. Pass `{ location: "explorer" }` to target Explorer. |
 
-An agent callback may open either an agent panel or a workspace panel. A workspace callback may open only a workspace panel. Unknown surface and panel IDs fail visibly. Use `otto` for normal workspace, agent, provider, and daemon-config operations. Use `rpc` for plugin-specific filesystem, credential, vendor, or daemon-local work.
+An agent callback may open either an agent panel or a workspace panel. A workspace callback may open only a workspace panel. Unknown surface and panel IDs fail visibly. Use `shaseo` for normal workspace, agent, provider, and daemon-config operations. Use `rpc` for plugin-specific filesystem, credential, vendor, or daemon-local work.
 
 ## Slash commands
 
-Register a command that runs in the Otto client when the user submits `/name args` from the
+Register a command that runs in the Shaseo client when the user submits `/name args` from the
 message composer. The text is never sent to the agent:
 
 ```ts
@@ -1311,8 +1311,8 @@ client.addSlashCommand({
 | `onSubmit`     | Yes      | Client callback for the matching context.      |
 
 `onSubmit` receives the matching Command Center callback context plus `args`. For `/review src`,
-`args` is `"src"`; Otto trims only the remainder's leading and trailing whitespace and leaves
-parsing to the plugin. Otto owns the autocomplete row, input clearing, and the error toast. It
+`args` is `"src"`; Shaseo trims only the remainder's leading and trailing whitespace and leaves
+parsing to the plugin. Shaseo owns the autocomplete row, input clearing, and the error toast. It
 does not wait for `onSubmit` or show a pending state; use a composer pill or panel for that.
 
 Precedence is built-in client commands, plugin commands, then provider commands. A lower-precedence
@@ -1352,7 +1352,7 @@ review.remove();
 ```
 
 Omit `label` for an icon-only header button. Menus and popovers show a chevron on wide layouts.
-Compact header buttons use icons without labels or chevrons. Otto moves excess contributions
+Compact header buttons use icons without labels or chevrons. Shaseo moves excess contributions
 into a shared overflow menu. Placement and overflow are host decisions.
 
 ## Composer pills
@@ -1383,7 +1383,7 @@ const pill = client.addComposerPill({
 
 ## Button descriptor
 
-These contracts are exported from `@otto-code/plugin/client`.
+These contracts are exported from `@getpaseo/plugin/client`.
 
 | Field      | Required | Meaning                                                                 |
 | ---------- | -------- | ----------------------------------------------------------------------- |
@@ -1401,8 +1401,8 @@ type PluginButtonBehavior =
   | { kind: "popover"; Content: React.ComponentType<PluginButtonContentProps> };
 ```
 
-An action runs on the client. Otto marks the button busy until its promise settles, blocks repeated
-presses, and shows failures in a toast. A failed action can be retried. Use the client's `otto` for
+An action runs on the client. Shaseo marks the button busy until its promise settles, blocks repeated
+presses, and shows failures in a toast. A failed action can be retried. Use the client's `shaseo` for
 ordinary operations and `rpc` for plugin-specific backend work.
 
 Menus and popovers open anchored surfaces on wide layouts and bottom sheets on compact layouts.
@@ -1437,7 +1437,7 @@ const behavior: PluginButtonBehavior = {
 
 An item requires `kind: "item"`, `id`, `title`, and `behavior`. Its optional `icon`, `visible`, and
 `disabled` follow the button rules. A separator contains only `kind: "separator"` and `id`.
-Otto removes leading, trailing, and consecutive separators after filtering hidden items.
+Shaseo removes leading, trailing, and consecutive separators after filtering hidden items.
 
 Items can use all three behaviors. Nested menus open flyouts on wide layouts and pages with back
 navigation within the same compact sheet. Custom content pages open on selection, never hover.
@@ -1446,11 +1446,11 @@ Choosing an action closes the menu; opening another page keeps it open.
 ### Custom icons and popover content
 
 `PluginButtonIconProps` contains `theme`, `host`, `layout`, `size`, `color`, and the target context.
-Render a React Native icon or indicator within the supplied size. Otto bounds the icon slot and
+Render a React Native icon or indicator within the supplied size. Shaseo bounds the icon slot and
 owns all pointer interaction. The icon component can use plugin hooks.
 
 `PluginButtonContentProps` contains `theme`, `host`, `layout`, the target context, and `close()`.
-Render the body only; Otto owns anchoring, scrolling, padding, and sheet presentation. Content can
+Render the body only; Shaseo owns anchoring, scrolling, padding, and sheet presentation. Content can
 use `useOtto`, `useRpc`, `useWorkspace`, `useAgent`, and the installation's React Query cache.
 
 The target context is one of:
@@ -1475,16 +1475,16 @@ Hiding or disabling a button closes its surface. Updating its behavior also clos
 Hiding preserves the registration, so showing it again restores its position. It does not cancel
 an action already in progress.
 
-`remove()` is idempotent. Updates after removal do nothing. Otto removes outstanding buttons when
+`remove()` is idempotent. Updates after removal do nothing. Shaseo removes outstanding buttons when
 the plugin installation or host connection is torn down. Return cleanup from the client entry for
 your subscriptions, timers, and other resources.
 
-## Use the Otto SDK
+## Use the Shaseo SDK
 
-Use `useOtto()` for ordinary Otto operations from a surface. It borrows the selected host's existing connection; do not create another client.
+Use `useOtto()` for ordinary Shaseo operations from a surface. It borrows the selected host's existing connection; do not create another client.
 
 ```tsx
-import { type PluginSurfaceProps, useOtto } from "@otto-code/plugin/client";
+import { type PluginSurfaceProps, useOtto } from "@getpaseo/plugin/client";
 import { Pressable, Text } from "react-native";
 
 function PullRequestAction({ theme }: PluginSurfaceProps) {
@@ -1514,18 +1514,18 @@ function PullRequestAction({ theme }: PluginSurfaceProps) {
 }
 ```
 
-The returned API covers projects, workspaces, agents, terminals, providers, and daemon config. See the [SDK API reference](/docs/sdk/reference) for its methods. Connection lifecycle methods are intentionally absent because Otto owns the connection.
+The returned API covers projects, workspaces, agents, terminals, providers, and daemon config. See the [SDK API reference](/docs/sdk/reference) for its methods. Connection lifecycle methods are intentionally absent because Shaseo owns the connection.
 
 ## Add plugin-specific backend behavior
 
-Use plugin RPC only for work that is not a normal Otto operation: reading a vendor API, accessing daemon-local resources, or keeping credentials off the client.
+Use plugin RPC only for work that is not a normal Shaseo operation: reading a vendor API, accessing daemon-local resources, or keeping credentials off the client.
 
 Define one contract with Zod, handle it in the subprocess, and call it from the surface:
 
 `shared/greeting.ts`:
 
 ```ts
-import { defineRpc } from "@otto-code/plugin";
+import { defineRpc } from "@getpaseo/plugin";
 import { z } from "zod";
 
 export const greeting = defineRpc({
@@ -1538,7 +1538,7 @@ export const greeting = defineRpc({
 `client/greeting.tsx`:
 
 ```tsx
-import { useRpc } from "@otto-code/plugin/client";
+import { useRpc } from "@getpaseo/plugin/client";
 import { greeting } from "../shared/greeting";
 
 export function GreetingButton() {
@@ -1551,7 +1551,7 @@ export function GreetingButton() {
 `server/greeting.ts`:
 
 ```ts
-import type { RpcInput } from "@otto-code/plugin";
+import type { RpcInput } from "@getpaseo/plugin";
 import { greeting } from "../shared/greeting";
 
 export function createGreeting({ name }: RpcInput<typeof greeting>) {
@@ -1562,7 +1562,7 @@ export function createGreeting({ name }: RpcInput<typeof greeting>) {
 `index.client.tsx`:
 
 ```ts
-import type { PluginClientContext } from "@otto-code/plugin/client";
+import type { PluginClientContext } from "@getpaseo/plugin/client";
 import { GreetingButton } from "./client/greeting";
 
 export default function contribute(client: PluginClientContext) {
@@ -1574,7 +1574,7 @@ export default function contribute(client: PluginClientContext) {
 `index.server.ts`:
 
 ```ts
-import type { PluginServerContext } from "@otto-code/plugin/server";
+import type { PluginServerContext } from "@getpaseo/plugin/server";
 import { createGreeting } from "./server/greeting";
 import { greeting } from "./shared/greeting";
 
@@ -1597,9 +1597,9 @@ console.log("Refreshing issues");
 console.error("Issue refresh failed", error);
 ```
 
-Otto adds `[otto]` entries when the plugin starts loading, becomes ready, starts stopping, and has
+Shaseo adds `[otto]` entries when the plugin starts loading, becomes ready, starts stopping, and has
 stopped. It records compilation and load failures as stderr entries, including failures that happen
-before the plugin subprocess starts. Otto also captures output emitted during initialization, RPC
+before the plugin subprocess starts. Shaseo also captures output emitted during initialization, RPC
 handlers, cleanup, and process failure. Protocol traffic uses a separate channel, so `console.log()`
 cannot corrupt plugin RPCs.
 
@@ -1607,19 +1607,19 @@ Open **Settings → Plugins → Logs** for the plugin, or inspect the same recen
 CLI:
 
 ```bash
-otto plugin logs my-plugin
-otto plugin logs my-plugin --json
-otto --host <url> plugin logs my-plugin
+shaseo plugin logs my-plugin
+shaseo plugin logs my-plugin --json
+shaseo --host <url> plugin logs my-plugin
 ```
 
 The command returns a snapshot rather than following live output. Refresh the settings view or run
 the command again for newer entries. Each entry includes its timestamp, stdout or stderr stream,
 sequence, and message.
 
-Otto retains up to 500 entries and 256 KiB per plugin in memory. Individual lines are capped at
+Shaseo retains up to 500 entries and 256 KiB per plugin in memory. Individual lines are capped at
 16 KiB. Reload, disable, compilation failure, initialization failure, and process failure retain the
 tail. Removing the plugin clears it, and a daemon restart starts a new tail. Structured copies are
-also written to the daemon log at `$OTTO_HOME/daemon.log`.
+also written to the daemon log at `$SHASEO_HOME/daemon.log`.
 
 Only daemon-side output is captured. Logs from client surfaces remain in the app runtime. Do not log
 credentials, access tokens, or other secrets: connected users can read the retained tail, and the
@@ -1632,7 +1632,7 @@ An attachment source searches external resources and returns a stable text snaps
 `shared/issues.ts`:
 
 ```ts
-import { defineAttachmentSource, defineRpc } from "@otto-code/plugin";
+import { defineAttachmentSource, defineRpc } from "@getpaseo/plugin";
 import { z } from "zod";
 
 export const searchIssues = defineRpc({
@@ -1666,7 +1666,7 @@ export const issues = defineAttachmentSource({
 `server/issues.ts`:
 
 ```ts
-import type { RpcInput } from "@otto-code/plugin";
+import type { RpcInput } from "@getpaseo/plugin";
 import { searchIssues } from "../shared/issues";
 
 export function search({ query }: RpcInput<typeof searchIssues>) {
@@ -1677,7 +1677,7 @@ export function search({ query }: RpcInput<typeof searchIssues>) {
 `index.client.tsx`:
 
 ```ts
-import type { PluginClientContext } from "@otto-code/plugin/client";
+import type { PluginClientContext } from "@getpaseo/plugin/client";
 import { issues } from "./shared/issues";
 
 export default function contribute(client: PluginClientContext) {
@@ -1689,7 +1689,7 @@ export default function contribute(client: PluginClientContext) {
 `index.server.ts`:
 
 ```ts
-import type { PluginServerContext } from "@otto-code/plugin/server";
+import type { PluginServerContext } from "@getpaseo/plugin/server";
 import { search } from "./server/issues";
 import { searchIssues } from "./shared/issues";
 
@@ -1699,11 +1699,11 @@ export default function contribute(server: PluginServerContext) {
 }
 ```
 
-Otto owns the composer menu, search picker, selected pill, draft state, and submission. The `text` value is the complete snapshot sent to the agent.
+Shaseo owns the composer menu, search picker, selected pill, draft state, and submission. The `text` value is the complete snapshot sent to the agent.
 
 ## Hosts and lifecycle
 
-Plugins are installed per daemon. When the same contribution exists on several connected hosts, Otto shows one sidebar item and adds a host picker. The selected host supplies the bundle, Otto API, RPC transport, and query cache. Calls never fall through to another host when the selected host is offline.
+Plugins are installed per daemon. When the same contribution exists on several connected hosts, Shaseo shows one sidebar item and adds a host picker. The selected host supplies the bundle, Shaseo API, RPC transport, and query cache. Calls never fall through to another host when the selected host is offline.
 
 Attachment sources remain scoped to each composer's host.
 
@@ -1714,7 +1714,7 @@ remains as unavailable until its matching contribution returns or the user close
 failures stay inside the plugin error boundary.
 
 A failed installation remains configured. Correct the source or API requirement and run
-`otto plugin reload <id>` to load it again. The replacement registrations restore available
+`shaseo plugin reload <id>` to load it again. The replacement registrations restore available
 surfaces, panels and settings screens. Reload tears down active provider sessions; reopening one
 requires that provider's [persistence contract](/docs/plugins/v0.8/providers#add-persistence-and-replay).
 Recovery does not retry an interrupted turn.
@@ -1722,37 +1722,37 @@ Recovery does not retry an interrupted turn.
 ## CLI reference
 
 ```bash
-otto plugin init /absolute/path/to/plugin
-otto plugin install /absolute/path/to/plugin
-otto plugin install /absolute/path/to/plugin --id another-runtime-id
-otto plugin add owner/repository
-otto plugin add https://git.example.com/owner/repository.git --ref main
-otto plugin add owner/monorepo:plugins/review
-otto plugin ls [id]
-otto plugin update <id>
-otto plugin update --all
-otto plugin reload my-plugin
-otto plugin logs my-plugin
-otto plugin disable my-plugin
-otto plugin enable my-plugin
-otto plugin remove my-plugin
+shaseo plugin init /absolute/path/to/plugin
+shaseo plugin install /absolute/path/to/plugin
+shaseo plugin install /absolute/path/to/plugin --id another-runtime-id
+shaseo plugin add owner/repository
+shaseo plugin add https://git.example.com/owner/repository.git --ref main
+shaseo plugin add owner/monorepo:plugins/review
+shaseo plugin ls [id]
+shaseo plugin update <id>
+shaseo plugin update --all
+shaseo plugin reload my-plugin
+shaseo plugin logs my-plugin
+shaseo plugin disable my-plugin
+shaseo plugin enable my-plugin
+shaseo plugin remove my-plugin
 ```
 
 `ls` reports runtime state, source details, and the installed commit without contacting the remote.
-Use `update` when you want Otto to contact a tracked Git remote and install an available update.
+Use `update` when you want Shaseo to contact a tracked Git remote and install an available update.
 
 Put `--host <url>` before a management command when the target is not the CLI's default daemon. `remove`
 never deletes a directory source; it deletes the managed checkout for a Git source. The install-time
 `--id` is the runtime ID and allows the same directory or repository to be installed more than once.
 
-> **Trust every plugin you add.** `otto plugin add` and `otto plugin install` mean “I trust this codebase.” Server code and Git preparation commands run unsandboxed with the daemon user's access on the daemon host; client contributions run inside Otto. Dependencies and future updates are part of that decision. With the global `--host` option, commands run on the remote daemon host.
+> **Trust every plugin you add.** `shaseo plugin add` and `shaseo plugin install` mean “I trust this codebase.” Server code and Git preparation commands run unsandboxed with the daemon user's access on the daemon host; client contributions run inside Shaseo. Dependencies and future updates are part of that decision. With the global `--host` option, commands run on the remote daemon host.
 
 An existing directory wins over `owner/repository` GitHub shorthand. Append `:relative/path` when
 the plugin lives below the repository root. Omit `--ref` to track the default branch. Explicit
 branches track updates; tags and commits stay pinned.
 
 Most plugins should omit `build`. Use it only when the staged checkout must install a dependency
-that Otto does not provide, generate source or assets, or perform another required preparation
+that Shaseo does not provide, generate source or assets, or perform another required preparation
 step:
 
 ```json
@@ -1766,7 +1766,7 @@ step:
 }
 ```
 
-`build` is a list of non-empty argv arrays. Otto runs each executable directly, without a shell,
+`build` is a list of non-empty argv arrays. Shaseo runs each executable directly, without a shell,
 from the staged plugin directory after resolving the exact commit and manifest. It never infers a
 package manager or commands from lockfiles. Install and update both run `build` before validation,
 compilation, activation, or replacement. A failing command reports its output, discards the
@@ -1777,11 +1777,11 @@ Run `npm run typecheck` before install or reload. Manage plugin source entries w
 
 The daemon-wide **Enable plugins** switch lives under **Settings → Plugins**. A configured plugin remains `disabled` until that switch and the plugin's own enabled state are both on.
 
-The switch is the root `pluginsEnabled` field in `config.json`. After changing it, run `otto reload --json`. Enabling starts every configured plugin whose own `enabled` value is not `false`; disabling tears down all plugins. No daemon restart is required. Manual edits to plugin source entries are not reloaded; use the plugin lifecycle commands for those.
+The switch is the root `pluginsEnabled` field in `config.json`. After changing it, run `shaseo reload --json`. Enabling starts every configured plugin whose own `enabled` value is not `false`; disabling tears down all plugins. No daemon restart is required. Manual edits to plugin source entries are not reloaded; use the plugin lifecycle commands for those.
 
 ## Load failures
 
-Use `otto plugin ls` to read the current status and error.
+Use `shaseo plugin ls` to read the current status and error.
 
 | Symptom                                                               | Check                                                                                                                                   |
 | --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1793,6 +1793,6 @@ Use `otto plugin ls` to read the current status and error.
 | Sidebar item is missing                                               | The plugin is `running`, the item references an existing surface, the icon name is valid, and the client is on the installation's host. |
 | Client module is unavailable                                          | Import only the host-provided client modules listed above.                                                                              |
 | RPC rejects                                                           | Check both Zod schemas and the daemon-side handler error.                                                                               |
-| Edited code does not appear                                           | Run `npm run typecheck`, then `otto plugin reload <id>`.                                                                                |
-| Reload fails                                                          | Read `otto plugin ls` and `otto plugin logs <id>`, fix the source error, then reload; Otto does not restore the previous bundle.        |
-| Plugin exits unexpectedly                                             | Read `otto plugin logs <id>` for retained initialization, cleanup, stderr, and final crash output.                                      |
+| Edited code does not appear                                           | Run `npm run typecheck`, then `shaseo plugin reload <id>`.                                                                              |
+| Reload fails                                                          | Read `shaseo plugin ls` and `shaseo plugin logs <id>`, fix the source error, then reload; Shaseo does not restore the previous bundle.  |
+| Plugin exits unexpectedly                                             | Read `shaseo plugin logs <id>` for retained initialization, cleanup, stderr, and final crash output.                                    |

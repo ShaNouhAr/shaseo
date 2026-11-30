@@ -37,7 +37,7 @@ function runLane(overrides = {}, powershell = false) {
   }
 }
 
-test("the shell dev lane seeds Otto's checkout home on 6788", () => {
+test("the shell dev lane seeds Shaseo's checkout home on 6788", () => {
   const { result, config, directory } = runLane();
   assert.equal(result.Listen, "127.0.0.1:6788");
   assert.equal(path.resolve(result.Home), path.join(directory, "packages/desktop/.dev/otto-home"));
@@ -52,7 +52,7 @@ test("the Windows dev lane uses the same defaults", { skip: process.platform !==
   assert.equal(config.daemon.listen, result.Listen);
 });
 
-test("explicit Otto homes are honored without rewriting their config", () => {
+test("explicit Shaseo homes are honored without rewriting their config", () => {
   const directory = mkdtempSync(path.join(tmpdir(), "otto-explicit-home-"));
   const configFile = path.join(directory, "config.json");
   const original = '{"version":1,"daemon":{"listen":"127.0.0.1:6999"}}\n';

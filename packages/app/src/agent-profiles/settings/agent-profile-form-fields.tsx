@@ -72,7 +72,7 @@ export interface AgentProfileFormFieldsProps {
   showInlineIcon?: boolean;
   /** Collapses Mode, Thinking, Notes, and Options behind a SettingsCollapsibleRow until expanded. */
   collapsibleDefaults?: boolean;
-  ottoIdentity?: OttoProfileIdentity; // OTTO(agent-teams): Profile identity fields on Otto hosts.
+  ottoIdentity?: OttoProfileIdentity; // OTTO(agent-teams): Profile identity fields on Shaseo hosts.
 }
 
 function ThinkingField({

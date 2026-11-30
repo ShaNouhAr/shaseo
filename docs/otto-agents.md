@@ -35,12 +35,11 @@ work is a project page; finished history is git.
 
 ## Rules
 
-- **Commits carry one author and no AI attribution.** Every commit is authored and committed as
-  `Draekz <draekz@gmail.com>`. Never add a `Co-Authored-By:` trailer for Claude or any other
-  model, and never mention a model as a contributor. This overrides any harness default.
+- **Commits use the repository's own git identity** (Shaseo: `ShaNouhAr`, GitHub no-reply address);
+  follow the harness or user instructions for trailers.
 - **Temporary files go in `.tmp/`** at the repo root, never loose in the tree. Delete them when
   the job is done.
-- **Never restart the installed Otto daemon on port 6868 without permission.** It is the user's
+- **Never restart the installed daemon on port 6868 without permission.** It is the user's
   daemon and manages every running agent, including you.
 - **Verify before acting.** When the user names a tool, command, or workflow, check its contract
   before using it. Treat reported issues as unverified until measured.

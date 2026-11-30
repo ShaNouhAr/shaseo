@@ -6,7 +6,7 @@ order: 52
 category: TypeScript SDK
 ---
 
-<!-- OTTO(website): retain Otto public site and manual content. -->
+<!-- OTTO(website): retain Shaseo public site and manual content. -->
 
 # Agents with the SDK
 

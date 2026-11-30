@@ -10,7 +10,7 @@ import {
   localTtsVoices,
 } from "./model-catalog.js";
 
-describe("Otto speech model continuity", () => {
+describe("Shaseo speech model continuity", () => {
   it.each(["kokoro-multi-lang-v1_0", "kokoro-int8-multi-lang-v1_0"])(
     "keeps %s selectable in the canonical runtime",
     (id) => {

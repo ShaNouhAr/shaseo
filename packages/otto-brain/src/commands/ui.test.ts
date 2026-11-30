@@ -41,7 +41,7 @@ describe("standalone interactive UI command", () => {
     } catch (error) {
       expect(error).toMatchObject({
         code: "NO_TTY",
-        details: expect.stringContaining("@otto-code/cli"),
+        details: expect.stringContaining("@shaseo/cli"),
       });
     }
   });

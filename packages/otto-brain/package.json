@@ -1,11 +1,11 @@
 {
   "name": "@getpaseo/brain",
   "version": "0.18.2",
-  "description": "Otto Brain standalone runtime and host",
+  "description": "Shaseo Brain standalone runtime and host",
   "license": "AGPL-3.0-or-later",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Draek2077/otto-code.git",
+    "url": "git+https://github.com/ShaNouhAr/shaseo.git",
     "directory": "packages/otto-brain"
   },
   "bin": {

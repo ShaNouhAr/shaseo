@@ -12,7 +12,7 @@ import { addJsonOption, addLocalDaemonOptions } from "../../utils/command-option
 
 export function createDaemonCommand(): Command {
   // OTTO(identity)
-  const daemon = new Command("daemon").description("Manage the Otto daemon");
+  const daemon = new Command("daemon").description("Manage the Shaseo daemon");
   for (const command of [
     startCommand(),
     daemonRunCommand(),

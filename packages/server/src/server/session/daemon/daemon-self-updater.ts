@@ -46,7 +46,7 @@ const defaultRuntime: DaemonSelfUpdateRuntime = {
 
 const DESKTOP_MANAGED_UPDATE_ERROR =
   // OTTO(identity)
-  "This daemon is managed by Otto Desktop. Update Otto Desktop on the host.";
+  "This daemon is managed by Shaseo Desktop. Update Shaseo Desktop on the host.";
 
 export class DaemonSelfUpdater {
   private inProgress = false;

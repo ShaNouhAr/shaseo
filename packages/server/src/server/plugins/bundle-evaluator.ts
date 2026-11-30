@@ -4,7 +4,7 @@ import * as pluginProviderRuntime from "@getpaseo/plugin/server/provider";
 import * as pluginAcpRuntime from "@getpaseo/plugin/server/acp";
 import * as pluginUsageRuntime from "@getpaseo/plugin/server/usage";
 import * as pluginServerRuntime from "@getpaseo/plugin/server";
-import { ottoPluginServerModules } from "../otto/plugin-server-modules.js"; // OTTO(schedules): explicit Otto namespaces outside the upstream evaluator.
+import { ottoPluginServerModules } from "../otto/plugin-server-modules.js"; // OTTO(schedules): explicit Shaseo namespaces outside the upstream evaluator.
 import type { PluginServerContribution } from "@getpaseo/plugin/server";
 import * as zod from "zod";
 import { isPluginClientOnlySdkSpecifier } from "./plugin-sdk-specifiers.js";

@@ -119,7 +119,7 @@ async function proveRetainedDraft(input: {
   const { page, workspace, api, scope, origin, route } = input;
   const directory = path.join(
     workspace.repoPath,
-    ".otto/architectural-views/legacy-proof/drafts/legacy-first",
+    ".shaseo/architectural-views/legacy-proof/drafts/legacy-first",
   );
   await mkdir(directory, { recursive: true });
   const source = JSON.stringify(viewStarter("architecture", "Retained legacy"), null, 2);
@@ -283,9 +283,9 @@ for (const compact of [false, true])
         return "Architectural View authored and repaired. Human publication is required.";
       });
       await ottoProvider.refreshCatalog();
-      await mkdir(path.join(workspace.repoPath, ".otto/knowledge"), { recursive: true });
+      await mkdir(path.join(workspace.repoPath, ".shaseo/knowledge"), { recursive: true });
       await writeFile(
-        path.join(workspace.repoPath, ".otto/knowledge/architecture.md"),
+        path.join(workspace.repoPath, ".shaseo/knowledge/architecture.md"),
         "# Architecture\n\nAcceptance source.\n",
       );
       await gotoAppShell(page);

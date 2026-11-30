@@ -6,7 +6,7 @@ export function VisualizerAttribution() {
       <SettingsCard>
         <SettingsRow
           label="Visualizer"
-          hint="Render layer from Agent Flow by Simon Patole, licensed under Apache-2.0. Otto's offline bundle includes the full license. Provider collectors, the extension and the upstream relay are excluded."
+          hint="Render layer from Agent Flow by Simon Patole, licensed under Apache-2.0. Shaseo's offline bundle includes the full license. Provider collectors, the extension and the upstream relay are excluded."
         />
       </SettingsCard>
     </SettingsSection>

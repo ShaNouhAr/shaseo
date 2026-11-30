@@ -2,7 +2,7 @@
 
 Otto keeps its existing GitHub release pipeline, app IDs, store identities, signing
 secrets, and artifact names. Source workspaces remain `@getpaseo/*`. Published npm
-packages are `@otto-code/*`; the packing script renames manifests and compiled
+packages are `@shaseo/*`; the packing script renames manifests and compiled
 imports while preserving the SDK identifiers Paseo plugin authors use.
 
 ## Preparation and publication
@@ -51,7 +51,7 @@ verify it before the workflow has landed on `main`.
 `Android APK Release` builds the release APK directly on GitHub runners using
 Expo prebuild and Gradle. It uses the existing keystore secrets, checks the
 signature, rejects the Android debug certificate, and verifies package ID
-`me.ottocode.mobile` and the version code from `native-release-version.js`.
+`fr.shanouhar.shaseo` and the version code from `native-release-version.js`.
 The Hermes bundle pass remains separate from native assembly to bound memory use.
 Feature-specific asset checks return with the features that own those assets.
 

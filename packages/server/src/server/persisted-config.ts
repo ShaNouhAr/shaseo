@@ -1,5 +1,9 @@
 import { readFile } from "node:fs/promises";
-import { OTTO_APP_BASE_URL, OTTO_DEFAULT_LISTEN } from "@getpaseo/protocol/otto/identity";
+import {
+  OTTO_APP_BASE_URL,
+  OTTO_APP_ORIGIN,
+  OTTO_DEFAULT_LISTEN,
+} from "@getpaseo/protocol/otto/identity";
 import { PluginRegistriesSchema } from "@getpaseo/protocol/plugin-registry";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
@@ -427,7 +431,7 @@ const DEFAULT_PERSISTED_CONFIG = PersistedConfigSchema.parse({
   daemon: {
     listen: OTTO_DEFAULT_LISTEN, // OTTO(identity)
     cors: {
-      allowedOrigins: [OTTO_APP_BASE_URL], // OTTO(identity)
+      allowedOrigins: [OTTO_APP_ORIGIN], // FORK(identity): the hosted app is served from a path
     },
     relay: {
       enabled: false,

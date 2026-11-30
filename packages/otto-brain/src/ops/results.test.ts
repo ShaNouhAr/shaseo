@@ -31,7 +31,7 @@ function run(
 }
 
 test("benchmark scores use the writable Brain host home", () => {
-  const home = path.join(fixtureRoot(), ".otto");
+  const home = path.join(fixtureRoot(), ".shaseo");
   assert.equal(resolveResultsDir({ OTTO_HOME: home }), path.join(home, "otto-brain", "results"));
 });
 

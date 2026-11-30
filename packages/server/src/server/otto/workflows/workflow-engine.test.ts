@@ -267,11 +267,11 @@ describe("buildRunFromPlan", () => {
       id: "run_team",
       now: "NOW",
       teamId: "team_crew",
-      teamName: "The Otto Crew",
+      teamName: "The Shaseo Crew",
       cwd: "/repos/proj",
     });
     expect(built.teamId).toBe("team_crew");
-    expect(built.teamName).toBe("The Otto Crew");
+    expect(built.teamName).toBe("The Shaseo Crew");
     expect(built.cwd).toBe("/repos/proj");
   });
 

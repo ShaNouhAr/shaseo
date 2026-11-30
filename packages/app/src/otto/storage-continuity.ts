@@ -75,7 +75,7 @@ export function createOttoStorageContinuity(backing: AsyncStorageStatic): AsyncS
     await backing.removeItem(key);
   }
   function failure(error: unknown): Error {
-    return error instanceof Error ? error : new Error("Could not preserve Otto app state");
+    return error instanceof Error ? error : new Error("Could not preserve Shaseo app state");
   }
   return {
     ...backing,

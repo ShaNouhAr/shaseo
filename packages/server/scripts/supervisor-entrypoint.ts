@@ -18,7 +18,7 @@ import { reapTerminalWorkers } from "../src/terminal/terminal-worker-reaper.js";
 import { runSupervisor } from "./supervisor.js";
 import { resolveSupervisorLogFile } from "./supervisor-log-config.js";
 
-process.title = "Otto Supervisor"; // OTTO(identity)
+process.title = "Shaseo Supervisor"; // OTTO(identity)
 
 interface DaemonRunnerConfig {
   devMode: boolean;

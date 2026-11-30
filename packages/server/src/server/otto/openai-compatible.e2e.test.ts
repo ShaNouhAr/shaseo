@@ -9,7 +9,7 @@ import { BuiltinPluginLoader } from "../plugins/builtin/index.js";
 import { DaemonClient } from "../test-utils/daemon-client.js";
 import { createTestPaseoDaemon } from "../test-utils/paseo-daemon.js";
 
-test("the bundled Otto provider publishes shared client settings and completes a normal daemon chat", async () => {
+test("the bundled Shaseo provider publishes shared client settings and completes a normal daemon chat", async () => {
   const scratch = fileURLToPath(new URL("../../../../../.tmp/", import.meta.url));
   await mkdir(scratch, { recursive: true });
   const root = await mkdtemp(path.join(scratch, "otto-provider-e2e-"));
@@ -37,7 +37,7 @@ test("the bundled Otto provider publishes shared client settings and completes a
     prompts.push(JSON.parse(body));
     response.setHeader("content-type", "text/event-stream");
     response.end(
-      `data: ${JSON.stringify({ choices: [{ index: 0, delta: { content: "Otto provider integration proof" }, finish_reason: "stop" }] })}\n\ndata: [DONE]\n\n`,
+      `data: ${JSON.stringify({ choices: [{ index: 0, delta: { content: "Shaseo provider integration proof" }, finish_reason: "stop" }] })}\n\ndata: [DONE]\n\n`,
     );
   });
   server.listen(0, "127.0.0.1");
@@ -62,7 +62,7 @@ test("the bundled Otto provider publishes shared client settings and completes a
     const catalog = await client.getPluginCatalog();
     expect(
       catalog.find((plugin) => plugin.id === "otto-openai-compatible-provider")?.clientBundle,
-    ).toContain("Otto OpenAI-compatible");
+    ).toContain("Shaseo OpenAI-compatible");
     const rpc = settingsRpc("connection");
     const initial = rpc.read.output.parse(
       await client.invokePluginRpc("otto-openai-compatible-provider", rpc.read.name, {}),
@@ -91,7 +91,7 @@ test("the bundled Otto provider publishes shared client settings and completes a
       model: "fixture",
       modeId: "default",
       cwd: root,
-      title: "Otto provider proof",
+      title: "Shaseo provider proof",
     });
     await client.setAgentFeature(agent.id, "auto_compact", "off");
     expect(await client.listCommands(agent.id)).toMatchObject({
@@ -105,7 +105,7 @@ test("the bundled Otto provider publishes shared client settings and completes a
       limit: 0,
       projection: "canonical",
     });
-    expect(JSON.stringify(timeline.entries)).toContain("Otto provider integration proof");
+    expect(JSON.stringify(timeline.entries)).toContain("Shaseo provider integration proof");
     expect(prompts).toHaveLength(1);
     expect(prompts[0]?.messages).toContainEqual({ role: "user", content: firstPrompt });
     expect(prompts[0]?.messages[0]).toMatchObject({

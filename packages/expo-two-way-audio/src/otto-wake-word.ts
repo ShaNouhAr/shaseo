@@ -14,14 +14,14 @@ export function getWakeWordCapabilities(): WakeWordCapabilities {
     return {
       available: false,
       safePhraseSupported: false,
-      reason: "This platform does not include the native Hey Otto detector.",
+      reason: "This platform does not include the native Hey Shaseo detector.",
     };
   }
   return Native.getWakeWordCapabilities();
 }
 export async function startWakeWordDetection(phrase: string, sensitivity: number): Promise<void> {
   if (!getWakeWordCapabilities().available)
-    throw new Error("Hey Otto requires an updated native detector build.");
+    throw new Error("Hey Shaseo requires an updated native detector build.");
   await Native.startWakeWordDetection(phrase, sensitivity);
 }
 export async function stopWakeWordDetection(discardHandoff = true): Promise<void> {

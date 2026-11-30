@@ -469,7 +469,7 @@ export async function expectRelayConsent(page: Page): Promise<void> {
   const modal = page.getByTestId("devices-relay-pairing");
   await expect(modal.getByText("Enable relay?", { exact: true })).toBeVisible();
   await expect(modal.getByText(/end-to-end encrypted/)).toBeVisible();
-  await expect(modal.getByRole("link", { name: "Read how Otto relay works" })).toBeVisible();
+  await expect(modal.getByRole("link", { name: "Read how Shaseo relay works" })).toBeVisible();
   await expect(modal.getByText(/TCP, Tailscale, or another VPN/)).toBeVisible();
   await expect(modal.getByRole("img", { name: "Pairing QR code" })).toHaveCount(0);
   await expect(modal.getByRole("textbox", { name: "Pairing link" })).toHaveCount(0);
@@ -553,7 +553,9 @@ export async function openPairDeviceFromHome(page: Page): Promise<void> {
 
 export async function expectRelayUpdateRequired(page: Page): Promise<void> {
   const modal = page.getByTestId("devices-relay-pairing");
-  await expect(modal.getByText("Update the host to enable relay from Otto Desktop.")).toBeVisible();
+  await expect(
+    modal.getByText("Update the host to enable relay from Shaseo Desktop."),
+  ).toBeVisible();
   await expect(modal.getByRole("button", { name: "Enable relay", exact: true })).toHaveCount(0);
   await expect(modal.getByRole("textbox", { name: "Pairing link" })).toHaveCount(0);
 }
@@ -584,10 +586,10 @@ export async function switchPairDeviceToHost(page: Page, serverId: string): Prom
 }
 
 export async function openRelaySecurityDocs(page: Page): Promise<void> {
-  await page.getByRole("link", { name: "Read how Otto relay works" }).click();
+  await page.getByRole("link", { name: "Read how Shaseo relay works" }).click();
   await expect
     .poll(() => page.evaluate(() => localStorage.getItem("@otto:e2e-opened-url")))
-    .toBe("https://otto-code.me/docs/security");
+    .toBe("https://github.com/ShaNouhAr/shaseo/blob/main/public-docs/security.md");
 }
 
 export function expectDaemonPidUnchanged(

@@ -10,7 +10,7 @@ import { createRootLogger } from "./logger.js";
 import type { DaemonLifecycleIntent } from "./bootstrap.js";
 import { getProcessDiagnostics } from "./process-diagnostics.js";
 
-process.title = "Otto Daemon"; // OTTO(identity)
+process.title = "Shaseo Daemon"; // OTTO(identity)
 
 type SupervisorLifecycleMessage =
   | {

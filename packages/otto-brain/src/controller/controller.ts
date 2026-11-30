@@ -164,7 +164,7 @@ export class BrainController<Status extends { instanceId: string }> {
       return Promise.reject(
         new BrainConnectionError(
           "validation",
-          "Enable Brain in Otto's host settings before restarting it",
+          "Enable Brain in Shaseo's host settings before restarting it",
         ),
       );
     if (this.lifecycle)
@@ -202,7 +202,7 @@ export class BrainController<Status extends { instanceId: string }> {
       return Promise.reject(
         new BrainConnectionError(
           "validation",
-          "Enable Brain in Otto's host settings before starting it",
+          "Enable Brain in Shaseo's host settings before starting it",
         ),
       );
     if (this.lifecycle)

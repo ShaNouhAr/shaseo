@@ -1,23 +1,23 @@
 ---
 title: Schedules from the CLI
-description: Create and manage Otto schedules with otto schedule.
+description: Create and manage Shaseo schedules with shaseo schedule.
 nav: CLI
 order: 27
 category: Schedules
 ---
 
-<!-- OTTO(website): retain Otto public site and manual content. -->
+<!-- OTTO(website): retain Shaseo public site and manual content. -->
 
 # Schedules from the CLI
 
-`otto schedule` creates and manages [schedules](/docs/schedules) from your terminal, useful for headless boxes and scripts.
+`shaseo schedule` creates and manages [schedules](/docs/schedules) from your terminal, useful for headless boxes and scripts.
 
 ## Create
 
 Overnight refactor on Codex:
 
 ```bash
-otto schedule create \
+shaseo schedule create \
   --every 30m \
   --name overnight-refactor \
   --provider codex/gpt-5.5 \
@@ -30,7 +30,7 @@ otto schedule create \
 Long build babysitter on Claude:
 
 ```bash
-otto schedule create \
+shaseo schedule create \
   --every 5m \
   --name build-watch \
   --provider claude/opus-4.7 \
@@ -42,7 +42,7 @@ otto schedule create \
 Daily GitHub triage on GLM through OpenCode:
 
 ```bash
-otto schedule create \
+shaseo schedule create \
   --cron "0 14 * * 1-5" \
   --timezone UTC \
   --run-now \
@@ -55,7 +55,7 @@ otto schedule create \
 Morning triage at 9 AM in New York, including daylight saving time changes:
 
 ```bash
-otto schedule create \
+shaseo schedule create \
   --cron "0 9 * * 1-5" \
   --timezone America/New_York \
   --name morning-triage \
@@ -67,7 +67,7 @@ otto schedule create \
 Heartbeat the current agent:
 
 ```bash
-otto schedule create \
+shaseo schedule create \
   --every 20m \
   --target self \
   --name heartbeat \
@@ -77,14 +77,14 @@ otto schedule create \
 ## Manage
 
 ```bash
-otto schedule ls
-otto schedule inspect <id>
-otto schedule logs <id>
-otto schedule pause <id>
-otto schedule resume <id>
-otto schedule run-once <id>
-otto schedule update <id> --every 10m --max-runs 6
-otto schedule delete <id>
+shaseo schedule ls
+shaseo schedule inspect <id>
+shaseo schedule logs <id>
+shaseo schedule pause <id>
+shaseo schedule resume <id>
+shaseo schedule run-once <id>
+shaseo schedule update <id> --every 10m --max-runs 6
+shaseo schedule delete <id>
 ```
 
 ## Cadence
@@ -93,17 +93,17 @@ Use `--every <duration>` for intervals and `--cron "<expr>"` for 5-field cron. C
 
 Interval schedules run once immediately by default; pass `--no-run-now` to wait for the first interval. Cron schedules wait for the next matching time; pass `--run-now` to fire once immediately.
 
-Start the command with `otto --host <target> schedule create ...` when targeting a remote daemon. Pass `--cwd`; your local working directory may not exist on the remote machine.
+Start the command with `shaseo --host <target> schedule create ...` when targeting a remote daemon. Pass `--cwd`; your local working directory may not exist on the remote machine.
 
 ## Project targets, storage, and recovery
 
-`otto schedule targets` exposes the project-owned API for agents, saved AI/Graph Workflows, Artifact data updates, history, independent storage settings, and transfer recovery. The selected host must support the target-aware Schedule capability. The native commands above remain available.
+`shaseo schedule targets` exposes the project-owned API for agents, saved AI/Graph Workflows, Artifact data updates, history, independent storage settings, and transfer recovery. The selected host must support the target-aware Schedule capability. The native commands above remain available.
 
 Discover operation names, then inspect the schema for one operation:
 
 ```bash
-otto schedule targets operations
-otto schedule targets operations schedules.cadence.preview.request
+shaseo schedule targets operations
+shaseo schedule targets operations schedules.cadence.preview.request
 ```
 
 Named commands read an exact JSON request from `--input`. For example, save this cadence-preview request as `preview.json`, using the IDs of the actual owning host and project:
@@ -116,10 +116,10 @@ Named commands read an exact JSON request from `--input`. For example, save this
 ```
 
 ```bash
-otto schedule targets preview --input preview.json --json
-otto schedule targets history --input history-request.json --json
-otto schedule targets create --input reviewed-create-request.json --approved
-otto schedule targets transfer-inspect --input inspection-request.json --json
+shaseo schedule targets preview --input preview.json --json
+shaseo schedule targets history --input history-request.json --json
+shaseo schedule targets create --input reviewed-create-request.json --approved
+shaseo schedule targets transfer-inspect --input inspection-request.json --json
 ```
 
 Use `operations` to obtain each command's schema before constructing its request. History accepts `offset` and an optional `limit` from 1 through 50. Writes require `--approved` for the exact action. They also retain the owning origin, revision, and creation or transfer operation ID. The CLI sends one request and never retries an unconfirmed write. Reconnect and inspect its saved record or operation receipt before another write.

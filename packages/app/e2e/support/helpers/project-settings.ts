@@ -168,15 +168,15 @@ export async function expectNoProjectSettingsError(
 }
 
 export async function expectUncommittedSetupWarning(page: Page): Promise<void> {
-  const warning = page.getByRole("alert").filter({ hasText: "Commit otto.json changes" });
-  await expect(warning).toContainText("Commit otto.json changes");
+  const warning = page.getByRole("alert").filter({ hasText: "Commit shaseo.json changes" });
+  await expect(warning).toContainText("Commit shaseo.json changes");
   await expect(warning).toContainText(
     "New worktrees use the setup script from the base branch you select.",
   );
 }
 
 export async function expectNoUncommittedSetupWarning(page: Page): Promise<void> {
-  const warning = page.getByRole("alert").filter({ hasText: "Commit otto.json changes" });
+  const warning = page.getByRole("alert").filter({ hasText: "Commit shaseo.json changes" });
   await expect(warning).toHaveCount(0);
 }
 
@@ -234,11 +234,11 @@ export async function removeProjectScript(page: Page, scriptName: string): Promi
 // --- File manipulation ---
 
 export async function corruptPaseoConfig(repoPath: string): Promise<void> {
-  await writeFile(path.join(repoPath, "otto.json"), "{not valid json}");
+  await writeFile(path.join(repoPath, "shaseo.json"), "{not valid json}");
 }
 
 export async function bumpPaseoConfigOnDisk(repoPath: string): Promise<void> {
-  const configPath = path.join(repoPath, "otto.json");
+  const configPath = path.join(repoPath, "shaseo.json");
   const raw = await readFile(configPath, "utf8");
   const config = JSON.parse(raw) as Record<string, unknown>;
   config._bump = Date.now();
@@ -249,11 +249,11 @@ export async function restorePaseoConfig(
   repoPath: string,
   config: Record<string, unknown>,
 ): Promise<void> {
-  await writeFile(path.join(repoPath, "otto.json"), JSON.stringify(config, null, 2) + "\n");
+  await writeFile(path.join(repoPath, "shaseo.json"), JSON.stringify(config, null, 2) + "\n");
 }
 
 export function commitPaseoConfig(repoPath: string): void {
-  execFileSync("git", ["add", "otto.json"], { cwd: repoPath });
+  execFileSync("git", ["add", "shaseo.json"], { cwd: repoPath });
   execFileSync("git", ["commit", "-m", "Update project config"], { cwd: repoPath });
 }
 

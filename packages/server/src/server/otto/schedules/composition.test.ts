@@ -143,7 +143,7 @@ test("project registry records dispatch saved Graph work through the existing Wo
 test("project Artifact data work uses the shared owner and cannot regenerate its design", async () => {
   const f = await fixture();
   try {
-    const directory = path.join(f.repo, ".otto", "artifacts");
+    const directory = path.join(f.repo, ".shaseo", "artifacts");
     await mkdir(directory, { recursive: true });
     await writeFile(path.join(directory, "report.html"), html);
     await writeFile(

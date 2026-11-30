@@ -137,7 +137,7 @@ test("a thinking template that names no control argument earns no contract", () 
   });
 });
 
-test("ignores effort literals that Otto cannot express", () => {
+test("ignores effort literals that Shaseo cannot express", () => {
   const detected = gguf.detectTemplateReasoningCapabilities(
     "{%- if reasoning_effort not in ['low', 'ultra', 'high'] %}{{ raise_exception('bad') }}{%- endif %}",
   );

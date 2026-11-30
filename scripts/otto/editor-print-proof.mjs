@@ -36,7 +36,7 @@ async function main() {
     assert.ok(address && typeof address !== "string");
     const { printEditorPdf } = await import("../../packages/desktop/dist/otto/editor/print.js");
     const result = await printEditorPdf(
-      `<!doctype html><meta charset="utf-8"><style>body{color:#123456}h1{font-size:28px}</style><h1>Otto editor µ</h1><math><msup><mi>x</mi><mn>2</mn></msup></math><svg width="100" height="50"><rect width="100" height="50" fill="green"/></svg><img src="http://127.0.0.1:${address.port}/must-not-load"><script>fetch('http://127.0.0.1:${address.port}/must-not-run')</script>`,
+      `<!doctype html><meta charset="utf-8"><style>body{color:#123456}h1{font-size:28px}</style><h1>Shaseo editor µ</h1><math><msup><mi>x</mi><mn>2</mn></msup></math><svg width="100" height="50"><rect width="100" height="50" fill="green"/></svg><img src="http://127.0.0.1:${address.port}/must-not-load"><script>fetch('http://127.0.0.1:${address.port}/must-not-run')</script>`,
     );
     const pdf = Buffer.from(result, "base64");
     assert.equal(pdf.subarray(0, 5).toString(), "%PDF-");

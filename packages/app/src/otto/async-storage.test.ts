@@ -6,8 +6,8 @@ beforeEach(async () => {
   await BaseStorage.clear();
 });
 
-describe("Otto storage keys", () => {
-  it("reads existing host pairings and drafts from Otto keys", async () => {
+describe("Shaseo storage keys", () => {
+  it("reads existing host pairings and drafts from Shaseo keys", async () => {
     await BaseStorage.multiSet([
       ["@otto:daemon-registry", "saved-hosts"],
       ["otto-drafts", "unsent-text"],
@@ -20,7 +20,7 @@ describe("Otto storage keys", () => {
     expect(await OttoStorage.getAllKeys()).toEqual(["@paseo:daemon-registry", "paseo-drafts"]);
   });
 
-  it("writes and removes through Otto keys without creating parallel Paseo state", async () => {
+  it("writes and removes through Shaseo keys without creating parallel Paseo state", async () => {
     await OttoStorage.setItem("paseo-drafts", "new-text");
     await OttoStorage.multiSet([["@paseo/provider-snapshot/v2", "snapshot"]]);
     expect(await BaseStorage.getItem("otto-drafts")).toBe("new-text");
@@ -31,7 +31,7 @@ describe("Otto storage keys", () => {
     expect(await OttoStorage.getAllKeys()).toEqual([]);
   });
 
-  it("stores Paseo-named keys under the names Otto 0.9 used", () => {
+  it("stores Paseo-named keys under the names Shaseo 0.9 used", () => {
     expect(toOttoStorageKey("@paseo:daemon-registry")).toBe("@otto:daemon-registry");
     expect(toOttoStorageKey("@paseo/provider-snapshot/v2")).toBe("@otto/provider-snapshot/v2");
     expect(toOttoStorageKey("paseo-drafts")).toBe("otto-drafts");
@@ -42,7 +42,7 @@ describe("Otto storage keys", () => {
     expect(toOttoStorageKey("@paseoish:other")).toBe("@paseoish:other");
   });
 
-  it("maps stored Otto keys back to the names Paseo code asks for", () => {
+  it("maps stored Shaseo keys back to the names Paseo code asks for", () => {
     for (const key of ["@paseo:settings", "@paseo/provider-snapshot-index/v1", "paseo-drafts"]) {
       expect(fromOttoStorageKey(toOttoStorageKey(key))).toBe(key);
     }

@@ -89,7 +89,7 @@ describe("immutable Workflow result references", () => {
     expect((await outputs.read(first.ref, before.agentId, before.outputRevision!)).summary).toBe(
       "界".repeat(20000),
     );
-    const file = path.join(f.repo, ".otto/workflows/runs/result-run.json");
+    const file = path.join(f.repo, ".shaseo/workflows/runs/result-run.json");
     await writeFile(file, "{broken");
     const transfers = new WorkflowTransfers(f.library),
       review = await transfers.inspect(first.ref);
@@ -135,7 +135,7 @@ describe("immutable Workflow result references", () => {
     );
     const file = path.join(
       f.repo,
-      ".otto/workflows/runs/.otto-results/result-run",
+      ".shaseo/workflows/runs/.otto-results/result-run",
       `${candidate.agentId}.${candidate.outputRevision}.json`,
     );
     await writeFile(file, "Peer changed bytes");

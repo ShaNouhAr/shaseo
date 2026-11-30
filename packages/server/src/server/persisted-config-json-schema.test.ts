@@ -15,7 +15,8 @@ const publishedSchema = JSON.parse(
 
 test("editors accept the daemon's browser, profile, plugin and metadata configuration", () => {
   const config = {
-    $schema: "https://otto-code.me/schemas/otto.config.v1.json",
+    $schema:
+      "https://raw.githubusercontent.com/ShaNouhAr/shaseo/main/public-docs/schemas/shaseo.config.v1.json",
     version: 1,
     daemon: {
       browserTools: { enabled: true },

@@ -80,5 +80,5 @@ function resolvePaseoCliShim(binDir: string): string | null {
 
 function paseoCliShimNames(): string[] {
   // OTTO(identity): the CLI is installed as otto.
-  return process.platform === "win32" ? ["otto.cmd", "otto.exe", "otto"] : ["otto"];
+  return process.platform === "win32" ? ["shaseo.cmd", "shaseo.exe", "shaseo"] : ["shaseo"];
 }

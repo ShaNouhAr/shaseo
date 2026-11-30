@@ -17,7 +17,7 @@ afterEach(async () => {
 });
 function fixture() {
   const root = mkdtempSync(path.join(fixtureRoot(), "otto-brain-controller-"));
-  const connection = new BrainConnectionStore(path.join(root, "otto-config.json"));
+  const connection = new BrainConnectionStore(path.join(root, "shaseo-config.json"));
   const feeds: Array<{
     receive: Parameters<BrainControllerTransport["events"]>[0];
     signal: AbortSignal;

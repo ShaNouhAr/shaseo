@@ -254,7 +254,7 @@ test.describe("Workspace setup streaming", () => {
   test("keeps a workspace usable when its setup config cannot be parsed", async ({ page }) => {
     const client = await connectWorkspaceSetupClient();
     const repo = await createTempGitRepo("setup-invalid-config-", {
-      files: [{ path: "otto.json", content: "{ invalid json\n" }],
+      files: [{ path: "shaseo.json", content: "{ invalid json\n" }],
     });
 
     try {
@@ -268,7 +268,7 @@ test.describe("Workspace setup streaming", () => {
         worktreeSlug: "workspace-setup-invalid-config",
       });
       const failedPayload = await failed;
-      expect(failedPayload.error).toContain("Failed to parse otto.json");
+      expect(failedPayload.error).toContain("Failed to parse shaseo.json");
       expect(failedPayload.detail.commands).toEqual([]);
 
       await openHomeWithProject(page, repo.path);
@@ -279,7 +279,7 @@ test.describe("Workspace setup streaming", () => {
       await clickNewChat(page);
       await expectComposerVisible(page);
       await openFileExplorer(page);
-      await expectExplorerEntryVisible(page, "otto.json");
+      await expectExplorerEntryVisible(page, "shaseo.json");
     } finally {
       await client.close();
       await repo.cleanup();

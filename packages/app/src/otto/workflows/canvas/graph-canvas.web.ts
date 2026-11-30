@@ -1381,13 +1381,13 @@ function buildCatalogControlsHtml(
   templates: readonly PromptTemplate[],
 ): string {
   return (
-    `<label class="og-label">Otto tools</label>` +
+    `<label class="og-label">Shaseo tools</label>` +
     `<select class="og-select" data-og-field="toolGroupsMode">` +
     `<option value=""${info.toolGroupsMode === "" ? " selected" : ""}>Whatever the policy allows</option>` +
     `<option value="only"${info.toolGroupsMode === "only" ? " selected" : ""}>Only these groups</option>` +
     `</select>` +
     `<div class="og-tool-groups${info.toolGroupsMode === "only" ? "" : " og-hidden"}">${buildToolGroupsHtml(info)}</div>` +
-    `<div class="og-inputs-hint">Narrowing intersects with the policy - a node can hand itself less authority, never more. Nothing checked means no Otto tools at all.</div>` +
+    `<div class="og-inputs-hint">Narrowing intersects with the policy - a node can hand itself less authority, never more. Nothing checked means no Shaseo tools at all.</div>` +
     `<label class="og-label">Query tools <span class="og-hint">(name | kind | spec | description)</span></label>` +
     `<textarea class="og-prompt" data-og-field="queryTools" rows="2" placeholder="recent_commits | command | git log --oneline -n {{count}} | Recent commits">${escapeHtml(info.queryTools)}</textarea>` +
     `<div class="og-inputs-hint">Queries only this node gets. Command and HTTP queries require explicit launch approval and can have effects. File reads stay inside the workspace. Each {{name}} becomes a parameter.</div>` +

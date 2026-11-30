@@ -8,7 +8,7 @@ category: Plugins
 
 # Plugin reference
 
-> **Historical Paseo v0.7 API.** These mixed-entry declarations do not describe the current Otto runtime. For current authoring, use the [v0.8 guide](/docs/plugins/v0.8) and [migration checklist](/docs/plugins/v0.8/migration).
+> **Historical Paseo v0.7 API.** These mixed-entry declarations do not describe the current Shaseo runtime. For current authoring, use the [v0.8 guide](/docs/plugins/v0.8) and [migration checklist](/docs/plugins/v0.8/migration).
 
 Local plugins are directory sources installed into one Paseo daemon. A plugin can contribute:
 

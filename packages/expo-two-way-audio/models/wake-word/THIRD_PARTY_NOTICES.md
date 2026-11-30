@@ -1,4 +1,4 @@
-# Hey Otto wake-word model notices
+# Hey Shaseo wake-word model notices
 
 The files in this directory are the runtime subset of
 `sherpa-onnx-kws-zipformer-gigaspeech-3.3M-2024-01-01`, distributed by the
@@ -12,8 +12,8 @@ The model was trained on the GigaSpeech corpus. The official GigaSpeech
 repository is also distributed under Apache License 2.0.
 
 Sources and exact file checksums are recorded in
-`packages/expo-two-way-audio/wake-word-model.json`. Otto includes only the
-quantized encoder and joiner, decoder, tokens, and generated `Hey Otto`
+`packages/expo-two-way-audio/wake-word-model.json`. Shaseo includes only the
+quantized encoder and joiner, decoder, tokens, and generated `Hey Shaseo`
 keyword file needed at runtime. The complete Apache License 2.0 text is
 installed beside this notice as `LICENSE-APACHE-2.0.txt`.
 

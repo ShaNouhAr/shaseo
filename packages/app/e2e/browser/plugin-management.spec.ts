@@ -273,7 +273,8 @@ async function expectPluginSourceDocsOpen(page: Page): Promise<void> {
     .waitForEvent(
       "request",
       (request) =>
-        request.isNavigationRequest() && request.url().startsWith("https://otto-code.me/"),
+        request.isNavigationRequest() &&
+        request.url().startsWith("https://github.com/ShaNouhAr/shaseo"),
     );
   const docsPagePromise = page.context().waitForEvent("page");
   await page.getByRole("link", { name: "Docs", exact: true }).click();
@@ -283,7 +284,8 @@ async function expectPluginSourceDocsOpen(page: Page): Promise<void> {
     expect(new URL(request.url()).pathname).toBe("/docs/plugins/reference");
     // The deployed site can redirect while the matching website change is still in this PR.
     await docsPage.waitForURL(
-      (url) => url.origin === "https://otto-code.me" && url.hash === "#plugin-sources",
+      (url) =>
+        url.origin === "https://github.com/ShaNouhAr/shaseo" && url.hash === "#plugin-sources",
       { waitUntil: "commit" },
     );
   } finally {

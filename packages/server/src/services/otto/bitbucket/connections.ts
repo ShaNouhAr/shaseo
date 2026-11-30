@@ -141,7 +141,7 @@ export class BitbucketConnectionsStore {
     if (!connection)
       throw new BitbucketConnectionError(
         "unavailable",
-        "The selected Bitbucket connection was removed. Choose a connection explicitly; Otto has not switched accounts.",
+        "The selected Bitbucket connection was removed. Choose a connection explicitly; Shaseo has not switched accounts.",
       );
     const raw = await (await this.ports.vault()).get(this.key(connection));
     if (!raw)

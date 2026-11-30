@@ -1,16 +1,16 @@
 ---
 title: Browser tools
-description: The browser\_\* MCP tools agents use to drive Otto browser tabs.
+description: The browser\_\* MCP tools agents use to drive Shaseo browser tabs.
 nav: Tools reference
 order: 37
 category: Browser
 ---
 
-<!-- OTTO(website): retain Otto public site and manual content. -->
+<!-- OTTO(website): retain Shaseo public site and manual content. -->
 
 # Browser tools
 
-The `browser_*` tools are injected into agents alongside the other [Otto MCP tools](/docs/mcp) when [browser automation](/docs/browser) is enabled.
+The `browser_*` tools are injected into agents alongside the other [Shaseo MCP tools](/docs/mcp) when [browser automation](/docs/browser) is enabled.
 
 Shared concepts:
 

@@ -9,14 +9,14 @@ const ottoRelay = {
   daemonPublicKeyB64: "key",
 };
 
-describe("Otto legacy relay migration", () => {
-  it("recognizes Otto's relay host with or without a port", () => {
+describe("Shaseo legacy relay migration", () => {
+  it("recognizes Shaseo's relay host with or without a port", () => {
     expect(isOttoLegacyRelayEndpoint("relay.otto-code.me:443")).toBe(true);
     expect(isOttoLegacyRelayEndpoint("relay.otto-code.me")).toBe(true);
     expect(isOttoLegacyRelayEndpoint(DEFAULT_RELAY_ENDPOINT)).toBe(false);
   });
 
-  it("moves a saved Otto relay connection to Paseo's relay with TLS", () => {
+  it("moves a saved Shaseo relay connection to Paseo's relay with TLS", () => {
     const migrated = migrateOttoLegacyRelayProfile({
       connections: [ottoRelay],
       preferredConnectionId: ottoRelay.id,

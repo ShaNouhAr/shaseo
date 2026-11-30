@@ -57,7 +57,7 @@ function StorageEditor({
       !(await confirmDialog({
         title: "Change Knowledge storage?",
         message:
-          "Otto will copy and verify the existing store before changing this project's setting. The original store remains available for recovery.",
+          "Shaseo will copy and verify the existing store before changing this project's setting. The original store remains available for recovery.",
         confirmLabel: "Copy and switch",
       }))
     )

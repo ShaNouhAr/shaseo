@@ -9,9 +9,9 @@ const convert = (source: string) => asciiDocToMarkdown(source).body;
 describe("document header", () => {
   it("promotes the level-0 title to an h1 and lifts attributes into frontmatter", () => {
     const result = asciiDocToMarkdown(
-      "= Otto Architecture\n:description: The record.\n\nBody text.",
+      "= Shaseo Architecture\n:description: The record.\n\nBody text.",
     );
-    expect(result.body).toBe("# Otto Architecture\n\nBody text.");
+    expect(result.body).toBe("# Shaseo Architecture\n\nBody text.");
     expect(result.frontmatter).toBe("description: The record.");
   });
 
@@ -24,8 +24,8 @@ describe("document header", () => {
   });
 
   it("resolves attribute references and leaves unknown ones visible", () => {
-    const result = convert("= T\n:product: Otto\n\n{product} ships {missing}.");
-    expect(result).toContain("Otto ships {missing}.");
+    const result = convert("= T\n:product: Shaseo\n\n{product} ships {missing}.");
+    expect(result).toContain("Shaseo ships {missing}.");
   });
 });
 

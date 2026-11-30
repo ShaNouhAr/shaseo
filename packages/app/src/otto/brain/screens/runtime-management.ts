@@ -28,7 +28,10 @@ export function resolveHostSelectedBrainRuntime<T extends BrainRuntimeIdentity>(
   if (!identity) return null;
   return (
     runtimes.find((runtime) => {
-      const managedLabel = runtime.displayName.replace(/ · [^·]+ \(Otto managed\)$/u, " (managed)");
+      const managedLabel = runtime.displayName.replace(
+        / · [^·]+ \(Shaseo managed\)$/u,
+        " (managed)",
+      );
       return (
         identity === `${runtime.label} v${runtime.version}` ||
         identity === `${managedLabel} v${runtime.version}` ||
@@ -45,7 +48,7 @@ export function resolveHostSelectedBrainRuntime<T extends BrainRuntimeIdentity>(
  * full label.
  */
 export function formatBrainRuntimeShortLabel(runtime: BrainRuntimeIdentity): string | null {
-  const match = /^(.+) · (\S+) \(Otto managed\)$/u.exec(runtime.displayName);
+  const match = /^(.+) · (\S+) \(Shaseo managed\)$/u.exec(runtime.displayName);
   return match ? `${match[1]} (${match[2]})` : null;
 }
 

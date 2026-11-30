@@ -27,7 +27,7 @@ async function makeTempRoot(): Promise<string> {
   return directory;
 }
 
-it("reads the metadata directory used by existing Otto worktrees", async () => {
+it("reads the metadata directory used by existing Shaseo worktrees", async () => {
   const directory = await makeTempRoot();
   await mkdir(path.join(directory, ".git", "otto"), { recursive: true });
   const metadata = { version: 2, baseRefName: "main", baseRef: "refs/remotes/origin/main" };
@@ -35,15 +35,15 @@ it("reads the metadata directory used by existing Otto worktrees", async () => {
   expect(readPaseoWorktreeMetadata(directory)).toEqual(metadata);
 });
 
-it("creates Otto metadata for a fresh checkout before writing it", async () => {
+it("creates Shaseo metadata for a fresh checkout before writing it", async () => {
   const directory = await makeTempRoot();
   await mkdir(path.join(directory, ".git"));
   writePaseoWorktreeMetadata(directory, { baseRefName: "main" });
   expect(readPaseoWorktreeMetadata(directory)).toEqual({ version: 1, baseRefName: "main" });
-  expect(await readdir(path.join(directory, ".git"))).toEqual(["otto"]);
+  expect(await readdir(path.join(directory, ".git"))).toEqual(["shaseo"]);
 });
 
-it("retains Otto project settings on disk when Paseo renames and removes projects", async () => {
+it("retains Shaseo project settings on disk when Paseo renames and removes projects", async () => {
   const directory = await makeTempRoot();
   const file = path.join(directory, "projects.json");
   const record = createPersistedProjectRecord({
@@ -67,7 +67,7 @@ it("retains Otto project settings on disk when Paseo renames and removes project
   expect(JSON.parse(await readFile(file, "utf8"))).toEqual([]);
 });
 
-it("retains Otto agent and nested config fields while honoring edits and removals", async () => {
+it("retains Shaseo agent and nested config fields while honoring edits and removals", async () => {
   const directory = await makeTempRoot();
   const file = path.join(directory, "agent-1.json");
   const original = {
@@ -112,7 +112,7 @@ it("retains Otto agent and nested config fields while honoring edits and removal
   expect(saved).not.toHaveProperty("lastError");
 });
 
-it("retains worktree ownership and background visibility from Otto 0.9", async () => {
+it("retains worktree ownership and background visibility from Shaseo 0.9", async () => {
   const directory = await makeTempRoot();
   const file = path.join(directory, "workspaces.json");
   const record = createPersistedWorkspaceRecord({

@@ -161,6 +161,6 @@ export function OttoTerminalSettings({ serverId }: { serverId: string }) {
     };
   }, [client, connected, serverId, supported]);
   if (!connected) return <SettingsRow label="Connect the host to manage terminal preferences" />;
-  if (!port) return <SettingsRow label="Update the host to use Otto terminal preferences" />;
+  if (!port) return <SettingsRow label="Update the host to use Shaseo terminal preferences" />;
   return <TerminalSettingsForm key={serverId} port={port} />;
 }

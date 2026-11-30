@@ -51,7 +51,7 @@ async function waitForPlugins(input: PluginReadinessInput): Promise<void> {
         if (requireBridge && bridge?.state.status === "active") return;
         if (requireBridge && bridge?.state.status === "failed")
           // OTTO(identity)
-          throw new Error(`OpenCode Otto tool bridge plugin failed: ${bridge.state.error}`);
+          throw new Error(`OpenCode Shaseo tool bridge plugin failed: ${bridge.state.error}`);
       } catch (error) {
         lifetime.throwIfAborted();
         if (!requestTimeout.aborted) throw error;

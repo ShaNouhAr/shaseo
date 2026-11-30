@@ -67,7 +67,7 @@ function describeConnectionRemedy(code: string, target: DaemonTarget, message: s
     return "The daemon rejected the password. Check PASEO_PASSWORD and retry.";
   if (target.kind === "instance")
     // OTTO(identity)
-    return `Start with: otto daemon start --home ${JSON.stringify(target.home)}`;
+    return `Start with: shaseo daemon start --home ${JSON.stringify(target.home)}`;
   const tlsUrl =
     message === "Unexpected server response: 400" ? tlsUrlForBareHost(target.host.trim()) : null;
   if (tlsUrl)

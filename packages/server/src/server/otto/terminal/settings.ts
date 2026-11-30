@@ -37,7 +37,7 @@ export class TerminalSettingsStore {
   constructor(home: string) {
     if (!path.isAbsolute(home)) throw new Error("Terminal settings require the owning host home");
     this.file = path.join(home, "terminal", "settings.json");
-    this.legacyFile = path.join(home, "otto-config.json");
+    this.legacyFile = path.join(home, "shaseo-config.json");
   }
   private loadDocument() {
     try {

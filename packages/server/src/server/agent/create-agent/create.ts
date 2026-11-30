@@ -531,7 +531,7 @@ async function createMcpWorktree(
   try {
     if (!options.createPaseoWorktree) {
       // OTTO(identity)
-      throw new Error("Otto worktree service is not configured");
+      throw new Error("Shaseo worktree service is not configured");
     }
     return await options.createPaseoWorktree(
       options.input,

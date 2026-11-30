@@ -315,7 +315,7 @@ function buildForkContextText(input: {
   cwd?: string | null;
 }): string {
   // OTTO(identity)
-  const header = ["Chat history from a previous Otto agent."];
+  const header = ["Chat history from a previous Shaseo agent."];
   const agentTitle = trimContextMetadata(input.agentTitle);
   const cwd = trimContextMetadata(input.cwd);
   if (agentTitle) {

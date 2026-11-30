@@ -6,9 +6,9 @@ describe("desktop agent navigation", () => {
   it("finds an agent deep link among Electron launch arguments", () => {
     expect(
       parseAgentDeepLinkFromArgv([
-        "/Applications/Otto.app/Contents/MacOS/Otto",
+        "/Applications/Shaseo.app/Contents/MacOS/Shaseo",
         "--no-sandbox",
-        "otto://h/server-1/agent/agent-2",
+        "shaseo://h/server-1/agent/agent-2",
       ]),
     ).toEqual({ serverId: "server-1", agentId: "agent-2" });
   });

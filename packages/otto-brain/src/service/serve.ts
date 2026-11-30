@@ -231,7 +231,7 @@ async function remoteRestart(
         void restart(modelId)
           .catch(() => {
             process.stderr.write(
-              "Otto Brain could not apply the explicit owner restart. Inspect its host log.\n",
+              "Shaseo Brain could not apply the explicit owner restart. Inspect its host log.\n",
             );
             process.exitCode = 1;
           })

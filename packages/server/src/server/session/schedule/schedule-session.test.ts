@@ -75,7 +75,7 @@ describe("ScheduleSession", () => {
       requestId: "inspect",
       scheduleId: "extended",
     });
-    expect(findByType(emitted, "rpc_error")?.payload.error).toContain("updated Otto client");
+    expect(findByType(emitted, "rpc_error")?.payload.error).toContain("updated Shaseo client");
     expect(emitted.some((row) => row.type === "schedule/inspect/response")).toBe(false);
   });
 

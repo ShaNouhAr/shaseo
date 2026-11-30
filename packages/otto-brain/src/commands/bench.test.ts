@@ -42,7 +42,7 @@ it("keeps curated presets explicit and requires a source repository", () => {
   expect(
     parseBenchOptions({ curated: "brain", repoDir: "fixture" }, process.cwd()).repository,
   ).toMatchObject({
-    workspace: "@otto-code/brain",
+    workspace: "@shaseo/brain",
     workspaceDirectory: "packages/brain",
     ref: "origin/main",
     maxTasks: 3,

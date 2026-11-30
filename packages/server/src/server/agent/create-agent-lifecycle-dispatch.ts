@@ -190,7 +190,7 @@ export class CreateAgentLifecycleDispatch {
     });
     if (!ownership.allowed) {
       // OTTO(identity)
-      throw new Error("Auto-created worktree is not an Otto-owned worktree");
+      throw new Error("Auto-created worktree is not an Shaseo-owned worktree");
     }
 
     await archiveByScope(

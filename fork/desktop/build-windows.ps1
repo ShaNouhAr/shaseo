@@ -111,7 +111,7 @@ try {
   Push-Location "packages\desktop"
   # Targets on the command line: electron-builder merges `extends` arrays element by element, so
   # the config alone would keep Otto's arm64 build and a combined two-architecture installer.
-  Run npx.cmd @("electron-builder", "--config", "electron-builder.shaseo.yml", "--win", "nsis:x64", "--publish", "never")
+  Run npx.cmd @("electron-builder", "--config", "electron-builder.yml", "--win", "nsis:x64", "--publish", "never")
   Pop-Location
 } finally {
   Pop-Location
