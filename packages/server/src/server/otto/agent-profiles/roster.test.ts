@@ -50,25 +50,21 @@ function port() {
   };
 }
 describe("Shaseo host Profile binding", () => {
-  it("offers the historical Crew on an untouched host without activating it or restoring deleted members", () => {
+  // FORK(no-crew): no starter roster, so an untouched host starts empty and Restore adds nothing.
+  it("starts an untouched host without Profiles or Teams and keeps the user's own roster", () => {
     const fresh = initialRoster(undefined, undefined);
-    expect(fresh.agentProfiles.map((p) => p.name)).toEqual([
-      "Atlas",
-      "Sage",
-      "Vera",
-      "Pixel",
-      "Dash",
-      "Sprocket",
-    ]);
-    expect(fresh.agentTeams?.teams?.[0].name).toBe("The Shaseo Crew");
+    expect(fresh.agentProfiles).toEqual([]);
+    expect(fresh.agentTeams).toEqual({ teams: [] });
     expect(activeTeam(fresh.agentTeams)).toBeUndefined();
     expect(initialRoster([], { teams: [] })).toEqual({
       agentProfiles: [],
       agentTeams: { teams: [] },
     });
-    const edited = { ...fresh.agentProfiles[0], name: "My Atlas" };
-    expect(missingStarters([edited], fresh.agentTeams?.teams ?? []).profiles).toHaveLength(5);
-    expect(missingStarters([edited], []).profiles.some((p) => p.id === edited.id)).toBe(false);
+    expect(initialRoster([writer], roster.agentTeams)).toEqual({
+      agentProfiles: [writer],
+      agentTeams: roster.agentTeams,
+    });
+    expect(missingStarters([], [])).toEqual({ profiles: [], teams: [] });
   });
   it("uses a compatible Profile voice without changing host speed or sending local speech to another backend", () => {
     const local = {

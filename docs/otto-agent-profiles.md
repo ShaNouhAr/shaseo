@@ -1,12 +1,12 @@
 # Profiles and Teams
 
-In Host settings, **Agents** holds the Profile roster and Teams for that host. A Profile has a stable id, a human name, a provider, and optional model, permission mode, thinking option and provider features. Its identity includes roles, two chat spinner colors, a prompt, a spoken voice, and lines for joining, working, waiting for teammates and finishing.
+In Host settings, **Agents** holds the Profile roster for that host. A Profile has a stable id, a human name, a provider, and optional model, permission mode, thinking option and provider features. Its identity includes roles, two chat spinner colors, a prompt, a spoken voice, and lines for joining, working, waiting for teammates and finishing.
 
-A fresh host offers Atlas, Sage, Vera, Pixel, Dash and Sprocket in **The Otto Crew**. Select the Team in the sidebar to activate it. **Restore missing** in Host settings adds missing starter records by id and preserves edits to existing members. An explicitly empty roster stays empty across restarts.
+Shaseo ships no starter roster and no Team interface: a fresh host has no Profiles until you create them, and there is no Teams section, sidebar Team switcher or project default Team. An explicitly empty roster stays empty across restarts.
 
 ## Choosing who works
 
-The sidebar Team switcher changes the active Team on the selected host. A project can supply a default Team on workspace entry. Members are ordered. A new chat uses the first eligible Chatter in Team order. If the Team has none, it uses the last explicitly selected Chatter on this host, then the first available Chatter. With no eligible Profile it uses the ordinary model preferences. Changing an existing chat leaves new-chat preferences alone. The model picker shows Chatter members of the active Team alongside the ordinary provider models. Selecting a bare model explicitly removes the Profile binding. A live chat keeps its provider. Its current Profile remains visible when another Team becomes active.
+Teams remain a daemon config record (`agentTeams`) that Shaseo neither shows nor edits; the rules below apply only while one is active. Members are ordered. A new chat uses the first eligible Chatter in Team order. If the Team has none, it uses the last explicitly selected Chatter on this host, then the first available Chatter. With no eligible Profile it uses the ordinary model preferences. Changing an existing chat leaves new-chat preferences alone. The model picker shows Chatter members of the active Team alongside the ordinary provider models. Selecting a bare model explicitly removes the Profile binding. A live chat keeps its provider. Its current Profile remains visible when another Team becomes active.
 
 The daemon resolves an explicitly selected Profile id and composes the Team instructions ahead of the member instructions. The chat keeps a snapshot. Editing a Team or renaming a Profile only affects subsequent selections. Changing instructions in an existing chat requires an idle resumable provider session. Otto uses the existing provider conversation for that change.
 

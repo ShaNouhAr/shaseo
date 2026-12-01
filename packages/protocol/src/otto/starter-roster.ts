@@ -166,22 +166,25 @@ export const DEFAULT_AGENT_TEAMS: readonly AgentTeam[] = [
   },
 ];
 
+// FORK(no-crew): Shaseo ships no starter roster. A fresh host starts without Profiles or Teams
+// and Restore has nothing to add; the definitions above stay for upstream merges.
+const SHIPPED_PROFILES: readonly AgentProfile[] = [];
+const SHIPPED_TEAMS: readonly AgentTeam[] = [];
+
 // Absence opts into the factory roster. An explicitly saved empty list is a user choice.
 // Opening a host never writes config or activates a previously inactive Team.
 export function initialRoster(profiles: AgentProfile[] | undefined, teams: AgentTeams | undefined) {
-  const agentProfiles = profiles ?? [...DEFAULT_AGENT_PROFILES];
-  const allPresent = DEFAULT_AGENT_PROFILES.every((starter) =>
+  const agentProfiles = profiles ?? [...SHIPPED_PROFILES];
+  const allPresent = SHIPPED_PROFILES.every((starter) =>
     agentProfiles.some((p) => p.id === starter.id),
   );
   const agentTeams =
-    teams?.teams === undefined && allPresent
-      ? { ...teams, teams: [...DEFAULT_AGENT_TEAMS] }
-      : teams;
+    teams?.teams === undefined && allPresent ? { ...teams, teams: [...SHIPPED_TEAMS] } : teams;
   return { agentProfiles, agentTeams };
 }
 export function missingStarters(profiles: readonly AgentProfile[], teams: readonly AgentTeam[]) {
   return {
-    profiles: DEFAULT_AGENT_PROFILES.filter((p) => !profiles.some((item) => item.id === p.id)),
-    teams: DEFAULT_AGENT_TEAMS.filter((t) => !teams.some((item) => item.id === t.id)),
+    profiles: SHIPPED_PROFILES.filter((p) => !profiles.some((item) => item.id === p.id)),
+    teams: SHIPPED_TEAMS.filter((t) => !teams.some((item) => item.id === t.id)),
   };
 }

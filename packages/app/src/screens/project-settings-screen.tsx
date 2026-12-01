@@ -1,4 +1,3 @@
-import { TeamSelection } from "@/otto/agent-profiles/team-select"; // OTTO(agent-teams)
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
@@ -326,11 +325,7 @@ function ProjectSettingsBody({
         isHostGone,
         onBackToProjects,
       })}
-      <TeamSelection
-        serverId={selectedHost.serverId}
-        projectId={selectedHost.projectId}
-        projectDefault
-      />
+      {/* FORK(no-crew): no project default Team. */}
       <OttoKanbanProjectSettings
         serverId={selectedHost.serverId}
         projectId={selectedHost.projectId}

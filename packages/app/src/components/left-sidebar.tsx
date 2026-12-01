@@ -732,7 +732,7 @@ function SidebarNavScroll({ closeGestureRef, windowContent, children }: SidebarN
           // block, a clear horizontal intent still activates the close pan.
           simultaneousHandlers={closeGestureRef}
           style={styles.navScroll}
-          showsVerticalScrollIndicator={false}
+          showsVerticalScrollIndicator // FORK(sidebar-grid): the capped nav block shows that it scrolls
           alwaysBounceVertical={false}
           testID="sidebar-nav-scroll"
         >
@@ -742,7 +742,7 @@ function SidebarNavScroll({ closeGestureRef, windowContent, children }: SidebarN
         <ScrollView
           dataSet={windowContent ? WINDOW_CONTENT_DATASET : undefined}
           style={styles.navScroll}
-          showsVerticalScrollIndicator={false}
+          showsVerticalScrollIndicator // FORK(sidebar-grid)
           alwaysBounceVertical={false}
           testID="sidebar-nav-scroll"
         >

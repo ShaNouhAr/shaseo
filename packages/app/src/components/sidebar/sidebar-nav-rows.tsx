@@ -1,4 +1,3 @@
-import { SidebarTeamSwitcher } from "@/otto/agent-profiles/team-select"; // OTTO(agent-teams)
 import { router, usePathname } from "expo-router";
 import { CalendarClock, History, Plus, Search } from "lucide-react-native";
 import { memo, useCallback, useMemo, useRef, type ComponentType, type ReactNode } from "react";
@@ -59,7 +58,8 @@ export function SidebarNavRows({ style, onBeforeNavigate, firstRowTrailing }: Si
   );
   const groupRef = useRef<View | null>(null);
 
-  if (visibleItems.length === 0 && !firstRowTrailing) return <SidebarTeamSwitcher />;
+  // FORK(no-crew): no Team switcher above the shortcuts.
+  if (visibleItems.length === 0 && !firstRowTrailing) return null;
 
   const rows = visibleItems.map((item) => {
     let content: ReactNode;
@@ -84,15 +84,12 @@ export function SidebarNavRows({ style, onBeforeNavigate, firstRowTrailing }: Si
   });
 
   return (
-    <>
-      <SidebarTeamSwitcher />
-      <SidebarShortcutGrid
-        groupRef={groupRef}
-        style={style}
-        items={rows}
-        trailing={firstRowTrailing}
-      />
-    </>
+    <SidebarShortcutGrid
+      groupRef={groupRef}
+      style={style}
+      items={rows}
+      trailing={firstRowTrailing}
+    />
   );
 }
 

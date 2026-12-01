@@ -4,31 +4,16 @@ import { View } from "react-native";
 import { StyleSheet, withUnistyles } from "react-native-unistyles";
 import { SelectField } from "@/components/ui/select-field";
 import { SettingsSection } from "@/components/settings/headings/settings-section";
-import { useActiveWorkspaceSelection } from "@/stores/navigation-active-workspace-store";
-import { useWorkspace } from "@/stores/session-store-hooks";
 import { useDaemonConfig } from "@/hooks/use-daemon-config";
 import { useHostFeature } from "@/runtime/host-features";
 import { useToast } from "@/contexts/toast-context";
 import { toErrorMessage } from "@/utils/error-messages";
 import { ICON_SIZE, type Theme } from "@/styles/theme";
 
-import { useHosts } from "@/runtime/host-runtime";
 const Icon = withUnistyles(Users);
 const tint = (theme: Theme) => ({ color: theme.colors.foregroundMuted });
 const leading = <Icon size={ICON_SIZE.sm} uniProps={tint} />;
-export function SidebarTeamSwitcher() {
-  const scope = useActiveWorkspaceSelection();
-  const workspace = useWorkspace(scope?.serverId ?? null, scope?.workspaceId ?? null);
-  const hosts = useHosts();
-  const serverId = scope?.serverId ?? (hosts.length === 1 ? hosts[0]?.serverId : undefined);
-  return serverId ? (
-    <TeamSelection
-      serverId={serverId}
-      workspaceId={scope?.workspaceId}
-      projectId={workspace?.projectId}
-    />
-  ) : null;
-}
+// FORK(no-crew): the sidebar Team switcher is gone; Teams stay in Host and project settings.
 function teamColor(
   config: import("@getpaseo/protocol/otto/agent-teams").AgentTeams | undefined,
   id: string,

@@ -73,6 +73,15 @@ Seams du fork :
 - `FORK(mobile-identity)` : identité de l'appli mobile (`packages/app/app.config.js`) : paquet
   `fr.shanouhar.shaseo`, sans services Google par défaut (pas de notifications push FCM).
 - `FORK(mobile-build)` : construction de l'APK Android (`fork/mobile/build-android.ps1`).
+- `FORK(no-crew)` : pas d'équipe ni de profils de départ (Atlas, Sage, Vera, Pixel, Dash, Sprocket,
+  « The Shaseo Crew ») : un nouvel hôte démarre sans roster et « Restore missing » n'a rien à ajouter
+  (`packages/protocol/src/otto/starter-roster.ts`, les définitions héritées restent pour les fusions). Plus
+  d'interface d'équipe : ni sélecteur dans la barre latérale, ni section « Agent team » dans les réglages de
+  l'hôte, ni équipe par défaut d'un projet (les modules `otto/agent-profiles/team-select.tsx` et
+  `teams-section.tsx` restent, non branchés). Les profils se créent et se choisissent toujours.
+- `FORK(sidebar-grid)` : la grille de raccourcis de la barre latérale ne garde pas de case vide pour un
+  plugin qui n'affiche rien (`packages/app/src/otto/sidebar/shortcut-grid.tsx`), et le bloc de navigation
+  plafonné montre sa barre de défilement (`packages/app/src/components/left-sidebar.tsx`).
 - `FORK(typecheck)` : petites déclarations de types nécessaires à la vérification de l'app
   (`packages/app/src/types/fork-which.d.ts`).
 

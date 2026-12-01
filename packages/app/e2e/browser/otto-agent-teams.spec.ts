@@ -10,10 +10,9 @@ import {
 } from "../support/helpers/agent-profiles";
 import { openAgentRoute, seedMockAgentWorkspace } from "../support/helpers/mock-agent";
 import { expectComposerVisible } from "../support/helpers/composer";
-import { openMobileAgentSidebar, closeMobileAgentSidebar } from "../support/helpers/sidebar";
 import type { MutableDaemonConfig, MutableDaemonConfigPatch } from "@getpaseo/protocol/messages";
 
-import type { Locator, Page } from "@playwright/test";
+import type { Page } from "@playwright/test";
 async function openPicker(page: Page, width: number) {
   if (width >= 720) return openModelPicker(page);
   await page.getByTestId("combined-model-selector").filter({ visible: true }).first().click();
@@ -28,38 +27,6 @@ function scopedRow(page: Page, width: number, name: string) {
     .filter({ hasText: name });
 }
 
-async function expectSidebarTeamInsets(page: Page, picker: Locator) {
-  const shortcuts = page.getByTestId("sidebar-shortcuts").filter({ visible: true }).first();
-  const schedules = shortcuts.getByTestId("sidebar-schedules");
-  await expect
-    .poll(async () => {
-      const [group, row, trigger] = await Promise.all([
-        shortcuts.boundingBox(),
-        schedules.boundingBox(),
-        picker.boundingBox(),
-      ]);
-      if (!group || !row || !trigger) return null;
-      const rowInset = row.x - group.x;
-      const pickerRightInset = group.x + group.width - trigger.x - trigger.width;
-      return (
-        rowInset > 0 && Math.abs(trigger.x - row.x) < 1 && Math.abs(pickerRightInset - rowInset) < 1
-      );
-    })
-    .toBe(true);
-}
-
-async function expectTeamPopupToMatchTrigger(page: Page, picker: Locator) {
-  const popup = page.getByTestId("combobox-desktop-container").filter({ visible: true });
-  await expect(popup).toBeVisible();
-  await expect
-    .poll(async () => {
-      const [trigger, menu] = await Promise.all([picker.boundingBox(), popup.boundingBox()]);
-      if (!trigger || !menu) return null;
-      return Math.abs(trigger.x - menu.x) < 1 && Math.abs(trigger.width - menu.width) < 1;
-    })
-    .toBe(true);
-}
-
 interface RosterClient {
   fetchAgent(input: { agentId: string }): Promise<{
     agent: { labels: Record<string, string>; model: string | null; provider: string };
@@ -70,7 +37,7 @@ interface RosterClient {
   close(): Promise<void>;
 }
 for (const width of [1280, 390]) {
-  test(`Team switch scopes the picker and keeps the current chat at ${width}px`, async ({
+  test(`Active Team scopes the picker and keeps the current chat at ${width}px`, async ({
     page,
   }) => {
     test.setTimeout(120000);
@@ -127,20 +94,11 @@ for (const width of [1280, 390]) {
           { message: "Owning daemon acknowledges the chosen Profile before switching Teams" },
         )
         .toContain(profile.name);
-      if (width < 720) await openMobileAgentSidebar(page);
-      const teamPicker = page.getByTestId("active-team-switcher").filter({ visible: true }).first();
-      await expectSidebarTeamInsets(page, teamPicker);
-      await teamPicker.click();
-      if (width >= 720) await expectTeamPopupToMatchTrigger(page, teamPicker);
-      await page
-        .getByText(secondTeamName, { exact: true })
-        .filter({ visible: true })
-        .last()
-        .click();
+      // FORK(no-crew): no sidebar Team switcher; the active Team changes through host config.
+      await client.patchDaemonConfig({ agentTeams: { activeTeamId: "b" } });
       await expect
         .poll(async () => (await client.getDaemonConfig()).config.agentTeams?.activeTeamId)
         .toBe("b");
-      if (width < 720) await closeMobileAgentSidebar(page);
       await openPicker(page, width);
       await expect(scopedRow(page, width, second.name)).toBeVisible();
       await expect(scopedRow(page, width, profile.name)).toHaveCount(0);
@@ -176,9 +134,8 @@ for (const width of [1280, 390]) {
   });
 }
 
-test("Host settings restore a missing Crew member and persist four editable voice cues", async ({
-  page,
-}) => {
+// FORK(no-crew): no starter Crew to restore; the authoring flow stays covered.
+test("Host settings persist four editable voice cues", async ({ page }) => {
   const client = await connectDaemonClient<RosterClient>({
     clientIdPrefix: "otto-profile-authoring",
   });
@@ -186,14 +143,8 @@ test("Host settings restore a missing Crew member and persist four editable voic
   const original = config.agentProfiles ?? [];
   const p = { id: "voice-author", name: "Authoring fixture", provider: "mock", roles: ["writer"] };
   try {
-    expect(config.agentTeams?.teams?.some((t) => t.name === "The Shaseo Crew")).toBe(true);
-    expect(original.some((item) => item.name === "Vera")).toBe(true);
-    await client.patchDaemonConfig({
-      agentProfiles: [...original.filter((item) => item.name !== "Vera"), p],
-    });
+    await client.patchDaemonConfig({ agentProfiles: [...original, p] });
     await openAgentProfileSettings(page);
-    await page.getByRole("button", { name: "Restore missing", exact: true }).click();
-    await expect(agentProfileRow(page, "Vera")).toBeVisible();
     await agentProfileRow(page, p.name)
       .getByRole("button", { name: "Edit profile", exact: true })
       .click();

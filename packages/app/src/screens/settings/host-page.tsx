@@ -1,4 +1,3 @@
-import { TeamsSection } from "@/otto/agent-profiles/teams-section"; // OTTO(agent-teams)
 import {
   ArrowDown,
   ArrowUp,
@@ -275,7 +274,7 @@ export function HostToolsPage({ serverId }: { serverId: string }) {
         </View>
       )}
       <AgentSkillsSection serverId={serverId} />
-      <TeamsSection serverId={serverId} />
+      {/* FORK(no-crew): no Teams section; Profiles stay above. */}
     </View>
   );
 }
