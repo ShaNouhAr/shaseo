@@ -1,4 +1,5 @@
 import type { ActivityStore } from "../otto/activity/store.js"; // OTTO(activity)
+import { AsyncLocalStorage } from "node:async_hooks"; // FORK(profile-lane)
 import {
   applyCreationProfile,
   reloadLabels,
@@ -1053,6 +1054,8 @@ export class AgentManager {
   >();
   private readonly collectingRuntimes = new Set<string>();
   private readonly lifecycleMutationTails = new Map<string, Promise<void>>();
+  // FORK(profile-lane): the agent whose lane a Profile selection holds, so its setters run in it.
+  private readonly profileLane = new AsyncLocalStorage<string>();
   private readonly pendingCancellations = new Map<string, Promise<unknown>>();
   private readonly agentStreamCoalescer: AgentStreamCoalescer;
   private mcpBaseUrl: string | null;
@@ -2885,50 +2888,52 @@ export class AgentManager {
 
   // OTTO(agent-teams): serialize raw and Profile picks across clients. Refuse a prompt swap that would interrupt a turn or lose provider history.
   selectChatProfile(agentId: string, profileId: string | null, rawModel?: string | null) {
-    return this.runLifecycleMutation(agentId, async () => {
-      const agent = this.requireSessionAgent(agentId);
-      assertWorkflowConfigurationChange(agent);
-      if ((profileId || agent.config.ottoProfile) && this.hasInFlightRun(agentId))
-        throw new Error("Wait for the current turn to finish before changing its Profile.");
-      const selected =
-        profileId === null
-          ? null
-          : await resolveHostProfile(
-              this.readProfileRoster(),
-              profileId,
-              agent.config,
-              this.readProfileCatalog,
-            );
-      return selectProfile(agent.config, agent.labels["otto.profile"], selected, rawModel, {
-        refreshMemory: async (next) =>
-          this.configsWithProfileLessons.has(agent.config) ||
-          Boolean(
-            next &&
-            (await this.profileMemory?.resolveBriefForSpawn({
-              personalityId: next.id,
-              personalityName: next.name,
-              cwd: agent.cwd,
-            })),
-          ),
-        setModel: (model) => this.setAgentModel(agentId, model),
-        setMode: (mode) => this.setAgentMode(agentId, mode),
-        setThinking: (effort) => this.setAgentThinkingOption(agentId, effort),
-        setFeature: (key, value) => this.setAgentOptions(agentId, { [key]: value }), // OTTO(agent-teams): Paseo 0.18 option patch
-        writeBinding: async (binding, label) => {
-          agent.config.ottoProfile = binding;
-          await this.writeLabels(agentId, { "otto.profile": label });
-        },
-        resume: async (overrides, label) => {
-          if (this.hasInFlightRun(agentId) || !agent.persistence)
-            throw new Error(
-              "Switch this Profile when the chat is idle and its provider session can resume.",
-            );
-          await this.reloadAgentSessionInternal(agentId, overrides, {
-            profileLabels: applyLabelPatch(agent.labels, { "otto.profile": label }),
-          });
-        },
-      });
-    });
+    return this.runLifecycleMutation(agentId, () =>
+      this.profileLane.run(agentId, async () => {
+        const agent = this.requireSessionAgent(agentId);
+        assertWorkflowConfigurationChange(agent);
+        if ((profileId || agent.config.ottoProfile) && this.hasInFlightRun(agentId))
+          throw new Error("Wait for the current turn to finish before changing its Profile.");
+        const selected =
+          profileId === null
+            ? null
+            : await resolveHostProfile(
+                this.readProfileRoster(),
+                profileId,
+                agent.config,
+                this.readProfileCatalog,
+              );
+        return selectProfile(agent.config, agent.labels["otto.profile"], selected, rawModel, {
+          refreshMemory: async (next) =>
+            this.configsWithProfileLessons.has(agent.config) ||
+            Boolean(
+              next &&
+              (await this.profileMemory?.resolveBriefForSpawn({
+                personalityId: next.id,
+                personalityName: next.name,
+                cwd: agent.cwd,
+              })),
+            ),
+          setModel: (model) => this.setAgentModel(agentId, model),
+          setMode: (mode) => this.setAgentMode(agentId, mode),
+          setThinking: (effort) => this.setAgentThinkingOption(agentId, effort),
+          setFeature: (key, value) => this.setAgentOptions(agentId, { [key]: value }), // OTTO(agent-teams): Paseo 0.18 option patch
+          writeBinding: async (binding, label) => {
+            agent.config.ottoProfile = binding;
+            await this.writeLabels(agentId, { "otto.profile": label });
+          },
+          resume: async (overrides, label) => {
+            if (this.hasInFlightRun(agentId) || !agent.persistence)
+              throw new Error(
+                "Switch this Profile when the chat is idle and its provider session can resume.",
+              );
+            await this.reloadAgentSessionInternal(agentId, overrides, {
+              profileLabels: applyLabelPatch(agent.labels, { "otto.profile": label }),
+            });
+          },
+        });
+      }),
+    ); // FORK(profile-lane)
   }
   async setAgentModel(agentId: string, modelId: string | null): Promise<void> {
     return this.runLifecycleMutation(agentId, () =>
@@ -3537,6 +3542,9 @@ export class AgentManager {
   }
 
   private async runLifecycleMutation<T>(agentId: string, mutation: () => Promise<T>): Promise<T> {
+    // FORK(profile-lane): a setter called by selectChatProfile already holds this agent's lane;
+    // queueing it behind the selection would wait for itself forever.
+    if (this.profileLane.getStore() === agentId) return mutation();
     // Parent cascade classifies a child inside the same lane used by open-tab
     // label writes, so a received ownership update cannot be overtaken.
     const previous = this.lifecycleMutationTails.get(agentId) ?? Promise.resolve();

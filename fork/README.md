@@ -82,6 +82,10 @@ Seams du fork :
 - `FORK(sidebar-grid)` : la grille de raccourcis de la barre latérale ne garde pas de case vide pour un
   plugin qui n'affiche rien (`packages/app/src/otto/sidebar/shortcut-grid.tsx`), et le bloc de navigation
   plafonné montre sa barre de défilement (`packages/app/src/components/left-sidebar.tsx`).
+- `FORK(profile-lane)` : choisir un modèle dans une conversation passe par `selectChatProfile`, qui tient
+  déjà la file des modifications de la conversation ; ses setters (modèle, mode, réflexion, options) s'y
+  remettaient en attente derrière elle et bloquaient la conversation jusqu'au redémarrage du daemon. Ils
+  s'exécutent désormais dans la file déjà tenue (`packages/server/src/server/agent/agent-manager.ts`).
 - `FORK(typecheck)` : petites déclarations de types nécessaires à la vérification de l'app
   (`packages/app/src/types/fork-which.d.ts`).
 

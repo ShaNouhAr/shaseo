@@ -6193,6 +6193,38 @@ test("persists live mode, model, and thinking changes without an external snapsh
   expect(persisted?.runtimeInfo?.model).toBe("gpt-5.4");
 });
 
+// FORK(profile-lane): the model picker reaches setAgentModel through selectChatProfile, which
+// already holds the agent's lifecycle lane; the nested setter must not wait behind it.
+test("a bare model pick through the Profile path applies instead of deadlocking the agent's lane", async () => {
+  const workdir = mkdtempSync(join(tmpdir(), "agent-manager-profile-lane-"));
+  const storage = new AgentStorage(join(workdir, "agents"), logger);
+  const manager = new AgentManager({
+    clients: { codex: new TestAgentClient() },
+    registry: storage,
+    logger,
+    idFactory: () => "00000000-0000-4000-8000-000000000133",
+  });
+  try {
+    const snapshot = await manager.createAgent(
+      { provider: "codex", cwd: workdir, modeId: "plan", model: "gpt-5.2-codex" },
+      undefined,
+      { workspaceId: undefined },
+    );
+    const outcome = await Promise.race([
+      manager.selectChatProfile(snapshot.id, null, "gpt-5.4").then(() => "applied"),
+      new Promise((resolve) => setTimeout(() => resolve("stuck"), 2000)),
+    ]);
+    expect(outcome).toBe("applied");
+    expect(manager.getAgent(snapshot.id)?.config.model).toBe("gpt-5.4");
+    // The lane is free again: a later mutation on the same agent still runs.
+    await manager.setAgentMode(snapshot.id, "build");
+    expect(manager.getAgent(snapshot.id)?.currentModeId).toBe("build");
+  } finally {
+    await manager.flush();
+    rmSync(workdir, { recursive: true, force: true });
+  }
+});
+
 test("model changes persist the resolved thinking and fresh provider handle before another turn", async () => {
   const workdir = mkdtempSync(join(tmpdir(), "agent-manager-model-selection-"));
   class ModelSession extends TestAgentSession {
