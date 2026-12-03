@@ -145,6 +145,9 @@ import {
   type DaemonAuthConfig,
 } from "./auth.js";
 import { resolveSessionAdmission } from "./session-admission-auth.js";
+import { CHAT_SHARE_ENDED_CLOSE_CODE as WS_CLOSE_CHAT_SHARE_ENDED } from "@getpaseo/protocol/fork/chat-share"; // FORK(chat-share)
+import { chatShareAllowsWire } from "./fork/chat-share/policy.js"; // FORK(chat-share)
+import { onChatShareEnded } from "./fork/chat-share/service.js"; // FORK(chat-share)
 import {
   WebSocketRuntimeMetricsWindow,
   type WebSocketRuntimeCounters,
@@ -190,6 +193,7 @@ export interface SessionAdmission {
   principalId: string;
   permissions: readonly DaemonPermission[];
   hubExecutionAgents?: HubExecutionAgents;
+  chatShare?: { id: string; agentId: string }; // FORK(chat-share)
 }
 
 interface PendingConnection {
@@ -517,6 +521,7 @@ interface SessionConnectionBase {
   clientCapabilities: Record<string, unknown> | null;
   connectionLogger: pino.Logger;
   sockets: Set<WebSocketLike>;
+  chatShareAgentId?: string; // FORK(chat-share): the only agent this guest connection may read
 }
 
 interface ReconnectableSessionConnection extends SessionConnectionBase {
@@ -533,6 +538,7 @@ type SessionConnection = ReconnectableSessionConnection | PluginSessionConnectio
 
 interface SocketSessionOptions {
   principalId: string;
+  chatShare?: { agentId: string }; // FORK(chat-share)
   sourceId?: string;
   clientId: string;
   appVersion: string | null;
@@ -796,6 +802,8 @@ export class VoiceAssistantWebSocketServer {
     this.tunnelManager = tunnelManager ?? null;
     this.orchestrationSkills = orchestrationSkills;
     this.agentManager = agentManager;
+    // FORK(chat-share): a revoked or expired share disconnects its guests at once.
+    onChatShareEnded(agentManager.shaseoChatShares, (shareId) => this.closeChatShare(shareId));
     this.agentStorage = agentStorage;
     this.agentMessages = createAgentMessageDelivery({
       tryRunOutOfBand: (request, onAccepted) =>
@@ -1356,6 +1364,18 @@ export class VoiceAssistantWebSocketServer {
     this.wss.close();
   }
 
+  // FORK(chat-share)
+  private closeChatShare(shareId: string): void {
+    for (const [ws, connection] of this.sessions) {
+      if (connection.principalId !== `share:${shareId}`) continue;
+      try {
+        ws.close(WS_CLOSE_CHAT_SHARE_ENDED, "Share ended");
+      } catch {
+        // The transport may already be closed.
+      }
+    }
+  }
+
   private sendToClient(ws: WebSocketLike, message: WSOutboundMessage): void {
     this.sendMessageToSockets([ws], message, true);
   }
@@ -1404,6 +1424,12 @@ export class VoiceAssistantWebSocketServer {
             },
             "ws_application_delivery_denied",
           );
+        return false;
+      }
+      // FORK(chat-share): raw writes (legacy broadcasts, server_info) skip the session gate.
+      const shareAgentId = this.sessions.get(ws)?.chatShareAgentId;
+      if (shareAgentId && !chatShareAllowsWire(message, shareAgentId)) {
+        this.incrementRuntimeCounter("applicationJsonRejected");
         return false;
       }
       return this.ensureOutboundCapacity(ws, 0);
@@ -1502,6 +1528,7 @@ export class VoiceAssistantWebSocketServer {
   }
 
   private sendBinaryToClient(ws: WebSocketLike, frame: Uint8Array, reportRejection = true): void {
+    if (this.sessions.get(ws)?.chatShareAgentId) return; // FORK(chat-share): guests read JSON only.
     if (!this.sessions.get(ws)?.session.delivery.permitsBinary(ws, frame)) {
       this.incrementRuntimeCounter("applicationBinaryRejected");
       if (reportRejection)
@@ -1694,6 +1721,7 @@ export class VoiceAssistantWebSocketServer {
       appVersion,
       clientCapabilities,
       permissions: admission.permissions,
+      chatShare: admission.chatShare, // FORK(chat-share)
       sourceId:
         lifecycle.kind === "ephemeral-plugin"
           ? `plugin:${lifecycle.pluginId}`
@@ -1756,6 +1784,7 @@ export class VoiceAssistantWebSocketServer {
       clientCapabilities,
       connectionLogger,
       sockets: new Set([ws]),
+      chatShareAgentId: admission.chatShare?.agentId, // FORK(chat-share)
     };
     connection =
       lifecycle.kind === "ephemeral-plugin"
@@ -1786,6 +1815,7 @@ export class VoiceAssistantWebSocketServer {
       appVersion: options.appVersion,
       clientCapabilities: options.clientCapabilities,
       permissions: options.permissions,
+      chatShare: options.chatShare, // FORK(chat-share)
       onMessage: options.onMessage,
       onMessageToSource: options.onMessageToSource,
       onBinaryMessage: options.onBinaryMessage,
@@ -2032,6 +2062,8 @@ export class VoiceAssistantWebSocketServer {
         credential: message.auth,
         passwordHash: this.passwordHash,
         localCredential: this.credentialSource?.localCredential?.() ?? null,
+        resolveChatShare: (token) =>
+          this.agentManager.shaseoChatShares?.resolveToken(token) ?? null, // FORK(chat-share)
       });
       if (this.pendingConnections.get(ws) !== pending) return false;
       if ("rejection" in resolved) {
@@ -2183,6 +2215,7 @@ export class VoiceAssistantWebSocketServer {
         ottoArtifacts: ottoArtifactsAvailable(this.pluginRuntime), // OTTO(artifacts)
         ottoArchitecturalViews: architecturalViewsAvailable(this.pluginRuntime), // OTTO(architectural-views): composed owner includes renderer assets.
         ottoWorkflows: ottoWorkflowsAvailable(this.pluginRuntime), // OTTO(workflows)
+        shaseoChatShare: Boolean(this.agentManager.shaseoChatShares), // FORK(chat-share)
         scheduleTargets: scheduleTargetsAvailable(this.pluginRuntime), // OTTO(schedules): one target, history and storage API shared by app/CLI/MCP.
         ottoFileHistory: gitFetchAvailable(this.pluginRuntime), // OTTO(file-history)
         ottoStructuralDiff: true, // OTTO(structural-diff)

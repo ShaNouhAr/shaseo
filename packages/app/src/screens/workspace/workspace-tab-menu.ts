@@ -2,6 +2,7 @@ import type { WorkspaceTabDescriptor } from "@/screens/workspace/workspace-tabs-
 import { i18n } from "@/i18n/i18next";
 import { encodeFilePathForPathSegment, encodeWorkspaceIdForPathSegment } from "@/utils/host-routes";
 import { buildDeterministicWorkspaceTabId } from "@/workspace-tabs/identity";
+import { chatShareMenuLabel } from "@/fork/chat-share/strings"; // FORK(chat-share)
 
 export type WorkspaceTabMenuSurface = "desktop" | "mobile";
 
@@ -86,6 +87,7 @@ interface BuildWorkspaceTabMenuEntriesInput {
   onCloseTabsAfter: (tabId: string) => Promise<void> | void;
   onCloseOtherTabs: (tabId: string) => Promise<void> | void;
   onMoveChat?: () => void; // OTTO(workspace-lifecycle)
+  onShareChat?: () => void; // FORK(chat-share)
   labels?: WorkspaceTabMenuLabels;
 }
 
@@ -103,6 +105,7 @@ interface BuildWorkspaceDesktopTabActionsInput {
   onCloseTabsToRight: (tabId: string) => Promise<void> | void;
   onCloseOtherTabs: (tabId: string) => Promise<void> | void;
   onMoveChat?: () => void; // OTTO(workspace-lifecycle)
+  onShareChat?: () => void; // FORK(chat-share)
   labels?: WorkspaceTabMenuLabels;
 }
 
@@ -206,6 +209,15 @@ export function buildWorkspaceTabMenuEntries(
         label: "Move chat to workspace…",
         testID: `${menuTestIDBase}-move-chat`,
         onSelect: input.onMoveChat,
+      });
+    // FORK(chat-share)
+    if (input.onShareChat)
+      entries.push({
+        kind: "item",
+        key: "share-chat",
+        label: chatShareMenuLabel(),
+        testID: `${menuTestIDBase}-share-chat`,
+        onSelect: input.onShareChat,
       });
     entries.push({
       kind: "item",
@@ -352,6 +364,7 @@ export function buildWorkspaceDesktopTabActions(
       onCloseOtherTabs: input.onCloseOtherTabs,
       labels: input.labels,
       onMoveChat: input.onMoveChat, // OTTO(workspace-lifecycle)
+      onShareChat: input.onShareChat, // FORK(chat-share)
     }),
     closeButtonTestId: getCloseButtonTestId(input.tab),
   };

@@ -13,10 +13,17 @@ import {
   useLastWorkspaceSelection,
 } from "@/stores/navigation-active-workspace-store";
 import { shouldUseDesktopDaemon } from "@/desktop/daemon/desktop-daemon";
+import { hasPendingChatShare } from "@/fork/chat-share/pending-link"; // FORK(chat-share)
 
 const isDesktop = shouldUseDesktopDaemon();
 
+// FORK(chat-share): a share link opens the guest page instead of the owner's startup route.
 export default function Index() {
+  if (hasPendingChatShare()) return <Redirect href="/share" />;
+  return <StartupIndex />;
+}
+
+function StartupIndex() {
   const pathname = usePathname();
   const bootstrapState = useHostRuntimeBootstrapState();
   const anyOnlineHostServerId = useEarliestOnlineHostServerId();

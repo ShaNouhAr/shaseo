@@ -103,6 +103,9 @@ const INBOUND_PERMISSION = {
   "history.archives.clear_reviewed.request": "workspace.write", // OTTO(history)
   "search.chats.query.request": "workspace.read", // OTTO(chat-search)
   "search.chats.resolve.request": "workspace.read", // OTTO(chat-search)
+  "chat.share.create.request": "access.manage", // FORK(chat-share)
+  "chat.share.list.request": "access.manage", // FORK(chat-share)
+  "chat.share.revoke.request": "access.manage", // FORK(chat-share)
   fetch_agent_request: ["workspace.read", "hub.execute"],
   fetch_agent_timeline_request: ["workspace.read", "hub.execute"],
   fetch_agents_request: ["workspace.read", "hub.execute"],
@@ -372,6 +375,9 @@ const OUTBOUND_PERMISSION = {
   "history.archives.clear_reviewed.response": "workspace.write", // OTTO(history)
   "search.chats.query.response": "workspace.read", // OTTO(chat-search)
   "search.chats.resolve.response": "workspace.read", // OTTO(chat-search)
+  "chat.share.create.response": "access.manage", // FORK(chat-share)
+  "chat.share.list.response": "access.manage", // FORK(chat-share)
+  "chat.share.revoke.response": "access.manage", // FORK(chat-share)
   fetch_agent_response: ["workspace.read", "hub.execute"],
   fetch_agent_timeline_response: ["workspace.read", "hub.execute"],
   fetch_agents_response: ["workspace.read", "hub.execute"],

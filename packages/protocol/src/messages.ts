@@ -41,6 +41,7 @@ import {
 } from "./plugin-registry.js";
 import { historyArchiveRequests, historyArchiveResponses } from "./otto/history-archive.js"; // OTTO(history)
 import { chatSearchRequests, chatSearchResponses } from "./otto/chat-search.js"; // OTTO(chat-search)
+import { chatShareRequests, chatShareResponses } from "./fork/chat-share.js"; // FORK(chat-share)
 import { MemoryRequest, MemoryResponse } from "./otto/profile-memory.js"; // OTTO(profile-memory)
 import { AuthorRequest, AuthorResponse } from "./otto/profile-authoring.js"; // OTTO(profile-authoring)
 import { AgentTeams, Team } from "./otto/agent-teams.js"; // OTTO(agent-teams)
@@ -3668,6 +3669,7 @@ export const SessionInboundMessageSchema = z.discriminatedUnion("type", [
   FetchAgentHistoryRequestMessageSchema,
   ...historyArchiveRequests, // OTTO(history)
   ...chatSearchRequests, // OTTO(chat-search)
+  ...chatShareRequests, // FORK(chat-share)
   FetchRecentProviderSessionsRequestMessageSchema,
   FetchWorkspacesRequestMessageSchema,
   ProjectListRequestMessageSchema,
@@ -4085,6 +4087,7 @@ export const ServerInfoStatusPayloadSchema = z
         ottoArtifacts: z.boolean().optional(), // OTTO(artifacts): daemon-owned library, generation and recovery.
         ottoArchitecturalViews: z.boolean().optional(), // OTTO(architectural-views): additive capability; no legacy RPC fan-out.
         ottoWorkflows: z.boolean().optional(), // OTTO(workflows): scoped durable execution; ordinary chats remain Paseo-owned.
+        shaseoChatShare: z.boolean().optional(), // FORK(chat-share): read-only live chat shares.
         scheduleTargets: z.boolean().optional(), // OTTO(schedules): scoped target review, execution, history and storage operations.
         ottoContextManagement: z.boolean().optional(), // OTTO(context-management): additive host capability.
         ottoContextStarter: z.boolean().optional(), // OTTO(context-starter): reviewed creation is separately gated.
@@ -7993,6 +7996,7 @@ export const SessionOutboundMessageSchema = z.discriminatedUnion("type", [
   FetchAgentHistoryResponseMessageSchema,
   ...historyArchiveResponses, // OTTO(history)
   ...chatSearchResponses, // OTTO(chat-search)
+  ...chatShareResponses, // FORK(chat-share)
   FetchRecentProviderSessionsResponseMessageSchema,
   FetchWorkspacesResponseMessageSchema,
   ProjectAddResponseSchema,
@@ -8707,6 +8711,8 @@ export const WSHelloMessageSchema = z.object({
     .discriminatedUnion("kind", [
       z.object({ kind: z.literal("password"), password: z.string() }),
       z.object({ kind: z.literal("localCredential"), token: z.string() }),
+      // FORK(chat-share): a guest holding a share link; admitted to read one chat only.
+      z.object({ kind: z.literal("share"), token: z.string().min(16).max(256) }),
     ])
     .optional(),
   appVersion: z.string().optional(),

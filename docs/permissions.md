@@ -52,6 +52,8 @@ type Grant = {
 
 A delegating principal can grant only authority it already possesses. A session may attenuate its principal's grants but cannot widen them.
 
+A Shaseo chat share is not a resource grant: its guest session holds no permission and passes a closed list of messages for one agent. See `FORK(chat-share)` in [fork/README.md](../fork/README.md).
+
 Workspace-scoped grants require every resource-bearing operation and outbound observation to enforce the same workspace boundary. File preview currently accepts any daemon-readable regular file, so it must gain resource enforcement before workspace-specific access ships.
 
 ## Hub

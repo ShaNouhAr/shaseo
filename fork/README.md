@@ -86,6 +86,17 @@ Seams du fork :
   déjà la file des modifications de la conversation ; ses setters (modèle, mode, réflexion, options) s'y
   remettaient en attente derrière elle et bloquaient la conversation jusqu'au redémarrage du daemon. Ils
   s'exécutent désormais dans la file déjà tenue (`packages/server/src/server/agent/agent-manager.ts`).
+- `FORK(chat-share)` : partager un chat en direct, en lecture seule, avec quelqu'un qui n'a pas accès à
+  l'hôte. Le propriétaire crée un lien (menu de l'onglet du chat, « Partager en direct… »), valable 1 h,
+  24 h, 7 jours ou jusqu'à révocation ; le daemon ne garde que le hash du jeton
+  (`~/.shaseo/chat-shares.json`, 0600) et révoquer coupe l'invité aussitôt. Le lien
+  (`<appli web>/#share=…`) porte l'offre du relais, le jeton et l'id du chat ; l'invité ouvre la page
+  `/share` de l'appli web, passe par le relais (chiffré de bout en bout) et se présente avec
+  `auth: { kind: "share" }`. Sa session n'a aucune permission du daemon : une liste fermée de messages,
+  tous liés à ce seul chat par son id exact, et un garde-fou sur les écritures brutes du websocket
+  (`packages/server/src/server/fork/chat-share/`, `packages/protocol/src/fork/chat-share.ts`,
+  `packages/app/src/fork/chat-share/`). Les permissions du daemon restent globales : ce n'est pas un
+  début de permissions par ressource. Il faut le relais actif pour créer un lien.
 - `FORK(typecheck)` : petites déclarations de types nécessaires à la vérification de l'app
   (`packages/app/src/types/fork-which.d.ts`).
 

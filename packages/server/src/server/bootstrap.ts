@@ -123,6 +123,7 @@ import { createSpeechSettingsOwner } from "./speech/speech-settings.js";
 import { AgentManager } from "./agent/agent-manager.js";
 import { AgentStorage } from "./agent/agent-storage.js";
 import { ChatSearchService } from "./otto/history/search/service.js"; // OTTO(chat-search)
+import { ChatShareService } from "./fork/chat-share/service.js"; // FORK(chat-share)
 import { createOfflineHistoryReader } from "./otto/history/search/offline-history.js"; // OTTO(chat-search)
 import { stopObservedSubagent } from "./otto/observed-subagents/host.js"; // OTTO(observed-subagents)
 import { dispatchSuggestion } from "./otto/suggested-tasks/host.js"; // OTTO(suggested-tasks)
@@ -1309,6 +1310,8 @@ export async function createPaseoDaemon(
     if (git) configureGitProcessPolicy(git);
   });
   const initialAgentManagerState = providerSnapshotManager.getAgentManagerProviderState();
+  // FORK(chat-share): read-only live chat shares; the relay offer is bound with the websocket server.
+  const shaseoChatShares = await ChatShareService.open({ paseoHome: config.paseoHome, logger });
   // OTTO(chat-search): one index per host, started only by a real capture or query.
   const ottoChatSearch = new ChatSearchService({
     offlineHistory: createOfflineHistoryReader(agentStorage), // OTTO(chat-search): bounded native reads on explicit search.
@@ -1336,6 +1339,7 @@ export async function createPaseoDaemon(
     providerDefinitions: initialAgentManagerState.providerDefinitions,
     registry: agentStorage,
     ottoChatSearch, // OTTO(chat-search)
+    shaseoChatShares, // FORK(chat-share)
     ottoActivity, // OTTO(activity)
     readProfileCatalog: (provider, cwd) =>
       providerSnapshotManager.getProvider({ provider, cwd, wait: true }), // OTTO(agent-teams)
@@ -2483,6 +2487,22 @@ export async function createPaseoDaemon(
               tunnelManager,
             );
             pluginRuntime.bindPaseoSessionHost(wsServer);
+            // FORK(chat-share): share links carry the same relay offer as pairing links.
+            shaseoChatShares.bindOfferSource(() => ({
+              paseoHome: config.paseoHome,
+              appBaseUrl,
+              relay: {
+                ...(relayRuntime?.getConfig() ?? {
+                  enabled: daemonConfigStore.get().relay?.enabled ?? relayEnabled,
+                  endpoint: relayEndpoint,
+                  publicEndpoint: relayPublicEndpoint,
+                  useTls: relayUseTls,
+                  publicUseTls: relayPublicUseTls,
+                }),
+                requireProtectedSecurity:
+                  daemonConfigStore.get().relay?.requireProtectedSecurity === true,
+              },
+            }));
             await pluginRuntime.start();
             // OTTO(brain-startup): saved enable+autostart applies once at daemon startup,
             // only for a running built-in. Reads/saves and Remote mode never start a host.
@@ -2649,6 +2669,7 @@ export async function createPaseoDaemon(
     await ottoActivity.flush().catch(
       (error: unknown) => logger.warn({ err: error }, "Failed to flush Shaseo activity"), // OTTO(activity)
     );
+    await shaseoChatShares.close(); // FORK(chat-share)
     await ottoChatSearch.close().catch((error: unknown) => {
       // OTTO(chat-search)
       logger.warn({ err: error }, "Chat search shutdown did not finish");

@@ -1,5 +1,6 @@
 import type { ActivityStore } from "../otto/activity/store.js"; // OTTO(activity)
 import { AsyncLocalStorage } from "node:async_hooks"; // FORK(profile-lane)
+import type { ChatShareService } from "../fork/chat-share/service.js"; // FORK(chat-share)
 import {
   applyCreationProfile,
   reloadLabels,
@@ -486,6 +487,7 @@ export interface AgentManagerOptions {
   readProfileRoster?: () => Parameters<typeof bindProfile>[0]; // OTTO(agent-teams)
   ottoKnowledgePrompt?: KnowledgeSessionPrompt; // OTTO(knowledge): canonical workspace-bound metadata only.
   ottoChatSearch?: ChatSearchService; // OTTO(chat-search): observes canonical rows; never runs agents.
+  shaseoChatShares?: ChatShareService; // FORK(chat-share): read-only live shares, reached by sessions.
   ottoActivity?: ActivityStore; // OTTO(activity)
   agentStreamCoalesceWindowMs?: number;
   rescueTimeouts?: AgentManagerRescueTimeouts;
@@ -1074,6 +1076,7 @@ export class AgentManager {
   private appendSystemPrompt: string;
   private readonly ottoKnowledgePrompt?: KnowledgeSessionPrompt; // OTTO(knowledge)
   readonly ottoChatSearch?: ChatSearchService; // OTTO(chat-search)
+  readonly shaseoChatShares?: ChatShareService; // FORK(chat-share)
   private readonly ottoActivity: AgentManagerOptions["ottoActivity"]; // OTTO(activity)
   private onAgentAttention?: AgentAttentionCallback;
   private onAgentArchived?: AgentArchivedCallback;
@@ -1103,6 +1106,7 @@ export class AgentManager {
     this.appendSystemPrompt = options.appendSystemPrompt ?? "";
     this.ottoKnowledgePrompt = options.ottoKnowledgePrompt; // OTTO(knowledge)
     this.ottoChatSearch = options.ottoChatSearch; // OTTO(chat-search)
+    this.shaseoChatShares = options.shaseoChatShares; // FORK(chat-share)
     this.logger = options.logger.child({ module: "agent", component: "agent-manager" });
     this.rescueTimeouts = {
       reloadSessionCloseMs:

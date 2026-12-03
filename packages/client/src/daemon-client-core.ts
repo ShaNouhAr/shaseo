@@ -282,6 +282,7 @@ function compatibleBearerPassword(password: string | null): string | null {
 type HelloAuth =
   | { kind: "password"; password: string }
   | { kind: "localCredential"; token: string }
+  | { kind: "share"; token: string } // FORK(chat-share)
   | undefined;
 
 export type DaemonAuthFailureReason = "password_required" | "incorrect_password";
@@ -311,6 +312,9 @@ function chooseConnectionAuth(
   config: DaemonClientConfig,
   localCredential: string | undefined,
 ): { helloAuth: HelloAuth; headers: Record<string, string>; protocols?: string[] } {
+  // FORK(chat-share): a guest holds only its share token; never send a password alongside it.
+  if (config.chatShareToken)
+    return { helloAuth: { kind: "share", token: config.chatShareToken }, headers: {} };
   const password = normalizePassword(config.password);
   let helloAuth: HelloAuth;
   if (localCredential) helloAuth = { kind: "localCredential", token: localCredential };
@@ -468,6 +472,8 @@ export interface DaemonClientConfig {
   appVersion?: string;
   runtimeGeneration?: number | null;
   password?: string;
+  /** FORK(chat-share): connect as a guest that may read one shared chat. */
+  chatShareToken?: string;
   localCredential?: () => string | undefined | Promise<string | undefined>;
   authHeader?: string;
   suppressSendErrors?: boolean;
@@ -6458,6 +6464,34 @@ export class DaemonClientCore {
       responseType: "daemon.get_pairing_offer.response",
       timeout: options?.timeout,
     });
+  }
+
+  // FORK(chat-share): owner side of read-only live chat shares.
+  async createChatShare(input: { agentId: string; expiresInSeconds: number | null }) {
+    const payload = await this.sendCorrelatedSessionRequest({
+      message: { type: "chat.share.create.request", ...input },
+      responseType: "chat.share.create.response",
+      timeout: 30_000,
+    });
+    if (payload.error || !payload.share || !payload.link)
+      throw new Error(payload.error ?? "The host did not return a share link");
+    return { share: payload.share, link: payload.link };
+  }
+
+  async listChatShares(agentId?: string) {
+    const payload = await this.sendCorrelatedSessionRequest({
+      message: { type: "chat.share.list.request", ...(agentId ? { agentId } : {}) },
+      responseType: "chat.share.list.response",
+    });
+    return payload.shares;
+  }
+
+  async revokeChatShare(shareId: string): Promise<boolean> {
+    const payload = await this.sendCorrelatedSessionRequest({
+      message: { type: "chat.share.revoke.request", shareId },
+      responseType: "chat.share.revoke.response",
+    });
+    return payload.revoked;
   }
 
   async collectDiagnostics(requestId?: string): Promise<DiagnosticsPayload> {

@@ -18,6 +18,7 @@ import "@/styles/unistyles";
 import { BottomSheetModalProvider } from "@gorhom/bottom-sheet";
 import { PortalProvider } from "@gorhom/portal";
 import { LucideProvider } from "lucide-react-native";
+import { captureChatShareFragment } from "@/fork/chat-share/pending-link"; // FORK(chat-share)
 import * as Linking from "expo-linking";
 import { Stack, useNavigationContainerRef, usePathname, useRouter } from "expo-router";
 import {
@@ -80,6 +81,7 @@ import { HorizontalScrollProvider } from "@/contexts/horizontal-scroll-context";
 import { SessionProvider } from "@/contexts/session-context";
 import { SidebarCalloutProvider } from "@/contexts/sidebar-callout-context";
 import { WorkspaceLifecyclePicker } from "@/otto/workspace-git/lifecycle-picker"; // OTTO(workspace-lifecycle)
+import { ChatShareDialog } from "@/fork/chat-share/share-dialog"; // FORK(chat-share)
 import { ToastProvider } from "@/contexts/toast-context";
 import { VoiceProvider } from "@/contexts/voice-context";
 import {
@@ -152,6 +154,9 @@ import {
 import { PluginCatalogSync } from "@/plugins";
 import { NotificationOpenRouter } from "@/notification-open/react";
 import { ensureOsNotificationPermission } from "@/utils/os-notifications";
+
+// FORK(chat-share): read a share fragment before the index route can redirect.
+captureChatShareFragment();
 
 polyfillCrypto();
 
@@ -926,6 +931,8 @@ function RootStack() {
         <Stack.Screen name="sessions" />
         <Stack.Screen name="schedules" />
       </Stack.Protected>
+      {/* FORK(chat-share): guests have no saved host, so the share page does not wait on the store. */}
+      <Stack.Screen name="share" />
       <Stack.Screen name="h/[serverId]" />
       <Stack.Screen name="settings/device-hosts/[serverId]" />
       <Stack.Screen name="settings/hosts/[serverId]/index" />
@@ -964,6 +971,8 @@ function AppShell() {
           <RootStack />
           <WorkspaceLifecyclePicker />
           {/* OTTO(workspace-lifecycle) */}
+          {/* FORK(chat-share) */}
+          <ChatShareDialog />
         </AppWithSidebar>
       </HorizontalScrollProvider>
     </MobilePanelsProvider>

@@ -1,5 +1,6 @@
 import { useHostFeature } from "@/runtime/host-features"; // OTTO(workspace-lifecycle)
 import { useMoveChatMenuAction } from "@/otto/workspace-git/lifecycle-picker"; // OTTO(workspace-lifecycle)
+import { useChatShareMenuAction } from "@/fork/chat-share/share-dialog"; // FORK(chat-share)
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import React, {
   Fragment,
@@ -1587,10 +1588,15 @@ function ResolvedDesktopTabChip({
     item.tab.tabId,
     target.kind === "agent" ? target.agentId : null,
   );
+  const shareChat = useChatShareMenuAction(
+    serverId,
+    target.kind === "agent" ? target.agentId : null,
+  ); // FORK(chat-share)
   const resolvedTab = useMemo(
     () =>
       buildWorkspaceDesktopTabActions({
         onMoveChat: canMoveChat ? moveChat : undefined, // OTTO(workspace-lifecycle)
+        onShareChat: shareChat, // FORK(chat-share)
         tab: item.tab,
         index,
         tabCount,
@@ -1608,6 +1614,7 @@ function ResolvedDesktopTabChip({
     [
       canMoveChat,
       moveChat,
+      shareChat,
       index,
       item.tab,
       onCloseOtherTabs,

@@ -180,6 +180,8 @@ import {
   isChatSearchRequest,
   isSearchableRecord,
 } from "./otto/history/search/host.js"; // OTTO(chat-search)
+import { createSessionAuthorization } from "./fork/chat-share/authorization.js"; // FORK(chat-share)
+import { dispatchChatShare, isChatShareMessage } from "./fork/chat-share/dispatch.js"; // FORK(chat-share)
 import {
   ImportSessionsRequestError,
   importProviderSession,
@@ -523,6 +525,8 @@ export interface SessionOptions {
   browserToolsBroker?: BrowserToolsBroker | null;
   clientId: string;
   permissions: readonly DaemonPermission[];
+  /** FORK(chat-share): set for a guest session that may only read this agent. */
+  chatShare?: { agentId: string };
   appVersion?: string | null;
   clientCapabilities?: Record<string, unknown> | null;
   onMessage: (msg: SessionOutboundMessage) => void;
@@ -1030,7 +1034,7 @@ export class Session {
     this.browserToolsBroker = options.browserToolsBroker;
     this.createNetworkTunnelTicket = createNetworkTunnelTicket;
     this.clientId = clientId;
-    this.authorization = new SessionAuthorization(permissions);
+    this.authorization = createSessionAuthorization(permissions, options.chatShare); // FORK(chat-share)
 
     this.appVersion = appVersion ?? null;
     this.clientCapabilities = parseClientCapabilities(clientCapabilities);
@@ -3450,7 +3454,7 @@ export class Session {
       case "clear_agent_attention":
         return this.handleClearAgentAttention(msg.agentId, msg.requestId);
       default:
-        return this.dispatchOttoHistory(msg, source); // OTTO(history, chat-search)
+        return this.dispatchForkOrOttoHistory(msg, source); // OTTO(history, chat-search) FORK(chat-share)
     }
   }
 
@@ -7414,6 +7418,20 @@ export class Session {
         },
       });
     }
+  }
+
+  // FORK(chat-share): owner RPCs for live chat shares, then Otto's history and search.
+  private dispatchForkOrOttoHistory(
+    message: SessionInboundMessage,
+    source?: object,
+  ): Promise<void> | undefined {
+    if (!isChatShareMessage(message)) return this.dispatchOttoHistory(message, source);
+    return dispatchChatShare(message, {
+      service: this.agentManager.shaseoChatShares,
+      agentExists: async (agentId) =>
+        Boolean(this.agentManager.getAgent(agentId) ?? (await this.agentStorage.get(agentId))),
+      emit: (reply) => this.emit(reply),
+    });
   }
 
   // OTTO(history): the archive coordinator uses the existing agent and workspace update owners.

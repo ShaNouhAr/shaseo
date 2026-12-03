@@ -1,5 +1,6 @@
 import { useHostFeature } from "@/runtime/host-features"; // OTTO(workspace-lifecycle)
 import { useMoveChatMenuAction } from "@/otto/workspace-git/lifecycle-picker"; // OTTO(workspace-lifecycle)
+import { useChatShareMenuAction } from "@/fork/chat-share/share-dialog"; // FORK(chat-share)
 import { workspaceTabSwitcherPopoverLayout } from "../workspace-tab-layout";
 import { memo, useCallback, useMemo, useRef, useState } from "react";
 import { Keyboard, Pressable, Text, View } from "react-native";
@@ -213,8 +214,13 @@ function MobileWorkspaceTabOption({
     tab.tabId,
     tab.target.kind === "agent" ? tab.target.agentId : null,
   );
+  const shareChat = useChatShareMenuAction(
+    normalizedServerId,
+    tab.target.kind === "agent" ? tab.target.agentId : null,
+  ); // FORK(chat-share)
   const menuEntries = buildWorkspaceTabMenuEntries({
     onMoveChat: canMoveChat ? moveChat : undefined, // OTTO(workspace-lifecycle)
+    onShareChat: shareChat, // FORK(chat-share)
     surface: "mobile",
     tab,
     index: tabIndex,
