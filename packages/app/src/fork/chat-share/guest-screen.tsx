@@ -6,12 +6,18 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import type { AgentSnapshotPayload } from "@getpaseo/protocol/messages";
 import { AgentStreamView } from "@/agent-stream/view";
 import type { AgentScreenAgent } from "@/hooks/use-agent-screen-state-machine";
+import { createPaneFocusContextValue, PaneFocusProvider } from "@/panels/pane-context";
 import type { TurnPresentation } from "@/timeline/turn-liveness";
 import type { PendingPermission } from "@/types/shared";
 import { useChatShareStrings } from "./strings";
 import { readShareLink, useGuestShare, type GuestPhase } from "./use-guest-share";
 
 const NO_PERMISSIONS = new Map<string, PendingPermission>();
+// The page is one pane, always focused: the chat's find bar reads this like in a workspace.
+const GUEST_PANE_FOCUS = createPaneFocusContextValue({
+  isWorkspaceFocused: true,
+  isPaneFocused: true,
+});
 
 type Strings = ReturnType<typeof useChatShareStrings>;
 
@@ -94,18 +100,20 @@ export function ChatShareGuestScreen() {
       </View>
       {showStream ? (
         <View style={styles.stream}>
-          <AgentStreamView
-            agentId={agentId}
-            serverId={serverId}
-            context={context}
-            streamItems={timeline.tail}
-            streamHead={timeline.head}
-            turnPresentation={turnPresentation}
-            pendingPermissions={NO_PERMISSIONS}
-            isAuthoritativeHistoryReady
-            readOnly
-            historyPagination={historyPagination}
-          />
+          <PaneFocusProvider value={GUEST_PANE_FOCUS}>
+            <AgentStreamView
+              agentId={agentId}
+              serverId={serverId}
+              context={context}
+              streamItems={timeline.tail}
+              streamHead={timeline.head}
+              turnPresentation={turnPresentation}
+              pendingPermissions={NO_PERMISSIONS}
+              isAuthoritativeHistoryReady
+              readOnly
+              historyPagination={historyPagination}
+            />
+          </PaneFocusProvider>
         </View>
       ) : null}
       {notice ? (
