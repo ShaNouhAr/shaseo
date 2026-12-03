@@ -59,7 +59,8 @@ Seams du fork :
   dans le dépôt).
 - `FORK(branding)` : le logo Shaseo (le chat sur le terminal). Source unique
   `fork/branding/shaseo-logo.png`, icônes régénérées par `node fork/branding/generate.mjs`
-  (favicons avec pastilles d'état, PWA, icône Apple, icônes Expo, notification Android, bureau) ;
+  (favicons avec pastilles d'état, PWA, icône Apple, icônes Expo, notification Android, bureau ; les
+  icônes du bureau sont le disque seul sur fond transparent, sans les coins noirs du carré) ;
   le composant d'interface `PaseoLogo` et l'écran de démarrage affichent ce logo. Ces fichiers sont des
   chemins figés de la synchro. Ne pas lancer `scripts/otto/generate-brand-assets.mjs` (ancien logo).
 - `FORK(speech-off)` : le module vocal hérité n'est pas branché côté serveur (le moteur vocal de Paseo

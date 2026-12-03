@@ -141,7 +141,7 @@ const ICNS_TYPES = [
 async function buildIcns() {
   const chunks = [];
   for (const [type, size] of ICNS_TYPES) {
-    const data = await full(size);
+    const data = await disk(size);
     const header = Buffer.alloc(8);
     header.write(type, 0, "ascii");
     header.writeUInt32BE(8 + data.length, 4);
@@ -185,10 +185,12 @@ await out(path.join(appPublic, "pwa-icon-512.png"), await full(512));
 await out(path.join(appPublic, "apple-touch-icon.png"), await full(180));
 
 // Desktop (electron-builder): icon.png / icon.ico / icon.icns and Linux loose sizes.
-await out(path.join(desktopAssets, "icon.png"), await full(512));
-await out(path.join(desktopAssets, "icon-dev.png"), await full(512));
+// The disk alone on transparency: taskbars, docks and launchers show the icon as is, so the
+// square's black corners showed around the round logo.
+await out(path.join(desktopAssets, "icon.png"), await disk(512));
+await out(path.join(desktopAssets, "icon-dev.png"), await disk(512));
 const ico = [];
-for (const size of [16, 24, 32, 48, 64, 128, 256]) ico.push({ size, data: await full(size) });
+for (const size of [16, 24, 32, 48, 64, 128, 256]) ico.push({ size, data: await disk(size) });
 await out(path.join(desktopAssets, "icon.ico"), buildIco(ico));
 await out(path.join(desktopAssets, "icon.icns"), await buildIcns());
 for (const [size, name] of [
@@ -197,5 +199,5 @@ for (const [size, name] of [
   [128, "128x128.png"],
   [256, "128x128@2x.png"],
 ]) {
-  await out(path.join(desktopAssets, name), await full(size));
+  await out(path.join(desktopAssets, name), await disk(size));
 }
