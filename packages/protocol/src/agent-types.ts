@@ -225,6 +225,8 @@ export interface AgentUsage {
   totalCostUsd?: number;
   contextWindowMaxTokens?: number;
   contextWindowUsedTokens?: number;
+  /** FORK(turn-tokens): output tokens of the running turn so far; absent once it ends. */
+  turnOutputTokens?: number;
 }
 
 export type AgentMetricTone = "default" | "ok" | "warning" | "danger";

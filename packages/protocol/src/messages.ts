@@ -538,6 +538,7 @@ const AgentUsageSchema: z.ZodType<AgentUsage> = z.object({
   totalCostUsd: z.number().optional(),
   contextWindowMaxTokens: z.number().optional(),
   contextWindowUsedTokens: z.number().optional(),
+  turnOutputTokens: z.number().optional(), // FORK(turn-tokens)
 });
 
 export const AgentMetricSchema: z.ZodType<AgentMetric> = z.object({

@@ -54,10 +54,13 @@ export const TurnFooter = memo(function TurnFooter({
   onForkAssistantTurn,
   onForkInFlightTurn,
   spinnerColors,
+  runningStats,
 }: {
   isRunning: boolean;
   inFlightTurnStartedAt: Date | null;
   host: TurnFooterHost | null;
+  /** FORK(turn-tokens): shown after the elapsed time while the turn runs. */
+  runningStats?: ReactNode;
   strategy: TurnContentStrategy;
   supportsTimelineCursor: boolean;
   onForkAssistantTurn?: AssistantTurnForkHandler;
@@ -71,6 +74,7 @@ export const TurnFooter = memo(function TurnFooter({
           spinnerColors={spinnerColors}
           inFlightTurnStartedAt={inFlightTurnStartedAt}
           onForkInFlightTurn={onForkInFlightTurn}
+          stats={runningStats} // FORK(turn-tokens)
         />
       </TurnFooterRow>
     );
@@ -127,10 +131,12 @@ const WorkingIndicator = memo(function WorkingIndicator({
   inFlightTurnStartedAt = null,
   onForkInFlightTurn,
   spinnerColors,
+  stats,
 }: {
   inFlightTurnStartedAt?: Date | null;
   onForkInFlightTurn?: InFlightTurnForkHandler;
   spinnerColors?: SpinnerColors;
+  stats?: ReactNode; // FORK(turn-tokens)
 }) {
   const active = useRetainedPanelActive();
   return (
@@ -153,6 +159,7 @@ const WorkingIndicator = memo(function WorkingIndicator({
           testID="turn-working-elapsed"
         />
       ) : null}
+      {stats}
     </View>
   );
 });
@@ -161,10 +168,12 @@ function RunningTurnFooter({
   inFlightTurnStartedAt,
   onForkInFlightTurn,
   spinnerColors,
+  stats,
 }: {
   inFlightTurnStartedAt: Date | null;
   onForkInFlightTurn?: InFlightTurnForkHandler;
   spinnerColors?: SpinnerColors;
+  stats?: ReactNode; // FORK(turn-tokens)
 }) {
   return (
     <View style={stylesheet.turnFooterSlot} testID="turn-working-indicator">
@@ -172,6 +181,7 @@ function RunningTurnFooter({
         spinnerColors={spinnerColors}
         inFlightTurnStartedAt={inFlightTurnStartedAt}
         onForkInFlightTurn={onForkInFlightTurn}
+        stats={stats}
       />
     </View>
   );

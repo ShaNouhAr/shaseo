@@ -15,6 +15,11 @@ import {
   speechStoredPreferences,
   type SpeechPreferences,
 } from "@/otto/speech/preferences"; // OTTO(speech): preserve existing per-device keys and units.
+import {
+  turnTokenDefaults,
+  turnTokenStoredPreferences,
+  type TurnTokenPreferences,
+} from "@/fork/turn-tokens/preferences"; // FORK(turn-tokens)
 import type { ActiveTurnBehavior } from "@getpaseo/protocol/messages";
 import {
   DEFAULT_NOTIFICATION_PREFERENCES,
@@ -108,7 +113,12 @@ export type ContentWidthPreset = z.infer<typeof contentWidthPresetSchema>;
 type ContentWidth = ContentWidthPreset | number;
 
 export interface AppSettings
-  extends SpeechPreferences, EditorPreferences, VisualizerPreferences, ActionGroupingPreferences {
+  extends
+    SpeechPreferences,
+    EditorPreferences,
+    VisualizerPreferences,
+    ActionGroupingPreferences,
+    TurnTokenPreferences /* FORK(turn-tokens) */ {
   // OTTO(action-groups)
   // OTTO(editor): recognize retained device settings through their original keys.
   theme: ThemePreference;
@@ -180,6 +190,7 @@ export const DEFAULT_CLIENT_SETTINGS: AppSettings = {
   ...speechPreferenceDefaults, // OTTO(speech)
   ...actionGroupingDefaults, // OTTO(action-groups)
   ...visualizerPreferenceDefaults, // OTTO(visualizer)
+  ...turnTokenDefaults, // FORK(turn-tokens)
   theme: DEFAULT_THEME_PREFERENCE,
   pluginThemeId: null,
   language: "system",
@@ -264,6 +275,7 @@ const StoredAppSettingsSchema = z
     ...speechStoredPreferences, // OTTO(speech)
     ...actionGroupingStoredPreferences, // OTTO(action-groups)
     ...visualizerStoredPreferences, // OTTO(visualizer)
+    ...turnTokenStoredPreferences, // FORK(turn-tokens)
     theme: ThemePreferenceSchema.catch(DEFAULT_THEME_PREFERENCE),
     pluginThemeId: z.string().nullable().catch(null),
     language: z

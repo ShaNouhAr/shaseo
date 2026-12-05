@@ -11,6 +11,7 @@ import { isNative } from "@/constants/platform";
 import { useAppSettings, type ChatDisplay } from "@/hooks/use-settings";
 import { ActionGroupingSetting } from "@/otto/chat/settings"; // OTTO(action-groups)
 import { PromptSuggestionSetting } from "@/otto/chat/prompt-suggestion-controls"; // OTTO(prompt-suggestions)
+import { TurnTokenRateSetting } from "@/fork/turn-tokens/turn-token-stats"; // FORK(turn-tokens)
 
 const CHAT_DISPLAYS: readonly ChatDisplay[] = ["full", "collapseToolCalls", "collapseTurns"];
 
@@ -60,6 +61,8 @@ export function ChatSection() {
           {/* OTTO(action-groups): retained preference, using the shared settings control. */}
           <ActionGroupingSetting />
           <PromptSuggestionSetting /> {/* OTTO(prompt-suggestions) */}
+          {/* FORK(turn-tokens) */}
+          <TurnTokenRateSetting />
           {isNative ? null : (
             <SettingsSwitch
               label={t("settings.appearance.chatOutline.title")}

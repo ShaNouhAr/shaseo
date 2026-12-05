@@ -249,6 +249,8 @@ export interface AgentUsage {
   totalCostUsd?: number;
   contextWindowMaxTokens?: number;
   contextWindowUsedTokens?: number;
+  /** FORK(turn-tokens): output tokens of the running turn so far; absent once it ends. */
+  turnOutputTokens?: number;
 }
 
 export const TOOL_CALL_ICON_NAMES = [
@@ -448,7 +450,14 @@ export type AgentStreamEvent =
       /** Shown on the completed turn's footer. */
       metrics?: AgentMetric[];
     }
-  | { type: "usage_updated"; provider: AgentProvider; usage: AgentUsage; turnId?: string }
+  | {
+      type: "usage_updated";
+      provider: AgentProvider;
+      usage: AgentUsage;
+      turnId?: string;
+      /** FORK(turn-tokens): the running turn's output tokens, copied into the agent's usage. */
+      turnOutputTokens?: number;
+    }
   | { type: "prompt_suggestion"; provider: AgentProvider; suggestion: string } // OTTO(prompt-suggestions)
   /** Full replacement of the metrics shown for the session. An empty list clears them. */
   | { type: "session_metrics_updated"; provider: AgentProvider; metrics: AgentMetric[] }

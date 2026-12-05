@@ -191,6 +191,7 @@ import { withTimeout } from "../../../../utils/promise-timeout.js";
 import { terminateWithTreeKill } from "../../../../utils/tree-kill.js";
 import { execCommand } from "../../../../utils/spawn.js";
 import { composeSystemPromptParts } from "../../system-prompt.js";
+import { TurnOutputCounter } from "../../../fork/turn-tokens/counter.js"; // FORK(turn-tokens)
 
 const fsPromises = promises;
 const CLAUDE_SETTING_SOURCES: NonNullable<ClaudeOptions["settingSources"]> = [
@@ -2459,6 +2460,7 @@ class ClaudeContextUsageState {
   private streamRequestOutputTokens: number | undefined;
   private compactedContextWindowUsedTokens: number | undefined;
   private completedResultTurns = 0;
+  private readonly turnTokens = new TurnOutputCounter(); // FORK(turn-tokens)
 
   constructor(initialContextWindowMaxTokens?: number) {
     this.contextWindowMaxTokens = initialContextWindowMaxTokens;
@@ -2468,6 +2470,7 @@ class ClaudeContextUsageState {
     this.streamRequestInputUsage = undefined;
     this.streamRequestOutputTokens = undefined;
     this.compactedContextWindowUsedTokens = undefined;
+    this.turnTokens.begin(); // FORK(turn-tokens)
   }
 
   setInitialContextWindowMaxTokens(contextWindowMaxTokens: number | undefined): void {
@@ -2488,6 +2491,12 @@ class ClaudeContextUsageState {
       return null;
     }
     const eventType = readTrimmedString(streamEvent.type);
+    // FORK(turn-tokens): streamed text moves the live counter between two exact counts.
+    const sendTurnTokens = this.turnTokens.observe(streamEvent);
+    if (eventType === "content_block_delta" && sendTurnTokens) {
+      const usedTokens = this.streamUsedTokens();
+      return usedTokens === undefined ? null : this.createUsageUpdatedEvent(usedTokens);
+    }
     if (eventType === "message_start") {
       const inputUsage = readStreamRequestInputUsage(streamEvent);
       if (!inputUsage) {
@@ -2532,6 +2541,8 @@ class ClaudeContextUsageState {
         cacheCreationInputTokens: message.usage.cache_creation_input_tokens, // OTTO(activity)
         outputTokens: message.usage.output_tokens,
         totalCostUsd: message.total_cost_usd,
+        // FORK(turn-tokens): the turn is over; clear the live counter it merges into.
+        turnOutputTokens: undefined,
       };
 
       const modelContextWindowMaxTokens = this.recordModelUsage(message.modelUsage, modelId);
@@ -2580,6 +2591,7 @@ class ClaudeContextUsageState {
       type: "usage_updated",
       provider: "claude",
       usage,
+      turnOutputTokens: this.turnTokens.value(), // FORK(turn-tokens)
     };
   }
 

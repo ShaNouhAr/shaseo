@@ -1,6 +1,7 @@
 import type { ActivityStore } from "../otto/activity/store.js"; // OTTO(activity)
 import { AsyncLocalStorage } from "node:async_hooks"; // FORK(profile-lane)
 import type { ChatShareService } from "../fork/chat-share/service.js"; // FORK(chat-share)
+import { withTurnOutputTokens } from "../fork/turn-tokens/counter.js"; // FORK(turn-tokens)
 import {
   applyCreationProfile,
   reloadLabels,
@@ -6109,7 +6110,7 @@ export class AgentManager {
         this.onStreamThreadStarted(agent);
         return undefined;
       case "usage_updated":
-        agent.lastUsage = event.usage;
+        agent.lastUsage = withTurnOutputTokens(event.usage, event.turnOutputTokens); // FORK(turn-tokens)
         this.emitState(agent);
         return undefined;
       case "session_metrics_updated":

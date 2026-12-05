@@ -98,6 +98,13 @@ Seams du fork :
   (`packages/server/src/server/fork/chat-share/`, `packages/protocol/src/fork/chat-share.ts`,
   `packages/app/src/fork/chat-share/`). Les permissions du daemon restent globales : ce n'est pas un
   début de permissions par ressource. Il faut le relais actif pour créer un lien.
+- `FORK(turn-tokens)` : à côté de l'indicateur d'activité d'un chat, les tokens générés par le tour en cours
+  et le débit (« 1.2k tokens · 48 tok/s »), activé par défaut (Réglages → Chat). Claude ne donne le compte
+  exact qu'à la fin de chaque appel au modèle : entre deux, le daemon l'estime depuis le texte reçu (environ
+  4 caractères par token) et l'envoie au plus une fois par seconde dans `lastUsage.turnOutputTokens`, effacé à
+  la fin du tour (`packages/server/src/server/fork/turn-tokens/`). Le débit couvre les dernières secondes de
+  génération et disparaît pendant les appels d'outils (`packages/app/src/fork/turn-tokens/`). Les autres
+  fournisseurs n'envoient pas ce compte : rien ne s'affiche pour eux.
 - `FORK(typecheck)` : petites déclarations de types nécessaires à la vérification de l'app
   (`packages/app/src/types/fork-which.d.ts`).
 

@@ -1,6 +1,7 @@
 import { useChatSearchJump } from "@/otto/history/chat-search-jump"; // OTTO(chat-search)
 import { useChatProfileColors } from "@/otto/chat/identity/use-profile-colors"; // OTTO(chat-profile): presentation-only subscription to the canonical agent.
 import { ChatFind, ChatFindExpansion } from "@/agent-stream/chat-find";
+import { TurnTokenStats } from "@/fork/turn-tokens/turn-token-stats"; // FORK(turn-tokens)
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import React, {
   forwardRef,
@@ -1021,6 +1022,11 @@ const AgentStreamViewComponent = forwardRef<AgentStreamViewHandle, AgentStreamVi
         }),
       [client, pendingPermissionItems],
     );
+    // FORK(turn-tokens): the running turn's token count and rate, beside the elapsed time.
+    const turnTokenStats = useMemo(
+      () => <TurnTokenStats serverId={resolvedServerId} agentId={agentId} />,
+      [agentId, resolvedServerId],
+    );
     const turnFooterNode = useMemo(
       () =>
         isTurnActive || bottomTurnFooterHost ? (
@@ -1033,9 +1039,11 @@ const AgentStreamViewComponent = forwardRef<AgentStreamViewHandle, AgentStreamVi
             supportsTimelineCursor={supportsAgentForkContextCursor}
             onForkAssistantTurn={readOnly ? undefined : handleForkAssistantTurn}
             onForkInFlightTurn={readOnly ? undefined : handleForkInFlightTurn}
+            runningStats={turnTokenStats} // FORK(turn-tokens)
           />
         ) : null,
       [
+        turnTokenStats, // FORK(turn-tokens)
         chatSpinnerColors, // OTTO(chat-profile)
         handleForkAssistantTurn,
         handleForkInFlightTurn,
