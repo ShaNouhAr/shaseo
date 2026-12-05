@@ -312,6 +312,17 @@ describe("toAgentPayload", () => {
     }
   });
 
+  // FORK(turn-tokens)
+  it("keeps the running turn's output token count in the usage it sends clients", () => {
+    const agent = createManagedAgent({
+      lastUsage: { contextWindowUsedTokens: 100_000, turnOutputTokens: 1234 },
+    });
+    expect(toAgentPayload(agent).lastUsage).toEqual({
+      contextWindowUsedTokens: 100_000,
+      turnOutputTokens: 1234,
+    });
+  });
+
   it("produces null title and current mode even without overrides", () => {
     const agent = createManagedAgent({ currentModeId: null, lastUserMessageAt: null });
     const payload = toAgentPayload(agent);

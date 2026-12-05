@@ -626,6 +626,7 @@ function sanitizeUsage(value: unknown): AgentUsage | undefined {
     "totalCostUsd",
     "contextWindowMaxTokens",
     "contextWindowUsedTokens",
+    "turnOutputTokens", // FORK(turn-tokens): the live counter beside the working spinner
   ];
   for (const field of fields) {
     if (!assignFiniteNumber(sanitized, result, field)) {
