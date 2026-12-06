@@ -14,6 +14,7 @@ const supported = new Set([
   "env",
   "model",
   "maxToolRounds",
+  "mcpServers",
 ]);
 interface LegacyProfile {
   id: string;
@@ -171,6 +172,7 @@ export class LegacyProviders {
       baseUrl: typeof env.OPENAI_BASE_URL === "string" ? env.OPENAI_BASE_URL.trim() : "",
       model: value.model,
       maxToolRounds: value.maxToolRounds,
+      mcpServers: value.mcpServers ?? undefined,
     });
     return {
       id,

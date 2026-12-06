@@ -109,6 +109,11 @@ Seams du fork :
   (« 66 %/5h · 6 %/hebdo », « /mois », « /wk » en anglais) au lieu de n'afficher que des pourcentages quand
   la ligne est trop étroite : chaque compte passe alors sur sa propre ligne (`packages/app/src/usage/pinned.ts`,
   `sidebar-item.tsx`, `packages/app/src/fork/usage-labels/`).
+- `FORK(connection-mcp)` : une connexion du fournisseur compatible OpenAI peut déclarer ses propres
+  serveurs MCP (`mcpServers` : `url` en HTTP streamable, `preapprove` = outils lancés sans demander), ajoutés
+  à chaque chat qu'elle ouvre (`packages/plugin/src/otto/openai/server/connection-mcp.ts`). Un serveur du chat
+  du même nom garde la priorité. Les alias hérités (`agents.providers.<id>` de `shaseo-config.json`, comme
+  `pc-shanouhar`) acceptent la même clé. Pas encore de formulaire dans l'appli : se règle dans le fichier.
 - `FORK(typecheck)` : petites déclarations de types nécessaires à la vérification de l'app
   (`packages/app/src/types/fork-which.d.ts`).
 

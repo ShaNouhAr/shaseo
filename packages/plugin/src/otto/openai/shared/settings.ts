@@ -32,6 +32,16 @@ export const endpointProfile = z.object({
 });
 export type EndpointSettings = z.infer<typeof endpointProfile>;
 
+// FORK(connection-mcp): MCP servers every chat on this connection gets, e.g. self-hosted web
+// search for local models that have none. Only streamable HTTP, so a setting never starts a
+// process; `preapprove` lists the tools that run without asking (read-only ones).
+export const connectionMcpServer = z.object({
+  url: apiBaseUrl,
+  preapprove: z.array(z.string().min(1).max(128)).max(64).default([]),
+  enabled: z.boolean().optional(),
+});
+export type ConnectionMcpServer = z.infer<typeof connectionMcpServer>;
+
 export const providerSettings = defineSettings({
   id: "connection",
   scope: "host",
@@ -60,6 +70,9 @@ export const providerSettings = defineSettings({
           ids.add(value.id);
         }
       })
+      .optional(),
+    mcpServers: z
+      .record(z.string().regex(/^[a-z][a-z0-9_-]{0,62}$/), connectionMcpServer)
       .optional(),
   }),
 });

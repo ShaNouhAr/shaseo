@@ -11,6 +11,7 @@ import { OpenAiSession } from "./session.js";
 import { modes } from "./session-config.js";
 import { EndpointCatalog, type ResolveApiKey } from "./endpoint-catalog.js";
 import { endpointProfiles, modelReference } from "./endpoints.js";
+import { withConnectionMcp } from "./connection-mcp.js";
 import { SessionArchive } from "./session-store.js";
 import { importLegacyConversation, restoredLegacyConfig } from "./legacy-history.js";
 import { InstructionSource } from "./instructions.js";
@@ -250,7 +251,7 @@ function connection({
       compaction,
       transport,
       id: input.sessionId,
-      config: { ...config, model },
+      config: withConnectionMcp({ ...config, model }, profile.settings),
       settings: profile.settings,
       emit,
       persistence,
