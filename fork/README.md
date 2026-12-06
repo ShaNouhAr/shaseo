@@ -105,6 +105,10 @@ Seams du fork :
   la fin du tour (`packages/server/src/server/fork/turn-tokens/`). Le débit couvre les dernières secondes de
   génération et disparaît pendant les appels d'outils (`packages/app/src/fork/turn-tokens/`). Les autres
   fournisseurs n'envoient pas ce compte : rien ne s'affiche pour eux.
+- `FORK(usage-labels)` : le résumé d'usage en bas de la barre latérale garde le nom de chaque fenêtre
+  (« 66 %/5h · 6 %/hebdo », « /mois », « /wk » en anglais) au lieu de n'afficher que des pourcentages quand
+  la ligne est trop étroite : chaque compte passe alors sur sa propre ligne (`packages/app/src/usage/pinned.ts`,
+  `sidebar-item.tsx`, `packages/app/src/fork/usage-labels/`).
 - `FORK(typecheck)` : petites déclarations de types nécessaires à la vérification de l'app
   (`packages/app/src/types/fork-which.d.ts`).
 

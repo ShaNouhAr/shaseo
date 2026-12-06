@@ -36,7 +36,8 @@ export interface PinnedUsageSource {
 }
 
 /** How much of each window the one-line summary has room for. */
-export type PinnedUsageLayout = "meters" | "labels" | "compact" | "percents";
+// FORK(usage-labels): "wrapped" keeps the compact shorthands, one account per line.
+export type PinnedUsageLayout = "meters" | "labels" | "compact" | "wrapped" | "percents";
 
 // A meter narrower than this is a sliver that reads as noise rather than a share.
 export const MIN_METER_WIDTH = 16;
@@ -96,6 +97,8 @@ export function choosePinnedUsageLayout(input: {
   if (labelsWidth + windowCount * (MIN_METER_WIDTH + METER_GAP) <= available) return "meters";
   if (labelsWidth <= available) return "labels";
   if (compactWidth <= available && compactWidth > percentsWidth) return "compact";
+  // FORK(usage-labels): a percent without its window reads as noise; wrap rather than drop them.
+  if (compactWidth > percentsWidth) return "wrapped";
   return percentsWidth < labelsWidth ? "percents" : "labels";
 }
 

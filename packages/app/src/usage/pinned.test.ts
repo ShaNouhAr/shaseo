@@ -60,8 +60,9 @@ describe("choosePinnedUsageLayout", () => {
     expect(choosePinnedUsageLayout({ ...widths, available: 239 })).toBe("labels");
   });
 
-  it("drops the labels before it lets the line overflow", () => {
-    expect(choosePinnedUsageLayout({ ...widths, available: 199 })).toBe("percents");
+  // FORK(usage-labels): shorthands wrap onto one line per account instead of being dropped.
+  it("wraps the shorthands before it lets the line overflow", () => {
+    expect(choosePinnedUsageLayout({ ...widths, available: 199 })).toBe("wrapped");
   });
 
   it("uses compact period shorthands when full labels overflow but compact labels fit", () => {
@@ -69,7 +70,7 @@ describe("choosePinnedUsageLayout", () => {
     expect(choosePinnedUsageLayout({ ...scoped, available: 485 })).toBe("labels");
     expect(choosePinnedUsageLayout({ ...scoped, available: 399 })).toBe("compact");
     expect(choosePinnedUsageLayout({ ...scoped, available: 388 })).toBe("compact");
-    expect(choosePinnedUsageLayout({ ...scoped, available: 387 })).toBe("percents");
+    expect(choosePinnedUsageLayout({ ...scoped, available: 387 })).toBe("wrapped"); // FORK(usage-labels)
   });
 
   it("skips compact mode when no window has a compact label", () => {

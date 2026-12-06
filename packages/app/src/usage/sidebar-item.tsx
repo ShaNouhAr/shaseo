@@ -32,6 +32,7 @@ import {
   type PinnedUsageWindow,
 } from "./pinned";
 import { UsageModal } from "./usage-modal";
+import { periodSuffix } from "@/fork/usage-labels/period"; // FORK(usage-labels)
 
 const ThemedTriangleAlert = withUnistyles(TriangleAlert);
 const errorIconColor = (theme: Theme) => ({ color: theme.colors.statusDanger });
@@ -170,7 +171,10 @@ function PinnedUsageTrigger({
       highlightStyle={styles.triggerPressed}
       testID="sidebar-usage"
     >
-      <View style={styles.line} onLayout={handleAvailableLayout}>
+      <View
+        style={layout === "wrapped" ? styles.lineWrapped : styles.line} // FORK(usage-labels)
+        onLayout={handleAvailableLayout}
+      >
         <PinnedUsageLine sources={sources} layout={layout} />
       </View>
       <View
@@ -196,8 +200,9 @@ function PinnedUsageTrigger({
 
 function windowSuffix(window: PinnedUsageWindow, layout: PinnedUsageLayout): string {
   if (layout === "percents") return "";
-  if (layout === "compact") return window.compactLabel;
-  return window.shortLabel;
+  // FORK(usage-labels): "66 %/5h" rather than "66 % 5h".
+  if (layout === "compact" || layout === "wrapped") return periodSuffix(window.compactLabel);
+  return ` ${window.shortLabel}`;
 }
 
 /**
@@ -213,10 +218,12 @@ function PinnedUsageLine({
   layout: PinnedUsageLayout;
   measuring?: boolean;
 }) {
+  const wrapped = layout === "wrapped"; // FORK(usage-labels)
   return sources.map((source, sourceIndex) => (
     <Fragment key={source.key}>
+      {wrapped && sourceIndex > 0 ? <View style={styles.lineBreak} /> : null}
       <View
-        style={[styles.source, sourceIndex === 0 ? null : styles.sourceGap]}
+        style={[styles.source, sourceIndex === 0 || wrapped ? null : styles.sourceGap]}
         testID={measuring ? undefined : "sidebar-usage-source"}
       >
         <UsageSourceIcon svg={source.icon} size={14} />
@@ -244,7 +251,7 @@ function PinnedUsageLine({
               testID={measuring ? undefined : "sidebar-usage-pinned-window"}
             >
               {window.percentText}
-              {suffix === "" ? null : <Text style={styles.windowLabel}>{` ${suffix}`}</Text>}
+              {suffix === "" ? null : <Text style={styles.windowLabel}>{suffix}</Text>}
             </Text>
           </Fragment>
         );
@@ -277,6 +284,19 @@ const styles = StyleSheet.create((theme) => ({
     flexDirection: "row",
     alignItems: "center",
     overflow: "hidden",
+  },
+  // FORK(usage-labels): one account per line, each keeping its shorthands.
+  lineBreak: {
+    width: "100%",
+    height: 0,
+  },
+  lineWrapped: {
+    flex: 1,
+    minWidth: 0,
+    flexDirection: "row",
+    flexWrap: "wrap",
+    alignItems: "center",
+    rowGap: theme.spacing[0.5],
   },
   // Wide enough that nothing inside wraps or shrinks; each child reports its natural width.
   measure: {
