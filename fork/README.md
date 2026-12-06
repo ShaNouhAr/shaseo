@@ -114,6 +114,11 @@ Seams du fork :
   à chaque chat qu'elle ouvre (`packages/plugin/src/otto/openai/server/connection-mcp.ts`). Un serveur du chat
   du même nom garde la priorité. Les alias hérités (`agents.providers.<id>` de `shaseo-config.json`, comme
   `pc-shanouhar`) acceptent la même clé. Pas encore de formulaire dans l'appli : se règle dans le fichier.
+- `FORK(web-tools)` : service MCP de recherche web gratuite pour les modèles locaux (`fork/web-tools/`,
+  déployé en stack `/opt/stacks/web-tools`, sans port publié, `http://web-tools:8000/mcp` sur le réseau
+  `proxy`). `web_search` interroge SearXNG, `web_fetch` lit une page ou un PDF en Markdown par tranches,
+  passe par FlareSolverr sur une page Cloudflare et refuse les adresses privées sauf `ALLOW_PRIVATE`. Aucun
+  appel à un LLM. Tests : `fork/web-tools/tests/` (voir l'en-tête de `requirements-test.txt`).
 - `FORK(typecheck)` : petites déclarations de types nécessaires à la vérification de l'app
   (`packages/app/src/types/fork-which.d.ts`).
 

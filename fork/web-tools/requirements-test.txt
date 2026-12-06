@@ -1,0 +1,7 @@
+# FORK(web-tools): test-only dependencies. Run the tests in a throwaway container from the
+# service image, against local HTTP servers (no network):
+#   docker build -t local/web-tools:1 fork/web-tools
+#   docker run --rm -u root -v "$PWD/fork/web-tools:/src:ro" local/web-tools:1 sh -c \
+#     'pip install -q -r /src/requirements-test.txt && cp -r /src /tmp/w && cd /tmp/w && python -m pytest -q -p no:cacheprovider tests'
+pytest==8.4.2
+fpdf2==2.8.4

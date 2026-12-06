@@ -1,0 +1,23 @@
+# FORK(web-tools): example stack (deployed copy: /opt/stacks/web-tools/compose.yaml).
+# Internal only: reachable as http://web-tools:8000/mcp on the "proxy" network, no published port.
+services:
+  web-tools:
+    build: /opt/stacks/shaseo/fork/web-tools
+    image: local/web-tools:1
+    container_name: web-tools
+    hostname: web-tools
+    restart: unless-stopped
+    init: true
+    environment:
+      SEARXNG_URL: http://searxng:8080
+      FLARESOLVERR_URL: http://flaresolverr:8191/v1
+      # Optional JavaScript rendering through the Playwright server (stack /opt/stacks/playwright).
+      PLAYWRIGHT_WS: ws://playwright:3000/
+      # Private hosts, IPs or CIDRs web_fetch may read (empty: none).
+      ALLOW_PRIVATE: ""
+    mem_limit: 512m
+    networks:
+      - proxy
+networks:
+  proxy:
+    external: true
