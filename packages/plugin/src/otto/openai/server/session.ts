@@ -37,6 +37,32 @@ import { PreviewStartGate } from "../../preview/server/start-gate.js";
 import { preparePreviewCall, acceptPreviewCall, previewPermissionDecision } from "./preview.js";
 import type { PreviewCommandApproval } from "../../preview/server/start-gate.js";
 
+/** FORK(unlimited-rounds): identical tool rounds (same calls, same results) that stop a turn. */
+const REPEATED_ROUNDS = 8;
+
+/**
+ * FORK(unlimited-rounds): maxToolRounds 0 = no round limit. A model that repeats the same tool
+ * calls with the same results REPEATED_ROUNDS times in a row is stopped instead.
+ */
+class RoundGuard {
+  readonly limit: number;
+  private previous = "";
+  private repeated = 0;
+
+  constructor(maxToolRounds: number) {
+    this.limit = maxToolRounds > 0 ? maxToolRounds : Number.POSITIVE_INFINITY;
+  }
+
+  check(signature: string): void {
+    this.repeated = signature === this.previous ? this.repeated + 1 : 1;
+    this.previous = signature;
+    if (this.repeated >= REPEATED_ROUNDS)
+      throw new Error(
+        `The model repeated the same tool calls with the same results ${REPEATED_ROUNDS} times in a row; the turn was stopped to break the loop. Review the result before continuing.`,
+      );
+  }
+}
+
 const jsonObject = z.record(z.string(), z.json());
 const revertToken = z.object({ format: z.literal("otto-openai-revert-v1"), id: z.string().min(1) });
 
@@ -381,7 +407,8 @@ export class OpenAiSession {
           throw error;
         }
       };
-      for (let round = 0; round < this.settings.maxToolRounds; round += 1) {
+      const rounds = new RoundGuard(this.settings.maxToolRounds);
+      for (let round = 0; round < rounds.limit; round += 1) {
         partial = "";
         partialCommitted = false;
         const assistantId = randomUUID();
@@ -442,14 +469,20 @@ export class OpenAiSession {
           this.emit({ type: "session.turn", sessionId: this.id, turnId, state: "completed" });
           return;
         }
+        const firstOutput = this.messages.length;
         for (const call of result.toolCalls) {
           signal.throwIfAborted();
           this.pendingToolImages.push(...(await this.callTool(call, controller, preferences.mode)));
           this.persist();
           signal.throwIfAborted();
         }
+        const roundSignature = JSON.stringify([
+          result.toolCalls.map((call) => [call.function.name, call.function.arguments]),
+          this.messages.slice(firstOutput).map((message) => message.content),
+        ]);
         this.flushToolImages();
         this.persist();
+        rounds.check(roundSignature);
       }
       throw new Error(
         `The tool round limit (${this.settings.maxToolRounds}) was reached. Review the result before continuing.`,

@@ -124,6 +124,10 @@ Seams du fork :
   `finish_reason: "length"` sans limite de sortie demandée) compacte l'historique puis relance, sauf si la
   compaction automatique est coupée. L'estimation à 4 caractères par token qui déclenche la compaction est corrigée par
   le nombre de tokens de prompt que l'endpoint renvoie (facteur entre 1 et 4).
+- `FORK(unlimited-rounds)` : `maxToolRounds` à 0 = pas de limite de tours d'outils pour une connexion du
+  fournisseur compatible OpenAI (plafond configurable porté de 100 à 1000). Un modèle qui refait 8 fois de suite
+  les mêmes appels d'outils avec les mêmes résultats est arrêté (`session.ts`, `shared/settings.ts` dans
+  `packages/plugin/src/otto/openai/`).
 - `FORK(connection-mcp)` : une connexion du fournisseur compatible OpenAI peut déclarer ses propres
   serveurs MCP (`mcpServers` : `url` en HTTP streamable, `preapprove` = outils lancés sans demander), ajoutés
   à chaque chat qu'elle ouvre (`packages/plugin/src/otto/openai/server/connection-mcp.ts`). Un serveur du chat

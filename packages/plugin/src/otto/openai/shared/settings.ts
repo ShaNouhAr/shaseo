@@ -53,7 +53,8 @@ export const providerSettings = defineSettings({
       .string()
       .regex(/^[A-Za-z_][A-Za-z0-9_]*$/)
       .default("OPENAI_API_KEY"),
-    maxToolRounds: z.number().int().min(1).max(100).default(24),
+    // FORK(unlimited-rounds): 0 = no round limit (the repeat guard still stops a stuck loop).
+    maxToolRounds: z.number().int().min(0).max(1000).default(24),
     timeoutMs: z.number().int().min(1000).max(1800000).default(300000),
     endpoints: z
       .array(endpointProfile)
