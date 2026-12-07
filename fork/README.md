@@ -137,7 +137,10 @@ Seams du fork :
   déployé en stack `/opt/stacks/web-tools`, sans port publié, `http://web-tools:8000/mcp` sur le réseau
   `proxy`). `web_search` interroge SearXNG, `web_fetch` lit une page ou un PDF en Markdown par tranches,
   passe par FlareSolverr sur une page Cloudflare et refuse les adresses privées sauf `ALLOW_PRIVATE`. Aucun
-  appel à un LLM. Tests : `fork/web-tools/tests/` (voir l'en-tête de `requirements-test.txt`).
+  appel à un LLM. Les tableaux larges perdent leurs colonnes et lignes vides (un tableau sans cellule vide
+  reste identique) ; l'en-tête d'une page donne `Published` / `Updated` d'après ses métadonnées (htmldate),
+  sans les 1er janvier tirés d'une simple année. Tests : `fork/web-tools/tests/` (voir l'en-tête de
+  `requirements-test.txt`).
 - `FORK(typecheck)` : petites déclarations de types nécessaires à la vérification de l'app
   (`packages/app/src/types/fork-which.d.ts`).
 

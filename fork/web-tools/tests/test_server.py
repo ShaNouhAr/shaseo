@@ -19,6 +19,17 @@ ARTICLE = (
     "</article><footer>Cookie banner and ads</footer></body></html>"
 )
 CHALLENGE = "<html><head><title>Just a moment...</title></head><body>cf-chl-bypass</body></html>"
+BODY = "".join(f"<p>Paragraph {i}: the release adds a faster sampler and a new server flag.</p>" for i in range(20))
+DATED = (
+    "<html><head><title>Dated</title>"
+    "<meta property='article:published_time' content='2026-12-01T08:00:00Z'>"
+    "<meta property='article:modified_time' content='2026-12-04T09:30:00Z'>"
+    f"</head><body><article><h1>Dated</h1>{BODY}</article></body></html>"
+)
+COPYRIGHT = (
+    "<html><head><title>Undated</title></head><body>"
+    f"<article><h1>Undated</h1>{BODY}</article><footer>Copyright 2000 Example Corp</footer></body></html>"
+)
 
 
 def pdf_bytes() -> bytes:
@@ -61,6 +72,10 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(200, "text/html; charset=utf-8", ARTICLE.encode())
         if self.path == "/moved":
             return self.send(302, "text/html", b"", {"Location": "/article"})
+        if self.path == "/dated":
+            return self.send(200, "text/html; charset=utf-8", DATED.encode())
+        if self.path == "/copyright":
+            return self.send(200, "text/html; charset=utf-8", COPYRIGHT.encode())
         if self.path == "/report.pdf":
             return self.send(200, "application/pdf", pdf_bytes())
         if self.path == "/protected":
@@ -154,3 +169,49 @@ def test_private_and_local_addresses_are_refused_by_default(site):
             assert run(server.web_fetch(url)).startswith("Refused:"), url
     finally:
         server.ALLOW.append("127.0.0.1")
+
+
+def test_sparse_tables_keep_only_columns_and_rows_with_text(site):
+    """FORK(web-tools): wiki climate tables come out with dozens of empty columns."""
+    base, server = site
+    empty = " |  " * 40
+    text = "\n".join([
+        "Intro.",
+        "| Station CASSIS |" + empty + "|",
+        "|" + "---|" * 42,
+        "| Mois | jan. | fév. | année |" + empty + "|",
+        "|" + "---|" * 42,
+        "| Températures (°C) |" + empty + "|",
+        "| Record  de chaleur | 19,9 | 22,2 | 39,9 |" + empty + "|",
+        "|" + "  |" * 42,
+        "Outro.",
+        "| Version | Date |",
+        "|---|---|",
+        "| b9000 | 2026-12-01 |",
+    ])
+    out = server.compact_tables(text)
+    assert out.splitlines() == [
+        "Intro.",
+        "| Station CASSIS |  |  |  |",
+        "|---|---|---|---|",
+        "| Mois | jan. | fév. | année |",
+        "| Températures (°C) |  |  |  |",
+        "| Record de chaleur | 19,9 | 22,2 | 39,9 |",
+        "Outro.",
+        "| Version | Date |",
+        "|---|---|",
+        "| b9000 | 2026-12-01 |",
+    ]
+    assert len(out) < len(text) / 3
+
+
+def test_dates_separate_publication_and_update_and_skip_bare_years(site):
+    """FORK(web-tools): metadata dates only; a copyright year is not a publication date."""
+    base, server = site
+    dated = run(server.web_fetch(f"{base}/dated"))
+    assert "Published: 2026-12-01 · Updated: 2026-12-04" in dated.split("---", 1)[0]
+    undated = run(server.web_fetch(f"{base}/copyright"))
+    header = undated.split("---", 1)[0]
+    assert "Published" not in header and "Updated" not in header and "Date:" not in header
+    article = run(server.web_fetch(f"{base}/article", max_chars=1000))
+    assert "Published: 2026-12-01" in article.split("---", 1)[0]

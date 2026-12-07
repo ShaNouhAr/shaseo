@@ -335,6 +335,99 @@ NOISE = re.compile(
 )
 
 
+TABLE_LINE = re.compile(r"^\s*\|")
+SEPARATOR_CELL = re.compile(r"^:?-{3,}:?$")
+PIPE = re.compile(r"(?<!\\)\|")
+
+
+def _cells(line: str) -> list[str]:
+    body = line.strip()
+    if body.startswith("|"):
+        body = body[1:]
+    if body.endswith("|") and not body.endswith("\\|"):
+        body = body[:-1]
+    return [cell.strip() for cell in PIPE.split(body)]
+
+
+def _is_separator(row: list[str]) -> bool:
+    return any(row) and all(SEPARATOR_CELL.match(cell) for cell in row if cell)
+
+
+def _compact_table(block: list[str]) -> list[str]:
+    """Wide wiki tables come out with dozens of empty columns: keep only columns and rows with text.
+
+    A table without empty columns, empty rows or extra separator lines is returned unchanged."""
+    rows = [_cells(line) for line in block]
+    separators = sum(1 for row in rows if _is_separator(row))
+    data = [row for row in rows if not _is_separator(row)]
+    if not data:
+        return []
+    width = max(len(row) for row in data)
+    data = [row + [""] * (width - len(row)) for row in data]
+    keep = [col for col in range(width) if any(row[col] for row in data)]
+    filled = [row for row in data if any(row[col] for col in keep)]
+    if len(keep) == width and len(filled) == len(data) and separators <= 1:
+        return block
+    if not keep or not filled:
+        return []
+    clean = [[re.sub(r"\s+", " ", row[col]) for col in keep] for row in filled]
+    lines = ["| " + " | ".join(clean[0]) + " |", "|" + "|".join("---" for _ in keep) + "|"]
+    lines += ["| " + " | ".join(row) + " |" for row in clean[1:]]
+    return lines
+
+
+def compact_tables(text: str) -> str:
+    out: list[str] = []
+    block: list[str] = []
+    for line in text.split("\n"):
+        if TABLE_LINE.match(line):
+            block.append(line)
+            continue
+        if block:
+            out.extend(_compact_table(block))
+            block = []
+        out.append(line)
+    if block:
+        out.extend(_compact_table(block))
+    return "\n".join(out)
+
+
+def _plausible(day: str) -> str:
+    """htmldate dates as YYYY-MM-DD, or "" when implausible (before 1995, in the future)."""
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", day or ""):
+        return ""
+    return day if "1995-01-01" <= day <= time.strftime("%Y-%m-%d", time.gmtime(time.time() + 86400)) else ""
+
+
+def page_dates(html: str, url: str) -> str:
+    """'Published: … · Updated: …' from the page's own date markers.
+
+    Metadata (meta tags, JSON-LD, <time>) first; the extensive text search is only a fallback and
+    its January-1st results are dropped, since they usually come from a bare year (copyright)."""
+    from htmldate import find_date
+
+    def find(original: bool) -> str:
+        for extensive in (False, True):
+            try:
+                day = find_date(html, url=url, original_date=original, extensive_search=extensive,
+                                outputformat="%Y-%m-%d") or ""
+            except Exception:
+                day = ""
+            day = _plausible(day)
+            if day and extensive and day.endswith("-01-01"):
+                day = ""
+            if day:
+                return day
+        return ""
+
+    published, updated = find(True), find(False)
+    if published and updated and published != updated:
+        return f"Published: {published} · Updated: {updated}"
+    if published:
+        return f"Published: {published}"
+    return f"Updated: {updated}" if updated else ""
+
+
 def html_markdown(html: str, url: str) -> tuple[str, str, str]:
     """Main content as Markdown, without menus, ads or comments. Returns (title, date, text)."""
     text = trafilatura.extract(
@@ -350,8 +443,8 @@ def html_markdown(html: str, url: str) -> tuple[str, str, str]:
     ) or ""
     meta = trafilatura.extract_metadata(html, default_url=url)
     title = (meta.title if meta and meta.title else "") or ""
-    date = (meta.date if meta and meta.date else "") or ""
-    text = re.sub(r"\n{3,}", "\n\n", NOISE.sub("", text))
+    date = page_dates(html, url)
+    text = re.sub(r"\n{3,}", "\n\n", compact_tables(NOISE.sub("", text)))
     return title, date, text.strip()
 
 
@@ -417,7 +510,7 @@ async def web_fetch(url: str, max_chars: int = 10000, start: int = 0) -> str:
     end = min(total, start + max_chars)
     header = ([f"Title: {page.title}"] if page.title else []) + [f"URL: {page.url}"]
     if page.date:
-        header.append(f"Date: {page.date}")
+        header.append(page.date)
     if total == 0:
         header.append("No readable text found on this page.")
         return "\n".join(header)
