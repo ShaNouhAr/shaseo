@@ -11,6 +11,8 @@ import { LegacyProviders, legacySettingsDefinition } from "./server/legacy-confi
 import { legacyStatus } from "./shared/legacy.js";
 import { z } from "zod";
 import { endpoint } from "./server/http.js";
+import { createModelResidency, type ResidencySource } from "./server/model-residency.js";
+import { changeModelResidency, modelResidency } from "./shared/model-residency.js";
 
 export default function contribute(server: PluginServerContext) {
   const contextProviders: ContextInspectableProvider[] = [];
@@ -73,30 +75,34 @@ export default function contribute(server: PluginServerContext) {
       };
     }
   });
-  const provider = createOpenAiProvider(async () => (await readSettings()).values, {
+  // FORK(model-residency): each registered provider's settings and key, for llama-swap control.
+  const residencySources = new Map<string, ResidencySource>();
+  const primaryKey = async (profile: Parameters<ResidencySource["apiKey"]>[0]) => {
+    const old = legacy?.profile("openai-compatible");
+    if (
+      profile.id === "primary" &&
+      old?.settings.baseUrl &&
+      endpoint(old.settings.baseUrl, "chat/completions") ===
+        endpoint(profile.settings.baseUrl, "chat/completions")
+    ) {
+      if (!old.enabled) throw new Error("This provider is disabled in preserved Shaseo settings.");
+      if (old.diagnostic) throw new Error(old.diagnostic);
+    }
+    return (
+      (await credentials?.key(profile.id, profile.settings.baseUrl)) ??
+      legacy?.key("openai-compatible", profile)
+    );
+  };
+  const primarySettings = async () => (await readSettings()).values;
+  const provider = createOpenAiProvider(primarySettings, {
     imageDirectory: home ? path.join(home, "otto-openai-compatible", "images") : undefined,
     home,
     sessionDirectory: home ? path.join(home, "otto-openai-compatible", "sessions") : undefined,
     label: "OpenAI Compatible API",
-    resolveApiKey: async (profile) => {
-      const old = legacy?.profile("openai-compatible");
-      if (
-        profile.id === "primary" &&
-        old?.settings.baseUrl &&
-        endpoint(old.settings.baseUrl, "chat/completions") ===
-          endpoint(profile.settings.baseUrl, "chat/completions")
-      ) {
-        if (!old.enabled)
-          throw new Error("This provider is disabled in preserved Shaseo settings.");
-        if (old.diagnostic) throw new Error(old.diagnostic);
-      }
-      return (
-        (await credentials?.key(profile.id, profile.settings.baseUrl)) ??
-        legacy?.key("openai-compatible", profile)
-      );
-    },
+    resolveApiKey: primaryKey,
   });
   register(provider);
+  residencySources.set(provider.id, { settings: primarySettings, apiKey: primaryKey });
   let aliases: ReturnType<typeof legacyProfiles> = [];
   try {
     aliases = legacyProfiles();
@@ -105,32 +111,34 @@ export default function contribute(server: PluginServerContext) {
   }
   for (const alias of aliases) {
     if (alias.id === "openai-compatible" || reserved.has(alias.id)) continue;
+    const aliasSettings = async () => {
+      const profile = legacy!.profile(alias.id);
+      if (!profile)
+        throw new Error(
+          "Restore this provider's preserved Shaseo configuration before continuing.",
+        );
+      if (!profile.enabled)
+        throw new Error("This provider is disabled in preserved Shaseo settings.");
+      if (profile.diagnostic) throw new Error(profile.diagnostic);
+      return profile.settings;
+    };
+    const aliasKey = async (profile: Parameters<ResidencySource["apiKey"]>[0]) =>
+      legacy?.key(alias.id, profile);
     register(
-      createOpenAiProvider(
-        async () => {
-          const profile = legacy!.profile(alias.id);
-          if (!profile)
-            throw new Error(
-              "Restore this provider's preserved Shaseo configuration before continuing.",
-            );
-          if (!profile.enabled)
-            throw new Error("This provider is disabled in preserved Shaseo settings.");
-          if (profile.diagnostic) throw new Error(profile.diagnostic);
-          return profile.settings;
-        },
-        {
-          id: alias.id,
-          label: alias.label,
-          imageDirectory: home ? path.join(home, "otto-openai-compatible", "images") : undefined,
-          home,
-          sessionDirectory: home
-            ? path.join(home, "otto-openai-compatible", "sessions")
-            : undefined,
-          resolveApiKey: async (profile) => legacy?.key(alias.id, profile),
-        },
-      ),
+      createOpenAiProvider(aliasSettings, {
+        id: alias.id,
+        label: alias.label,
+        imageDirectory: home ? path.join(home, "otto-openai-compatible", "images") : undefined,
+        home,
+        sessionDirectory: home ? path.join(home, "otto-openai-compatible", "sessions") : undefined,
+        resolveApiKey: aliasKey,
+      }),
     );
+    residencySources.set(alias.id, { settings: aliasSettings, apiKey: aliasKey });
   }
   registerProviderContext(server, contextProviders);
+  const residency = createModelResidency(residencySources);
+  server.handle(modelResidency, async (input) => ({ state: await residency.state(input) }));
+  server.handle(changeModelResidency, async (input) => ({ state: await residency.change(input) }));
   return () => {};
 }

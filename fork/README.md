@@ -133,6 +133,11 @@ Seams du fork :
   à chaque chat qu'elle ouvre (`packages/plugin/src/otto/openai/server/connection-mcp.ts`). Un serveur du chat
   du même nom garde la priorité. Les alias hérités (`agents.providers.<id>` de `shaseo-config.json`, comme
   `pc-shanouhar`) acceptent la même clé. Pas encore de formulaire dans l'appli : se règle dans le fichier.
+- `FORK(model-residency)` : quand le modèle d'un chat est servi par llama-swap, un interrupteur du composer
+  le charge ou le décharge sur son hôte (`plugins/otto-openai-compatible-provider/`, fichiers
+  `model-residency`). Le daemon appelle l'URL de la connexion, jamais une URL venue de l'appli, et ne décharge
+  que le modèle nommé (`POST /api/models/unload/<modèle>`). Le chargement part en arrière-plan
+  (`GET /upstream/<modèle>/health`) et l'interrupteur suit l'état jusqu'à ce que le modèle soit prêt.
 - `FORK(web-tools)` : service MCP de recherche web gratuite pour les modèles locaux (`fork/web-tools/`,
   déployé en stack `/opt/stacks/web-tools`, sans port publié, `http://web-tools:8000/mcp` sur le réseau
   `proxy`). `web_search` interroge SearXNG, `web_fetch` lit une page ou un PDF en Markdown par tranches,
