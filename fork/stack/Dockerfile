@@ -28,3 +28,6 @@ ARG CODEX_VERSION=0.171.0
 ARG OPENCODE_VERSION=1.19.6
 RUN npm install -g @anthropic-ai/claude-code@${CLAUDE_CODE_VERSION} @openai/codex@${CODEX_VERSION} opencode-ai@${OPENCODE_VERSION} \
  && npm cache clean --force
+
+# The agent skills bundled with the server come from Paseo and call `paseo`: same CLI.
+RUN ln -sf "$(command -v shaseo)" /usr/local/bin/paseo
