@@ -61,7 +61,8 @@ if wanted deps; then step "npm ci"; npm ci --no-audit --no-fund; fi
 if wanted app; then step "app dependencies"; npm run build:app-deps:clean; fi
 if wanted web; then
   step "web bundle for Electron"
-  (cd packages/app && PASEO_WEB_PLATFORM=electron npx expo export --platform web)
+  # --clear: Metro's cache would keep the app config of an earlier export (FORK(app-updates)).
+  (cd packages/app && PASEO_WEB_PLATFORM=electron npx expo export --platform web --clear)
 fi
 if wanted server; then step "server, CLI and .NET probe"; npm run build:server:clean; fi
 if wanted main; then step "desktop main process"; npm run build:main --workspace=@getpaseo/desktop; fi

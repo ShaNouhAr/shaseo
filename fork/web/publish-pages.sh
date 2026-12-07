@@ -35,7 +35,7 @@ docker run --rm --init --memory="${memory}" --memory-swap="${memory}" --cpus=3 \
     node -e "const fs=require(\"fs\");const p=JSON.parse(fs.readFileSync(\"package.json\"));delete p.scripts.prepare;fs.writeFileSync(\"package.json\",JSON.stringify(p))"
     npm ci --no-audit --no-fund
     npm run build:app-deps
-    cd packages/app && npx expo export --platform web --output-dir /src/pages-dist'
+    cd packages/app && npx expo export --platform web --clear --output-dir /src/pages-dist'
 fi
 
 dist="${work}/pages-dist"

@@ -84,7 +84,8 @@ try {
     Step "web bundle for Electron"
     Push-Location "packages\app"
     $env:PASEO_WEB_PLATFORM = "electron"
-    Run npx.cmd @("expo", "export", "--platform", "web")
+    # --clear: Metro's cache would keep the app config of an earlier export (FORK(app-updates)).
+    Run npx.cmd @("expo", "export", "--platform", "web", "--clear")
     Remove-Item Env:\PASEO_WEB_PLATFORM
     Pop-Location
   }
