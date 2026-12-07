@@ -174,7 +174,9 @@ await out(path.join(appImages, "favicon.png"), await favicon(48, null));
 // Expo-managed icons.
 await out(path.join(appImages, "icon.png"), await full(1024));
 await out(path.join(appImages, "android-icon-foreground.png"), await disk(1024, 0.66));
-await out(path.join(appImages, "splash-icon.png"), await disk(200));
+// Android 12+ shows the splash icon through a circle about 2/3 of its canvas wide: keep the disk
+// inside it, or its edges are cut flat. 1024 px so it stays sharp at every density.
+await out(path.join(appImages, "splash-icon.png"), await disk(1024, 0.62));
 await out(path.join(appImages, "notification-icon.png"), await silhouette(96));
 // In-app mark (components/icons/paseo-logo.tsx).
 await out(path.join(appImages, "shaseo-logo.png"), await disk(512));

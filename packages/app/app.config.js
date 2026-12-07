@@ -161,7 +161,7 @@ export default {
         "expo-splash-screen",
         {
           image: "./assets/images/splash-icon.png",
-          imageWidth: 200,
+          imageWidth: 320, // FORK(branding): the disk fills 62% of the image (Android 12 mask)
           resizeMode: "contain",
           backgroundColor: "#ffffff",
           dark: {
