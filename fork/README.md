@@ -109,6 +109,9 @@ Seams du fork :
   (« 66 %/5h · 6 %/hebdo », « /mois », « /wk » en anglais) au lieu de n'afficher que des pourcentages quand
   la ligne est trop étroite : chaque compte passe alors sur sa propre ligne (`packages/app/src/usage/pinned.ts`,
   `sidebar-item.tsx`, `packages/app/src/fork/usage-labels/`).
+- `FORK(llamaswap-reasoning)` : le catalogue du fournisseur compatible OpenAI lit aussi les niveaux de
+  raisonnement que llama-swap publie sous `meta.llamaswap.reasoning_efforts` ou `meta.reasoning_efforts`
+  (`packages/plugin/src/otto/openai/server/catalog.ts`).
 - `FORK(shell-cancel)` : hors Windows, une commande shell du fournisseur compatible OpenAI tourne dans son
   propre groupe de processus. L'annulation tue tout le groupe et ferme ses sorties, même si un descendant
   détaché les garde ouvertes (`packages/plugin/src/otto/openai/server/tools.ts`).

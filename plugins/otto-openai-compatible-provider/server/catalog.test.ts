@@ -32,3 +32,25 @@ it("uses advertised context and reasoning choices without offering disabled reas
   ]);
   expect(models[1]!.thinkingOptions).toEqual([]);
 });
+
+it("offers the reasoning efforts that llama-swap advertises in its model metadata", () => {
+  // FORK(llamaswap-reasoning)
+  const [model] = parseModels({
+    data: [
+      {
+        id: "qwen4",
+        name: "Qwen4",
+        context_length: 131072,
+        meta: { llamaswap: { type: "model", reasoning_efforts: ["none", "low", "high", "xhigh"] } },
+      },
+    ],
+  });
+  expect(model!.thinkingOptions!.map((option) => option.id)).toEqual([
+    "default",
+    "none",
+    "low",
+    "high",
+    "xhigh",
+  ]);
+  expect(model!.thinkingOptions![1]!.label).toBe("Off");
+});

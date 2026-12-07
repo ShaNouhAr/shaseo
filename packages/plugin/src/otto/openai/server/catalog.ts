@@ -14,6 +14,17 @@ const rawModel = z.object({
     .optional(),
   supported_parameters: z.array(z.string()).nullable().optional(),
   reasoning_efforts: z.array(z.string()).nullable().optional(),
+  // FORK(llamaswap-reasoning): llama-swap passes per-model metadata under meta.llamaswap.
+  meta: z
+    .object({
+      reasoning_efforts: z.array(z.string()).nullable().optional(),
+      llamaswap: z
+        .object({ reasoning_efforts: z.array(z.string()).nullable().optional() })
+        .nullable()
+        .optional(),
+    })
+    .nullable()
+    .optional(),
   reasoning: z
     .object({
       supported_efforts: z.array(z.string()).nullable().optional(),
@@ -24,12 +35,22 @@ const rawModel = z.object({
     .optional(),
 });
 
+/** FORK(llamaswap-reasoning): llama-swap passes per-model metadata under meta.llamaswap. */
+function advertisedEfforts(model: z.infer<typeof rawModel>): string[] | null | undefined {
+  return (
+    model.reasoning?.supported_efforts ??
+    model.reasoning_efforts ??
+    model.meta?.llamaswap?.reasoning_efforts ??
+    model.meta?.reasoning_efforts
+  );
+}
+
 export function parseModels(raw: unknown): ProviderModel[] {
   return z
     .object({ data: z.array(rawModel) })
     .parse(raw)
     .data.map((model) => {
-      const advertised = model.reasoning?.supported_efforts ?? model.reasoning_efforts;
+      const advertised = advertisedEfforts(model);
       const knownUnsupported =
         model.supported_parameters &&
         !model.supported_parameters.some(
