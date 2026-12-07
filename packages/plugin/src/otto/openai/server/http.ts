@@ -39,11 +39,25 @@ export async function readBody(response: Response): Promise<string> {
   }
 }
 
+export class ContextLimitError extends Error {}
+
+function isContextLimit(body: string): boolean {
+  try {
+    const error = JSON.parse(body)?.error;
+    return error?.type === "exceed_context_size_error" || error?.code === "context_length_exceeded";
+  } catch {
+    return false;
+  }
+}
+
 export async function requireOk(response: Response, label: string, apiKey?: string): Promise<void> {
   if (response.ok) return;
-  const body = (await readBody(response)).slice(0, 1200);
-  const detail = apiKey ? body.replaceAll(apiKey, "[redacted]") : body;
-  throw new Error(`${label} returned HTTP ${response.status}: ${detail}`);
+  const body = await readBody(response);
+  const excerpt = body.slice(0, 1200);
+  const detail = apiKey ? excerpt.replaceAll(apiKey, "[redacted]") : excerpt;
+  const message = `${label} returned HTTP ${response.status}: ${detail}`;
+  if (response.status === 400 && isContextLimit(body)) throw new ContextLimitError(message);
+  throw new Error(message);
 }
 
 export async function* sseEvents(

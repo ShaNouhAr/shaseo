@@ -115,6 +115,15 @@ Seams du fork :
 - `FORK(shell-cancel)` : hors Windows, une commande shell du fournisseur compatible OpenAI tourne dans son
   propre groupe de processus. L'annulation tue tout le groupe et ferme ses sorties, même si un descendant
   détaché les garde ouvertes (`packages/plugin/src/otto/openai/server/tools.ts`).
+- `FORK(stream-idle-timeout)`, `FORK(stream-retry)`, `FORK(context-recovery)`, `FORK(context-calibration)` :
+  robustesse du flux du fournisseur compatible OpenAI, pour les serveurs locaux (`completions.ts`,
+  `session.ts`, `http.ts`, `compaction.ts` dans `packages/plugin/src/otto/openai/server/`). `timeoutMs` ne
+  coupe plus qu'un flux resté muet aussi longtemps ; une requête vivante a droit à une heure. Une connexion
+  fermée avant la fin est relancée une fois, après 3 s, le temps qu'un llama-server planté redémarre. Un
+  contexte plein (HTTP 400 `exceed_context_size_error` / `context_length_exceeded`, ou
+  `finish_reason: "length"` sans limite de sortie demandée) compacte l'historique puis relance, sauf si la
+  compaction automatique est coupée. L'estimation à 4 caractères par token qui déclenche la compaction est corrigée par
+  le nombre de tokens de prompt que l'endpoint renvoie (facteur entre 1 et 4).
 - `FORK(connection-mcp)` : une connexion du fournisseur compatible OpenAI peut déclarer ses propres
   serveurs MCP (`mcpServers` : `url` en HTTP streamable, `preapprove` = outils lancés sans demander), ajoutés
   à chaque chat qu'elle ouvre (`packages/plugin/src/otto/openai/server/connection-mcp.ts`). Un serveur du chat

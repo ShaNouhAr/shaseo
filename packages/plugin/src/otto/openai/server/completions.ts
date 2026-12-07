@@ -1,6 +1,6 @@
 import { z } from "zod";
 import type { ProviderUsage } from "../../../server/provider.js";
-import { authorization, endpoint, requireOk, serverEvents } from "./http.js";
+import { authorization, ContextLimitError, endpoint, requireOk, serverEvents } from "./http.js";
 
 export interface ToolCall {
   id: string;
@@ -37,6 +37,8 @@ interface CompletionInput {
   tools: ToolDefinition[];
   signal: AbortSignal;
   maxTokens?: number;
+  /** FORK(stream-idle-timeout): abort only when the stream stays silent this long. */
+  idleTimeoutMs?: number;
   outputTokenParameter?: "max_tokens" | "max_completion_tokens";
   reasoningEffort?: string;
   reasoning?: { effort: string };
@@ -92,6 +94,7 @@ interface CompletionState {
   reasoningFields: ReasoningFields;
   reasoningBytes: number;
   finished: boolean;
+  contextFull?: boolean;
   usage?: ProviderUsage;
   calls: Map<number, ToolCall>;
 }
@@ -100,6 +103,14 @@ type Choice = NonNullable<z.infer<typeof chunkSchema>["choices"]>[number];
 function mergeChoice(state: CompletionState, choice: Choice, input: CompletionInput): void {
   if (choice.index !== 0) return;
   if (choice.finish_reason) {
+    // FORK(context-recovery): without a requested output limit, "length" means the
+    // prompt left no room to generate. Let the session compact and retry.
+    // The usage chunk follows, so report the failure once the stream has ended.
+    if (choice.finish_reason === "length" && input.maxTokens === undefined) {
+      state.contextFull = true;
+      state.finished = true;
+      return;
+    }
     if (choice.finish_reason !== "stop" && choice.finish_reason !== "tool_calls")
       throw new Error(
         `The completion ended with ${choice.finish_reason}; no incomplete tools were executed.`,
@@ -175,7 +186,53 @@ function requestBody(input: CompletionInput) {
   };
 }
 
+/** FORK(stream-retry): the connection closed before the model finished; safe to retry once. */
+export class StreamInterruptedError extends Error {}
+
+function interrupted(error: unknown): boolean {
+  if (!(error instanceof Error)) return false;
+  const code = (error.cause as { code?: string } | undefined)?.code ?? "";
+  return (
+    (error instanceof TypeError &&
+      /fetch failed|terminated|other side closed|socket/i.test(error.message)) ||
+    /ECONNRESET|ECONNREFUSED|UND_ERR_SOCKET|UND_ERR_CLOSED|EPIPE/.test(code)
+  );
+}
+
+export class StreamIdleTimeoutError extends Error {
+  constructor(ms: number) {
+    super(
+      `The endpoint sent nothing for ${Math.round(ms / 1000)} seconds; the request was stopped.`,
+    );
+  }
+}
+
 export async function streamCompletion(input: CompletionInput) {
+  const idle = new AbortController();
+  let idleTimer: ReturnType<typeof setTimeout> | undefined;
+  const touch = () => {
+    if (input.idleTimeoutMs === undefined) return;
+    clearTimeout(idleTimer);
+    const ms = input.idleTimeoutMs;
+    idleTimer = setTimeout(() => idle.abort(new StreamIdleTimeoutError(ms)), ms);
+  };
+  const signal = AbortSignal.any([input.signal, idle.signal]);
+  touch();
+  try {
+    return await streamWithSignal(input, signal, touch);
+  } catch (error) {
+    if (idle.signal.aborted && !input.signal.aborted) throw idle.signal.reason;
+    if (!signal.aborted && interrupted(error))
+      throw new StreamInterruptedError(
+        `The connection to the model was interrupted (${(error as Error).message}).`,
+      );
+    throw error;
+  } finally {
+    clearTimeout(idleTimer);
+  }
+}
+
+async function streamWithSignal(input: CompletionInput, signal: AbortSignal, touch: () => void) {
   const headers: Record<string, string> = {
     "content-type": "application/json",
     accept: "text/event-stream",
@@ -185,7 +242,7 @@ export async function streamCompletion(input: CompletionInput) {
     method: "POST",
     headers,
     redirect: "error",
-    signal: input.signal,
+    signal,
     body: JSON.stringify(requestBody(input)),
   });
   await requireOk(response, "OpenAI-compatible endpoint", input.apiKey);
@@ -203,6 +260,7 @@ export async function streamCompletion(input: CompletionInput) {
   };
   try {
     for await (const data of serverEvents(response)) {
+      touch();
       if (data === "[DONE]") break;
       const chunk = chunkSchema.parse(JSON.parse(data));
       if (chunk.usage)
@@ -221,8 +279,13 @@ export async function streamCompletion(input: CompletionInput) {
         );
       for (const choice of chunk.choices ?? []) mergeChoice(state, choice, input);
     }
-    input.signal.throwIfAborted();
-    if (!state.finished) throw new Error("The completion stream ended before the model finished.");
+    signal.throwIfAborted();
+    if (state.contextFull)
+      throw new ContextLimitError(
+        "The completion ran out of context space before the model finished; no incomplete tools were executed.",
+      );
+    if (!state.finished)
+      throw new StreamInterruptedError("The completion stream ended before the model finished.");
     const toolCalls = [...state.calls.entries()].sort(([a], [b]) => a - b).map(([, call]) => call);
     if (toolCalls.some((call) => !call.id || !call.function.name))
       throw new Error("The endpoint returned an incomplete tool call.");

@@ -18,16 +18,28 @@ export interface CompactionPolicy {
 /** Summary calls contain no tool catalog and cannot execute tools. */
 export class Compactor {
   private disarmedAt: number | undefined;
+  // FORK(context-calibration): measured prompt tokens / estimated tokens, never below 1.
+  private scale = 1;
   constructor(
     private readonly history: ContextHistory,
     private readonly item: (item: ProviderTimelineItem) => void,
     private readonly policy?: CompactionPolicy,
   ) {}
 
+  /** Learn how far the chars/4 estimate is from the endpoint's tokenizer. */
+  calibrate(estimated: number, measured: number): void {
+    if (!(estimated > 1000) || !(measured > 0)) return;
+    this.scale = Math.min(4, Math.max(1, measured / estimated));
+  }
+
+  estimate(overhead: number): number {
+    return estimateTokens(this.history.active()) + overhead;
+  }
+
   shouldCompact(threshold: string, window: number | undefined, overhead: number): boolean {
     if (threshold === "off") return false;
     const historyTokens = estimateTokens(this.history.active());
-    const tokens = historyTokens + overhead;
+    const tokens = Math.ceil((historyTokens + overhead) * this.scale);
     // The fallback is only a trigger estimate, never a reported context window.
     if (tokens < ((window ?? 8192) * Number(threshold)) / 100) {
       this.disarmedAt = undefined;

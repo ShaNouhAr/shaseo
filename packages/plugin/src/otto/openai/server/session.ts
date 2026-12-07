@@ -14,8 +14,8 @@ import {
   type ProviderModel,
 } from "../../../server/provider.js";
 import type { ConnectionSettings } from "../shared/settings.js";
-import { streamCompletion, type ToolCall } from "./completions.js";
-import { endpoint } from "./http.js";
+import { StreamInterruptedError, streamCompletion, type ToolCall } from "./completions.js";
+import { ContextLimitError, endpoint } from "./http.js";
 import { boundedResult, nativeTools, type AgentTool } from "./tools.js";
 import { workflowNativeTools } from "./workflow-access.js";
 import { loadMcpTools } from "./mcp.js";
@@ -202,6 +202,42 @@ export class OpenAiSession {
     }
   }
 
+  /**
+   * One retry per model request: after a context overflow (compaction first) or after an
+   * interrupted stream (FORK(stream-retry): a crashed local server restarts on the next request).
+   */
+  private async completeWithOneRetry(
+    complete: () => ReturnType<typeof streamCompletion>,
+    signal: AbortSignal,
+    recoverContextLimit: (error: unknown) => Promise<void>,
+  ): ReturnType<typeof streamCompletion> {
+    try {
+      return await complete();
+    } catch (error) {
+      if (error instanceof StreamInterruptedError && !signal.aborted) {
+        this.item({
+          id: randomUUID(),
+          type: "notification",
+          level: "warning",
+          message: `${error.message} Retrying once.`,
+        });
+        await new Promise((resolve) => setTimeout(resolve, this.retryDelayMs()));
+        signal.throwIfAborted();
+      } else await recoverContextLimit(error);
+      return complete();
+    }
+  }
+
+  /** Pause before retrying an interrupted stream, so a crashed local server can restart. */
+  private retryDelayMs(): number {
+    return Math.min(3000, this.settings.timeoutMs);
+  }
+
+  /** Hard cap for one streamed request; silence is handled by the idle timeout. */
+  private streamLimitMs(): number {
+    return Math.max(this.settings.timeoutMs, 60 * 60_000);
+  }
+
   get running(): boolean {
     return this.active !== null;
   }
@@ -333,6 +369,18 @@ export class OpenAiSession {
         clientMessageId,
       });
       this.persist();
+      const recoverContextLimit = async (error: unknown) => {
+        if (
+          !(error instanceof ContextLimitError) ||
+          preferences.auto_compact === "off" ||
+          signal.aborted
+        )
+          throw error;
+        if (!(await this.compactHistory(turnId, controller, preferences, usage, "auto"))) {
+          signal.throwIfAborted();
+          throw error;
+        }
+      };
       for (let round = 0; round < this.settings.maxToolRounds; round += 1) {
         partial = "";
         partialCommitted = false;
@@ -351,30 +399,35 @@ export class OpenAiSession {
         ]
           .filter(Boolean)
           .join("\n\n");
-        if (
-          this.compactor.shouldCompact(
-            preferences.auto_compact,
-            window,
-            Math.ceil((systemPrompt.length + JSON.stringify(tools).length) / 4),
-          )
-        )
+        const overhead = Math.ceil((systemPrompt.length + JSON.stringify(tools).length) / 4);
+        if (this.compactor.shouldCompact(preferences.auto_compact, window, overhead))
           await this.compactHistory(turnId, controller, preferences, usage, "auto");
-        this.captureContext(systemPrompt, tools);
-        const result = await streamCompletion({
-          ...(await this.completionSettings(preferences)),
-          messages: [
-            ...(systemPrompt ? [{ role: "system" as const, content: systemPrompt }] : []),
-            ...(await this.images.wire(this.context.active(), signal)),
-          ],
-          tools,
-          signal: AbortSignal.any([signal, AbortSignal.timeout(this.settings.timeoutMs)]),
-          onText: (text) => {
-            partial = text;
-            this.item({ id: assistantId, type: "assistant_message", text });
-          },
-          onReasoning: (text) => this.item({ id: reasoningId, type: "reasoning", text }),
-          onUsage: (value) => this.addUsage(turnId, usage, value),
-        });
+        const complete = async () => {
+          this.captureContext(systemPrompt, tools);
+          const estimated = this.compactor.estimate(overhead);
+          return streamCompletion({
+            ...(await this.completionSettings(preferences)),
+            messages: [
+              ...(systemPrompt ? [{ role: "system" as const, content: systemPrompt }] : []),
+              ...(await this.images.wire(this.context.active(), signal)),
+            ],
+            tools,
+            // FORK(stream-idle-timeout): a long but live generation is never cut off.
+            signal: AbortSignal.any([signal, AbortSignal.timeout(this.streamLimitMs())]),
+            idleTimeoutMs: this.settings.timeoutMs,
+            onText: (text) => {
+              partial = text;
+              this.item({ id: assistantId, type: "assistant_message", text });
+            },
+            onReasoning: (text) => this.item({ id: reasoningId, type: "reasoning", text }),
+            onUsage: (value) => {
+              if (value.inputTokens !== undefined)
+                this.compactor.calibrate(estimated, value.inputTokens);
+              this.addUsage(turnId, usage, value);
+            },
+          });
+        };
+        const result = await this.completeWithOneRetry(complete, signal, recoverContextLimit);
         this.completeContext();
         this.messages.push({
           role: "assistant",
@@ -446,8 +499,8 @@ export class OpenAiSession {
     usage: ProviderUsage,
     trigger: "auto" | "manual",
     instruction?: string,
-  ): Promise<void> {
-    await this.compactor.run({
+  ): Promise<boolean> {
+    const compacted = await this.compactor.run({
       trigger,
       instruction,
       contextWindow: this.preferences.model(preferences.model).contextWindowMaxTokens,
@@ -458,13 +511,12 @@ export class OpenAiSession {
           messages,
           tools: [],
           onUsage: (value) => this.addUsage(turnId, usage, value),
-          signal: AbortSignal.any([
-            controller.signal,
-            AbortSignal.timeout(this.settings.timeoutMs),
-          ]),
+          signal: AbortSignal.any([controller.signal, AbortSignal.timeout(this.streamLimitMs())]),
+          idleTimeoutMs: this.settings.timeoutMs,
         }),
     });
     this.persist();
+    return compacted;
   }
 
   private async compactTurn(
