@@ -139,6 +139,8 @@ export function nativeTools(config: ProviderSessionConfig): AgentTool[] {
         const child = spawnProcess(command, args, {
           cwd: config.cwd,
           env: { ...config.env },
+          // FORK(shell-cancel): isolate the command so an abort can stop its process group.
+          detached: !windows,
           windowsHide: true,
           shell: false,
           stdio: "pipe",
@@ -152,6 +154,17 @@ export function nativeTools(config: ProviderSessionConfig): AgentTool[] {
         child.stdout.on("data", append);
         child.stderr.on("data", append);
         const stop = () => {
+          if (!windows && child.pid !== undefined) {
+            try {
+              process.kill(-child.pid, "SIGKILL");
+            } catch {
+              child.kill("SIGKILL");
+            }
+            // A separately detached descendant may still hold an inherited output pipe.
+            child.stdout.destroy();
+            child.stderr.destroy();
+            return;
+          }
           void terminateProcess(child).catch(() => child.kill());
         };
         abort.addEventListener("abort", stop, { once: true });

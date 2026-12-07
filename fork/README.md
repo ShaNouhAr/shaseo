@@ -109,6 +109,9 @@ Seams du fork :
   (« 66 %/5h · 6 %/hebdo », « /mois », « /wk » en anglais) au lieu de n'afficher que des pourcentages quand
   la ligne est trop étroite : chaque compte passe alors sur sa propre ligne (`packages/app/src/usage/pinned.ts`,
   `sidebar-item.tsx`, `packages/app/src/fork/usage-labels/`).
+- `FORK(shell-cancel)` : hors Windows, une commande shell du fournisseur compatible OpenAI tourne dans son
+  propre groupe de processus. L'annulation tue tout le groupe et ferme ses sorties, même si un descendant
+  détaché les garde ouvertes (`packages/plugin/src/otto/openai/server/tools.ts`).
 - `FORK(connection-mcp)` : une connexion du fournisseur compatible OpenAI peut déclarer ses propres
   serveurs MCP (`mcpServers` : `url` en HTTP streamable, `preapprove` = outils lancés sans demander), ajoutés
   à chaque chat qu'elle ouvre (`packages/plugin/src/otto/openai/server/connection-mcp.ts`). Un serveur du chat
