@@ -84,6 +84,7 @@ import { IntegrationsSection } from "@/desktop/components/integrations-section";
 import { isElectronRuntime } from "@/desktop/host";
 import { useDesktopSettings, type DesktopUpdateMode } from "@/desktop/settings/desktop-settings";
 import { useDesktopAppUpdater } from "@/desktop/updates/use-desktop-app-updater";
+import { AppUpdateSettings } from "@/fork/app-updates/app-update"; // FORK(app-updates)
 import { formatVersionWithPrefix } from "@/desktop/updates/desktop-updates";
 import { resolveAppVersion } from "@/utils/app-version";
 import { openChangelog } from "@/changelog";
@@ -460,6 +461,7 @@ function AboutSection({ appVersionText, isDesktopApp, diagnostics }: AboutSectio
           {isDesktopApp ? <DesktopAppUpdateRow /> : null}
         </View>
       </SettingsSection>
+      <AppUpdateSettings /> {/* FORK(app-updates) */}
       <DiagnosticsSection {...diagnostics} />
       <VisualizerAttribution />
       <View style={styles.aboutCommunity}>

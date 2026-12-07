@@ -20,6 +20,11 @@ import {
   turnTokenStoredPreferences,
   type TurnTokenPreferences,
 } from "@/fork/turn-tokens/preferences"; // FORK(turn-tokens)
+import {
+  type AppUpdatePreferences,
+  appUpdateDefaults,
+  appUpdateStoredPreferences,
+} from "@/fork/app-updates/preferences"; // FORK(app-updates)
 import type { ActiveTurnBehavior } from "@getpaseo/protocol/messages";
 import {
   DEFAULT_NOTIFICATION_PREFERENCES,
@@ -118,7 +123,8 @@ export interface AppSettings
     EditorPreferences,
     VisualizerPreferences,
     ActionGroupingPreferences,
-    TurnTokenPreferences /* FORK(turn-tokens) */ {
+    TurnTokenPreferences /* FORK(turn-tokens) */,
+    AppUpdatePreferences /* FORK(app-updates) */ {
   // OTTO(action-groups)
   // OTTO(editor): recognize retained device settings through their original keys.
   theme: ThemePreference;
@@ -191,6 +197,7 @@ export const DEFAULT_CLIENT_SETTINGS: AppSettings = {
   ...actionGroupingDefaults, // OTTO(action-groups)
   ...visualizerPreferenceDefaults, // OTTO(visualizer)
   ...turnTokenDefaults, // FORK(turn-tokens)
+  ...appUpdateDefaults, // FORK(app-updates)
   theme: DEFAULT_THEME_PREFERENCE,
   pluginThemeId: null,
   language: "system",
@@ -276,6 +283,7 @@ const StoredAppSettingsSchema = z
     ...actionGroupingStoredPreferences, // OTTO(action-groups)
     ...visualizerStoredPreferences, // OTTO(visualizer)
     ...turnTokenStoredPreferences, // FORK(turn-tokens)
+    ...appUpdateStoredPreferences, // FORK(app-updates)
     theme: ThemePreferenceSchema.catch(DEFAULT_THEME_PREFERENCE),
     pluginThemeId: z.string().nullable().catch(null),
     language: z

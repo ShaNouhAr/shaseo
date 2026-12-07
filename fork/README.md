@@ -128,6 +128,14 @@ Seams du fork :
   fournisseur compatible OpenAI (plafond configurable porté de 100 à 1000). Un modèle qui refait 8 fois de suite
   les mêmes appels d'outils avec les mêmes résultats est arrêté (`session.ts`, `shared/settings.ts` dans
   `packages/plugin/src/otto/openai/`).
+- `FORK(app-updates)` : sur toutes les plateformes, l'appli prévient à l'ouverture qu'une version plus
+  récente est publiée, et Réglages → À propos → « Mises à jour de Shaseo » permet de vérifier et de mettre à
+  jour (`packages/app/src/fork/app-updates/`). Les builds d'une release gardent le même numéro de version :
+  l'appli compare donc des commits, le sien (écrit à la construction par `fork/release/build-info.cjs`,
+  ou `SHASEO_BUILD_COMMIT` / `SHASEO_BUILD_COMMITTED_AT` sans git) et celui de sa plateforme dans
+  `fork/release/builds.json`, lu sur `main`. Après chaque publication :
+  `node fork/release/record-builds.mjs <commit> android windows linux web`, puis commit et push. Le web se
+  recharge ; ailleurs, le bouton ouvre le téléchargement (APK, installeur, page de la release).
 - `FORK(connection-mcp)` : une connexion du fournisseur compatible OpenAI peut déclarer ses propres
   serveurs MCP (`mcpServers` : `url` en HTTP streamable, `preapprove` = outils lancés sans demander), ajoutés
   à chaque chat qu'elle ouvre (`packages/plugin/src/otto/openai/server/connection-mcp.ts`). Un serveur du chat

@@ -28,6 +28,7 @@ docker run --rm --init --memory="${memory}" --memory-swap="${memory}" --cpus=3 \
   -e NODE_OPTIONS=--max-old-space-size=2560 -e npm_config_cache=/npm-cache \
   -e ONNXRUNTIME_NODE_INSTALL=skip -e ELECTRON_SKIP_BINARY_DOWNLOAD=1 -e PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 \
   -e PUPPETEER_SKIP_DOWNLOAD=1 -e SHASEO_WEB_BASE_URL="${base_path}" \
+  -e SHASEO_BUILD_COMMIT="${commit}" -e SHASEO_BUILD_COMMITTED_AT="$(git show -s --format=%cI HEAD)" \
   -v "${work}:/src" -v /opt/stacks/.shaseo-build/npm-cache:/npm-cache -w /src \
   shaseo-checks:node24 bash -c '
     set -euo pipefail

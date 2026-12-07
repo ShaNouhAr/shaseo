@@ -97,7 +97,10 @@ async function favicon(size, status) {
   const dot = Buffer.from(
     `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}"><circle cx="${c}" cy="${c}" r="${r}" fill="${BADGE_COLORS[status]}" stroke="#000" stroke-width="${size * 0.06}"/></svg>`,
   );
-  return sharp(base).composite([{ input: dot }]).png().toBuffer();
+  return sharp(base)
+    .composite([{ input: dot }])
+    .png()
+    .toBuffer();
 }
 
 function svgFromPng(pngData, size) {
@@ -174,9 +177,9 @@ await out(path.join(appImages, "favicon.png"), await favicon(48, null));
 // Expo-managed icons.
 await out(path.join(appImages, "icon.png"), await full(1024));
 await out(path.join(appImages, "android-icon-foreground.png"), await disk(1024, 0.66));
-// Android 12+ shows the splash icon through a circle about 2/3 of its canvas wide: keep the disk
-// inside it, or its edges are cut flat. 1024 px so it stays sharp at every density.
-await out(path.join(appImages, "splash-icon.png"), await disk(1024, 0.62));
+// Android 12+ shows the splash icon (288 dp) through a mask 192 dp wide at most, a circle or the
+// maker's rounded square: the disk takes 60% (173 dp) so no edge is cut. 1024 px stays sharp.
+await out(path.join(appImages, "splash-icon.png"), await disk(1024, 0.6));
 await out(path.join(appImages, "notification-icon.png"), await silhouette(96));
 // In-app mark (components/icons/paseo-logo.tsx).
 await out(path.join(appImages, "shaseo-logo.png"), await disk(512));

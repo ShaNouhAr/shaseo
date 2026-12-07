@@ -1,0 +1,23 @@
+{
+  "builds": {
+    "android": {
+      "commit": "4610a5660",
+      "committedAt": "2026-12-06T20:18:41+01:00",
+      "url": "https://github.com/ShaNouhAr/shaseo/releases/download/v0.18.2/Shaseo-0.18.2-arm64-v8a.apk"
+    },
+    "windows": {
+      "commit": "4610a5660",
+      "committedAt": "2026-12-06T20:18:41+01:00",
+      "url": "https://github.com/ShaNouhAr/shaseo/releases/download/v0.18.2/Shaseo-Setup-0.18.2-x64.exe"
+    },
+    "linux": {
+      "commit": "4610a5660",
+      "committedAt": "2026-12-06T20:18:41+01:00",
+      "url": "https://github.com/ShaNouhAr/shaseo/releases/latest"
+    },
+    "web": {
+      "commit": "4610a5660",
+      "committedAt": "2026-12-06T20:18:41+01:00"
+    }
+  }
+}

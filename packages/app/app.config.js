@@ -161,7 +161,7 @@ export default {
         "expo-splash-screen",
         {
           image: "./assets/images/splash-icon.png",
-          imageWidth: 320, // FORK(branding): the disk fills 62% of the image (Android 12 mask)
+          imageWidth: 288, // FORK(branding): Android 12's icon canvas; the disk fills 60% of it
           resizeMode: "contain",
           backgroundColor: "#ffffff",
           dark: {
@@ -208,6 +208,7 @@ export default {
       watchdogBuild: isWatchdogBuild,
       diagnosticRevision: process.env.PASEO_DIAGNOSTIC_REVISION,
       diagnosticBuildTime: process.env.PASEO_DIAGNOSTIC_BUILD_TIME,
+      shaseoBuild: require("../../fork/release/build-info.cjs")(), // FORK(app-updates)
       router: {},
     },
   },
