@@ -39,7 +39,8 @@ import { setAssistantMessageHeight } from "@/utils/assistant-message-height-esti
 import { isRenderProfileEnabled } from "@/utils/render-profiler";
 import { writeMarkdownToRichClipboard } from "@/utils/rich-clipboard";
 import { getDefaultMarkdownClipboardEnvironment } from "@/utils/rich-clipboard-default-environment";
-import { formatDuration, formatMessageTimestamp } from "@/utils/time";
+import { formatDuration } from "@/utils/time";
+import { formatMessageDateTime } from "@/fork/message-times/format"; // FORK(message-times)
 import { resolveToolCallIcon } from "@/utils/tool-call-icon";
 import { useToolCallExpanded } from "@/tool-calls/expansion-context";
 import { useTargetAgentTitle } from "@/tool-calls/use-target-agent-title";
@@ -520,7 +521,7 @@ export const UserMessage = memo(function UserMessage({
   const hasAttachments = attachments.length > 0;
   const showTrailingRow = !isPending && hasText && (isCompact || isNative || isHovered);
   const formattedTimestamp = useMemo(
-    () => formatMessageTimestamp(new Date(timestamp)),
+    () => formatMessageDateTime(new Date(timestamp)), // FORK(message-times)
     [timestamp],
   );
   const rewindMutation = useRewindAgentMutation({ serverId, agentId, client, messageId });
@@ -620,27 +621,32 @@ export const UserMessage = memo(function UserMessage({
           </MessagePreview>
         </View>
         {hasText ? (
-          <View
-            style={trailingRowStyle}
-            pointerEvents={showTrailingRow ? "auto" : "none"}
-            testID="user-message-trailing-row"
-          >
-            <Text style={userMessageStylesheet.timestampText} testID="user-message-timestamp">
-              {formattedTimestamp}
-            </Text>
-            {capabilities && isRewindableMessage(messageId, message) ? (
-              <RewindMenu
-                capabilities={capabilities}
-                isPending={rewindMutation.isPending}
-                rewoundText={message}
-                onRewind={handleRewind}
+          <View style={userMessageStylesheet.trailingRow} testID="user-message-trailing-row">
+            {/* FORK(message-times): the time stays visible; only the actions wait for hover. */}
+            {isPending ? null : (
+              <Text style={userMessageStylesheet.timestampText} testID="user-message-timestamp">
+                {formattedTimestamp}
+              </Text>
+            )}
+            <View
+              style={trailingRowStyle}
+              pointerEvents={showTrailingRow ? "auto" : "none"}
+              testID="user-message-actions"
+            >
+              {capabilities && isRewindableMessage(messageId, message) ? (
+                <RewindMenu
+                  capabilities={capabilities}
+                  isPending={rewindMutation.isPending}
+                  rewoundText={message}
+                  onRewind={handleRewind}
+                />
+              ) : null}
+              <TurnCopyButton
+                getContent={getMessageContent}
+                containerStyle={userMessageStylesheet.copyButton}
+                accessibilityLabel={t("message.actions.copyMessage")}
               />
-            ) : null}
-            <TurnCopyButton
-              getContent={getMessageContent}
-              containerStyle={userMessageStylesheet.copyButton}
-              accessibilityLabel={t("message.actions.copyMessage")}
-            />
+            </View>
           </View>
         ) : null}
       </View>
@@ -737,12 +743,13 @@ export const AssistantTurnFooter = memo(function AssistantTurnFooter({
     [durationMs, t],
   );
   const timestampLabel = useMemo(
-    () => (completedAt ? formatMessageTimestamp(completedAt) : ""),
+    () => (completedAt ? formatMessageDateTime(completedAt) : ""), // FORK(message-times)
     [completedAt],
   );
 
-  const primaryLabel = durationLabel || timestampLabel;
-  const canSwap = Boolean(durationLabel && timestampLabel);
+  // FORK(message-times): the end time stays visible beside the duration instead of on hover.
+  const primaryLabel = [durationLabel, timestampLabel].filter(Boolean).join(" · ");
+  const canSwap = false;
   const showTimestamp = canSwap && (isWeb ? hovered : pressedReveal);
 
   const handleHoverIn = useCallback(() => setHovered(true), []);

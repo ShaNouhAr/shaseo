@@ -136,6 +136,10 @@ Seams du fork :
   `fork/release/builds.json`, lu sur `main`. Après chaque publication :
   `node fork/release/record-builds.mjs <commit> android windows linux web`, puis commit et push. Le web se
   recharge ; ailleurs, le bouton ouvre le téléchargement (APK, installeur, page de la release).
+- `FORK(message-times)` : chaque message du chat affiche sa date et son heure en permanence (« 8 déc., 00:15 »,
+  l'année si ce n'est pas l'année en cours) : sous le message de l'utilisateur, et dans le pied de la réponse de
+  l'IA, à côté de la durée du tour (`packages/app/src/fork/message-times/`, `components/message.tsx`). Les
+  boutons du message de l'utilisateur restent au survol.
 - `FORK(connection-mcp)` : une connexion du fournisseur compatible OpenAI peut déclarer ses propres
   serveurs MCP (`mcpServers` : `url` en HTTP streamable, `preapprove` = outils lancés sans demander), ajoutés
   à chaque chat qu'elle ouvre (`packages/plugin/src/otto/openai/server/connection-mcp.ts`). Un serveur du chat
