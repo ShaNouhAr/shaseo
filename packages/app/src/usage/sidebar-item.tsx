@@ -109,8 +109,9 @@ function pinnedUsageLabel(
   sources: readonly PinnedUsageSource[],
   errorLabel: string,
 ): string {
-  const windows = sources.flatMap((source) => source.windows);
-  const summary = windows.map((window) => window.label).join(", ");
+  const summary = sources
+    .flatMap((source) => source.unavailableLabel ?? source.windows.map((window) => window.label))
+    .join(", ");
   const error = sources.some((source) => source.hasError) ? `, ${errorLabel}` : "";
   return `${label}: ${summary}${error}`;
 }
@@ -198,6 +199,11 @@ function PinnedUsageTrigger({
   );
 }
 
+function windowLeadStyle(compact: boolean, windowIndex: number) {
+  if (compact) return styles.compactWindowGap;
+  return windowIndex === 0 ? styles.iconGap : styles.windowGap;
+}
+
 function windowSuffix(window: PinnedUsageWindow, layout: PinnedUsageLayout): string {
   if (layout === "percents") return "";
   // FORK(usage-labels): "66 %/5h" rather than "66 % 5h".
@@ -219,45 +225,60 @@ function PinnedUsageLine({
   measuring?: boolean;
 }) {
   const wrapped = layout === "wrapped"; // FORK(usage-labels)
-  return sources.map((source, sourceIndex) => (
-    <Fragment key={source.key}>
-      {wrapped && sourceIndex > 0 ? <View style={styles.lineBreak} /> : null}
-      <View
-        style={[styles.source, sourceIndex === 0 || wrapped ? null : styles.sourceGap]}
-        testID={measuring ? undefined : "sidebar-usage-source"}
-      >
-        <UsageSourceIcon svg={source.icon} size={14} />
-        {source.hasError ? (
-          <ThemedTriangleAlert
-            size={12}
-            uniProps={errorIconColor}
-            testID={measuring ? undefined : "sidebar-usage-error"}
-          />
+  const compact = layout === "compact" || wrapped;
+  return sources.map((source, sourceIndex) => {
+    const children = (
+      <>
+        <View
+          style={[
+            styles.source,
+            sourceIndex > 0 && !wrapped && (compact ? styles.compactSourceGap : styles.sourceGap),
+          ]}
+          testID={measuring ? undefined : "sidebar-usage-source"}
+        >
+          <UsageSourceIcon svg={source.icon} size={compact ? 12 : 14} />
+          {source.hasError ? (
+            <ThemedTriangleAlert
+              size={12}
+              uniProps={errorIconColor}
+              testID={measuring ? undefined : "sidebar-usage-error"}
+            />
+          ) : null}
+        </View>
+        {source.unavailableLabel ? (
+          <Text style={[styles.percent, styles.compactWindowGap, styles.windowLabel]}>—</Text>
         ) : null}
+        {source.windows.map((window, windowIndex) => {
+          const leadStyle = windowLeadStyle(compact, windowIndex);
+          const suffix = windowSuffix(window, layout);
+          return (
+            <Fragment key={window.key}>
+              {layout === "meters" ? (
+                <View style={[styles.meterSlot, leadStyle]}>
+                  <UsageMeter percent={window.percent} tone={window.tone} quiet />
+                </View>
+              ) : null}
+              <Text
+                style={[styles.percent, layout === "meters" ? null : leadStyle]}
+                numberOfLines={1}
+                testID={measuring ? undefined : "sidebar-usage-pinned-window"}
+              >
+                {window.percentText}
+                {suffix === "" ? null : <Text style={styles.windowLabel}>{suffix}</Text>}
+              </Text>
+            </Fragment>
+          );
+        })}
+      </>
+    );
+    return wrapped ? (
+      <View key={source.key} style={styles.wrappedSource}>
+        {children}
       </View>
-      {source.windows.map((window, windowIndex) => {
-        const leadStyle = windowIndex === 0 ? styles.iconGap : styles.windowGap;
-        const suffix = windowSuffix(window, layout);
-        return (
-          <Fragment key={window.key}>
-            {layout === "meters" ? (
-              <View style={[styles.meterSlot, leadStyle]}>
-                <UsageMeter percent={window.percent} tone={window.tone} quiet />
-              </View>
-            ) : null}
-            <Text
-              style={[styles.percent, layout === "meters" ? null : leadStyle]}
-              numberOfLines={1}
-              testID={measuring ? undefined : "sidebar-usage-pinned-window"}
-            >
-              {window.percentText}
-              {suffix === "" ? null : <Text style={styles.windowLabel}>{suffix}</Text>}
-            </Text>
-          </Fragment>
-        );
-      })}
-    </Fragment>
-  ));
+    ) : (
+      <Fragment key={source.key}>{children}</Fragment>
+    );
+  });
 }
 
 const styles = StyleSheet.create((theme) => ({
@@ -285,10 +306,12 @@ const styles = StyleSheet.create((theme) => ({
     alignItems: "center",
     overflow: "hidden",
   },
-  // FORK(usage-labels): one account per line, each keeping its shorthands.
-  lineBreak: {
-    width: "100%",
-    height: 0,
+  // FORK(usage-labels): wrap whole accounts only when they no longer fit beside one another.
+  wrappedSource: {
+    flexDirection: "row",
+    alignItems: "center",
+    flexWrap: "wrap",
+    maxWidth: "100%",
   },
   lineWrapped: {
     flex: 1,
@@ -297,6 +320,7 @@ const styles = StyleSheet.create((theme) => ({
     flexWrap: "wrap",
     alignItems: "center",
     rowGap: theme.spacing[0.5],
+    columnGap: theme.spacing[1.5],
   },
   // Wide enough that nothing inside wraps or shrinks; each child reports its natural width.
   measure: {
@@ -318,6 +342,12 @@ const styles = StyleSheet.create((theme) => ({
   },
   sourceGap: {
     marginLeft: theme.spacing[3],
+  },
+  compactSourceGap: {
+    marginLeft: theme.spacing[1.5],
+  },
+  compactWindowGap: {
+    marginLeft: theme.spacing[0.5],
   },
   iconGap: {
     marginLeft: theme.spacing[1.5],

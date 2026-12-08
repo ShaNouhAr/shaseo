@@ -1,5 +1,6 @@
 import type { TFunction } from "i18next";
 import { i18n } from "@/i18n/i18next";
+import { usageCopy } from "./copy"; // FORK(usage-labels)
 import {
   formatPct,
   formatDisplayPct,
@@ -33,10 +34,11 @@ export interface PinnedUsageSource {
   /** The displayed values are retained from before a failed refresh. */
   hasError: boolean;
   windows: PinnedUsageWindow[];
+  unavailableLabel?: string; // FORK(usage-labels)
 }
 
 /** How much of each window the one-line summary has room for. */
-// FORK(usage-labels): "wrapped" keeps the compact shorthands, one account per line.
+// FORK(usage-labels): "wrapped" moves groups to the next line while keeping their compact shorthands.
 export type PinnedUsageLayout = "meters" | "labels" | "compact" | "wrapped" | "percents";
 
 // A meter narrower than this is a sliver that reads as noise rather than a share.
@@ -98,8 +100,19 @@ export function choosePinnedUsageLayout(input: {
   if (labelsWidth <= available) return "labels";
   if (compactWidth <= available && compactWidth > percentsWidth) return "compact";
   // FORK(usage-labels): a percent without its window reads as noise; wrap rather than drop them.
-  if (compactWidth > percentsWidth) return "wrapped";
+  if (compactWidth > percentsWidth || percentsWidth > available) return "wrapped";
   return percentsWidth < labelsWidth ? "percents" : "labels";
+}
+
+// FORK(usage-labels): fixed provider order in the footer, with card order within each provider.
+const SIDEBAR_SOURCE_ORDER = new Map([
+  ["claude", 0],
+  ["codex", 1],
+  ["antigravity", 2],
+]);
+
+function sidebarSourceRank(sourceId: string): number {
+  return SIDEBAR_SOURCE_ORDER.get(sourceId) ?? SIDEBAR_SOURCE_ORDER.size;
 }
 
 function describe(entry: UsageReportEntry, windowLabel: string): string {
@@ -107,8 +120,7 @@ function describe(entry: UsageReportEntry, windowLabel: string): string {
 }
 
 /**
- * The sidebar Usage item's summary: one group per account in card order, each with its windows in
- * its report's order. Accounts turned off or with nothing to show are left out.
+ * The sidebar Usage item's summary: one group per account, each with its windows in report order.
  */
 export function resolvePinnedUsage(
   reports: readonly UsageReportEntry[],
@@ -116,9 +128,33 @@ export function resolvePinnedUsage(
   t: TFunction = i18n.t,
 ): PinnedUsageSource[] {
   const pins = effectiveUsagePins(preferences, reports);
-  return usageReportsOn(reports, preferences).flatMap((entry) => {
+  const ordered = usageReportsOn(reports, preferences).sort(
+    (a, b) => sidebarSourceRank(a.sourceId) - sidebarSourceRank(b.sourceId),
+  );
+  return ordered.flatMap((entry): PinnedUsageSource[] => {
+    const source = {
+      key: entry.id,
+      icon: entry.icon ?? null,
+      hasError: entry.report.status === "error",
+    };
     const snapshot = resolveUsageSnapshot(entry);
-    if (!snapshot) return [];
+    if (!snapshot) {
+      // FORK(usage-labels): keep the primary sources identifiable during a quota outage.
+      if (
+        entry.report.status !== "unavailable" ||
+        !SIDEBAR_SOURCE_ORDER.has(entry.sourceId) ||
+        (preferences.pins !== null && !pins.some((pin) => pin.sourceId === entry.sourceId))
+      ) {
+        return [];
+      }
+      return [
+        {
+          ...source,
+          windows: [],
+          unavailableLabel: describe(entry, usageCopy.problem(entry.report.problem, undefined, t)),
+        },
+      ];
+    }
     const windows = snapshot.report.windows
       .filter(
         (window) =>
@@ -140,14 +176,6 @@ export function resolvePinnedUsage(
           tone: windowTone(window),
         };
       });
-    if (windows.length === 0) return [];
-    return [
-      {
-        key: entry.id,
-        icon: entry.icon ?? null,
-        hasError: entry.report.status === "error",
-        windows,
-      },
-    ];
+    return windows.length === 0 ? [] : [{ ...source, windows }];
   });
 }

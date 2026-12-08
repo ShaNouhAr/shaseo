@@ -106,9 +106,9 @@ Seams du fork :
   génération et disparaît pendant les appels d'outils (`packages/app/src/fork/turn-tokens/`). Les autres
   fournisseurs n'envoient pas ce compte : rien ne s'affiche pour eux.
 - `FORK(usage-labels)` : le résumé d'usage en bas de la barre latérale garde le nom de chaque fenêtre
-  (« 66 %/5h · 6 %/hebdo », « /mois », « /wk » en anglais) au lieu de n'afficher que des pourcentages quand
-  la ligne est trop étroite : chaque compte passe alors sur sa propre ligne (`packages/app/src/usage/pinned.ts`,
-  `sidebar-item.tsx`, `packages/app/src/fork/usage-labels/`).
+  (« 66 %/5h · 6 %/hebdo », « /mois », « /wk » en anglais). Claude, OpenAI et Antigravity sont affichés
+  en premier dans cet ordre. Quand la place manque, les comptes passent à la ligne par groupe
+  (`packages/app/src/usage/pinned.ts`, `sidebar-item.tsx`, `packages/app/src/fork/usage-labels/`).
 - `FORK(llamaswap-reasoning)` : le catalogue du fournisseur compatible OpenAI lit aussi les niveaux de
   raisonnement que llama-swap publie sous `meta.llamaswap.reasoning_efforts` ou `meta.reasoning_efforts`
   (`packages/plugin/src/otto/openai/server/catalog.ts`).

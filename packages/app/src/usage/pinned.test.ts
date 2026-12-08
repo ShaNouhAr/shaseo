@@ -180,7 +180,7 @@ describe("resolvePinnedUsage", () => {
     });
   });
 
-  it("follows the arranged card order, even when it separates a source's accounts", () => {
+  it("keeps the fixed provider order and follows card order within each provider", () => {
     const work = report({
       sourceId: "claude",
       sourceLabel: "Claude",
@@ -192,14 +192,43 @@ describe("resolvePinnedUsage", () => {
         { sourceId: "claude", windowId: "weekly" },
         { sourceId: "codex", windowId: "weekly" },
       ]),
-      cardOrder: ["claude:default", "codex:default", "claude:work"],
+      cardOrder: ["codex:default", "claude:work", "claude:default"],
     });
+
+    expect(sources.map((source) => source.key)).toEqual([
+      "claude:work",
+      "claude:default",
+      "codex:default",
+    ]);
+  });
+
+  it("keeps Claude visible before OpenAI and Antigravity when its quota is unavailable", () => {
+    const expired: UsageReportEntry = {
+      ...claude,
+      report: {
+        status: "unavailable",
+        problem: { kind: "expired", expiresAt: "2026-01-01T00:00:00.000Z" },
+      },
+    };
+    const antigravity = report({
+      sourceId: "antigravity",
+      sourceLabel: "Antigravity",
+      windows: [{ id: "weekly", label: "Weekly", usedPct: 0 }],
+    });
+    const reports = [antigravity, expired, codex];
+    const sources = resolvePinnedUsage(reports, preferences(null));
 
     expect(sources.map((source) => source.key)).toEqual([
       "claude:default",
       "codex:default",
-      "claude:work",
+      "antigravity:default",
     ]);
+    expect(sources[0]).toMatchObject({
+      icon: "<svg/>",
+      windows: [],
+      unavailableLabel: expect.stringContaining("Claude"),
+    });
+    expect(resolvePinnedUsage(reports, preferences([]))).toEqual([]);
   });
 
   it("names a window by its label when the source gives no short label", () => {
