@@ -9,8 +9,8 @@ import { EditorSurface } from "./surface";
 import { useEditorConnection } from "./client";
 import type { CodePort } from "./code/port";
 import { useAppSettings } from "@/hooks/use-settings";
-import { useKeyboardActionDispatcher } from "@/keyboard/keyboard-action-dispatcher-context";
-import { useKeyboardShortcutsStore } from "@/stores/keyboard-shortcuts-store";
+import { useActionHandler, useActionRegistry } from "@/actions";
+import { EDITOR_ACTION_IDS, editorCommandFor } from "./shortcuts/registry";
 import type { EditorDiagnostic } from "@getpaseo/plugin/otto/editor";
 import { listEditorFiles, guardEditorDraft } from "@getpaseo/plugin/otto/editor";
 import { EditorDraftGuard } from "./draft-guard";
@@ -42,10 +42,9 @@ export function useOttoEditor(input: Input) {
   latestPane.current = pane;
   const retained = useRetainedPanelActive();
   const visible = useAppVisible();
-  const dispatcher = useKeyboardActionDispatcher();
+  const actions = useActionRegistry();
   const keyBindings = useEditorKeyBindings();
   const focus = usePaneFocus();
-  const [keyboardHandlerId] = useState(uuid);
   const { settings } = useAppSettings();
   const rendering = useMemo(
     () => ({
@@ -175,19 +174,14 @@ export function useOttoEditor(input: Input) {
     if (!input.active || !retained || !visible) return;
     return surface.activate(connection.client);
   }, [surface, connection.client, input.active, retained, visible]);
-  useEffect(
-    () =>
-      dispatcher.registerHandler({
-        handlerId: keyboardHandlerId,
-        actions: ["editor.execute"],
-        enabled: input.active && retained && visible && focus.isInteractive,
-        priority: 100,
-        handle(action) {
-          if (action.id !== "editor.execute") return false;
-          return surface.keyboard(action.command);
-        },
-      }),
-    [dispatcher, keyboardHandlerId, input.active, retained, visible, focus.isInteractive, surface],
+  // The focused editor runs its `otto/editor.*` shortcuts; a declined command passes the key on.
+  useActionHandler(
+    EDITOR_ACTION_IDS,
+    ({ actionId }) => {
+      const command = editorCommandFor(actionId);
+      return command && surface.keyboard(command) ? undefined : { handled: false };
+    },
+    { enabled: input.active && retained && visible && focus.isInteractive },
   );
   const code = useMemo<CodePort>(
     () => ({
@@ -232,19 +226,19 @@ export function useOttoEditor(input: Input) {
             surface.requestRename();
             break;
           case "openFileSearch":
-            useKeyboardShortcutsStore.getState().setCommandCenterOpen(true, "files");
+            actions.dispatch("paseo/command-center.files");
             break;
           case "openChanges":
             latestPane.current.openTab({ kind: "changes_tree" });
             break;
           case "newTerminal":
-            if (!dispatcher.dispatch({ id: "workspace.terminal.new", scope: "workspace" }))
+            if (!actions.dispatch("paseo/workspace.terminal.new"))
               surface.reportError("A terminal cannot be opened in this workspace right now.");
             break;
         }
       },
     }),
-    [surface, rendering, input.model, dispatcher, keyBindings],
+    [surface, rendering, input.model, actions, keyBindings],
   );
   return { surface, code, available: connection.state === "ready", state: connection.state };
 }

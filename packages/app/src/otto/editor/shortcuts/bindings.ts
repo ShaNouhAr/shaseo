@@ -1,4 +1,4 @@
-import { DEFAULT_BINDINGS, type ParsedShortcutBinding } from "@/keyboard/keyboard-shortcuts";
+import type { EffectiveKeybinding } from "@/keyboard";
 import { parseShortcutString, type KeyCombo } from "@/keyboard/shortcut-string";
 import type { EditorKeyBinding } from "./contracts";
 
@@ -14,7 +14,7 @@ import type { EditorKeyBinding } from "./contracts";
 // a handled key. Native WebViews and compact hosts execute these serialized
 // CM keymaps directly; both read the same effective registry configuration.
 
-import { EDITOR_SHORTCUT_COMMANDS as EDITOR_KEY_ACTIONS } from "./definitions";
+import { editorCommandFor } from "./registry";
 /**
  * The registry's key name in CodeMirror's spelling.
  *
@@ -79,12 +79,12 @@ export function comboStringToCodeMirrorKey(
  * prefix state; the app dispatcher consumes handled web prefixes first.
  */
 export function buildEditorKeyBindings(
-  bindings: readonly ParsedShortcutBinding[] = DEFAULT_BINDINGS,
+  bindings: readonly EffectiveKeybinding[],
   platform?: { isMac: boolean },
 ): EditorKeyBinding[] {
   const result: EditorKeyBinding[] = [];
   for (const binding of bindings) {
-    const action = EDITOR_KEY_ACTIONS[binding.action];
+    const action = editorCommandFor(binding.actionId);
     if (!action) {
       continue;
     }

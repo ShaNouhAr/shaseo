@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from "react";
 import { ScrollView, Text, View } from "react-native";
 import { StyleSheet, withUnistyles } from "react-native-unistyles";
-import { History } from "lucide-react-native";
+import History from "lucide-react-native/icons/rotate-ccw-clock";
 import invariant from "tiny-invariant";
 import { useFetchQuery } from "@/data/query";
 import { Button } from "@/components/ui/button";

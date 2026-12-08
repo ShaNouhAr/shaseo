@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { ottoToolMetadata } from "../tool-metadata.js"; // OTTO(tool-metadata)
 import * as rpc from "@getpaseo/plugin/otto/workflows";
 import type {
   PaseoToolDefinition,
@@ -151,6 +152,7 @@ export function createWorkflowTools(ports: WorkflowToolPorts): PaseoToolDefiniti
     requiresPolicy = true,
   ): PaseoToolDefinition => ({
     name,
+    ...ottoToolMetadata(name, { automation: true }),
     description,
     inputSchema,
     annotations: { readOnlyHint: localReads.has(name) },
@@ -242,6 +244,7 @@ export function createWorkflowTools(ports: WorkflowToolPorts): PaseoToolDefiniti
     for (const query of reserved.request.queryTools ?? [])
       tools.push({
         name: queryToolName(query),
+        ...ottoToolMetadata(queryToolName(query), { readOnly: true }),
         description: query.description,
         inputSchema: z.object(compileOutputToolInputShape(query.parameters ?? [])).passthrough(),
         annotations: { readOnlyHint: query.kind !== "command" },

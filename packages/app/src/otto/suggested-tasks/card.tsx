@@ -11,8 +11,7 @@ import { useProvidersSnapshot } from "@/hooks/use-providers-snapshot";
 import { useHostRuntimeIsConnected } from "@/runtime/host-runtime";
 import { buildSelectableProviderSelectorProviders } from "@/provider-selection/provider-selection";
 import { SelectField } from "@/components/ui/select-field";
-import { queueComposerMessage } from "@/composer/actions";
-import { useSessionStore } from "@/stores/session-store";
+import { enqueueComposerAgentMessage } from "@/composer/actions";
 import { navigateToAgent } from "@/utils/navigate-to-agent";
 
 import { useHostRuntimeClient } from "@/runtime/host-runtime";
@@ -75,7 +74,7 @@ function TaskActions({ mode, setMode, busy, start, dismiss }: Actions) {
 
 function useStartResult(serverId: string, agentId: string, workspaceId: string) {
   return useCallback(
-    (raw: unknown) => {
+    async (client: NonNullable<ReturnType<typeof useHostRuntimeClient>>, raw: unknown) => {
       const result = StartResult.parse(raw);
       if (result.action === "open") {
         navigateToAgent({ serverId, agentId: result.agentId, workspaceId: result.workspaceId });
@@ -84,16 +83,12 @@ function useStartResult(serverId: string, agentId: string, workspaceId: string) 
       if (result.agentId !== agentId || result.workspaceId !== workspaceId) {
         throw new Error("The suggestion no longer belongs to this chat.");
       }
-      const queued = queueComposerMessage({
+      await enqueueComposerAgentMessage({
+        client,
         agentId,
         text: result.text,
         attachments: [],
-        queue: {
-          read: (id) => useSessionStore.getState().sessions[serverId]?.queuedMessages.get(id) ?? [],
-          write: (update) => useSessionStore.getState().setQueuedMessages(serverId, update),
-        },
       });
-      if (!queued.queued) throw new Error("Could not queue the suggestion.");
     },
     [serverId, agentId, workspaceId],
   );
@@ -149,7 +144,7 @@ function useSuggestion(props: PluginTimelineItemProps<SuggestedTaskCardData>) {
           `tasks.${operation}`,
           operation === "start" ? { ...request, mode, model: model ?? undefined } : request,
         );
-        if (operation === "start") applyStart(result);
+        if (operation === "start") await applyStart(client, result);
         setStatus(operation === "start" ? "started" : "dismissed");
       } catch (reason) {
         setError(reason instanceof Error ? reason.message : "Could not update this suggestion.");

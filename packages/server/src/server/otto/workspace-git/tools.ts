@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { OttoRegisteredToolName } from "../tool-metadata.js"; // OTTO(tool-metadata)
 import type { PaseoToolConfig, PaseoToolResult } from "../../agent/tools/types.js";
 import type { AgentManager } from "../../agent/agent-manager.js";
 import type { AgentStorage } from "../../agent/agent-storage.js";
@@ -8,7 +9,7 @@ import type { createOttoWorkspaceLifecycle } from "./lifecycle.js";
 const toolName = "move_chat_to_workspace";
 type Move = ReturnType<typeof createOttoWorkspaceLifecycle>["move"];
 type Register = <Input>(
-  name: string,
+  name: OttoRegisteredToolName,
   config: PaseoToolConfig,
   handler: (input: Input) => Promise<PaseoToolResult>,
 ) => void;

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { OttoRegisteredToolName } from "../tool-metadata.js"; // OTTO(tool-metadata)
 import { ensureValidJson } from "../../json-utils.js";
 import { WIDGET_MAX_LOADING_MESSAGES } from "@getpaseo/protocol/widgets/types";
 import { sanitizeWidgetFragment } from "./widget-fragment.js";
@@ -6,7 +7,7 @@ import { WIDGET_CONTRACT_MODULES, readWidgetContract } from "./widget-contract.j
 import type { PaseoToolConfig, PaseoToolResult } from "../../agent/tools/types.js";
 
 type RegisterOttoTool = <Input>(
-  name: string,
+  name: OttoRegisteredToolName,
   config: PaseoToolConfig,
   handler: (input: Input) => Promise<PaseoToolResult>,
 ) => void;

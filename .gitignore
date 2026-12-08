@@ -106,3 +106,4 @@ app.json
 # OTTO(editor): .NET solution sidecar build outputs.
 packages/dotnet-probe/obj/
 packages/dotnet-probe/bin/
+!packages/app/gpui/app.json

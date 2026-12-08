@@ -1,6 +1,10 @@
 import { memo, useCallback, useMemo, useRef, useState } from "react";
 import { View } from "react-native";
-import { ArrowLeft, ArrowRight, RotateCw, Camera, MoreHorizontal } from "lucide-react-native";
+import ArrowLeft from "lucide-react-native/icons/arrow-left";
+import ArrowRight from "lucide-react-native/icons/arrow-right";
+import RotateCw from "lucide-react-native/icons/rotate-cw";
+import Camera from "lucide-react-native/icons/camera";
+import MoreHorizontal from "lucide-react-native/icons/ellipsis";
 import { withUnistyles } from "react-native-unistyles";
 import type { Theme } from "@/styles/theme";
 import { ToolbarButton } from "@/components/ui/pane-content-toolbar";

@@ -1,6 +1,6 @@
 {
   "name": "@getpaseo/brain",
-  "version": "0.18.2",
+  "version": "0.20.2",
   "description": "Shaseo Brain standalone runtime and host",
   "license": "AGPL-3.0-or-later",
   "repository": {

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { ottoToolMetadata } from "../tool-metadata.js"; // OTTO(tool-metadata)
 import * as rpc from "@getpaseo/plugin/otto/schedules";
 import type { ScheduleDaemonService } from "./service.js";
 import { ScheduleError } from "./files.js";
@@ -76,6 +77,7 @@ export function scheduleCatalogTools({ host, policy, owner }: Ports): PaseoToolD
   return [
     {
       name: "schedule_catalog",
+      ...ottoToolMetadata("schedule_catalog", { group: "schedules", readOnly: true }),
       annotations: { readOnlyHint: true },
       description:
         "Discover project-owned Schedule operations, then request the exact schema for ONE operation. Uses this chat's canonical workspace/project; outside a chat supply workspaceId. No saved prompts or histories are injected. Existing agent, saved AI/Graph Workflow and data-only Artifact targets share one scheduler.",
@@ -101,6 +103,7 @@ export function scheduleCatalogTools({ host, policy, owner }: Ports): PaseoToolD
     },
     {
       name: "schedule_operation",
+      ...ottoToolMetadata("schedule_operation", { group: "schedules", automation: true }),
       annotations: { readOnlyHint: false },
       description:
         "Call ONE discovered Schedule operation using its exact origin and revision. Obtain user approval for writes and set userApproved:true only for that exact action. Never retry an unconfirmed write: inspect creation intent or transfer receipt. Workflow human gates still wait for approval; failures wait until the next scheduled time. Artifact updates preserve HTML design. No recursive scheduling from Workflow-owned members.",

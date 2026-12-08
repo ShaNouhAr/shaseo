@@ -52,6 +52,22 @@ function reuse(
   return value;
 }
 
+// Paseo v0.20: a working agent bumps `updatedAt` on every usage update, so with two of them in one
+// workspace the latest one alternates. Only an attention event is a new entry time.
+function keepEntryTime(
+  old: WorkspaceAgentActivity | undefined,
+  value: WorkspaceAgentActivity,
+  agents: ReadonlyMap<string, Agent>,
+): WorkspaceAgentActivity {
+  if (
+    old?.status !== value.status ||
+    old.agentId === value.agentId ||
+    agents.get(value.agentId)?.attentionTimestamp
+  )
+    return value;
+  return { ...value, enteredAt: old.enteredAt };
+}
+
 /** Presentation aggregation over Paseo's canonical agents, without changing their lifecycle or read state. */
 export function buildWorkspaceAgentActivityIndex(
   agents: ReadonlyMap<string, Agent>,
@@ -78,7 +94,8 @@ export function buildWorkspaceAgentActivityIndex(
     // Omit false so pre-existing presentation snapshots stay structurally stable.
     const hasActiveChat = running.has(id);
     const value = hasActiveChat ? { ...activity, hasActiveChat: true } : activity;
-    next.set(id, reuse(previous?.get(id), value));
+    const old = previous?.get(id);
+    next.set(id, reuse(old, keepEntryTime(old, value, agents)));
   }
   if (previous?.size === next.size && [...next].every(([id, value]) => previous.get(id) === value))
     return previous instanceof Map ? previous : new Map(previous);

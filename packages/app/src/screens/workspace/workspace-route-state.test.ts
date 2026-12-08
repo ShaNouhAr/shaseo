@@ -32,7 +32,8 @@ function createWorkspaceDescriptor(): WorkspaceDescriptor {
 
 function resolve(input: {
   workspace?: WorkspaceDescriptor | null;
-  connectionStatus?: "online" | "offline" | "connecting" | "idle";
+  connectionStatus?: "online" | "offline" | "connecting" | "idle" | "error";
+  helloRejection?: { reason: string; accepts: readonly string[]; message?: string } | null;
   hasHydratedWorkspaces?: boolean;
   hasRestoredCachedDirectory?: boolean;
   recovery?: WorkspaceRecoveryModel;
@@ -40,7 +41,11 @@ function resolve(input: {
   return resolveWorkspaceRouteState({
     hostName: "Laptop",
     connectionStatus: input.connectionStatus ?? "online",
-    lastError: input.connectionStatus === "offline" ? "transport closed" : null,
+    lastError:
+      input.connectionStatus === "offline" || input.connectionStatus === "error"
+        ? "transport closed"
+        : null,
+    helloRejection: input.helloRejection ?? null,
     workspace: input.workspace ?? null,
     hasHydratedWorkspaces: input.hasHydratedWorkspaces ?? true,
     hasRestoredCachedDirectory: input.hasRestoredCachedDirectory ?? true,
@@ -68,6 +73,31 @@ describe("resolveWorkspaceRouteState", () => {
       hostName: "Laptop",
       connectionStatus: "offline",
       lastError: "transport closed",
+      helloRejection: null,
+    });
+  });
+
+  it("carries helloRejection on reconnecting cached workspaces and unreachable routes", () => {
+    const rejection = { reason: "incorrect_password", accepts: ["password"] };
+    expect(
+      resolve({
+        workspace: createWorkspaceDescriptor(),
+        connectionStatus: "error",
+        helloRejection: rejection,
+      }),
+    ).toEqual({
+      kind: "reconnecting",
+      hostName: "Laptop",
+      connectionStatus: "error",
+      lastError: "transport closed",
+      helloRejection: rejection,
+    });
+    expect(resolve({ connectionStatus: "error", helloRejection: rejection })).toEqual({
+      kind: "unreachable",
+      hostName: "Laptop",
+      connectionStatus: "error",
+      lastError: "transport closed",
+      helloRejection: rejection,
     });
   });
 
@@ -105,6 +135,7 @@ describe("resolveWorkspaceRouteState", () => {
       hostName: "Laptop",
       connectionStatus: "offline",
       lastError: "transport closed",
+      helloRejection: null,
     });
   });
 
@@ -265,6 +296,7 @@ describe("post-restore handoff state machine", () => {
       visibleAgentsTimelineSynced: true,
       visibleAgentsVisibilityStatus: "ready",
       visibleAgentsLoadingOlder: false,
+      isRevealHeld: false,
       routeState: { kind: "ready" },
     });
     expect(waitingTabs.displayedRouteState).toBe(restoringState);
@@ -284,6 +316,7 @@ describe("post-restore handoff state machine", () => {
       visibleAgentsTimelineSynced: false,
       visibleAgentsVisibilityStatus: "checking",
       visibleAgentsLoadingOlder: false,
+      isRevealHeld: false,
       routeState: { kind: "ready" },
     });
     expect(waitingTimeline.displayedRouteState).toBe(restoringState);
@@ -302,6 +335,7 @@ describe("post-restore handoff state machine", () => {
       visibleAgentsTimelineSynced: true,
       visibleAgentsVisibilityStatus: "checking",
       visibleAgentsLoadingOlder: false,
+      isRevealHeld: false,
       routeState: { kind: "ready" },
     });
     expect(waitingCatchUp.displayedRouteState).toBe(restoringState);
@@ -320,6 +354,7 @@ describe("post-restore handoff state machine", () => {
       visibleAgentsTimelineSynced: true,
       visibleAgentsVisibilityStatus: "ready",
       visibleAgentsLoadingOlder: true,
+      isRevealHeld: false,
       routeState: { kind: "ready" },
     });
     expect(waitingOlderFill.isHandoffReadyToMount).toBe(true);
@@ -337,6 +372,7 @@ describe("post-restore handoff state machine", () => {
       visibleAgentsTimelineSynced: true,
       visibleAgentsVisibilityStatus: "ready",
       visibleAgentsLoadingOlder: false,
+      isRevealHeld: false,
       routeState: { kind: "ready" },
     });
     expect(revealed.displayedRouteState).toBe(restoringState);
@@ -356,6 +392,7 @@ describe("post-restore handoff state machine", () => {
       visibleAgentsTimelineSynced: true,
       visibleAgentsVisibilityStatus: "ready",
       visibleAgentsLoadingOlder: false,
+      isRevealHeld: false,
       routeState: { kind: "ready" },
     });
     expect(cleared.displayedRouteState).toEqual({ kind: "ready" });
@@ -373,9 +410,36 @@ describe("post-restore handoff state machine", () => {
       visibleAgentsTimelineSynced: false,
       visibleAgentsVisibilityStatus: "error",
       visibleAgentsLoadingOlder: false,
+      isRevealHeld: false,
       routeState: { kind: "ready" },
     });
     expect(errored.isHandoffReadyToRelease).toBe(true);
+  });
+
+  it("keeps Restoring up while on-screen workspace chrome holds the reveal", () => {
+    const handoff = nextPostRestoreHandoff({ current: null, scopeKey, routeState: restoringState });
+    const settled = {
+      handoff,
+      scopeKey,
+      hasActiveWorkspace: true,
+      hasHydratedWorkspaceLayoutStore: true,
+      hasHydratedAgents: true,
+      hasReconciledAutoOpenAgentTabs: true,
+      visibleAgentCount: 1,
+      visibleAgentsTimelineSynced: true,
+      visibleAgentsVisibilityStatus: "ready" as const,
+      visibleAgentsLoadingOlder: false,
+      routeState: { kind: "ready" as const },
+    };
+
+    // A tab row mounted behind the gate has not measured its tabs yet.
+    const held = resolvePostRestoreDisplayedRouteState({ ...settled, isRevealHeld: true });
+    expect(held.displayedRouteState).toBe(restoringState);
+    expect(held.isHandoffReadyToMount).toBe(true);
+    expect(held.isHandoffReadyToRelease).toBe(false);
+
+    const released = resolvePostRestoreDisplayedRouteState({ ...settled, isRevealHeld: false });
+    expect(released.isHandoffReadyToRelease).toBe(true);
   });
 
   it("marks handoff ready to release immediately when the workspace only has non-auto-open agents", () => {
@@ -395,6 +459,7 @@ describe("post-restore handoff state machine", () => {
       visibleAgentsTimelineSynced: false,
       visibleAgentsVisibilityStatus: "ready",
       visibleAgentsLoadingOlder: false,
+      isRevealHeld: false,
       routeState: { kind: "ready" },
     });
     expect(resolved.isHandoffReadyToRelease).toBe(true);
@@ -441,8 +506,15 @@ describe("post-restore handoff state machine", () => {
         hostName: "Laptop",
         connectionStatus: "offline",
         lastError: "closed",
+        helloRejection: null,
       },
-      { kind: "unreachable", hostName: "Laptop", connectionStatus: "offline", lastError: "closed" },
+      {
+        kind: "unreachable",
+        hostName: "Laptop",
+        connectionStatus: "offline",
+        lastError: "closed",
+        helloRejection: null,
+      },
       { kind: "loading", hostName: "Laptop", waitingFor: "workspace" },
       { kind: "missing", hostName: "Laptop" },
       { kind: "recoveryUnavailable", hostName: "Laptop", message: "missing" },

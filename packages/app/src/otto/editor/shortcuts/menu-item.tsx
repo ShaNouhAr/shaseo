@@ -1,7 +1,8 @@
 import { useMemo } from "react";
 import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { Shortcut } from "@/components/ui/shortcut";
-import { useShortcutKeys } from "@/hooks/use-shortcut-keys";
+import { useShortcutKeys } from "@/keyboard";
+import { editorActionForHelpId } from "./registry";
 export function EditorShortcutMenuItem({
   label,
   helpId,
@@ -13,7 +14,7 @@ export function EditorShortcutMenuItem({
   onSelect(): void;
   disabled?: boolean;
 }) {
-  const keys = useShortcutKeys(helpId);
+  const keys = useShortcutKeys(editorActionForHelpId(helpId));
   const hint = useMemo(() => (keys ? <Shortcut chord={keys} /> : null), [keys]);
   return (
     <DropdownMenuItem onSelect={onSelect} disabled={disabled} trailing={hint}>

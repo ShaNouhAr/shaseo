@@ -1,7 +1,7 @@
 import { useCallback, useMemo } from "react";
 import { View } from "react-native";
 import { StyleSheet, withUnistyles } from "react-native-unistyles";
-import { PanelsLeftRight } from "lucide-react-native";
+import PanelsLeftRight from "lucide-react-native/icons/columns-3";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { ToolbarButton } from "@/components/ui/pane-content-toolbar";
 import { usePaneContext } from "@/panels/pane-context";

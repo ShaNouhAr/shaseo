@@ -17,8 +17,11 @@ import {
   type DiffPresentation,
   type StructuralDiffInput,
 } from "@/otto/diff/structural";
+import { ScrollView } from "@/components/ui/scroll-view";
 
-const ScrollView = isWeb ? RNScrollView : GHScrollView;
+// Horizontal code scrolls through the shared ScrollView, which keeps its swipes from the mobile
+// panels. Vertical section scrolling keeps its own scroller.
+const SectionScrollView = isWeb ? RNScrollView : GHScrollView;
 
 interface DiffViewerProps {
   diffLines: DiffLine[];
@@ -226,14 +229,14 @@ export function DiffViewer({
   if (!fillAvailableHeight) return horizontalScroll;
 
   const content = (
-    <ScrollView
+    <SectionScrollView
       style={outerScrollStyle}
       contentContainerStyle={webVerticalContentStyle}
       nestedScrollEnabled
       showsVerticalScrollIndicator
     >
       {horizontalScroll}
-    </ScrollView>
+    </SectionScrollView>
   );
 
   if (!structuralSource) return content;

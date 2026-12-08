@@ -1,6 +1,7 @@
 import { useCallback, useSyncExternalStore, type ReactNode } from "react";
 import { View } from "react-native";
-import { Ear, EarOff } from "lucide-react-native";
+import Ear from "lucide-react-native/icons/ear";
+import EarOff from "lucide-react-native/icons/ear-off";
 import { StyleSheet, withUnistyles } from "react-native-unistyles";
 import type { Theme } from "@/styles/theme";
 import { ToolbarButton } from "@/components/ui/pane-content-toolbar";

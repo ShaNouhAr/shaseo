@@ -42,7 +42,7 @@ async function withSearch(
   const service = new ChatSearchService({
     home,
     logger: createTestLogger(),
-    snapshot: () => null,
+    snapshot: async () => null,
     list: async () => chats,
     offlineHistory,
   });

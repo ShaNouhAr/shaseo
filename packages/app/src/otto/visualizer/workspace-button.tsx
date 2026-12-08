@@ -1,5 +1,5 @@
 import { useCallback } from "react";
-import { Waypoints } from "lucide-react-native";
+import Waypoints from "lucide-react-native/icons/waypoints";
 import { withUnistyles } from "react-native-unistyles";
 import { useAppSettings } from "@/hooks/use-settings";
 import { useToast } from "@/contexts/toast-context";

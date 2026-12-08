@@ -4,7 +4,7 @@ import { OWNER_PERMISSIONS } from "./authorization/index.js";
 import { matchesLocalCredential } from "./local-credential.js";
 import type { SessionAdmission } from "./websocket-server.js";
 
-export type AdmissionFailure = "password_required" | "incorrect_password";
+export type AdmissionFailure = "password_required" | "incorrect_password" | "throttled";
 
 // FORK(chat-share): resolves a guest token to the one agent it may read.
 type ResolveChatShare = (token: string) => { id: string; agentId: string } | null;
@@ -16,8 +16,9 @@ export async function resolveSessionAdmission(input: {
   passwordHash: string | undefined;
   localCredential: string | null;
   resolveChatShare?: ResolveChatShare; // FORK(chat-share)
+  verifyPassword?: (candidate: string) => Promise<{ ok: boolean; throttled: boolean }>;
 }): Promise<AdmissionResolution> {
-  const { credential, passwordHash, localCredential } = input;
+  const { credential, passwordHash, localCredential, verifyPassword } = input;
   // FORK(chat-share): before the passwordless branch, so a share is never admitted as owner.
   if (credential?.kind === "share") {
     const share = input.resolveChatShare?.(credential.token);
@@ -31,19 +32,60 @@ export async function resolveSessionAdmission(input: {
         }
       : { rejection: "incorrect_password" };
   }
+  // Check localCredential before returning early on !passwordHash so local desktop
+  // and CLI sessions connected before a password exists carry authMethod: "local_credential".
+  if (credential?.kind === "localCredential") {
+    if (localCredential && matchesLocalCredential(localCredential, credential.token)) {
+      return {
+        admission: {
+          principalId: "owner",
+          permissions: OWNER_PERMISSIONS,
+          authMethod: "local_credential",
+        },
+      };
+    }
+    if (passwordHash) {
+      return { rejection: "incorrect_password" };
+    }
+  }
   if (!passwordHash) {
-    return { admission: { principalId: "owner", permissions: OWNER_PERMISSIONS } };
+    return {
+      admission: {
+        principalId: "owner",
+        permissions: OWNER_PERMISSIONS,
+        authMethod: "unprotected",
+      },
+    };
   }
   if (!credential) {
     return { rejection: "password_required" };
   }
-  if (credential.kind === "localCredential") {
-    if (localCredential && matchesLocalCredential(localCredential, credential.token)) {
-      return { admission: { principalId: "owner", permissions: OWNER_PERMISSIONS } };
-    }
+  if (credential.kind !== "password") {
     return { rejection: "incorrect_password" };
   }
-  return (await compare(credential.password, passwordHash))
-    ? { admission: { principalId: "owner", permissions: OWNER_PERMISSIONS } }
+  if (verifyPassword) {
+    const verification = await verifyPassword(credential.password);
+    if (verification.throttled) {
+      return { rejection: "throttled" };
+    }
+    return verification.ok
+      ? {
+          admission: {
+            principalId: "owner",
+            permissions: OWNER_PERMISSIONS,
+            authMethod: "password",
+          },
+        }
+      : { rejection: "incorrect_password" };
+  }
+  const ok = await compare(credential.password, passwordHash);
+  return ok
+    ? {
+        admission: {
+          principalId: "owner",
+          permissions: OWNER_PERMISSIONS,
+          authMethod: "password",
+        },
+      }
     : { rejection: "incorrect_password" };
 }

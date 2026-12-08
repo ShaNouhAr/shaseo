@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { ottoToolMetadata } from "../tool-metadata.js"; // OTTO(tool-metadata)
 import type { PaseoToolDefinition } from "../../agent/tools/types.js";
 import type { PreviewHost, PreviewBinding } from "./host.js";
 import type { RetainedToolPolicy } from "../retained-tool-policy.js";
@@ -31,8 +32,11 @@ export function createPreviewTools(ports: {
     description: string,
     schema: S,
     run: (binding: PreviewBinding, input: z.infer<S>) => Promise<unknown>,
+    readOnly = false,
   ): PaseoToolDefinition => ({
     name,
+    ...ottoToolMetadata(name, { group: "browser", readOnly }),
+    annotations: { readOnlyHint: readOnly },
     description,
     inputSchema: schema,
     async handler(input) {
@@ -66,6 +70,7 @@ export function createPreviewTools(ports: {
       "Read this chat workspace's .claude/launch.json commands and tracked servers before starting anything. Prefer an existing server by name or port. commandRevision pins the executable, arguments, environment and working directory without exposing environment values. A configError leaves tracked servers available for logs and explicit stop.",
       empty,
       (binding) => ports.host.list(binding),
+      true,
     ),
     tool(
       "preview_start",
@@ -84,6 +89,7 @@ export function createPreviewTools(ports: {
       "Read a bounded tail of Preview stdout/stderr. Prefer search or level:error and a small line count. The retained ring has 2,000 lines; each response also has a 128 KiB encoded budget. Logs may contain project secrets: do not copy them into prompts or reports unnecessarily.",
       logs,
       (binding, input) => ports.host.logs(binding, input.serverId, input),
+      true,
     ),
   ];
 }

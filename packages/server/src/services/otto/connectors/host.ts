@@ -6,6 +6,7 @@ import {
   type ConnectorAction,
   type ConnectorsSnapshot,
 } from "@getpaseo/plugin/otto/connectors";
+import { ottoToolMetadata } from "../../../server/otto/tool-metadata.js"; // OTTO(tool-metadata)
 import type { PaseoToolDefinition } from "../../../server/agent/tools/types.js";
 import { ConnectorError } from "./configuration.js";
 import { ConnectorStore, type ConnectorStorePorts } from "./store.js";
@@ -407,6 +408,9 @@ export class ConnectorHost {
         name: connectorToolName(id, tool.name),
         title: `${current.entry.label}: ${tool.name}`,
         annotations: { readOnlyHint: tool.readOnly },
+        group: "plugin",
+        scope: "both",
+        permission: ottoToolMetadata(tool.name, { readOnly: tool.readOnly }).permission,
         description: `[${current.entry.label}] ${tool.description}`,
         inputSchema: connectorInputSchema(tool.inputSchema),
         handler: async (input, context) => {

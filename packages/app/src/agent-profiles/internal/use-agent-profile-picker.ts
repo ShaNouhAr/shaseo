@@ -4,6 +4,7 @@ import { activeTeam } from "@getpaseo/protocol/otto/agent-teams"; // OTTO(agent-
 import { useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { mergeCreateAgentSelectionPreferences } from "@/create-agent-preferences/preferences";
+import { applyLiveAgentConfig } from "@/composer/agent-mutations";
 import { useFormPreferences } from "@/hooks/use-form-preferences";
 import { useProvidersSnapshot } from "@/hooks/use-providers-snapshot";
 import { useSessionStore } from "@/stores/session-store";
@@ -27,7 +28,15 @@ export interface DraftAgentProfileControls {
 }
 
 export type AgentProfileApplyTarget =
-  | { kind: "agent"; agentId: string; availableModeIds: readonly string[] | null }
+  | {
+      kind: "agent";
+      agentId: string;
+      availableModeIds: readonly string[] | null;
+      currentProvider?: string | null;
+      isSwitchInFlight?: () => boolean;
+      onApplySameProvider?: () => void;
+      onStageProviderSwitch?: (profile: MaterializedAgentProfile) => void;
+    }
   | { kind: "draft"; controls: DraftAgentProfileControls };
 
 /** Everything the model picker renders for one profile. It never sees the profile itself. */
@@ -72,6 +81,35 @@ export interface UseAgentProfilePickerInput {
  * nothing applicable so the picker can retain its settings shortcut without
  * pinning an empty section. Unsupported or still-loading hosts return `null`.
  */
+/** Upstream's mid-chat provider switch: staged instead of applied in place. */
+function stageProviderSwitch(
+  target: Extract<AgentProfileApplyTarget, { kind: "agent" }>,
+  resolved: MaterializedAgentProfile,
+): boolean {
+  if (
+    !target.onStageProviderSwitch ||
+    !(
+      target.isSwitchInFlight?.() ||
+      (target.currentProvider && resolved.provider !== target.currentProvider)
+    )
+  )
+    return false;
+  target.onStageProviderSwitch(resolved);
+  return true;
+}
+
+// OTTO(agent-teams): an Otto Profile keeps its own mode; it is never silently swapped.
+function reconcileForChat(
+  extended: boolean,
+  resolved: MaterializedAgentProfile,
+  availableModeIds: readonly string[] | null,
+): MaterializedAgentProfile | null {
+  if (extended && !resolved.modeId) return resolved;
+  const reconciled = reconcileMaterializedProfileMode(resolved, availableModeIds);
+  if (!reconciled || (extended && reconciled.modeId !== resolved.modeId)) return null;
+  return reconciled;
+}
+
 export function useAgentProfilePicker(
   input: UseAgentProfilePickerInput,
 ): AgentProfilePicker | null {
@@ -172,23 +210,24 @@ export function useAgentProfilePicker(
         return;
       }
 
-      const reconciled =
-        extended && !resolved.modeId
-          ? resolved
-          : reconcileMaterializedProfileMode(resolved, target.availableModeIds);
-      if (!reconciled || (extended && reconciled.modeId !== resolved.modeId)) {
+      if (stageProviderSwitch(target, resolved)) return;
+
+      target.onApplySameProvider?.();
+      const reconciled = reconcileForChat(extended, resolved, target.availableModeIds);
+      if (!reconciled) {
         toast.error("This Profile mode is unavailable in the current chat.");
         return;
       }
 
-      if (!client) {
+      if (!client || !serverId) {
         return;
       }
-      void client
-        .applyAgentConfig(
-          target.agentId,
-          extended ? { ottoProfileId: profile.id } : toAgentConfigApply(reconciled),
-        )
+      void applyLiveAgentConfig({
+        serverId,
+        agentId: target.agentId,
+        config: extended ? { ottoProfileId: profile.id } : toAgentConfigApply(reconciled),
+        expectedProvider: target.currentProvider ?? undefined,
+      })
         .then(async (notice) => {
           if (!extended)
             await client.updateAgent(target.agentId, {
@@ -202,7 +241,7 @@ export function useAgentProfilePicker(
           toast.error(toErrorMessage(error));
         });
     },
-    [applicableProfiles, client, entries, extended, persistSelection, target, toast],
+    [applicableProfiles, client, entries, extended, persistSelection, serverId, target, toast],
   );
 
   return useMemo(

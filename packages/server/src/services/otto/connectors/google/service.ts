@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { ottoToolMetadata } from "../../../../server/otto/tool-metadata.js"; // OTTO(tool-metadata)
 import { googleConnectorForConfig, type ConnectorTool } from "@getpaseo/plugin/otto/connectors";
 import type { PaseoToolDefinition, PaseoToolResult } from "../../../../server/agent/tools/types.js";
 import { ConnectorError } from "../configuration.js";
@@ -46,6 +47,9 @@ export class GoogleConnectorTools {
         originalName: tool.name,
         readOnly: reads.has(tool.name),
         annotations: { readOnlyHint: reads.has(tool.name) },
+        group: "plugin",
+        scope: "both",
+        permission: ottoToolMetadata(tool.name, { readOnly: reads.has(tool.name) }).permission,
         name: connectorToolName(id, tool.name),
         title: `${opened.entry.label}: ${tool.name}`,
         description: `[${opened.entry.label}] ${tool.description}`,

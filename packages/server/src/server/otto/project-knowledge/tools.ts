@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { ottoToolMetadata } from "../tool-metadata.js"; // OTTO(tool-metadata)
 import {
   KnowledgeCommandSchema,
   KnowledgeRootSchema,
@@ -38,6 +39,7 @@ export function createKnowledgeTools(
     run: (input: z.infer<S>) => Promise<unknown>,
   ): PaseoToolDefinition => ({
     name,
+    ...ottoToolMetadata(name),
     description,
     inputSchema: schema,
     async handler(input) {

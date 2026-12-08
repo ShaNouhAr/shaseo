@@ -1,13 +1,11 @@
 import { SidebarViewSlot } from "@/plugins/sidebar-view";
 import { useAddHost } from "@/hosts/add-host";
-import {
-  CircleGauge,
-  FolderPlus,
-  GitBranch,
-  Server,
-  Settings,
-  type LucideIcon,
-} from "lucide-react-native";
+import type { LucideIcon } from "lucide-react-native";
+import CircleGauge from "lucide-react-native/icons/circle-gauge";
+import FolderPlus from "lucide-react-native/icons/folder-plus";
+import GitBranch from "lucide-react-native/icons/git-branch";
+import Server from "lucide-react-native/icons/server";
+import Settings from "lucide-react-native/icons/settings";
 import { useTranslation } from "react-i18next";
 import {
   memo,
@@ -37,10 +35,7 @@ import Animated, { runOnJS, useAnimatedStyle, useSharedValue } from "react-nativ
 import { scheduleOnRN } from "react-native-worklets";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
-import {
-  TitlebarDragRegion,
-  WINDOW_CONTENT_DATASET,
-} from "@/components/desktop/titlebar-drag-region";
+import { TitlebarDragSurface } from "@/components/desktop/titlebar-drag-surface";
 import { SidebarCloseButton } from "@/components/headers/sidebar-close-button";
 import {
   resolveDesktopSidebarInsetLeft,
@@ -90,7 +85,7 @@ import { HEADER_INNER_HEIGHT, useIsCompactFormFactor } from "@/constants/layout"
 import { isNative as platformIsNative } from "@/constants/platform";
 import { useOpenAddProject } from "@/hooks/use-open-add-project";
 import { useImportSession } from "@/hooks/use-import-session";
-import { useShortcutKeys } from "@/hooks/use-shortcut-keys";
+import { useShortcutKeys } from "@/keyboard";
 import {
   type SidebarProjectEntry,
   type SidebarWorkspaceEntry,
@@ -116,7 +111,7 @@ import { useOwnsWindowChromeCorner, WindowChromeSafeArea } from "@/utils/desktop
 import { useCloseAgentListGesture } from "@/mobile-panels/gestures";
 import { useLeftPanelWidth } from "@/mobile-panels/provider";
 import { MobilePanelOverlay } from "@/mobile-panels/presentation";
-import { buildSettingsHostSectionRoute } from "@/utils/host-routes";
+import { buildSettingsHostSectionRoute, buildSettingsSectionRoute } from "@/utils/host-routes";
 import { useActiveWorkspaceSelection } from "@/stores/navigation-active-workspace-store";
 import { openSettingsFromSidebar } from "@/navigation/settings-navigation";
 import { UsageSidebarItem, UsageSidebarRoot, useUsageSummary, useOpenSidebarUsage } from "@/usage";
@@ -155,6 +150,7 @@ interface SidebarSharedProps {
   handleSettings: () => void;
   labels: SidebarLabels;
   handleAddHost: () => void;
+  handleManageHosts: () => void;
   handleOpenHostSettings: (serverId: string) => void;
 }
 
@@ -240,6 +236,14 @@ export const LeftSidebar = memo(function LeftSidebar({
 
   const handleAddHost = useAddHost();
 
+  const handleManageHosts = useCallback(() => {
+    openSettingsFromSidebar({
+      workspace: activeWorkspace,
+      isCompact: isCompactLayout,
+      route: buildSettingsSectionRoute("hosts"),
+    });
+  }, [activeWorkspace, isCompactLayout]);
+
   const handleOpenHostSettings = useCallback(
     (serverId: string) => {
       openSettingsFromSidebar({
@@ -288,6 +292,7 @@ export const LeftSidebar = memo(function LeftSidebar({
     handleImportSession: openImportSession,
     handleSettings,
     handleAddHost,
+    handleManageHosts,
     handleOpenHostSettings,
   };
 
@@ -381,10 +386,12 @@ function FooterIconButton({
 function SidebarHostPicker({
   label,
   onAddHost,
+  onManageHosts,
   onOpenHostSettings,
 }: {
   label: string;
   onAddHost: () => void;
+  onManageHosts: () => void;
   onOpenHostSettings: (serverId: string) => void;
 }) {
   const hosts = useHosts();
@@ -410,6 +417,7 @@ function SidebarHostPicker({
       anchorRef={triggerRef}
       includeAddHost
       onAddHost={onAddHost}
+      onManageHosts={onManageHosts}
       showActiveConnection
       searchable
       title={label}
@@ -451,6 +459,7 @@ function SidebarFooter({
   handleSettings,
   labels,
   handleAddHost,
+  handleManageHosts,
   handleOpenHostSettings,
   onBeforeNavigate,
 }: {
@@ -464,11 +473,12 @@ function SidebarFooter({
     usage: string;
   };
   handleAddHost: () => void;
+  handleManageHosts: () => void;
   handleOpenHostSettings: (serverId: string) => void;
   onBeforeNavigate?: () => void;
 }) {
-  const newAgentKeys = useShortcutKeys("new-agent");
-  const settingsKeys = useShortcutKeys("toggle-settings");
+  const newAgentKeys = useShortcutKeys("paseo/project.open");
+  const settingsKeys = useShortcutKeys("paseo/settings.toggle");
   const isCompactLayout = useIsCompactFormFactor();
   const [rowWidth, setRowWidth] = useState(0);
   const handleRowLayout = useCallback((event: LayoutChangeEvent) => {
@@ -512,6 +522,7 @@ function SidebarFooter({
             <SidebarHostPicker
               label={labels.hosts}
               onAddHost={handleAddHost}
+              onManageHosts={handleManageHosts}
               onOpenHostSettings={handleOpenHostSettings}
             />
           ) : null}
@@ -524,6 +535,7 @@ function SidebarFooter({
               onAddProject={handleOpenProject}
               onSettings={handleSettings}
               onAddHost={handleAddHost}
+              onManageHosts={handleManageHosts}
               onOpenHostSettings={handleOpenHostSettings}
             />
           ) : null}
@@ -612,6 +624,7 @@ function MobileSidebar({
   handleSettings,
   labels,
   handleAddHost,
+  handleManageHosts,
   handleOpenHostSettings,
   insetsTop,
   insetsBottom,
@@ -705,6 +718,7 @@ function MobileSidebar({
           handleSettings={handleSettings}
           labels={labels}
           handleAddHost={handleAddHost}
+          handleManageHosts={handleManageHosts}
           handleOpenHostSettings={handleOpenHostSettings}
           onBeforeNavigate={closeSidebar}
         />
@@ -715,15 +729,13 @@ function MobileSidebar({
 
 interface SidebarNavScrollProps {
   closeGestureRef: RefObject<GestureType | undefined>;
-  /** Web only: the viewport emits no window regions (see WINDOW_CONTENT_DATASET). */
-  windowContent?: boolean;
   children: ReactNode;
 }
 
 // The capped, scrolling nav block shared by the mobile and desktop sidebars, with the
 // divider below it. The divider is a sibling because Unistyles does not patch the
 // gesture-handler ScrollView.
-function SidebarNavScroll({ closeGestureRef, windowContent, children }: SidebarNavScrollProps) {
+function SidebarNavScroll({ closeGestureRef, children }: SidebarNavScrollProps) {
   return (
     <>
       {platformIsNative ? (
@@ -740,7 +752,6 @@ function SidebarNavScroll({ closeGestureRef, windowContent, children }: SidebarN
         </GHScrollView>
       ) : (
         <ScrollView
-          dataSet={windowContent ? WINDOW_CONTENT_DATASET : undefined}
           style={styles.navScroll}
           showsVerticalScrollIndicator // FORK(sidebar-grid)
           alwaysBounceVertical={false}
@@ -776,6 +787,7 @@ function DesktopSidebar({
   handleSettings,
   labels,
   handleAddHost,
+  handleManageHosts,
   handleOpenHostSettings,
   insetsTop,
   active,
@@ -893,8 +905,7 @@ function DesktopSidebar({
         <View style={desktopSidebarBorderStyle}>
           <View style={styles.sidebarDragArea}>
             {showsChromeRow ? (
-              <View style={styles.desktopChromeRow}>
-                <TitlebarDragRegion />
+              <TitlebarDragSurface style={styles.desktopChromeRow}>
                 {DEV_BUILD_LABEL ? (
                   <View
                     pointerEvents="none"
@@ -908,19 +919,17 @@ function DesktopSidebar({
                     </Text>
                   </View>
                 ) : null}
-              </View>
+              </TitlebarDragSurface>
             ) : null}
             {showsDragStrip ? (
-              <View style={styles.desktopDragStrip} testID="sidebar-nav-drag-strip">
-                <TitlebarDragRegion />
-              </View>
+              <TitlebarDragSurface
+                style={styles.desktopDragStrip}
+                testID="sidebar-nav-drag-strip"
+              />
             ) : null}
           </View>
-          {/* The drag overlay stays above this viewport: Electron does not clip
-              app-region rects to scroll viewports, so a scrolled-out row would
-              still claim its no-drag rect. */}
           {hasNavRows ? (
-            <SidebarNavScroll closeGestureRef={closeGestureRef} windowContent>
+            <SidebarNavScroll closeGestureRef={closeGestureRef}>
               <SidebarNavRows style={styles.sidebarHeaderGroup} onBeforeNavigate={closeSidebar} />
             </SidebarNavScroll>
           ) : null}
@@ -963,6 +972,7 @@ function DesktopSidebar({
             handleSettings={handleSettings}
             labels={labels}
             handleAddHost={handleAddHost}
+            handleManageHosts={handleManageHosts}
             handleOpenHostSettings={handleOpenHostSettings}
             onBeforeNavigate={closeSidebar}
           />

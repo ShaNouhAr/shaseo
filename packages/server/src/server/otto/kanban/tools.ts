@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { ottoToolMetadata } from "../tool-metadata.js"; // OTTO(tool-metadata)
 import {
   BoardMutationIntentSchema,
   BoardMutationSchema,
@@ -180,6 +181,7 @@ export function createKanbanTools(host: Host, resolve: ResolveBinding): PaseoToo
     run: (input: z.infer<S>) => Promise<unknown>,
   ): PaseoToolDefinition => ({
     name,
+    ...ottoToolMetadata(name),
     description,
     inputSchema: schema,
     async handler(raw) {

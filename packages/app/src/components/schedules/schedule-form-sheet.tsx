@@ -10,7 +10,9 @@ import {
   type ReactNode,
 } from "react";
 import { Text, View } from "react-native";
-import { Brain, Folder, GitBranch } from "lucide-react-native";
+import Brain from "lucide-react-native/icons/brain";
+import Folder from "lucide-react-native/icons/folder";
+import GitBranch from "lucide-react-native/icons/git-branch";
 import { StyleSheet } from "react-native-unistyles";
 import type { AgentProvider } from "@getpaseo/protocol/agent-types";
 import type { ScheduleCadence, ScheduleSummary } from "@getpaseo/protocol/schedule/types";
@@ -21,7 +23,7 @@ import { Button } from "@/components/ui/button";
 import { useRolePicker } from "@/otto/agent-profiles/use-role-picker"; // OTTO(schedule-profiles)
 import type { AgentProfilePickerRow } from "@/agent-profiles"; // OTTO(schedule-profiles)
 import { CombinedModelSelector } from "@/components/combined-model-selector";
-import { HostStatusDotSlot } from "@/components/hosts/host-picker";
+import { HostStatusIcon } from "@/hosts/host-status-icon";
 import { createControlGeometry, type ControlSize } from "@/components/ui/control-geometry";
 import { Field, FormTextInput } from "@/components/ui/form-field";
 import { Switch } from "@/components/ui/switch";
@@ -702,6 +704,13 @@ export function ScheduleTargetFields({
     (input: SelectFieldRenderOptionInput<string>) => <ThinkingOptionItem {...input} />,
     [],
   );
+  const hostTriggerLeading = useMemo(
+    () =>
+      state.selectedServerId ? (
+        <HostStatusIcon serverId={state.selectedServerId} size="md" backdrop="surface2" />
+      ) : null,
+    [state.selectedServerId],
+  );
   const modelTriggerLeading = useMemo(
     () => <ProviderGlyph provider={state.selectedProvider} serverId={state.selectedServerId} />,
     [state.selectedProvider, state.selectedServerId],
@@ -759,6 +768,7 @@ export function ScheduleTargetFields({
           searchable={false}
           title="Host"
           size={controlSize}
+          triggerLeading={hostTriggerLeading}
           triggerTestID="schedule-host-trigger"
           renderOption={renderHostOption}
         />
@@ -1000,7 +1010,16 @@ function HostOptionItem({
   active,
   onPress,
 }: SelectFieldRenderOptionInput<string>): ReactElement {
-  const leadingSlot = useMemo(() => <HostStatusDotSlot serverId={option.value} />, [option.value]);
+  const leadingSlot = useMemo(
+    () => (
+      <HostStatusIcon
+        serverId={option.value}
+        size="md"
+        backdrop={active ? "surface1" : "surface0"}
+      />
+    ),
+    [active, option.value],
+  );
 
   return (
     <ComboboxItem

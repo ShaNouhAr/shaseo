@@ -1,5 +1,5 @@
 import { runGitCommand } from "../../../utils/run-git-command.js";
-import { resolveRepositoryDefaultBranch } from "../../../utils/checkout-git.js";
+import { resolveRepositoryDefaultBranch } from "../../../utils/worktree-base-ref.js";
 import { writeComparisonBase } from "./comparison-base-store.js";
 import type { WorkspaceGitService } from "../../workspace-git-service.js";
 

@@ -1,4 +1,6 @@
 import { z } from "zod";
+import type { OttoRegisteredToolName } from "../tool-metadata.js"; // OTTO(tool-metadata)
+import { ottoToolMetadata } from "../tool-metadata.js"; // OTTO(tool-metadata)
 import type { PaseoToolDefinition } from "../../agent/tools/types.js";
 import type { ProfileMemoryService } from "./profile-memory-service.js";
 
@@ -26,6 +28,7 @@ export function memoryTools(
   return [
     {
       name: "remember_lesson",
+      ...ottoToolMetadata("remember_lesson"),
       title: "Remember a lesson",
       description:
         "Remember a verified reusable lesson for your Profile. Project scope is the default. Exclude secrets and temporary task details.",
@@ -43,6 +46,7 @@ export function memoryTools(
     },
     {
       name: "review_lessons",
+      ...ottoToolMetadata("review_lessons"),
       title: "Review lessons",
       description:
         "Read this Profile’s global lessons and lessons for the current project. Ask before revising or forgetting any.",
@@ -51,6 +55,7 @@ export function memoryTools(
     },
     {
       name: "revise_lesson",
+      ...ottoToolMetadata("revise_lesson"),
       title: "Revise a lesson",
       description:
         "After the user agrees to the specific edit, revise, rescope or forget a lesson returned by review_lessons.",
@@ -78,7 +83,7 @@ export function registerProfileMemory(
   manager: import("../../agent/agent-manager.js").AgentManager,
   callerId: string | undefined,
   register: (
-    name: string,
+    name: OttoRegisteredToolName,
     config: PaseoToolDefinition,
     handler: PaseoToolDefinition["handler"],
   ) => void,
@@ -88,5 +93,5 @@ export function registerProfileMemory(
     const agent = callerId ? manager.getAgent(callerId) : undefined;
     return agent?.config.ottoProfile ? { id: agent.config.ottoProfile.id, cwd: agent.cwd } : null;
   });
-  for (const tool of definitions) register(tool.name, tool, tool.handler);
+  for (const tool of definitions) register(tool.name as OttoRegisteredToolName, tool, tool.handler);
 }

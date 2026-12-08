@@ -6,7 +6,7 @@ import type {
   PluginSidebarItemProps,
 } from "@getpaseo/plugin/client";
 import type { PluginTheme } from "@getpaseo/plugin";
-import { router, useGlobalSearchParams, usePathname } from "expo-router";
+import { useGlobalSearchParams, usePathname } from "expo-router";
 import { useCallback, useMemo, useState, type ComponentType, type RefObject } from "react";
 import { type View } from "react-native";
 import { withUnistyles } from "react-native-unistyles";
@@ -20,13 +20,13 @@ import { useToast } from "@/contexts/toast-context";
 import { useHostRuntimeClient, useHosts } from "@/runtime/host-runtime";
 import type { Theme } from "@/styles/theme";
 import { createPluginClientStateSource } from "../client-state/source";
-import { pluginScreensHostKey, rememberPluginContributionHost } from "../contribution-host";
+import { openPluginScreen } from "../navigation";
 import {
   PluginEnvironmentProvider,
   PluginPopoverContent,
   type PluginEnvironment,
 } from "../popover";
-import { buildPluginSurfaceRoute, hostIdFromPathname } from "../routes";
+import { hostIdFromPathname } from "../routes";
 import {
   selectPluginSidebarTarget,
   type PluginSidebarGroup,
@@ -181,20 +181,20 @@ function SidebarItemContent({
     [compact, hostLabel, plugin.serverId, theme],
   );
   const openScreen = useCallback(
-    (input: PluginOpenScreenInput) => {
-      const parsed = parsePluginOpenScreenInput(plugin, input);
-      const { screenId, params } = withKanbanProjectContext(plugin, parsed, pathname);
-      rememberPluginContributionHost(pluginScreensHostKey(plugin.id), plugin.serverId);
-      showPopover(null);
-      onBeforeNavigate?.();
-      router.push(
-        buildPluginSurfaceRoute(
-          plugin.serverId,
-          plugin.id,
-          { kind: "surface", id: screenId },
-          params,
+    (screen: PluginOpenScreenInput) => {
+      openPluginScreen({
+        plugin,
+        // OTTO(kanban): the sidebar opens the board for the workspace on screen.
+        screen: withKanbanProjectContext(
+          plugin,
+          parsePluginOpenScreenInput(plugin, screen),
+          pathname,
         ),
-      );
+        beforeNavigate() {
+          showPopover(null);
+          onBeforeNavigate?.();
+        },
+      });
     },
     [onBeforeNavigate, pathname, plugin, showPopover],
   );

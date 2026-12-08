@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { ottoToolMetadata } from "../tool-metadata.js"; // OTTO(tool-metadata)
 import * as rpc from "@getpaseo/plugin/otto/architectural-views";
 import type { AgentManager } from "../../agent/agent-manager.js";
 import type { PaseoToolDefinition } from "../../agent/tools/types.js";
@@ -25,6 +26,7 @@ export function architecturalViewTools(ports: {
     readOnly: boolean,
   ): PaseoToolDefinition => ({
     name,
+    ...ottoToolMetadata(name, { readOnly }),
     description,
     inputSchema: schema,
     annotations: { readOnlyHint: readOnly },

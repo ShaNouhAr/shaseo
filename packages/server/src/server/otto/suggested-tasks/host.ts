@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { OttoRegisteredToolName } from "../tool-metadata.js"; // OTTO(tool-metadata)
 import {
   getPaseoToolLeafName,
   normalizeToolName,
@@ -15,7 +16,7 @@ import {
 import { suggestionsFor, type TaskSuggestion } from "./store.js";
 
 type RegisterTaskTool = <Input>(
-  name: string,
+  name: OttoRegisteredToolName,
   config: PaseoToolConfig,
   handler: (input: Input) => Promise<PaseoToolResult>,
 ) => void;

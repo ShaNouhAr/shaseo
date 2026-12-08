@@ -17,6 +17,11 @@ export async function createHostedTab(client: HostBrowserClient, serverId: strin
     throw new Error("The host browser was closed while opening.");
   return { browserId: result.browserId, url: tab.url };
 }
+type WorkspaceBrowserOptions = Omit<
+  NonNullable<Parameters<typeof createWorkspaceBrowser>[0]>,
+  "initialUrl"
+>;
+
 /** Desktop keeps Paseo's native creation. Other clients use the selected host's explicit capability. */
 export function useBrowserCreation(serverId: string, workspaceId: string, focused: boolean) {
   const client = useHostBrowserClient(serverId, workspaceId),
@@ -31,8 +36,9 @@ export function useBrowserCreation(serverId: string, workspaceId: string, focuse
     };
   }, [focused, serverId, workspaceId]);
   const create = useCallback(
-    async (url = "https://example.com") => {
-      if (getIsElectron()) return createWorkspaceBrowser({ initialUrl: url });
+    async (url = "https://example.com", options?: WorkspaceBrowserOptions) => {
+      // Paseo's browser profiles apply to desktop tabs; a host browser has its own runtime.
+      if (getIsElectron()) return createWorkspaceBrowser({ initialUrl: url, ...options });
       const token = owner.current;
       if (!token || !client) return null;
       try {

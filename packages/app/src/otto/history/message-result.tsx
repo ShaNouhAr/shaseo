@@ -1,4 +1,4 @@
-import { MessageSquareText } from "lucide-react-native";
+import MessageSquareText from "lucide-react-native/icons/message-square-text";
 import { useMemo } from "react";
 import { Text, View } from "react-native";
 import { StyleSheet, withUnistyles } from "react-native-unistyles";

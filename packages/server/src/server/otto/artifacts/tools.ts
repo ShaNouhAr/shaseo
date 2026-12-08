@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { ottoToolMetadata } from "../tool-metadata.js"; // OTTO(tool-metadata)
 import {
   ArtifactId,
   ArtifactLocation,
@@ -49,6 +50,7 @@ export function createArtifactTools(ports: {
     run: (input: z.infer<S>, workspaceId: string, caller: ArtifactCaller) => Promise<unknown>,
   ): PaseoToolDefinition => ({
     name,
+    ...ottoToolMetadata(name),
     description,
     inputSchema: inputSchema.extend({
       workspaceId: z

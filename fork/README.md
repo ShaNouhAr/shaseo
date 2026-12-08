@@ -53,7 +53,8 @@ Seams du fork :
   (`packages/server/src/server/fork/builtin-plugins.ts`, branchée dans
   `packages/server/src/server/plugins/builtin/index.ts`).
 - `FORK(antigravity-usage)` : quota Antigravity (agy) dans le panneau d'usage
-  (`plugins/antigravity-usage-source/`). Lit la session `~/.gemini/antigravity-cli/antigravity-oauth-token`
+  (`plugins/antigravity-usage-source/`). Depuis Paseo 0.20, le plugin amont fournit le modèle
+  de fournisseur et Shaseo conserve sa source de quota pour Antigravity et Gemini. Lit la session `~/.gemini/antigravity-cli/antigravity-oauth-token`
   sans jamais l'écrire. Pour rafraîchir un jeton expiré, il faut le client OAuth d'agy dans
   l'environnement : `AGY_OAUTH_CLIENT_ID` et `AGY_OAUTH_CLIENT_SECRET` (dans le `.env` de la stack, jamais
   dans le dépôt).
