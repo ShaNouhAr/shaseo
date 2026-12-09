@@ -1,9 +1,9 @@
 {
   "builds": {
     "android": {
-      "commit": "2b139a850",
-      "committedAt": "2026-12-08T01:01:30+01:00",
-      "url": "https://github.com/ShaNouhAr/shaseo/releases/download/v0.18.2/Shaseo-0.18.2-arm64-v8a.apk"
+      "commit": "de79c8b98",
+      "committedAt": "2026-12-09T00:19:23+01:00",
+      "url": "https://github.com/ShaNouhAr/shaseo/releases/download/v0.20.2/Shaseo-0.20.2-arm64-v8a.apk"
     },
     "windows": {
       "commit": "de79c8b98",
