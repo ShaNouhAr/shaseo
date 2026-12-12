@@ -150,7 +150,14 @@ export class KeyringCredentialVault implements CredentialVault {
   }
 }
 /** Loading the binding does not read or write the user's keyring. */
-export async function createDaemonCredentialVault(): Promise<CredentialVault> {
+export async function createDaemonCredentialVault(home?: string): Promise<CredentialVault> {
+  // FORK(shaseo-connectors)
+  const file = process.env.SHASEO_VAULT_KEY_FILE ?? process.env.OTTO_VAULT_KEY_FILE;
+  if (file !== undefined) {
+    if (!home || !file) throw new CredentialVaultUnavailableError();
+    const { encryptedVault } = await import("../../shaseo/integrations/vault.js");
+    return encryptedVault(`${home}/integrations/vault-v1`, file);
+  }
   try {
     const { Entry } = await import("@napi-rs/keyring");
     return new KeyringCredentialVault({

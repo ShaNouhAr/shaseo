@@ -23,6 +23,7 @@ export function createHostIntegrations(
   },
   connectorProviders: () => ConnectorsSnapshot["providers"] = () => [],
 ) {
+  // FORK(shaseo-connectors): keep encrypted records in this host’s data directory.
   let vault: Promise<CredentialVault> | null = null;
   const registry = new FileIntegrationRegistry(path.join(home, "integrations", "accounts.json"));
   // Token refresh has its own revision domain. It must not invalidate an open
@@ -30,7 +31,7 @@ export function createHostIntegrations(
   const authorization = new IntegrationAuthorizationSecrets({
     hostId,
     registry: new FileIntegrationRegistry(path.join(home, "integrations", "authorization.json")),
-    vault: () => (vault ??= createDaemonCredentialVault()),
+    vault: () => (vault ??= createDaemonCredentialVault(home)),
   });
   const connectors = new ConnectorHost({
     hostId,
@@ -48,7 +49,7 @@ export function createHostIntegrations(
       }
     },
     legacyCredential: async (integrationId, connectionId) =>
-      (vault ??= createDaemonCredentialVault()).then((value) =>
+      (vault ??= createDaemonCredentialVault(home)).then((value) =>
         value.get({ hostId, integrationId, connectionId }),
       ),
     legacyAccount: (integrationId, connectionId) =>
@@ -57,7 +58,7 @@ export function createHostIntegrations(
   const atlassian = new AtlassianAccountService({
     hostId,
     registry,
-    vault: () => (vault ??= createDaemonCredentialVault()),
+    vault: () => (vault ??= createDaemonCredentialVault(home)),
     legacy: async () => {
       try {
         return JSON.parse(await readFile(path.join(home, "shaseo-config.json"), "utf8")) as unknown;
@@ -71,7 +72,7 @@ export function createHostIntegrations(
   const connections = new BitbucketConnectionsStore({
     hostId,
     registry,
-    vault: () => (vault ??= createDaemonCredentialVault()),
+    vault: () => (vault ??= createDaemonCredentialVault(home)),
     shared: () => atlassian.resolve(),
     projectExists: (id) => projects?.exists(id) ?? Promise.resolve(false),
     legacy: async () => {

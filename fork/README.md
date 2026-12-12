@@ -36,6 +36,7 @@ n'utilise aucun service hébergé par un tiers.
 
 Seams du fork :
 
+- `FORK(shaseo-connectors)` : coffre chiffré et connecteurs natifs dans les modules `shaseo/`.
 - `FORK(identity)` : l'identité Shaseo (valeurs de `identity.ts`, variables `SHASEO_*` dans
   `packages/protocol/src/otto/environment.ts`, textes, docs, image Docker, NOTICE, README). Aucun service
   hébergé par défaut : ni relais, ni service de connexion des connecteurs (`SHASEO_CONNECTOR_AUTH_URL`
