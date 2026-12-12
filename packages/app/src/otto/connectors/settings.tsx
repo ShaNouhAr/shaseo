@@ -1,4 +1,5 @@
 // FORK(shaseo-connectors)
+import { BitwardenSettings } from "@/shaseo/connectors/bitwarden";
 import { GoogleRegistration } from "@/shaseo/connectors/google";
 import { useHostFeature } from "@/runtime/host-features";
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
@@ -141,6 +142,7 @@ function LoadedSettings({
               </SettingsRow>
             </SettingsCard>
             <GoogleRegistration hostId={hostId} />
+            <BitwardenSettings hostId={hostId} active={active} />
           </>
         ) : null}
         {state.error ? <Alert variant="error" description={state.error} /> : null}

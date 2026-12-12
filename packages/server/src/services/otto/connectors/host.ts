@@ -1,3 +1,11 @@
+import { Bitwarden } from "../../shaseo/connectors/bitwarden/service.js";
+import { createRunner } from "../../shaseo/connectors/bitwarden/cli.js";
+import {
+  ConnectorChallenges,
+  connectorChallenge,
+  manageBitwarden,
+  bitwardenAction,
+} from "@getpaseo/plugin/otto/connectors";
 // FORK(shaseo-connectors)
 import {
   clientFile,
@@ -53,6 +61,8 @@ type Opened = Awaited<ReturnType<ConnectorStore["open"]>>;
  * never leaves this service; reads return only safe configuration/tool summaries.
  */
 export class ConnectorHost {
+  private readonly challenges = new ConnectorChallenges();
+  private readonly bitwarden: Bitwarden;
   readonly store: ConnectorStore;
   private readonly browser: ConnectorOAuthBroker;
   private readonly hosted: HostedConnectorOAuth;
@@ -63,6 +73,7 @@ export class ConnectorHost {
   private readonly failedRefresh = new Map<string, number>();
   constructor(private readonly ports: ConnectorHostPorts) {
     this.store = new ConnectorStore(ports);
+    this.bitwarden = new Bitwarden(ports.authorization, createRunner(ports.cwd));
     const sessions = new GoogleOAuthSessions({
       registration:
         ports.registration ??
@@ -408,6 +419,11 @@ export class ConnectorHost {
   async definitions(cwd: string): Promise<PaseoToolDefinition[]> {
     const snapshot = await this.store.read();
     const result: PaseoToolDefinition[] = [];
+    try {
+      result.push(...(await this.bitwarden.definitions()));
+    } catch {
+      this.ports.warn?.("Cannot read Bitwarden state.");
+    }
     for (const row of snapshot.connectors) {
       if (!row.enabled || row.server.type === "unavailable") continue;
       try {
@@ -479,9 +495,21 @@ export class ConnectorHost {
       }));
   }
   invoke(method: string, value: unknown): Promise<unknown> | undefined {
+    if (method === connectorChallenge.name) {
+      const input = connectorChallenge.input.parse(value);
+      return this.safe(input.hostId, async () => this.challenges.issue());
+    }
+    if (method === manageBitwarden.name) {
+      const input = manageBitwarden.input.parse(value);
+      return this.safe(input.hostId, () =>
+        this.bitwarden.manage(bitwardenAction.parse(this.challenges.open(input.sealed))),
+      );
+    }
     if (method === saveGoogleClient.name) {
       const input = saveGoogleClient.input.parse(value);
-      return this.safe(input.hostId, () => saveClient(this.ports.authorization, input.json));
+      return this.safe(input.hostId, () =>
+        saveClient(this.ports.authorization, String(this.challenges.open(input.sealed))),
+      );
     }
     if (method === readConnectors.name) {
       const input = readConnectors.input.parse(value);
@@ -517,6 +545,7 @@ export class ConnectorHost {
     }
   }
   async close(): Promise<void> {
+    this.bitwarden.close();
     this.shutdown.abort();
     await Promise.allSettled([this.browser.close(), this.hosted.close(), this.runtime.close()]);
     await Promise.allSettled(this.admissions.values());
