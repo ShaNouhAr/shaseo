@@ -19,13 +19,13 @@ import {
 import type { ConnectorBrowserSession } from "../oauth-broker.js";
 import { GOOGLE_CONNECTOR_IDENTITY_SCOPES } from "./google-connector-scopes.js";
 
-const Registration = z.object({
-  installed: z.object({
-    client_id: z.string().endsWith(".apps.googleusercontent.com"),
-    client_secret: z.string().min(1),
-  }),
-});
-export type GoogleOAuthRegistration = z.infer<typeof Registration>["installed"];
+// FORK(shaseo-connectors)
+import {
+  clientFile,
+  parseClient,
+  type Registration,
+} from "../../../shaseo/connectors/google/client.js";
+export type GoogleOAuthRegistration = Registration;
 const TokenSet = z.object({
   accessToken: z.string().min(1),
   refreshToken: z.string().min(1),
@@ -56,7 +56,7 @@ const LegacyTokens = z.object({
 export async function loadGoogleOAuthRegistration(): Promise<GoogleOAuthRegistration | null> {
   try {
     const location =
-      process.env.OTTO_GOOGLE_OAUTH_CLIENT_FILE ??
+      clientFile() ??
       new URL(
         import.meta.url.endsWith(".ts")
           ? "../../../../../dist/server/services/otto/connectors/google/google-oauth-client.json"
@@ -65,7 +65,7 @@ export async function loadGoogleOAuthRegistration(): Promise<GoogleOAuthRegistra
       );
     const bytes = await readFile(location, "utf8");
     if (bytes.length > 16384) return null;
-    return Registration.parse(JSON.parse(bytes)).installed;
+    return parseClient(bytes);
   } catch {
     return null;
   }
@@ -160,7 +160,7 @@ class GoogleSession implements ConnectorBrowserSession {
     if (!registration)
       throw new ConnectorError(
         "unavailable",
-        "Google sign-in is not configured in this host build. Use an Shaseo host build with publisher-managed Google sign-in.",
+        "Google sign-in is not configured in this host build. Configure a client in Connectors.",
       );
     return registration;
   }
@@ -169,6 +169,8 @@ class GoogleSession implements ConnectorBrowserSession {
     if (!this.options.interactive || !this.options.onRedirect)
       throw new ConnectorError("authorization", "Sign in to Google from Settings > Connectors.");
     const registration = await this.registration();
+    if (this.options.redirectUri.startsWith("https:") && !registration.web)
+      throw new ConnectorError("validation", "Remote sign-in requires a Google Web client.");
     this.verifier = randomBytes(48).toString("base64url");
     const url = new URL("https://accounts.google.com/o/oauth2/v2/auth");
     url.search = new URLSearchParams({
@@ -180,7 +182,7 @@ class GoogleSession implements ConnectorBrowserSession {
       code_challenge_method: "S256",
       scope: this.scopes.join(" "),
       access_type: "offline",
-      prompt: "consent",
+      prompt: "select_account consent",
       include_granted_scopes: "false",
     }).toString();
     this.options.onRedirect(url);

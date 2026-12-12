@@ -1,5 +1,14 @@
+// FORK(shaseo-connectors)
+import {
+  clientFile,
+  scope,
+  saveClient,
+  parseClient,
+  publicOrigin,
+} from "../../shaseo/connectors/google/client.js";
 import {
   authorizeConnector,
+  saveGoogleClient,
   readConnectors,
   writeConnectors,
   googleConnectorForConfig,
@@ -55,7 +64,13 @@ export class ConnectorHost {
   constructor(private readonly ports: ConnectorHostPorts) {
     this.store = new ConnectorStore(ports);
     const sessions = new GoogleOAuthSessions({
-      registration: ports.registration ?? loadGoogleOAuthRegistration,
+      registration:
+        ports.registration ??
+        (async () => {
+          if (clientFile() !== undefined) return loadGoogleOAuthRegistration();
+          const saved = await ports.authorization.read(scope);
+          return saved.value ? parseClient(saved.value) : loadGoogleOAuthRegistration();
+        }),
       legacyCredential: (id) =>
         ports.legacyCredential?.("google-connectors", id) ?? Promise.resolve(null),
       legacyAccount: (id) =>
@@ -90,6 +105,8 @@ export class ConnectorHost {
       settled,
       fetcher: ports.fetcher,
       session: (options) => sessions.open(options),
+      publicOrigin: (opened) =>
+        googleConnectorForConfig(opened.bundle) ? publicOrigin() : undefined,
       callbackPortFor: (opened) => (googleConnectorForConfig(opened.bundle) ? 0 : undefined),
       callbackPathFor: (opened) =>
         googleConnectorForConfig(opened.bundle) ? "/integrations/google/callback" : undefined,
@@ -120,6 +137,9 @@ export class ConnectorHost {
       authorization,
       fetcher: ports.fetcher,
     });
+  }
+  googleCallback(...args: Parameters<ConnectorOAuthBroker["publicCallback"]>) {
+    this.browser.publicCallback(...args);
   }
   private authorize(opened: Opened, signal: AbortSignal) {
     return hostedConnectorVendor(opened.bundle)
@@ -442,6 +462,10 @@ export class ConnectorHost {
       }));
   }
   invoke(method: string, value: unknown): Promise<unknown> | undefined {
+    if (method === saveGoogleClient.name) {
+      const input = saveGoogleClient.input.parse(value);
+      return this.safe(input.hostId, () => saveClient(this.ports.authorization, input.json));
+    }
     if (method === readConnectors.name) {
       const input = readConnectors.input.parse(value);
       return this.safe(input.hostId, () => this.read(input.focusId));

@@ -29,6 +29,7 @@ interface Flow {
   timer: ReturnType<typeof setTimeout>;
   session: ConnectorBrowserSession | null;
   accepted: boolean;
+  publicOrigin?: string; // FORK(shaseo-connectors)
   callbackPath: string;
 }
 interface BrokerPorts {
@@ -40,6 +41,7 @@ interface BrokerPorts {
     admit: () => boolean,
   ): Promise<void>;
   fetcher?: typeof fetch;
+  publicOrigin?(opened: Opened): string | undefined;
   callbackPort?: number;
   callbackPortFor?(opened: Opened): number | undefined;
   callbackPathFor?(opened: Opened): string | undefined;
@@ -73,7 +75,9 @@ export class ConnectorOAuthBroker {
     return result;
   }
 
-  begin(opened: Opened): Promise<{ authorizationUrl: string; callback: "host-loopback" }> {
+  begin(
+    opened: Opened,
+  ): Promise<{ authorizationUrl: string; callback: "host-loopback" | "hosted" }> {
     this.cancel(opened.entry.id);
     const attempt = randomUUID();
     this.generations.set(opened.entry.id, attempt);
@@ -93,7 +97,10 @@ export class ConnectorOAuthBroker {
       const registration = opened.bundle.client
         ? undefined
         : getConnectorOAuthRegistration(opened.bundle);
-      const port = await this.listenFor(server, opened, registration?.redirectUri);
+      const publicOrigin = this.ports.publicOrigin?.(opened);
+      const port = publicOrigin
+        ? 0
+        : await this.listenFor(server, opened, registration?.redirectUri);
       const callbackPath = registration
         ? new URL(registration.redirectUri).pathname
         : (this.ports.callbackPathFor?.(opened) ?? "/connectors/oauth/callback");
@@ -116,6 +123,7 @@ export class ConnectorOAuthBroker {
         timer,
         session: null,
         accepted: false,
+        publicOrigin,
         callbackPath,
       };
       this.flows.set(flow.id, flow);
@@ -128,7 +136,9 @@ export class ConnectorOAuthBroker {
           store: this.ports.store,
           entry: opened.entry,
           bundle: opened.bundle,
-          redirectUri: registration?.redirectUri ?? `http://127.0.0.1:${port}${callbackPath}`,
+          redirectUri:
+            registration?.redirectUri ??
+            `${publicOrigin ?? `http://127.0.0.1:${port}`}${callbackPath}`,
           state,
           interactive: true,
           active: () => !this.closed && this.generations.get(flow.id) === attempt,
@@ -142,7 +152,10 @@ export class ConnectorOAuthBroker {
         this.requireCurrent(flow.id, attempt);
         if (!redirect)
           throw new ConnectorError("authorization", "The vendor did not return a sign-in address.");
-        return { authorizationUrl: redirect, callback: "host-loopback" as const };
+        return {
+          authorizationUrl: redirect,
+          callback: publicOrigin ? ("hosted" as const) : ("host-loopback" as const),
+        };
       } catch (error) {
         this.cancel(flow.id, attempt);
         throw error;
@@ -290,6 +303,27 @@ export class ConnectorOAuthBroker {
         );
       return this.listen(server, 0);
     }
+  }
+  publicCallback(request: IncomingMessage, response: ServerResponse) {
+    const url = new URL(request.url ?? "/", "https://localhost");
+    const flow = [...this.flows.values()].find(
+      (f) =>
+        f.publicOrigin &&
+        !f.accepted &&
+        f.state === url.searchParams.get("state") &&
+        new URL(f.publicOrigin).host === request.headers.host,
+    );
+    response.setHeader("Referrer-Policy", "no-referrer");
+    response.setHeader("Cache-Control", "no-store");
+    if (
+      !flow ||
+      url.searchParams.getAll("state").length !== 1 ||
+      url.searchParams.getAll("code").length > 1
+    ) {
+      response.writeHead(404).end();
+      return;
+    }
+    this.callback(flow.id, flow.attempt, request, response);
   }
   private callback(
     id: string,

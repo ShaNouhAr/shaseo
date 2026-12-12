@@ -4273,6 +4273,7 @@ export const ServerInfoStatusPayloadSchema = z
         ottoBrainSharing: z.boolean().optional(),
         ottoKanban: z.boolean().optional(), // OTTO(kanban): additive built-in host bridge capability.
         ottoBitbucket: z.boolean().optional(), // OTTO(bitbucket): named accounts and native REST forge integration.
+        shaseoConnectors: z.boolean().optional(), // FORK(shaseo-connectors)
         ottoConnectors: z.boolean().optional(), // OTTO(connectors): host-owned authorization and shared provider catalog.
         ottoTerminal: z.boolean().optional(), // OTTO(terminal): host-owned preferences and explicit diagnostics.
         ottoFileHistory: z.boolean().optional(), // OTTO(file-history)

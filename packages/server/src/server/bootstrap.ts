@@ -1043,6 +1043,10 @@ async function assemblePaseoDaemon({
     next();
   });
 
+  // FORK(shaseo-connectors): after Host validation, before static routes and URL logging.
+  app.get("/integrations/google/callback", (req, res) => {
+    ottoIntegrations!.connectors.googleCallback(req, res);
+  });
   // CORS - allow same-origin + configured origins
   const fixedAllowedOrigins = [
     // Packaged desktop renderers use the custom otto:// protocol scheme.

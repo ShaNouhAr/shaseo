@@ -1,3 +1,6 @@
+// FORK(shaseo-connectors)
+import { GoogleRegistration } from "@/shaseo/connectors/google";
+import { useHostFeature } from "@/runtime/host-features";
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { Linking, View } from "react-native";
 import { useRpc, type PluginSurfaceProps } from "@getpaseo/plugin/client";
@@ -80,6 +83,7 @@ function LoadedSettings({
 }) {
   const read = useRpc(readConnectors);
   const write = useRpc(writeConnectors);
+  const extended = useHostFeature(hostId, "shaseoConnectors");
   const authorize = useRpc(authorizeConnector);
   const [model] = useState(() =>
     openConnectorForm(hostId, initial, { read, write, authorize, open, confirmDiscard }),
@@ -120,6 +124,7 @@ function LoadedSettings({
         trailing={actions}
         info="Connect accounts and MCP servers once on this host, then use the same tools from all supported agent providers. Only add servers and accounts you trust."
       >
+        {extended ? <GoogleRegistration hostId={hostId} /> : null}
         {state.error ? <Alert variant="error" description={state.error} /> : null}
         {state.notice ? <Alert variant="info" description={state.notice} /> : null}
         <SettingsCard>
