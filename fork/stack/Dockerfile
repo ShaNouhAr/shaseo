@@ -24,7 +24,7 @@ RUN apt-get update \
 
 # Agents in their own layer: changing a version does not redo apt/rclone
 ARG CLAUDE_CODE_VERSION=2.1.329
-ARG CODEX_VERSION=0.171.0
+ARG CODEX_VERSION=0.177.3
 ARG OPENCODE_VERSION=1.19.6
 RUN npm install -g @anthropic-ai/claude-code@${CLAUDE_CODE_VERSION} @openai/codex@${CODEX_VERSION} opencode-ai@${OPENCODE_VERSION} \
  && npm cache clean --force
