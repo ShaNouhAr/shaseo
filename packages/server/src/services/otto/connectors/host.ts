@@ -90,6 +90,23 @@ export class ConnectorHost {
         expectedRevision: current.revision,
         admit,
         patch: {
+          ...(current.bundle.builtin === "gmail" && status?.account
+            ? {
+                label: status.account,
+                ...(current.entry.authorization.account !== status.account
+                  ? {
+                      disabledTools: [
+                        ...new Set([
+                          ...current.entry.disabledTools,
+                          "send_email",
+                          "reply_email",
+                          "forward_email",
+                        ]),
+                      ],
+                    }
+                  : {}),
+              }
+            : {}),
           authorization: {
             state: outcome.connected ? "connected" : "error",
             account: status?.account ?? null,

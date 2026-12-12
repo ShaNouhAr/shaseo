@@ -124,7 +124,25 @@ function LoadedSettings({
         trailing={actions}
         info="Connect accounts and MCP servers once on this host, then use the same tools from all supported agent providers. Only add servers and accounts you trust."
       >
-        {extended ? <GoogleRegistration hostId={hostId} /> : null}
+        {extended ? (
+          <>
+            <SettingsCard>
+              <SettingsRow
+                label="Gmail"
+                hint="Read mail and create drafts. Sending starts disabled."
+              >
+                <Button
+                  size="sm"
+                  onPress={model.addGmail}
+                  disabled={state.busy || state.blocked || Boolean(state.draft)}
+                >
+                  Add account
+                </Button>
+              </SettingsRow>
+            </SettingsCard>
+            <GoogleRegistration hostId={hostId} />
+          </>
+        ) : null}
         {state.error ? <Alert variant="error" description={state.error} /> : null}
         {state.notice ? <Alert variant="info" description={state.notice} /> : null}
         <SettingsCard>

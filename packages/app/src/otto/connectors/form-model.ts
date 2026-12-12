@@ -227,6 +227,7 @@ export function openConnectorForm(hostId: string, opened: ConnectorsSnapshot, po
         error: "",
         notice: "Connection saved.",
       });
+      return result.value.detail?.id;
     } catch {
       if (!closed)
         publish({
@@ -305,6 +306,16 @@ export function openConnectorForm(hostId: string, opened: ConnectorsSnapshot, po
     },
     setSearch(search: string) {
       publish({ search });
+    },
+    // FORK(shaseo-connectors)
+    async addGmail() {
+      if (state.draft) return;
+      const id = await mutate({
+        kind: "add",
+        label: "Gmail",
+        setup: { kind: "catalog", catalogId: "gmail", roots: [] },
+      });
+      if (id && state.selectedId === id) await connect();
     },
     showCatalog() {
       if (!state.busy) publish({ catalogOpen: true, search: "" });

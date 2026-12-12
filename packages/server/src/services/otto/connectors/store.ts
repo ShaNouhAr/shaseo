@@ -207,7 +207,13 @@ export class ConnectorStore {
         throw new ConnectorError("validation", "Remove a connector before adding more than 1000.");
       if (!input.setup) {
         if (!previous) throw new ConnectorError("validation", "Choose a connector to add.");
-        await this.publish(state, id, { ...previous, label: input.label });
+        await this.publish(state, id, {
+          ...previous,
+          label:
+            previous.catalogId === "gmail" && previous.authorization.account
+              ? previous.authorization.account
+              : input.label,
+        });
         return id;
       }
       const prepared = connectorSetup(input.setup);
@@ -219,7 +225,11 @@ export class ConnectorStore {
         generation: randomUUID(),
         fingerprint: hash(value),
         enabled: false,
-        disabledTools: previous?.disabledTools ?? [],
+        // FORK(shaseo-connectors): replacing an account resets send permissions.
+        disabledTools:
+          prepared.bundle.builtin === "gmail"
+            ? ["send_email", "reply_email", "forward_email"]
+            : (previous?.disabledTools ?? []),
         server: connectorServerSummary(prepared.bundle.server),
         authorization: {
           state: prepared.bundle.oauth ? "disconnected" : "not-required",
@@ -276,7 +286,7 @@ export class ConnectorStore {
     id: string;
     expectedRevision: string;
     patch: Partial<
-      Pick<ConnectorEntry, "enabled" | "disabledTools" | "authorization" | "verification">
+      Pick<ConnectorEntry, "label" | "enabled" | "disabledTools" | "authorization" | "verification">
     >;
     admit?: () => boolean;
   }): Promise<void> {
