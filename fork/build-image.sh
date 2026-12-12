@@ -81,6 +81,9 @@ docker run --rm --memory="${memory}" --memory-swap="${memory}" --cpus=3 \
 
 log "4/4 image ${image}:${version}-${rev}"
 cp -r "${work}/packs" "${work}/context/packs"
+# FORK(shaseo-connectors): only the committed manifests enter the CLI layer.
+mkdir -p "${work}/context/bitwarden"
+cp "${work}/src/fork/shaseo/bitwarden/"package*.json "${work}/context/bitwarden/"
 cp docker/base/rootfs/usr/local/bin/paseo-docker-entrypoint "${work}/context/entrypoint"
 docker build \
   -f fork/docker/runtime.Dockerfile \

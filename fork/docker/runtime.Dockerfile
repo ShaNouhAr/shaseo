@@ -42,6 +42,15 @@ RUN set -eux; \
       tini; \
     rm -rf /var/lib/apt/lists/*
 
+# FORK(shaseo-connectors): keep the native connector independent of user wrappers.
+COPY bitwarden/package*.json /opt/shaseo/bitwarden/
+RUN set -eu; \
+    cd /opt/shaseo/bitwarden; \
+    npm ci --ignore-scripts --no-audit --no-fund; \
+    npm audit signatures; \
+    test -x node_modules/.bin/bw; \
+    npm cache clean --force
+
 COPY packs/ /tmp/paseo-packs/
 RUN set -eux; \
 	npm install -g /tmp/paseo-packs/*.tgz; \

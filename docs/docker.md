@@ -137,18 +137,10 @@ container with Docker's `--user` / Compose `user:` option.
 
 ## Shaseo connectors
 
-For the fork image, copy `fork/shaseo/bitwarden/` into the temporary build context
-as `bitwarden/` alongside `packs/` in `fork/build-image.sh`. Add this installation
-step to `fork/docker/runtime.Dockerfile` before dropping privileges.
-
-```dockerfile
-COPY bitwarden/package*.json /opt/shaseo/bitwarden/
-RUN cd /opt/shaseo/bitwarden && npm ci --ignore-scripts --no-audit --no-fund \
-    && npm audit signatures
-```
-
-The lockfile pins the official CLI at 2026.11.2. Fail the build on a signature error.
-The connector uses the absolute path under that prefix. Leave the manual `bw` wrapper
+The fork runtime image includes the official Bitwarden CLI. The lockfile in
+`fork/shaseo/bitwarden/` pins 2026.11.2. The image build verifies registry signatures
+and fails on a signature error. No additional CLI installation is needed.
+The connector uses the absolute path under `/opt/shaseo/bitwarden/`. Leave the manual `bw` wrapper
 and its separate data alone. Do not start a TCP service.
 
 Generate exactly 32 random binary bytes once outside the checkout, for example
