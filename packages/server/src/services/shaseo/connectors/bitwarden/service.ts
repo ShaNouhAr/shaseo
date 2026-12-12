@@ -132,7 +132,11 @@ export class Bitwarden {
     });
   }
   private invoke(op: Operation, value: unknown, id: string, cancel?: AbortSignal) {
-    if (op === "lock") return this.lock();
+    if (op === "lock")
+      return this.read().then(({ account }) => {
+        if (account?.id !== id) throw new Error();
+        return this.lock();
+      });
     return this.serial(async (signal) => {
       const { account } = await this.read();
       if (account?.id !== id) throw new Error();

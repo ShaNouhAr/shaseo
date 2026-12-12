@@ -1,3 +1,5 @@
+// FORK(shaseo-connectors)
+import { BitwardenSettings } from "@/shaseo/connectors/bitwarden";
 import { useCallback, useMemo, useSyncExternalStore } from "react";
 import { View, Linking } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
@@ -25,8 +27,16 @@ function CatalogRow({ entry, model }: { entry: ConnectorCatalogEntry; model: Con
   );
 }
 const header = { title: "Add connector" };
-export function ConnectorCatalogSheet({ model }: { model: ConnectorForm }) {
+export function ConnectorCatalogSheet({
+  model,
+  hostId,
+}: {
+  model: ConnectorForm;
+  hostId?: string;
+}) {
   const state = useSyncExternalStore(model.subscribe, model.getSnapshot);
+  const showVault =
+    hostId && "bitwarden personal vault".includes(state.search.trim().toLowerCase());
   const custom = useCallback(() => model.add(null), [model]);
   const entries = useMemo(() => {
     const query = state.search.trim().toLowerCase();
@@ -53,11 +63,14 @@ export function ConnectorCatalogSheet({ model }: { model: ConnectorForm }) {
             </Button>
           </SettingsRow>
         </SettingsCard>
+        {showVault && state.catalogOpen ? <BitwardenSettings hostId={hostId!} active /> : null}
         <SettingsCard>
           {entries.map((entry) => (
             <CatalogRow key={entry.id} entry={entry} model={model} />
           ))}
-          {entries.length === 0 ? <SettingsRow label="No matching connectors" /> : null}
+          {!showVault && entries.length === 0 ? (
+            <SettingsRow label="No matching connectors" />
+          ) : null}
         </SettingsCard>
       </View>
     </AdaptiveModalSheet>

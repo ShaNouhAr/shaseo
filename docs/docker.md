@@ -135,6 +135,67 @@ write them. The built-in `paseo` user has uid/gid `1000:1000`. For a different
 host uid/gid, either adjust ownership on the mounted directories or run the
 container with Docker's `--user` / Compose `user:` option.
 
+## Shaseo connectors
+
+For the fork image, copy `fork/shaseo/bitwarden/` into the temporary build context
+as `bitwarden/` alongside `packs/` in `fork/build-image.sh`. Add this installation
+step to `fork/docker/runtime.Dockerfile` before dropping privileges.
+
+```dockerfile
+COPY bitwarden/package*.json /opt/shaseo/bitwarden/
+RUN cd /opt/shaseo/bitwarden && npm ci --ignore-scripts --no-audit --no-fund \
+    && npm audit signatures
+```
+
+The lockfile pins the official CLI at 2026.11.2. Fail the build on a signature error.
+The connector uses the absolute path under that prefix. Leave the manual `bw` wrapper
+and its separate data alone. Do not start a TCP service.
+
+Generate exactly 32 random binary bytes once outside the checkout, for example
+`(umask 077; set -C; openssl rand 32 > shaseo-vault.key)` in a private directory.
+Keep an offline backup separate from daemon data. Merge this example into the existing
+service. Preserve its persistent home volume and actual home paths.
+
+```yaml
+services:
+  shaseo:
+    environment:
+      HOME: /home/otto
+      SHASEO_HOME: /home/otto/.shaseo
+      OTTO_HOME: /home/otto/.shaseo
+      SHASEO_PUBLIC_URL: https://shaseo.example.org
+      SHASEO_VAULT_KEY_FILE: /run/secrets/shaseo_vault
+      OTTO_GOOGLE_OAUTH_CLIENT_FILE: /run/secrets/google_client
+    secrets:
+      - shaseo_vault
+      - google_client
+secrets:
+  shaseo_vault:
+    file: ${SHASEO_VAULT_KEY_PATH}
+  google_client:
+    file: ${GOOGLE_CLIENT_JSON_PATH}
+```
+
+Set the two host paths in Compose's environment. To configure Google from the app,
+omit the Google file variable and both `google_client` references. The `SHASEO_`
+prefix wins over `OTTO_` for connector variables. The vault selects AES-256-GCM
+when the key file variable is set. Missing or invalid keys fail closed. Keep
+the entire home, including `integrations/vault-v1`, authorization pointers and
+`integrations/bitwarden/<id>`, together. Switching backends does not migrate old
+grants. Replacing the key without re-encryption makes existing records unreadable.
+
+Preserve Host at the reverse proxy and allow the public hostname in the daemon.
+Forward the exact callback path to port 6868 with its query string intact.
+Disable access logs for this location in NPM and exclude query strings from
+proxy error logs, tracing and analytics. Avoid redirects and caching.
+Follow the [phone and PC setup guide](shaseo-connectors.md).
+
+Encryption protects stored grants. Root agents in this container can inspect
+the mounted key, CLI child environments, SSH material and local files. Access
+to the Docker socket also grants host control. Treat all shell-capable agents
+as trusted administrators until privilege separation is deployed. Bitwarden
+stays unlocked across restarts until the owner or an agent locks it.
+
 ## Reverse Proxies
 
 When serving Otto behind a reverse proxy, forward normal HTTP requests and

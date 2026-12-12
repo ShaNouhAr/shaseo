@@ -21,7 +21,8 @@ metadata survive edits. Corrupt data is refused and left unchanged. External
 editors do not share the queue; the final byte comparison is not a cross-process
 transaction.
 
-`CredentialVault` stores secrets through the pinned `@napi-rs/keyring` backend.
+`CredentialVault` defaults to the pinned `@napi-rs/keyring` backend. Docker can use the
+[encrypted file backend](docker.md#shaseo-connectors).
 There is no plaintext fallback. Construction and native binding loading do not
 read or write the keyring. The vault preserves Otto 0.9's service/account identity
 and reads its single-entry and chunked formats without migration. New credential

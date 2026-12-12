@@ -68,11 +68,9 @@ file is never rewritten. Valid old connector IDs, transport details, inline gran
 state and unknown fields survive. Invalid or duplicate old rows are quarantined
 individually and can be reconfigured or removed without blocking other rows.
 
-The shared authorization owner stores new private bundles in the existing OS
-keyring, with immutable new identities and nonsecret pointers under
-`$OTTO_HOME/integrations/authorization.json`. It preserves the original keyring
-service `Otto Integration Authorization`, encoded host/integration/connection
-tuple, and single-entry/chunked formats. There is no plaintext fallback.
+The shared authorization owner uses the OS keyring by default or the
+[encrypted Docker vault](docker.md#shaseo-connectors), with immutable new identities and nonsecret pointers under
+`$OTTO_HOME/integrations/authorization.json`. The OS backend keeps its existing service name, tuple and chunk formats. There is no plaintext fallback.
 Google and hosted compatibility readers use only the exact original
 `google-connectors` or `connector-hosted-oauth` tuple. Account labels are read
 without modifying `integration-authorizations.json`. Missing display metadata
@@ -111,23 +109,20 @@ Slack keeps public client `12044001590499.12034876251863` and callback
 access. Internal Slack approval and Dropbox owner/development access are historical
 proof only. Broader vendor distribution approval is not implied.
 
-Google Drive, Gmail and Calendar use native Google APIs, not a pretend MCP server.
-The existing Desktop OAuth publisher registration is copied into the daemon
-artifact in CI using the existing `OTTO_GOOGLE_OAUTH_CLIENT_JSON` or
-`OTTO_GOOGLE_OAUTH_CLIENT_FILE` input. Runtime file overrides retain the same name.
-No registration is fetched onto a developer machine. Required release builds fail
-if registration is absent. Google keeps its loopback
-`/integrations/google/callback` path with an ephemeral port, verified account email,
-service scopes, offline access and write-only grants. The native tools cover Gmail
-list/read/draft/send/reply/forward, Drive list/read/create/update and Calendar
-list-calendars/list-events/read/create. Their fixed vendor API origins, result
-bounds and scope maps live under `services/otto/connectors/google`.
+Google Drive, Gmail and Calendar use native APIs. A mounted OAuth client takes
+precedence over the write-only Settings registration and the bundled client.
+Without a public origin, complete consent on the daemon host using the ephemeral
+loopback listener. A Web client and `SHASEO_PUBLIC_URL` enable cross-device consent
+at `/integrations/google/callback`. The browser must reach that HTTPS origin.
+The route checks Host and a single pending state before consuming the code.
+The five-minute PKCE flow uses the existing hosted browser action in the app.
+Google tokens never pass through the Box or HubSpot service.
 
-Loopback consent must complete in a browser on the computer running the daemon.
-A phone's localhost is not the remote host. Consent links and the host-browser
-requirement are visible in Settings; codes are never relayed through the app.
-Existing remote-host account access remains usable from mobile after host sign-in.
-Fresh cross-device consent for Box and HubSpot uses the existing hosted service.
+The Shaseo settings extension requires `server_info.features.shaseoConnectors`.
+The plugin RPC envelope requires daemon management access. Google registration
+and Bitwarden inputs use single-use encrypted envelopes. Bitwarden runs a private
+CLI subprocess per command. It shares the agent catalog and keeps bulk approval
+in the owner UI. See the [setup guide](shaseo-connectors.md) for limitations.
 
 Box and HubSpot retain `https://auth.example.org`, the
 `OTTO_CONNECTOR_AUTH_URL` override, an explicitly empty override's disabled meaning,

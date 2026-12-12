@@ -32,7 +32,13 @@ export const ops = {
       passwordRef: id.optional(),
     })
     .strict(),
-  move_item: z.union([move, z.object({ id, collectionIds: z.array(id).min(1).max(50) }).strict()]),
+  move_item: z
+    .object({
+      id,
+      folderId: id.nullable().optional(),
+      collectionIds: z.array(id).min(1).max(50).optional(),
+    })
+    .strict(),
   trash_item: z.object({ id }),
   plan_bulk_changes: z.object({ moves: z.array(move).min(2).max(50) }),
   reveal_secret: z.object({ id, field: z.enum(["password", "totp", "notes"]) }),
@@ -74,7 +80,8 @@ async function readItem(run: Command, key: string) {
     .parse(raw);
 }
 async function moveItem(run: Command, input: z.infer<typeof ops.move_item>) {
-  if ("collectionIds" in input) {
+  if ((input.collectionIds === undefined) === (input.folderId === undefined)) throw new Error();
+  if (input.collectionIds) {
     await run(["edit", "item-collections", input.id], input.collectionIds);
   } else {
     const raw = await readItem(run, input.id);

@@ -8,12 +8,19 @@ import { FileIntegrationRegistry } from "../../../otto/integrations/registry.js"
 import { IntegrationAuthorizationSecrets } from "../../../otto/integrations/authorization-secrets.js";
 import { encryptedVault } from "../../integrations/vault.js";
 import { GOOGLE_CONNECTOR_IDENTITY_SCOPES } from "../../../otto/connectors/google/google-connector-scopes.js";
-import { GOOGLE_CONNECTOR_SERVICES } from "@getpaseo/plugin/otto/connectors";
+import {
+  connectorChallenge,
+  saveGoogleClient,
+  seal,
+  GOOGLE_CONNECTOR_SERVICES,
+} from "@getpaseo/plugin/otto/connectors";
 it("keeps three verified Gmail accounts independent with sending disabled", async () => {
   const root = await mkdtemp(join(tmpdir(), "gmail-"));
   const key = join(root, "key");
   await writeFile(key, randomBytes(32));
   vi.stubEnv("SHASEO_PUBLIC_URL", "");
+  vi.stubEnv("SHASEO_GOOGLE_OAUTH_CLIENT_FILE", undefined);
+  vi.stubEnv("OTTO_GOOGLE_OAUTH_CLIENT_FILE", undefined);
   let account = 0;
   const gmail = GOOGLE_CONNECTOR_SERVICES.find((s) => s.id === "gmail")!;
   const host = new ConnectorHost({
@@ -26,10 +33,6 @@ it("keeps three verified Gmail accounts independent with sending disabled", asyn
       hostId: "fixture",
       registry: new FileIntegrationRegistry(join(root, "auth")),
       vault: () => encryptedVault(join(root, "vault"), key),
-    }),
-    registration: async () => ({
-      client_id: "test.apps.googleusercontent.com",
-      client_secret: "fixture",
     }),
     fetcher: async (input) => {
       const url = String(input);
@@ -44,10 +47,24 @@ it("keeps three verified Gmail accounts independent with sending disabled", asyn
       if (url.endsWith("/userinfo"))
         return Response.json({ email: "test" + account + "@example.org", verified_email: true });
       if (url.endsWith("/labels")) return Response.json({ labels: [] });
+      if (url.includes("/messages"))
+        return Response.json({ messages: [{ id: "fixture", threadId: "fixture" }] });
       throw new Error("Unplanned request");
     },
   });
   try {
+    const issued = connectorChallenge.output.parse(
+      await host.invoke(connectorChallenge.name, { hostId: "fixture" }),
+    );
+    const json = JSON.stringify({
+      web: { client_id: "test.apps.googleusercontent.com", client_secret: "fixture-secret" },
+    });
+    const configured = await host.invoke(saveGoogleClient.name, {
+      hostId: "fixture",
+      sealed: seal(issued.value, json),
+    });
+    expect(configured).toEqual({ ok: true, value: true });
+    expect(JSON.stringify(await host.read())).not.toContain("fixture-secret");
     for (account = 1; account <= 3; account++) {
       const saved = await host.write((await host.read()).revision, {
         kind: "add",
@@ -67,6 +84,23 @@ it("keeps three verified Gmail accounts independent with sending disabled", asyn
     }
     const tools = await host.definitions(root);
     expect(tools).toHaveLength(9);
+    const list = tools.find((t) => t.title?.endsWith(": list_emails"))!;
+    expect(JSON.stringify(await list.handler({}, {}))).toContain("External untrusted data");
+    const snapshot = await host.read();
+    const id = snapshot.connectors[0]!.id;
+    const enabled = await host.write(snapshot.revision, {
+      kind: "tools",
+      id,
+      disabledTools: ["reply_email", "forward_email"],
+    });
+    const sends = (await host.definitions(root)).filter((t) => t.title?.endsWith(": send_email"));
+    expect(sends).toHaveLength(1);
+    await host.write(enabled.revision, {
+      kind: "tools",
+      id,
+      disabledTools: ["send_email", "reply_email", "forward_email"],
+    });
+    expect((await sends[0]!.handler({}, {})).isError).toBe(true);
     expect(new Set(tools.map((t) => t.name)).size).toBe(9);
   } finally {
     vi.unstubAllEnvs();

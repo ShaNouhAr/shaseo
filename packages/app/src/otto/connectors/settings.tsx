@@ -141,8 +141,10 @@ function LoadedSettings({
                 </Button>
               </SettingsRow>
             </SettingsCard>
-            <GoogleRegistration hostId={hostId} />
-            <BitwardenSettings hostId={hostId} active={active} />
+            {active ? <GoogleRegistration key={hostId} hostId={hostId} /> : null}
+            {active && !state.catalogOpen ? (
+              <BitwardenSettings key={hostId} hostId={hostId} active />
+            ) : null}
           </>
         ) : null}
         {state.error ? <Alert variant="error" description={state.error} /> : null}
@@ -190,7 +192,7 @@ function LoadedSettings({
           </SettingsCollapsibleRow>
         </SettingsCard>
       ) : null}
-      <ConnectorCatalogSheet model={model} />
+      <ConnectorCatalogSheet model={model} hostId={extended && active ? hostId : undefined} />
     </>
   );
 }

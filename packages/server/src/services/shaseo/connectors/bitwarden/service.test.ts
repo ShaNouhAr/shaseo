@@ -26,6 +26,7 @@ it("persists only authorized sessions and projects metadata before returning res
       master = randomUUID(),
       token = randomUUID(),
       id = randomUUID();
+    const started = Promise.withResolvers<void>();
     let writes = 0;
     const runner: Runner = async (account, signal, args, input, password) => {
       signal.throwIfAborted();
@@ -35,6 +36,19 @@ it("persists only authorized sessions and projects metadata before returning res
       }
       if (["login", "config", "lock"].includes(args[0]!)) return "";
       expect(account.session).toBe(token);
+      if (args[0] === "sync") {
+        started.resolve();
+        return new Promise((_, reject) =>
+          signal.addEventListener("abort", () => reject(new Error(secret)), { once: true }),
+        );
+      }
+      if (args[0] === "delete") {
+        expect(args).toEqual(["delete", "item", id]);
+        return "";
+      }
+      if (args[0] === "create") {
+        expect(input).toMatchObject({ login: { password: expect.any(String) } });
+      }
       const row = {
         id: args[2] ?? id,
         name: "fixture",
@@ -82,6 +96,13 @@ it("persists only authorized sessions and projects metadata before returning res
       expect(result).toContain("https://example.org");
       expect(result).not.toContain(secret);
     }
+    const generated = await run("generate_password");
+    const ref = JSON.parse(generated.content[0]!.text!);
+    expect(Object.keys(ref).sort()).toEqual(["expiresInSeconds", "passwordRef"]);
+    const create = { name: "fixture", passwordRef: ref.passwordRef };
+    expect((await run("create_item", create)).isError).toBeUndefined();
+    expect((await run("create_item", create)).isError).toBe(true);
+    expect((await run("trash_item", { id })).isError).toBeUndefined();
     const moves = [
       { id, folderId: null },
       { id: randomUUID(), folderId: null },
@@ -93,7 +114,12 @@ it("persists only authorized sessions and projects metadata before returning res
     await restarted.manage(action);
     expect(writes).toBe(2);
     await expect(restarted.manage(action)).rejects.toThrow();
+    const syncing = run("sync");
+    await started.promise;
     await restarted.manage({ kind: "lock" });
+    const canceled = await syncing;
+    expect(canceled.isError).toBe(true);
+    expect(JSON.stringify(canceled)).not.toContain(secret);
     expect((await run("get_item", { id })).isError).toBe(true);
     expect((await open().manage({ kind: "status" })).state).toBe("locked");
   } finally {
