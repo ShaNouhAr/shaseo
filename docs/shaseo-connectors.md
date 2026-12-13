@@ -17,7 +17,7 @@ Réserve les droits d'administration du daemon aux personnes autorisées à gér
 3. Crée un client OAuth **Application Web** et enregistre exactement
    `https://shaseo.example.org/integrations/google/callback` dans les URI de redirection.
    Télécharge le JSON et protège-le comme un mot de passe.
-4. Dans **Paramètres → Hôte → Plugins → Configurer les connecteurs**, colle le JSON
+4. Ouvre la recherche (Ctrl+K ou la loupe) et choisis **Connectors**. Colle le JSON
    dans **Google OAuth client JSON** puis choisis **Save client**. Saute cette étape
    si l'administrateur a monté le fichier. Le champ reste vide après l'enregistrement.
 5. Choisis **Gmail → Add account**. Sélectionne le compte dans le navigateur, accepte

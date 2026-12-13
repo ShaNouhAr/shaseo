@@ -1,7 +1,8 @@
 # Connectors
 
 Connectors are host-owned accounts and MCP connections shared by agent providers.
-Open **Settings > Host > Plugins > Configure Connectors**. The installed list leads
+Open Search (Ctrl+K) and choose **Connectors**: Paseo's Plugins page lists installed
+plugins only, not this built-in one. The installed list leads
 to inline management; **Add connector** opens the searchable catalog or a custom
 HTTP, SSE or local-command form. The existing Settings page owns the title,
 scrolling, gutters and compact layout. Advanced options use existing expanders.
