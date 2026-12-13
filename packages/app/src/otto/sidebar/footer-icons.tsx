@@ -3,7 +3,7 @@ import { useRef } from "react";
 import type { View } from "react-native";
 import { PluginSidebarItem } from "@/plugins/sidebar-items";
 import type { SidebarNavItem } from "@/sidebar-nav/model";
-import { useSidebarNavItems } from "@/sidebar-nav/use-sidebar-nav-items";
+import { useSidebarNavItems } from "@/sidebar-nav";
 
 export function isOttoFooterIcon(item: SidebarNavItem<"footer">): boolean {
   return (

@@ -322,6 +322,14 @@ export interface ScheduleServiceOptions {
   otto?: ScheduleRuntimeHooks; // OTTO(schedules): target adapters share this scheduler's lifecycle.
 }
 
+function createDispatchReadiness() {
+  let resolve!: () => void;
+  const promise = new Promise<void>((ready) => {
+    resolve = ready;
+  });
+  return { promise, resolve };
+}
+
 export class ScheduleService {
   private readonly store: ScheduleStorePort; // OTTO(schedules): injected project/legacy registry, same lifecycle.
   private readonly otto?: ScheduleRuntimeHooks; // OTTO(schedules)
@@ -344,6 +352,9 @@ export class ScheduleService {
   private readonly runningScheduleIds = new Set<string>();
   private readonly heartbeatStops = new Map<string, () => Promise<void>>();
   private recovering = false;
+  private recovery: Promise<void> | null = null;
+  private dispatchReady: ReturnType<typeof createDispatchReadiness> | null =
+    createDispatchReadiness();
   private tickTimer: ReturnType<typeof setInterval> | null = null;
 
   private readonly onRunStarted?: () => void; // OTTO(activity)
@@ -356,10 +367,8 @@ export class ScheduleService {
     this.agentManager = options.agentManager;
     this.store =
       options.store ?? // OTTO(schedules)
-      new ScheduleStore(
-        join(options.paseoHome, "schedules"),
-        this.logger,
-        (schedule, change) => this.syncHeartbeat(schedule, change),
+      new ScheduleStore(join(options.paseoHome, "schedules"), this.logger, (schedule, change) =>
+        this.syncHeartbeat(schedule, change),
       );
     this.agentStorage = options.agentStorage;
     this.createAgent = options.createAgent;
@@ -382,10 +391,19 @@ export class ScheduleService {
             : this.executeSchedule(schedule, runId);
   }
 
-  async start(): Promise<void> {
-    if (this.tickTimer) {
-      return;
-    }
+  recover(): Promise<void> {
+    const ready = (this.dispatchReady ??= createDispatchReadiness());
+    return (this.recovery ??= this.recoverSchedules().catch((error) => {
+      if (this.dispatchReady === ready) {
+        this.recovery = null;
+        this.dispatchReady = null;
+        ready.resolve();
+      }
+      throw error;
+    }));
+  }
+
+  private async recoverSchedules(): Promise<void> {
     this.recovering = true;
     try {
       await this.recoverInterruptedRuns();
@@ -396,6 +414,14 @@ export class ScheduleService {
     for (const schedule of await this.store.list()) {
       this.syncHeartbeat(schedule, "write");
     }
+  }
+
+  async start(): Promise<void> {
+    const recovery = this.recover();
+    await recovery;
+    if (this.tickTimer || this.recovery !== recovery) {
+      return;
+    }
     const timer = setInterval(() => {
       void this.tick().catch((error) => {
         this.logger.error({ err: error }, "Failed to process schedule tick");
@@ -403,9 +429,13 @@ export class ScheduleService {
     }, SCHEDULE_TICK_INTERVAL_MS);
     (timer as unknown as { unref?: () => void }).unref?.();
     this.tickTimer = timer;
+    this.dispatchReady?.resolve();
   }
 
   async stop(): Promise<void> {
+    this.recovery = null;
+    this.dispatchReady?.resolve();
+    this.dispatchReady = null;
     if (this.tickTimer) {
       clearInterval(this.tickTimer);
       this.tickTimer = null;
@@ -715,6 +745,11 @@ export class ScheduleService {
     admitted?: ScheduleAdmission,
   ): Promise<StoredSchedule> {
     // OTTO(schedules)
+    const ready = this.dispatchReady;
+    await ready?.promise;
+    if (!this.tickTimer || this.dispatchReady !== ready) {
+      throw new Error("Schedule service stopped before dispatch");
+    }
     const schedule = await this.inspect(id);
     if (schedule.status === "completed") {
       throw new ScheduleStateConflictError(`Schedule ${id} is already completed`);

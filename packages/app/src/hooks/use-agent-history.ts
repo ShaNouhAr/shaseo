@@ -235,6 +235,8 @@ export async function fetchAgentHistoryBatch(input: {
 
 export function useAgentHistory(options: {
   serverId?: string | null;
+  /** Restrict an all-hosts query to these hosts. */
+  serverIds?: readonly string[];
   enabled?: boolean;
   search?: string;
   scope?: AgentHistoryScope; // OTTO(history)
@@ -256,8 +258,8 @@ export function useAgentHistory(options: {
   const enabled = options.enabled ?? true;
   const scope = options.scope; // OTTO(history)
   const requestedServerIds = useMemo(
-    () => (serverId ? [serverId] : daemons.map((daemon) => daemon.serverId)),
-    [daemons, serverId],
+    () => (serverId ? [serverId] : (options.serverIds ?? daemons.map((daemon) => daemon.serverId))),
+    [daemons, options.serverIds, serverId],
   );
   const searchableServerIds = useSessionStore(
     useShallow((state) =>

@@ -673,7 +673,9 @@ export class DaemonConfigStore {
         resolved.expectedTeamRoster &&
         !isEqualValue(resolved.expectedTeamRoster, this.current.agentTeams?.teams ?? [])
       )
-        throw new Error("Teams changed on this host. Reopen the Team to edit its current settings.");
+        throw new Error(
+          "Teams changed on this host. Reopen the Team to edit its current settings.",
+        );
       if (
         resolved.expectedProfileRoster &&
         !isEqualValue(resolved.expectedProfileRoster, this.current.agentProfiles ?? [])
@@ -742,6 +744,7 @@ export class DaemonConfigStore {
         ),
       ),
     );
+    assertPluginsDisableAllowed(next);
 
     const configChanged = !isEqualValue(this.current, next);
 
@@ -876,6 +879,7 @@ export class DaemonConfigStore {
       plugins: this.current.plugins,
       ...this.readSpeech(persisted),
     });
+    assertPluginsDisableAllowed(desired);
     const changedSinceLastApply = diffPaths(this.lastKnownPersisted, persisted);
     const overrideControlledPaths = compactOwnedPaths(
       changedSinceLastApply.filter((path) =>
@@ -1137,6 +1141,24 @@ function mergeMutablePatchIntoPersistedConfig(params: {
 }
 
 type PluginSources = NonNullable<MutableDaemonConfig["plugins"]>;
+
+function enabledRequiredPluginIds(plugins: MutableDaemonConfig["plugins"]): string[] {
+  return Object.entries(plugins ?? {})
+    .filter(([, source]) => source.enabled !== false && source.required === true)
+    .map(([pluginId]) => pluginId)
+    .sort((left, right) => left.localeCompare(right));
+}
+
+function assertPluginsDisableAllowed(
+  config: Pick<MutableDaemonConfig, "pluginsEnabled" | "plugins">,
+): void {
+  if (config.pluginsEnabled === true) return;
+  const requiredIds = enabledRequiredPluginIds(config.plugins);
+  if (requiredIds.length === 0) return;
+  throw new Error(
+    `Cannot disable plugins while required plugins are enabled: ${requiredIds.join(", ")}. Clear their required flag or disable them first.`,
+  );
+}
 
 // The daemon never reloads plugin entries from config.json, so its copy can be stale. Writing only
 // the entries this patch changed keeps entries other writers put on disk until the next restart.

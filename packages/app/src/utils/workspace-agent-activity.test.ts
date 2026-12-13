@@ -16,6 +16,7 @@ function agent(input: {
   archivedAt?: string | null;
   parentAgentId?: string | null;
   background?: boolean;
+  waitingOn?: number;
 }): Agent {
   return {
     serverId: "host-a",
@@ -64,6 +65,7 @@ function agent(input: {
     archivedAt: input.archivedAt ? new Date(input.archivedAt) : null,
     parentAgentId: input.parentAgentId ?? null,
     background: input.background ?? false,
+    waitingOn: input.waitingOn,
     labels: {},
   };
 }
@@ -78,6 +80,10 @@ describe("workspace agent activity index", () => {
         updatedAt: "2026-06-01T10:00:00Z",
         pendingPermissionCount: bucket === "needs_input" ? 1 : 0,
         status: bucket === "failed" ? "error" : "idle",
+        // Paseo shows an error as failed only until it is read.
+        ...(bucket === "failed"
+          ? { requiresAttention: true, attentionReason: "error" as const }
+          : {}),
       });
       const working = agent({
         id: "working",
@@ -147,6 +153,25 @@ describe("workspace agent activity index", () => {
 
     expect(result.get("workspace-open")?.status).toBe("running");
     expect(result.get("workspace-error")?.status).toBe("failed");
+  });
+
+  it("shows an agent waiting only on agents it started as waiting", () => {
+    const result = buildWorkspaceAgentActivityIndex(
+      new Map([
+        [
+          "lead",
+          agent({
+            id: "lead",
+            workspaceId: "workspace-lead",
+            status: "idle",
+            waitingOn: 3,
+            updatedAt: "2026-01-01T00:00:00.000Z",
+          }),
+        ],
+      ]),
+    );
+
+    expect(result.get("workspace-lead")?.status).toBe("waiting");
   });
 
   it("keeps the latest active root agent for each workspace", () => {
@@ -381,6 +406,7 @@ describe("workspace agent activity index", () => {
       agentId: "first",
       status: "running",
       enteredAt: new Date("2026-06-01T10:01:00.000Z"),
+      hasActiveChat: true, // OTTO(chat-identity): a running root chat also marks the workspace active.
     });
   });
 

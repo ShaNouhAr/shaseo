@@ -58,6 +58,7 @@ const styles = StyleSheet.create((theme) => ({
   needs_input: { backgroundColor: theme.colors.statusWarning },
   failed: { backgroundColor: theme.colors.statusDanger },
   attention: { backgroundColor: theme.colors.statusSuccess },
+  waiting: { backgroundColor: workspaceActivityBlue(theme.colorScheme === "dark") },
   running: { backgroundColor: workspaceActivityBlue(theme.colorScheme === "dark") },
   done: { backgroundColor: theme.colors.foregroundExtraMuted },
   surface0: { backgroundColor: theme.colors.surface0 },

@@ -1,4 +1,5 @@
 import type { AgentAddress } from "@getpaseo/protocol/addresses";
+import { isAgentBusy, isAgentTurnRunning } from "@getpaseo/protocol/agent-state-bucket";
 import { memo, useCallback, useEffect, useMemo, useRef, type ReactElement } from "react";
 import type { View } from "react-native";
 import { BackgroundWorkTrack, createHostBackgroundWorkModel } from "@/background-work";
@@ -13,7 +14,8 @@ import { useIsCompactFormFactor } from "@/constants/layout";
 import { usePaneContext } from "@/panels/pane-context";
 import { useSettings } from "@/hooks/use-settings";
 import { PluginComposerPillItems, PluginComposerPills } from "@/plugins";
-import { useSessionStore } from "@/stores/session-store";
+import { AgentHeartbeatsTrack } from "@/schedules/agent-heartbeats-track";
+import { selectAgentTurnPresentation, useSessionStore } from "@/stores/session-store";
 import {
   useArchiveFinishedSubagents,
   useArchiveSubagent,
@@ -23,6 +25,7 @@ import {
 } from "@/subagents";
 import { ParentAgentPill } from "@/subagents/parent";
 import { SubagentsTrack } from "@/subagents/track";
+import { isInOtherWorkspace } from "@/subagents/workspace-meta";
 import type { TodoEntry } from "@/types/stream";
 import { navigateToAgent } from "@/utils/navigate-to-agent";
 import { buildWorkspaceTabPersistenceKey, type WorkspaceTabTarget } from "@/workspace-tabs/model";
@@ -65,10 +68,20 @@ export const AgentTracks = memo(function AgentTracks({
     onContextHealthVisibility?.(hasHealth);
     return () => onContextHealthVisibility?.(false);
   }, [hasHealth, onContextHealthVisibility]); // OTTO(context-health)
-  const backgroundWorkCount = useSessionStore((state) => {
+  const backgroundWorkSummary = useSessionStore((state) => {
     const session = state.sessions[serverId];
     const agent = session?.agents.get(agentId) ?? session?.agentDetails.get(agentId);
-    return agent?.backgroundWork?.count ?? 0;
+    return agent?.backgroundWork;
+  });
+  // The same turn state the tab reads, so a follow-up being sent turns both marks to running.
+  const backgroundWorkBucket = useSessionStore((state) => {
+    const session = state.sessions[serverId];
+    const agent = session?.agents.get(agentId) ?? session?.agentDetails.get(agentId);
+    const turnRunning =
+      selectAgentTurnPresentation(session, agentId).isActive ||
+      isAgentTurnRunning({ status: agent?.status });
+    if (turnRunning) return "running";
+    return agent && isAgentBusy(agent) ? "waiting" : null;
   });
   const backgroundModel = useMemo(
     () => createHostBackgroundWorkModel(serverId, agentId),
@@ -100,8 +113,12 @@ export const AgentTracks = memo(function AgentTracks({
       const agent = session?.agents.get(subagentId) ?? session?.agentDetails.get(subagentId);
       // A subagent in another workspace lives in that workspace's tabs.
       if (
-        targetServerId !== serverId ||
-        (agent?.workspaceId && agent.workspaceId !== workspaceId)
+        isInOtherWorkspace({
+          serverId,
+          workspaceId,
+          rowServerId: targetServerId,
+          rowWorkspaceId: agent?.workspaceId,
+        })
       ) {
         navigateToAgent({ serverId: targetServerId, agentId: subagentId });
         return;
@@ -143,11 +160,17 @@ export const AgentTracks = memo(function AgentTracks({
           report={health.report}
         />
       ) : null}
-      <BackgroundWorkTrack model={backgroundModel} count={backgroundWorkCount} />
+      <BackgroundWorkTrack
+        model={backgroundModel}
+        summary={backgroundWorkSummary}
+        bucket={backgroundWorkBucket}
+      />
+      <AgentHeartbeatsTrack serverId={serverId} agentId={agentId} />
       {parentAgentId ? <ParentAgentPill serverId={serverId} parentAgentId={parentAgentId} /> : null}
       <AgentTaskList tasks={tasks} />
       <SubagentsTrack
         serverId={serverId}
+        workspaceId={workspaceId}
         rows={subagentRows}
         onOpenSubagent={handleOpenSubagent}
         onOpenProviderSubagent={handleOpenProviderSubagent}

@@ -15,6 +15,7 @@ import { SpeechPlaybackProvider } from "@/otto/speech/playback-context"; // OTTO
 import { speechGain } from "@/otto/speech/gain"; // OTTO(speech)
 import { speechDevicePreferences } from "@/otto/speech/device"; // OTTO(speech)
 import { wakeAwareAudioEngine } from "@/otto/speech/wake/capture-ownership"; // OTTO(wake-word)
+import { pluginAudioOutput } from "@/plugins/audio-output";
 import {
   createVoiceRuntime,
   type VoiceRuntime,
@@ -167,6 +168,8 @@ export function VoiceProvider({ children }: VoiceProviderProps) {
 
   const engine = engineRef.current;
   const runtime = runtimeRef.current!;
+
+  useEffect(() => pluginAudioOutput.attach(engine), [engine]);
 
   useEffect(() => {
     return () => {

@@ -1,4 +1,5 @@
-import { useMemo, type Ref } from "react";
+import { SplitDropPreviewLayer } from "./split-drop-preview-layer";
+import { useCallback, useMemo, useState, type Ref } from "react";
 import { useDroppable } from "@dnd-kit/core";
 import { View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
@@ -34,6 +35,15 @@ export function SplitDropZone({ paneId, active, preview }: SplitDropZoneProps) {
     },
   });
 
+  const [anchor, setAnchor] = useState<unknown>(null);
+  const anchorRef = useCallback(
+    (node: unknown) => {
+      setNodeRef(node as HTMLElement | null);
+      setAnchor(node);
+    },
+    [setNodeRef],
+  );
+
   const previewStyles = useMemo(() => {
     if (!preview || preview.paneId !== paneId) {
       return null;
@@ -49,11 +59,13 @@ export function SplitDropZone({ paneId, active, preview }: SplitDropZoneProps) {
   }
 
   return (
-    <View ref={setNodeRef as unknown as Ref<View>} style={styles.overlay} pointerEvents="none">
+    <View ref={anchorRef as Ref<View>} style={styles.overlay} pointerEvents="none">
       {previewStyles ? (
         <WorkspaceTabDropLayer>
-          <View pointerEvents="none" style={previewStyles.overlay} />
-          <View pointerEvents="none" style={previewStyles.frame} />
+          <SplitDropPreviewLayer anchor={anchor}>
+            <View testID="split-drop-preview" pointerEvents="none" style={previewStyles.overlay} />
+            <View pointerEvents="none" style={previewStyles.frame} />
+          </SplitDropPreviewLayer>
         </WorkspaceTabDropLayer>
       ) : null}
     </View>

@@ -58,26 +58,28 @@ export function TextFileToolbar({
       <PaneContentToolbar testID="file-panel-bar">
         <View style={styles.row}>
           <View style={styles.metadata}>
-            {showMetadata ? (
-              <>
-                <Text
-                  style={styles.whisper}
-                  numberOfLines={1}
-                  accessibilityLabel={t("panels.file.editor.fileSize", {
-                    size: formatFileSize(size),
-                  })}
-                >
-                  {formatFileSize(size)}
-                </Text>
-                <Text
-                  style={styles.whisper}
-                  numberOfLines={1}
-                  accessibilityLabel={t("panels.file.editor.lines", { count: lineCount })}
-                >
-                  {t("panels.file.editor.lines", { count: lineCount })}
-                </Text>
-              </>
-            ) : null /* OTTO(editor) */}
+            {
+              showMetadata ? (
+                <>
+                  <Text
+                    style={styles.whisper}
+                    numberOfLines={1}
+                    accessibilityLabel={t("panels.file.editor.fileSize", {
+                      size: formatFileSize(size),
+                    })}
+                  >
+                    {formatFileSize(size)}
+                  </Text>
+                  <Text
+                    style={styles.whisper}
+                    numberOfLines={1}
+                    accessibilityLabel={t("panels.file.editor.lines", { count: lineCount })}
+                  >
+                    {t("panels.file.editor.lines", { count: lineCount })}
+                  </Text>
+                </>
+              ) : null /* OTTO(editor) */
+            }
           </View>
           <View
             style={styles.status}
@@ -120,7 +122,7 @@ export function TextFileToolbar({
             ) : null}
           </View>
           {actions /* OTTO(editor) */}
-          {modeControl ?? /* OTTO(editor) */
+          {modeControl /* OTTO(editor) */ ??
             (view && onViewChange ? (
               <SegmentedControl
                 size="sm"

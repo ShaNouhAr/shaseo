@@ -14,6 +14,7 @@ import { pluginButtonStore } from "./buttons";
 import type { InstalledPlugin } from "./types";
 import { createBrainPluginUi } from "@/otto/brain/integration/client-bridge";
 import { pluginWorkspaceLayoutSource } from "./workspace-layout";
+import { defaultSidebarViewSelectionStore } from "./sidebar-view/selection";
 
 export function createPluginClientRuntime(
   installation: InstalledPlugin,
@@ -37,6 +38,8 @@ export function createPluginClientRuntime(
     i18n: installation.i18n,
     playAudio: createPlayAudio(audio, installation.lifetime.signal),
     hosts: getPluginClientApi(installation).hosts,
+    lifetimeSignal: installation.lifetime.signal,
+    sidebarViewStore: defaultSidebarViewSelectionStore,
     addComposerPill(contribution) {
       return pluginButtonStore.addComposerPill(installation, contribution);
     },

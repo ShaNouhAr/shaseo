@@ -2,8 +2,11 @@
 import { useCallback, useState, type ReactNode, type RefObject } from "react";
 import { View, type LayoutChangeEvent } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
-import { SidebarSeparator } from "@/components/sidebar/sidebar-separator";
 
+/**
+ * Paseo's footer rows (Usage and plugin rows) with their padding and the hairline gap under them,
+ * both dropped while every row renders nothing.
+ */
 export function OttoSidebarFooterContent({
   children,
   rowsRef,
@@ -25,7 +28,7 @@ export function OttoSidebarFooterContent({
           {children}
         </View>
       </View>
-      {hasContent ? <SidebarSeparator testID="sidebar-footer-separator" /> : null}
+      {hasContent ? <View style={styles.gap} /> : null}
     </>
   );
 }
@@ -33,4 +36,5 @@ export function OttoSidebarFooterContent({
 const styles = StyleSheet.create((theme) => ({
   spacing: { paddingVertical: theme.spacing[1.5] },
   rows: { paddingHorizontal: theme.spacing[2], gap: 2 },
+  gap: { height: theme.borderWidth[1] },
 }));

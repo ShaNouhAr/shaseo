@@ -1,9 +1,8 @@
 import MessageSquareText from "lucide-react-native/icons/message-square-text";
-import { useMemo } from "react";
 import { Text, View } from "react-native";
 import { StyleSheet, withUnistyles } from "react-native-unistyles";
 import { HighlightedText } from "@/components/ui/highlighted-text";
-import { findHighlightRanges } from "@/components/ui/highlighted-text-segments";
+import { useQueryHighlightRanges } from "@/command-center/row-state";
 
 export interface ChatMessageResult {
   kind: "message";
@@ -18,14 +17,9 @@ const MessageIcon = withUnistyles(MessageSquareText, (theme) => ({
   color: theme.colors.foregroundMuted,
 }));
 
-export function ChatMessageSearchRow({
-  result,
-  query,
-}: {
-  result: ChatMessageResult;
-  query: string;
-}) {
-  const ranges = useMemo(() => findHighlightRanges(query, result.snippet), [query, result.snippet]);
+/** Reads the query from the command center's row state, like Paseo's own result rows. */
+export function ChatMessageSearchRow({ result }: { result: ChatMessageResult }) {
+  const ranges = useQueryHighlightRanges(result.snippet);
   return (
     <View style={styles.row} testID="command-center-chat-message">
       <View style={styles.icon}>
@@ -44,6 +38,11 @@ export function ChatMessageSearchRow({
       </View>
     </View>
   );
+}
+
+/** The search field's progress label: file search keeps Paseo's wording while it runs. */
+export function chatSearchLoadingLabel(fileSearchLoading: boolean, searchingFiles: string): string {
+  return fileSearchLoading ? searchingFiles : "Searching chat messages";
 }
 
 export function ChatSearchStatus({ message }: { message: string }) {

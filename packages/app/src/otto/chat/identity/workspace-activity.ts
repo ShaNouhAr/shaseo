@@ -13,6 +13,8 @@ const PRIORITY: readonly SidebarStateBucket[] = [
   "failed",
   "attention",
   "running",
+  // Paseo v0.21: waiting on background work or other agents is busy, below a running turn.
+  "waiting",
   "done",
 ];
 export function workspaceStatusPriority(status: SidebarStateBucket): number {
@@ -20,11 +22,13 @@ export function workspaceStatusPriority(status: SidebarStateBucket): number {
 }
 function activityStatus(agent: Agent): SidebarStateBucket {
   let status = agent.status;
-  if (agent.turn.phase === "open") status = "running";
+  // Paseo v0.21: a turn that is starting or closing counts as running too.
+  if (agent.turn.phase !== "idle") status = "running";
   else if (status === "running") status = "idle";
   return deriveSidebarStateBucket({
     status,
     backgroundWork: agent.backgroundWork, // Paseo v0.18: background work keeps a workspace active.
+    waitingOn: agent.waitingOn, // Paseo v0.21: the daemon's count of what the agent waits on.
     pendingPermissionCount: agent.pendingPermissions.length,
     requiresAttention: agent.requiresAttention,
     attentionReason: agent.attentionReason,

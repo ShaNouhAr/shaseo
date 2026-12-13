@@ -1,10 +1,9 @@
 import { ActivityIndicator, View, type ViewStyle } from "react-native";
 import { StyleSheet, withUnistyles } from "react-native-unistyles";
 import { useTranslation } from "react-i18next";
-import ChevronDown from "lucide-react-native/icons/chevron-down";
-import ChevronRight from "lucide-react-native/icons/chevron-right";
 import CircleAlert from "lucide-react-native/icons/circle-alert";
-import { ProjectIconView } from "@/components/project-icon-view";
+import { archivedMarkStyles, archivedRowRecedes } from "@/components/archived-mark";
+import { projectIconInitial, ProjectIconView } from "@/components/project-icon-view";
 import { getStatusBucketLabel } from "@/hooks/sidebar-status-view-model";
 import { densityIconBox, densityIconProps } from "@/styles/density";
 import type { Theme } from "@/styles/theme";
@@ -14,7 +13,6 @@ import {
   type ProjectStatusBadgeContent,
   type ProjectStatusBadgeDotBucket,
 } from "@/utils/project-status-badge-content";
-import { projectIconPlaceholderLabelFromDisplayName } from "@/utils/project-display-name";
 import { getStatusDotColor } from "@/utils/status-dot-color";
 import {
   STATUS_INDICATOR_ALERT_SIZE,
@@ -56,8 +54,8 @@ const needsInputColorMapping = (theme: Theme) => ({
 });
 
 /**
- * Leading slot of a sidebar project row: chevron on hover, archive spinner while removing,
- * otherwise the project icon carrying the project's aggregate workspace status.
+ * Leading slot of a sidebar project row: archive spinner while removing, otherwise the project
+ * icon carrying the project's aggregate workspace status.
  */
 export function ProjectLeadingVisual({
   displayName,
@@ -65,8 +63,6 @@ export function ProjectLeadingVisual({
   statusBucket,
   projectViewKey,
   backdrop,
-  chevron = null,
-  showChevron = false,
   isArchiving = false,
   hasActiveChat = false,
 }: {
@@ -77,19 +73,9 @@ export function ProjectLeadingVisual({
   projectViewKey: string;
   /** The row's current background, so the status badge can knock out of it. */
   backdrop: SidebarSurfaceBackdrop;
-  chevron?: "expand" | "collapse" | null;
-  showChevron?: boolean;
   isArchiving?: boolean;
   hasActiveChat?: boolean; // OTTO(chat-identity): explicit root-chat activity from the same workspace entries.
 }) {
-  if (showChevron && chevron !== null) {
-    return (
-      <View style={styles.projectLeadingVisualSlot}>
-        <ProjectInlineChevron chevron={chevron} />
-      </View>
-    );
-  }
-
   if (isArchiving) {
     return (
       <View style={styles.projectLeadingVisualSlot} testID="project-status-indicator-archiving">
@@ -123,6 +109,7 @@ export function ProjectStatusIndicator({
   backdrop,
   loading = false,
   hasActiveChat = false,
+  archived = false,
   testID,
 }: {
   iconDataUri: string | null;
@@ -133,12 +120,12 @@ export function ProjectStatusIndicator({
   backdrop: SidebarSurfaceBackdrop;
   loading?: boolean;
   hasActiveChat?: boolean; // OTTO(chat-identity): motion does not replace the semantic status.
+  /** An archived workspace has no status: no badge, and the icon recedes with the row. */
+  archived?: boolean;
   testID?: string;
 }) {
   const { t } = useTranslation();
-  const placeholderInitial = projectIconPlaceholderLabelFromDisplayName(displayName)
-    .charAt(0)
-    .toUpperCase();
+  const placeholderInitial = projectIconInitial(displayName);
   // A row that's still starting up and a row that's working are both "busy", and at this size
   // there's no room to draw the difference — so `loading` just resolves to the running bucket
   // and they share one badge.
@@ -156,12 +143,14 @@ export function ProjectStatusIndicator({
       }
     >
       <View style={styles.projectIconBox}>
-        <ProjectIcon
-          iconDataUri={iconDataUri}
-          placeholderInitial={placeholderInitial}
-          projectViewKey={projectViewKey}
-        />
-        {hasActiveChat ? (
+        <View style={archived && archivedRowRecedes(backdrop) && archivedMarkStyles.receded}>
+          <ProjectIcon
+            iconDataUri={iconDataUri}
+            placeholderInitial={placeholderInitial}
+            projectViewKey={projectViewKey}
+          />
+        </View>
+        {!archived && hasActiveChat ? (
           <View
             role="status"
             accessibilityLabel={getStatusBucketLabel(statusBucket ?? "running", t)}
@@ -171,7 +160,7 @@ export function ProjectStatusIndicator({
             <StatusRing backdrop={backdrop} centerBucket={statusBucket ?? "running"} />
           </View>
         ) : null}
-        {!hasActiveChat && badgeContent !== null && badgeBucket !== null ? (
+        {!archived && !hasActiveChat && badgeContent !== null && badgeBucket !== null ? (
           <ProjectStatusBadge
             content={badgeContent}
             statusBucket={badgeBucket}
@@ -248,19 +237,9 @@ function ProjectIcon({
   );
 }
 
-function ProjectInlineChevron({ chevron }: { chevron: "expand" | "collapse" | null }) {
-  if (chevron === null) {
-    return null;
-  }
-  if (chevron === "collapse") {
-    return <ChevronDown size={14} color="#9ca3af" />;
-  }
-  return <ChevronRight size={14} color="#9ca3af" />;
-}
-
 function getStatusDotColorStyle(bucket: ProjectStatusBadgeDotBucket): ViewStyle {
   if (bucket === "failed") return styles.statusDotFailed;
-  if (bucket === "running") return styles.statusDotRunning;
+  if (bucket === "running" || bucket === "waiting") return styles.statusDotRunning;
   return styles.statusDotAttention;
 }
 

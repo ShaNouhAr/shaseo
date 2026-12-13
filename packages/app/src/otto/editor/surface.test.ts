@@ -38,7 +38,11 @@ function fixture(route: (method: string, input: unknown) => Promise<unknown>) {
   // Paseo 0.18 opens the editor from a file handle; an in-memory session stands in for the daemon.
   const session = new InMemoryFileSession();
   session.put("file.ts", "const value = 1;");
-  const handle = new FileHandle(session, { cwd: "/workspace", path: "file.ts" }, "/workspace/file.ts");
+  const handle = new FileHandle(
+    session,
+    { cwd: "/workspace", path: "file.ts" },
+    "/workspace/file.ts",
+  );
   const model = new FileEditorModel({ file: handle.file });
   const navigate = vi.fn();
   const surface = new EditorSurface({

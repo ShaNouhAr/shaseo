@@ -46,11 +46,7 @@ function PreviewRenderer({
           size="sm"
         />
       </SettingsRow>
-      <DiffViewer
-        diffLines={lines}
-        structuralSource={source}
-        previewPresentation={presentation}
-      />
+      <DiffViewer diffLines={lines} structuralSource={source} previewPresentation={presentation} />
     </>
   );
 }

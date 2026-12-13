@@ -28,7 +28,9 @@ interface StoredConnectionLike {
 const PASEO_RELAY_CONNECTION_ID = `relay:wss:${DEFAULT_RELAY_ENDPOINT}`;
 
 // Paseo 0.18 keeps unreadable stored connections as `unknown`; only relay records are migrated.
-function isRelayConnection(connection: unknown): connection is StoredConnectionLike & StoredRelayConnection {
+function isRelayConnection(
+  connection: unknown,
+): connection is StoredConnectionLike & StoredRelayConnection {
   return (
     typeof connection === "object" &&
     connection !== null &&

@@ -1,113 +1,76 @@
-import { router, usePathname } from "expo-router";
-import CalendarClock from "lucide-react-native/icons/calendar-clock";
-import History from "lucide-react-native/icons/rotate-ccw-clock";
-import Plus from "lucide-react-native/icons/plus";
-import Search from "lucide-react-native/icons/search";
-import { memo, useCallback, useMemo, useRef, type ComponentType, type ReactNode } from "react";
-import { useTranslation } from "react-i18next";
-import type { View, StyleProp, ViewStyle } from "react-native";
-// OTTO(sidebar-navigation): keep the native navigation handlers; project their placement and presentation.
-import { SidebarNavigationRow } from "@/otto/sidebar/navigation-row";
-import { SidebarShortcutGrid } from "@/otto/sidebar/shortcut-grid";
-import { isWorkspaceHeaderAction, workspaceHeaderActions } from "@/otto/sidebar/navigation-layout";
-import { useShortcutKeys } from "@/keyboard";
+import { router } from "expo-router";
+import { useCallback, useMemo, useRef } from "react";
+import { View, type StyleProp, type ViewStyle } from "react-native";
 import { PluginSidebarItem } from "@/plugins/sidebar-items";
+// OTTO(sidebar-navigation): plugin shortcuts keep the two-column grid; FORK(sidebar-grid) drops empty cells.
+import { SidebarShortcutGrid } from "@/otto/sidebar/shortcut-grid";
 import { canCreateWorktreeForProjectKind } from "@/projects/host-projects";
-import { useHostFeature } from "@/runtime/host-features";
-import {
-  builtinSidebarNavLabelKey,
-  builtinSidebarNavShortcutAction,
-  type BuiltinSidebarNavId,
-} from "@/sidebar-nav/model";
-import { useSidebarNavItems } from "@/sidebar-nav/use-sidebar-nav-items";
-import { useKeyboardShortcutsStore } from "@/stores/keyboard-shortcuts-store";
+import { selectHostFeature } from "@/runtime/host-features";
+import { shownSidebarItems, useSidebarArrangement } from "@/sidebar-nav";
 import { useActiveWorkspaceSelection } from "@/stores/navigation-active-workspace-store";
-import { useWorkspace } from "@/stores/session-store-hooks";
-import {
-  buildNewWorkspaceRoute,
-  buildSchedulesRoute,
-  buildSessionsRoute,
-} from "@/utils/host-routes";
+import { useSessionStore } from "@/stores/session-store";
+import { selectWorkspace } from "@/stores/session-store-hooks/selectors";
+import { buildNewWorkspaceRoute } from "@/utils/host-routes";
 
 interface SidebarNavRowProps {
   onBeforeNavigate?: () => void;
-  iconOnly?: boolean;
 }
 
 interface SidebarNavRowsProps extends SidebarNavRowProps {
   /** Style for the group wrapper, which the sidebar owns. */
   style?: StyleProp<ViewStyle>;
-  /** Compact close control, aligned beside the first shortcut row. */
-  firstRowTrailing?: ReactNode;
 }
 
-/** The top-level items the user keeps visible, in display order. */
+/** The top-level plugin items the user keeps visible, in display order. */
 export function useVisibleSidebarNavItems() {
-  const { items } = useSidebarNavItems("header");
-  return useMemo(() => items.filter((item) => item.visible), [items]);
+  const { arrangement } = useSidebarArrangement("wide");
+  return useMemo(() => shownSidebarItems(arrangement.header), [arrangement]);
 }
 
 /**
- * Top-level sidebar navigation, ordered and filtered by the user's
- * `sidebarNavItems` preference. Renders nothing — not even the bordered group
- * wrapper — when every item is hidden and there is no `firstRowTrailing`.
+ * Top-level sidebar plugin navigation, ordered and filtered by the user's
+ * `sidebarNavItems` preference. Renders nothing — not even the group wrapper —
+ * when no plugin items are visible.
  */
-export function SidebarNavRows({ style, onBeforeNavigate, firstRowTrailing }: SidebarNavRowsProps) {
-  const allVisibleItems = useVisibleSidebarNavItems();
-  // OTTO(sidebar-navigation): History, Search and New workspace live in the Workspaces header.
-  const visibleItems = useMemo(
-    () => allVisibleItems.filter((item) => !isWorkspaceHeaderAction(item)),
-    [allVisibleItems],
-  );
+export function SidebarNavRows({ style, onBeforeNavigate }: SidebarNavRowsProps) {
+  const visibleItems = useVisibleSidebarNavItems();
   const groupRef = useRef<View | null>(null);
 
-  // FORK(no-crew): no Team switcher above the shortcuts.
-  if (visibleItems.length === 0 && !firstRowTrailing) return null;
-
-  const rows = visibleItems.map((item) => {
-    let content: ReactNode;
-    if (item.kind === "plugin") {
-      content = (
-        <PluginSidebarItem
-          key={item.key}
-          group={item.group}
-          section="header"
-          fallbackAnchorRef={groupRef}
-          onBeforeNavigate={onBeforeNavigate}
-        />
-      );
-    } else {
-      const Row = BUILTIN_ROWS[item.id];
-      content = <Row key={item.key} onBeforeNavigate={onBeforeNavigate} />;
-    }
-    return {
-      key: item.key,
-      content,
-    };
-  });
+  if (visibleItems.length === 0) return null;
 
   return (
     <SidebarShortcutGrid
       groupRef={groupRef}
       style={style}
-      items={rows}
-      trailing={firstRowTrailing}
+      items={visibleItems.map((item) => ({
+        key: item.key,
+        content: (
+          <PluginSidebarItem
+            key={item.key}
+            group={item.group}
+            section="header"
+            fallbackAnchorRef={groupRef}
+            onBeforeNavigate={onBeforeNavigate}
+          />
+        ),
+      }))}
     />
   );
 }
 
-const SidebarNewWorkspaceRow = memo(function SidebarNewWorkspaceRow({
-  onBeforeNavigate,
-  iconOnly,
-}: SidebarNavRowProps) {
-  const { t } = useTranslation();
-  const shortcutKeys = useShortcutKeys(builtinSidebarNavShortcutAction("new-workspace"));
-  const activeWorkspaceSelection = useActiveWorkspaceSelection();
-  const activeWorkspaceServerId = activeWorkspaceSelection?.serverId ?? null;
-  const activeWorkspaceId = activeWorkspaceSelection?.workspaceId ?? null;
-  const activeWorkspace = useWorkspace(activeWorkspaceServerId, activeWorkspaceId);
-  const supportsWorkspaceMultiplicity = useHostFeature(
-    activeWorkspaceServerId,
+export function resolveOpenNewWorkspaceRoute(
+  sessionState: ReturnType<typeof useSessionStore.getState>,
+  serverId: string | null,
+  workspaceId: string | null,
+) {
+  if (!serverId) {
+    return buildNewWorkspaceRoute();
+  }
+
+  const activeWorkspace = selectWorkspace(sessionState, serverId, workspaceId);
+  const supportsWorkspaceMultiplicity = selectHostFeature(
+    sessionState,
+    serverId,
     "workspaceMultiplicity",
   );
   const canUseActiveWorkspaceContext = Boolean(
@@ -115,112 +78,31 @@ const SidebarNewWorkspaceRow = memo(function SidebarNewWorkspaceRow({
     (supportsWorkspaceMultiplicity || canCreateWorktreeForProjectKind(activeWorkspace.projectKind)),
   );
 
-  const handlePress = useCallback(() => {
+  return buildNewWorkspaceRoute(
+    activeWorkspace && canUseActiveWorkspaceContext
+      ? {
+          serverId,
+          sourceDirectory: activeWorkspace.projectRootPath,
+          projectId: activeWorkspace.projectId,
+        }
+      : { serverId },
+  );
+}
+
+/** Opens New workspace, in the active workspace's project when its host can make another one. */
+export function useOpenNewWorkspace(onBeforeNavigate?: () => void): () => void {
+  const activeWorkspaceSelection = useActiveWorkspaceSelection();
+  const activeWorkspaceServerId = activeWorkspaceSelection?.serverId ?? null;
+  const activeWorkspaceId = activeWorkspaceSelection?.workspaceId ?? null;
+
+  return useCallback(() => {
     onBeforeNavigate?.();
-    router.push(
-      activeWorkspaceServerId
-        ? buildNewWorkspaceRoute(
-            activeWorkspace && canUseActiveWorkspaceContext
-              ? {
-                  serverId: activeWorkspaceServerId,
-                  sourceDirectory: activeWorkspace.projectRootPath,
-                  projectId: activeWorkspace.projectId,
-                }
-              : { serverId: activeWorkspaceServerId },
-          )
-        : buildNewWorkspaceRoute(),
+    router.navigate(
+      resolveOpenNewWorkspaceRoute(
+        useSessionStore.getState(),
+        activeWorkspaceServerId,
+        activeWorkspaceId,
+      ),
     );
-  }, [activeWorkspace, activeWorkspaceServerId, canUseActiveWorkspaceContext, onBeforeNavigate]);
-
-  return (
-    <SidebarNavigationRow
-      iconOnly={iconOnly}
-      icon={Plus}
-      label={t(builtinSidebarNavLabelKey("new-workspace"))}
-      onPress={handlePress}
-      testID="sidebar-global-new-workspace"
-      variant="compact"
-      shortcutKeys={shortcutKeys}
-    />
-  );
-});
-
-function SidebarHistoryRow({ onBeforeNavigate, iconOnly }: SidebarNavRowProps) {
-  const { t } = useTranslation();
-  const pathname = usePathname();
-  const handlePress = useCallback(() => {
-    onBeforeNavigate?.();
-    router.push(buildSessionsRoute());
-  }, [onBeforeNavigate]);
-
-  return (
-    <SidebarNavigationRow
-      iconOnly={iconOnly}
-      icon={History}
-      label={t(builtinSidebarNavLabelKey("history"))}
-      onPress={handlePress}
-      isActive={pathname.includes("/sessions")}
-      testID="sidebar-sessions"
-      variant="compact"
-    />
-  );
-}
-
-function SidebarSearchRow({ onBeforeNavigate, iconOnly }: SidebarNavRowProps) {
-  const { t } = useTranslation();
-  const shortcutKeys = useShortcutKeys(builtinSidebarNavShortcutAction("search"));
-  const setCommandCenterOpen = useKeyboardShortcutsStore((state) => state.setCommandCenterOpen);
-  const handlePress = useCallback(() => {
-    setCommandCenterOpen(true);
-  }, [setCommandCenterOpen]);
-
-  return (
-    <SidebarNavigationRow
-      iconOnly={iconOnly}
-      icon={Search}
-      label={t(builtinSidebarNavLabelKey("search"))}
-      onPress={handlePress}
-      testID="sidebar-search"
-      variant="compact"
-      shortcutKeys={shortcutKeys}
-    />
-  );
-}
-
-function SidebarSchedulesRow({ onBeforeNavigate, iconOnly }: SidebarNavRowProps) {
-  const { t } = useTranslation();
-  const pathname = usePathname();
-  const handlePress = useCallback(() => {
-    onBeforeNavigate?.();
-    router.push(buildSchedulesRoute());
-  }, [onBeforeNavigate]);
-
-  return (
-    <SidebarNavigationRow
-      iconOnly={iconOnly}
-      icon={CalendarClock}
-      label={t(builtinSidebarNavLabelKey("schedules"))}
-      onPress={handlePress}
-      isActive={pathname.includes("/schedules")}
-      testID="sidebar-schedules"
-      variant="compact"
-    />
-  );
-}
-
-const BUILTIN_ROWS: Record<BuiltinSidebarNavId, ComponentType<SidebarNavRowProps>> = {
-  "new-workspace": SidebarNewWorkspaceRow,
-  history: SidebarHistoryRow,
-  search: SidebarSearchRow,
-  schedules: SidebarSchedulesRow,
-};
-
-/** OTTO(sidebar-navigation): reuse each builtin's route and shortcut in the Workspaces header. */
-export function SidebarWorkspaceActions({ onBeforeNavigate }: SidebarNavRowProps) {
-  const { items } = useSidebarNavItems("header");
-  return workspaceHeaderActions(items).map((item) => {
-    if (item.kind !== "builtin") return null;
-    const Row = BUILTIN_ROWS[item.id];
-    return <Row key={item.key} iconOnly onBeforeNavigate={onBeforeNavigate} />;
-  });
+  }, [activeWorkspaceId, activeWorkspaceServerId, onBeforeNavigate]);
 }

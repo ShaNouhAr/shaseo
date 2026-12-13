@@ -1,3 +1,4 @@
+// OTTO(history): retained by the fork history screen.
 import Archive from "lucide-react-native/icons/archive";
 import { useTranslation } from "react-i18next";
 import { withUnistyles } from "react-native-unistyles";

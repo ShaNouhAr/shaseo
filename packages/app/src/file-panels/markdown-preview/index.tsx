@@ -8,6 +8,7 @@ import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
 import { useMemo, type ComponentProps } from "react";
 import { Text, View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
+import { useIsCompactFormFactor } from "@/constants/layout";
 import { parseMarkdownPreviewDocument } from "./document";
 
 export function FileMarkdownPreview({
@@ -25,12 +26,15 @@ export function FileMarkdownPreview({
   serverId?: string;
   contextMenuItems?: ComponentProps<typeof MarkdownRenderer>["contextMenuItems"]; // OTTO(editor)
 }) {
+  const isCompact = useIsCompactFormFactor();
   const document = useMemo(() => parseMarkdownPreviewDocument(source), [source]);
   const environment = useAssistantFileLinkEnvironment();
   const relativePathBase = resolveMarkdownFileDirectory({ markdownPath: filePath, workspaceRoot });
 
   return (
-    <View style={styles.outerGutter}>
+    <View
+      style={[styles.outerGutter, isCompact ? styles.outerGutterCompact : styles.outerGutterWide]}
+    >
       <View style={styles.readingFrame} testID="markdown-preview-frame">
         {document.frontMatter.length > 0 ? (
           <View style={styles.frontMatterTable} testID="markdown-front-matter">
@@ -74,11 +78,13 @@ export function FileMarkdownPreview({
 const styles = StyleSheet.create((theme) => ({
   outerGutter: {
     width: "100%",
-    paddingHorizontal: {
-      xs: theme.spacing[3],
-      md: theme.spacing[4],
-    },
     paddingVertical: theme.spacing[4],
+  },
+  outerGutterCompact: {
+    paddingHorizontal: theme.spacing[3],
+  },
+  outerGutterWide: {
+    paddingHorizontal: theme.spacing[4],
   },
   readingFrame: {
     width: "100%",

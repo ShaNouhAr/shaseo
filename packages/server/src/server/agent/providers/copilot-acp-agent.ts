@@ -18,6 +18,8 @@ import {
   type ACPBeforeModeWriteResult,
   type ACPProviderModeWriteResult,
   type ACPProviderModeWriterContext,
+  type ACPToolSnapshot,
+  type ACPToolSnapshotTransformer,
   type SessionStateResponse,
 } from "./acp-agent.js";
 import {
@@ -41,6 +43,7 @@ const COPILOT_CAPABILITIES: AgentCapabilityFlags = {
   supportsSessionListing: true,
   supportsDynamicModes: true,
   supportsMcpServers: true,
+  supportsAppendSystemPrompt: false,
   supportsReasoningStream: true,
   supportsToolInvocations: true,
   supportsRewindConversation: false,
@@ -116,6 +119,7 @@ export class CopilotACPAgentClient extends ACPAgentClient {
       configOptionsTransformer: transformCopilotConfigOptions,
       configFeatureOptions: [COPILOT_AGENT_FEATURE_OPTION],
       modeIdTransformer: transformCopilotModeId,
+      toolSnapshotTransformer: transformCopilotToolSnapshot,
       providerModeWriter: writeCopilotProviderMode,
       beforeModeWriter: beforeCopilotModeWriter,
       capabilities: COPILOT_CAPABILITIES,
@@ -159,6 +163,22 @@ export class CopilotACPAgentClient extends ACPAgentClient {
     }
   }
 }
+
+/**
+ * Copilot sends no tool name. It titles the first update of an MCP call `<server>-<tool>`, and
+ * later updates keep the identity read from that one.
+ */
+export const transformCopilotToolSnapshot: ACPToolSnapshotTransformer = (
+  snapshot,
+  { mcpServerNames },
+): ACPToolSnapshot => {
+  if (snapshot.mcp || snapshot.kind !== "other") return snapshot;
+  const matches = mcpServerNames.flatMap((server) => {
+    const tool = snapshot.title.slice(server.length + 1);
+    return snapshot.title.startsWith(`${server}-`) && tool ? [{ server, tool }] : [];
+  });
+  return matches.length === 1 ? { ...snapshot, mcp: matches[0] } : snapshot;
+};
 
 export function transformCopilotSessionResponse(
   response: SessionStateResponse,

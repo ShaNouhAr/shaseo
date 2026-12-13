@@ -141,7 +141,8 @@ function nudgeOrResetControl(session, connectionId) {
     setTimeout(() => {
       if (!session.tagged(`client:${connectionId}`).length) return;
       if (session.tagged(`server:${connectionId}`).length) return;
-      for (const ws of session.tagged("server-control")) safeClose(ws, 1011, "Control unresponsive");
+      for (const ws of session.tagged("server-control"))
+        safeClose(ws, 1011, "Control unresponsive");
     }, 5_000).unref();
   }, 10_000).unref();
 }
@@ -155,7 +156,8 @@ function attachV2(session, ws, role, serverId, requestedConnectionId) {
   const isServerData = role === "server" && Boolean(connectionId);
 
   if (isControl) {
-    for (const old of session.tagged("server-control")) safeClose(old, 1008, "Replaced by new connection");
+    for (const old of session.tagged("server-control"))
+      safeClose(old, 1008, "Replaced by new connection");
   } else if (isServerData) {
     for (const old of session.tagged(`server:${connectionId}`)) {
       safeClose(old, 1008, "Replaced by new connection");
@@ -251,7 +253,9 @@ const server = http.createServer((req, res) => {
 });
 
 function reject(socket, status, message) {
-  socket.end(`HTTP/1.1 ${status} ${message}\r\nConnection: close\r\nContent-Type: text/plain\r\n\r\n${message}`);
+  socket.end(
+    `HTTP/1.1 ${status} ${message}\r\nConnection: close\r\nContent-Type: text/plain\r\n\r\n${message}`,
+  );
 }
 
 server.on("upgrade", (req, socket, head) => {
@@ -262,10 +266,13 @@ server.on("upgrade", (req, socket, head) => {
   const connectionId = (url.searchParams.get("connectionId") ?? "").trim();
   const rawVersion = (url.searchParams.get("v") ?? "").trim();
   const version = rawVersion === "" ? "1" : rawVersion;
-  if (role !== "server" && role !== "client") return reject(socket, 400, "Missing or invalid role parameter");
+  if (role !== "server" && role !== "client")
+    return reject(socket, 400, "Missing or invalid role parameter");
   if (!SERVER_ID.test(serverId)) return reject(socket, 400, "Missing serverId parameter");
-  if (connectionId && !CONNECTION_ID.test(connectionId)) return reject(socket, 400, "Invalid connectionId");
-  if (version !== "1" && version !== "2") return reject(socket, 400, "Invalid v parameter (expected 1 or 2)");
+  if (connectionId && !CONNECTION_ID.test(connectionId))
+    return reject(socket, 400, "Invalid connectionId");
+  if (version !== "1" && version !== "2")
+    return reject(socket, 400, "Invalid v parameter (expected 1 or 2)");
   const key = `relay-v${version}:${serverId}`;
   if (!sessions.has(key) && sessions.size >= MAX_SESSIONS) return reject(socket, 503, "Relay full");
 

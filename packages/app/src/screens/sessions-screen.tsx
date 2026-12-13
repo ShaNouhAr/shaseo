@@ -17,7 +17,7 @@ import { type AgentHistoryHostError, useAgentHistory } from "@/hooks/use-agent-h
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import { useImportSession } from "@/hooks/use-import-session";
 import { useHosts } from "@/runtime/host-runtime";
-import { buildOpenProjectRoute } from "@/utils/host-routes";
+import { buildNewWorkspaceRoute } from "@/utils/host-routes"; // OTTO(history): Paseo 0.21 replaced Open project with New workspace.
 import { useHistoryToolbar } from "@/otto/history/history-toolbar"; // OTTO(history)
 
 /** Long enough that a typed word is one request, short enough to feel live. */
@@ -132,7 +132,7 @@ function SessionsScreenContent() {
   const showLoadError = isError && agents.length === 0;
 
   const handleBack = useCallback(() => {
-    router.navigate(buildOpenProjectRoute());
+    router.navigate(buildNewWorkspaceRoute());
   }, []);
 
   const handleClearSearch = useCallback(() => setSearchInput(""), []);

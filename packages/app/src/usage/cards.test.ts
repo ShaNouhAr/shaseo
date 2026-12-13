@@ -157,12 +157,13 @@ describe("usage cards turned off", () => {
     ).toEqual(["claude:work"]);
   });
 
-  it("orders the sidebar summary like the cards", () => {
+  // FORK(usage-labels): the sidebar summary keeps Claude, OpenAI and Antigravity first.
+  it("keeps the fixed provider order in the sidebar summary over the card arrangement", () => {
     const preferences = arranged(["codex:default"]);
 
     expect(
       resolvePinnedUsage([claudeWork, codex], preferences).map((source) => source.key),
-    ).toEqual(["codex:default", "claude:work"]);
+    ).toEqual(["claude:work", "codex:default"]);
   });
 });
 

@@ -35,6 +35,7 @@ modification keeps working.
    fields (seams `storage`, `config-migration`).
 
 Useful read-only commands:
+
 - fork side of a file: `git diff <base> HEAD -- <file>`; upstream side: `git diff <base> MERGE_HEAD -- <file>`
   (`<base>` = `git merge-base HEAD MERGE_HEAD`)
 - why upstream changed it: `git log --oneline <base>..MERGE_HEAD -- <file>` then `git show <sha>`

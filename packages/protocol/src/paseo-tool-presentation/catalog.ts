@@ -176,7 +176,20 @@ export const PASEO_TOOL_CATALOG = {
   list_agents: {
     label: "List agents",
     completedLabel: "Listed agents",
-    detail: { inputOrder: ["cwd", "statuses", "sinceHours", "limit", "includeArchived"] },
+    context: field("query", "workspaceId", "cwd"),
+    detail: {
+      inputOrder: [
+        "query",
+        "workspaceId",
+        "cwd",
+        "statuses",
+        "labels",
+        "includeArchived",
+        "includeBackground",
+        "limit",
+        "serverId",
+      ],
+    },
   },
   update_agent: {
     label: "Update agent",
@@ -224,11 +237,24 @@ export const PASEO_TOOL_CATALOG = {
     detail: { inputOrder: WORKSPACE_FIELDS, outputFields: ["workspaceId", "projectId"] },
   },
   list_hosts: { label: "List hosts", completedLabel: "Listed hosts" },
-  list_workspaces: { label: "List workspaces", completedLabel: "Listed workspaces" },
   move_chat_to_workspace: {
     label: "Move chat to workspace",
     completedLabel: "Moved chat to workspace",
   }, // OTTO(workspace-lifecycle)
+  list_workspaces: {
+    label: "List workspaces",
+    completedLabel: "Listed workspaces",
+    context: field("query", "projectId", "cwd"),
+    detail: {
+      inputOrder: ["query", "projectId", "cwd", "includeBackground", "limit", "serverId"],
+    },
+  },
+  inspect_workspace: {
+    label: "Inspect workspace",
+    completedLabel: "Inspected workspace",
+    context: field("workspaceId"),
+    detail: { inputOrder: ["workspaceId", "serverId"] },
+  },
   rename_workspace: {
     label: "Rename workspace",
     completedLabel: "Renamed workspace",
@@ -417,7 +443,11 @@ export const PASEO_TOOL_CATALOG = {
   // OTTO(widgets, suggested-tasks): chat tools share the canonical timeline presentation.
   widget_contract: { label: "Read widget contract", completedLabel: "Read widget contract" },
   show_widget: { label: "Show widget", completedLabel: "Showed widget", context: field("title") },
-  suggest_task: { label: "Suggest task", completedLabel: "Suggested task", context: field("title") },
+  suggest_task: {
+    label: "Suggest task",
+    completedLabel: "Suggested task",
+    context: field("title"),
+  },
   dismiss_task: { label: "Dismiss suggested task", completedLabel: "Dismissed suggested task" },
 
   // Browser

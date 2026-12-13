@@ -7,10 +7,10 @@
   "scripts": {
     "start": "node server.mjs"
   },
-  "engines": {
-    "node": ">=20"
-  },
   "dependencies": {
     "ws": "8.20.0"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }
