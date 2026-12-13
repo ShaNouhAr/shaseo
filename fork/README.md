@@ -210,7 +210,7 @@ amont (`.otto/`). Shaseo ne publie ni site, ni paquets npm, ni applis dans les s
 construire l'image, puis recréer la stack (bouton « Mettre à jour » de Dockge). Pas depuis un chat Shaseo :
 recréer le conteneur coupe le chat qui l'a lancé.
 
-### Bascule d'un daemon Otto 0.9 existant (une fois)
+### Bascule d'un daemon version 0.9 existant (une fois)
 
 1. Arrêter l'ancien conteneur, sauvegarder son dossier de données (`~/.otto`) et la stack.
 2. Renommer les données : `~/.otto` → `~/.shaseo`, puis dans ce dossier `otto.pid` (le supprimer),

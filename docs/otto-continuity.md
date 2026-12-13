@@ -45,12 +45,7 @@ wrapper maps `@paseo:` and `@paseo/` keys to the existing `@otto:` and `@otto/` 
 and `paseo-*` keys to `otto-*`. The replica database keeps its Otto name on web and
 native. Existing paired hosts, preferences, and unsent drafts remain in place.
 
-## Hosted relay
-
-The daemon config and saved app host profiles migrate `relay.otto-code.me` endpoints
-to `relay.paseo.sh:443` with TLS. Other self-hosted endpoints and direct connections
-are preserved. Preferred relay connections follow the migration, and duplicate
-connections are removed. The daemon's server ID and E2E keypair remain unchanged.
+## Relay
 
 Paseo's relay transport, handshake, and wire identifiers are unchanged. Product
 branding is separate from that protocol. Hub uses a separate, opt-in relationship;

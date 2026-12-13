@@ -1,4 +1,4 @@
-// Otto 0.9 kept its app state (paired hosts, settings, drafts, preferences)
+// version 0.9 kept its app state (paired hosts, settings, drafts, preferences)
 // under Otto-named storage keys: `@otto:...`, `@otto/...`, `otto-drafts`. Paseo
 // code uses the same keys with Paseo names. Metro resolves
 // `@react-native-async-storage/async-storage` to this module (see

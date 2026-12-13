@@ -14,7 +14,7 @@ import { Connections } from "./connections.js";
 export function ConnectionScreen({ host }: PluginSurfaceProps) {
   const settings = useSettings(providerSettings);
   const reload = useCallback(() => void settings.reload(), [settings]);
-  // COMPAT(ottoConnectionUi): added in Otto 0.10.0, remove after 2027-04-22 once the client floor includes this bridge.
+  // COMPAT(ottoConnectionUi): added in version 0.10.0, remove after 2027-04-22 once the client floor includes this bridge.
   if (!SettingsButton || !SettingsExpander)
     return (
       <SettingsSection title="Connections">

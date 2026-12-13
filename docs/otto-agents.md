@@ -16,7 +16,7 @@ proof, not the finish line.
   package, or `packages/otto-*`. Use Paseo's plugin SDK only where it fits the feature.
 - An unavoidable edit inside a Paseo file is as small as possible and carries an `OTTO(<seam>)`
   marker. Run `npm run otto:seams:check` before committing; it fails on an unmarked edit.
-- Otto honors product features, not old code. Otto 0.9 code is history (`otto-0.9-final`); bring
+- Otto honors product features, not old code. version 0.9 code is history (`otto-0.9-final`); bring
   a feature back by rebuilding it against current Paseo, never by porting old patches.
 - Do not change Paseo's relay or Hub clients. Otto uses `relay.paseo.sh` and Hub as Paseo ships
   them.

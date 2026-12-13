@@ -29,7 +29,7 @@ add a reset timer.
 ## Storage and compatibility
 
 The host reads `<OTTO_HOME>/workspace-git/settings.json`. Until the first explicit
-save, it also accepts preserved Otto 0.9 `daemon.gitFetch` settings in
+save, it also accepts preserved version 0.9 `daemon.gitFetch` settings in
 `otto-config.json`. A saved opt-out takes effect before workspace observations
 start. No read writes settings. An unreadable inherited policy disables automatic
 fetch and reports the problem rather than silently enabling it; manual Fetch is
@@ -61,7 +61,7 @@ ref. The existing diff engine compares from the merge base; a child's Changes vi
 excludes work already on the selected parent.
 
 The choice is stored per working branch in the checkout's Git directory at
-`otto/diff-base.json`, using Otto 0.9's existing record format. Ordinary checkouts share
+`otto/diff-base.json`, using version 0.9's existing record format. Ordinary checkouts share
 a Git directory across branch switches; linked worktrees have separate Git directories.
 The picker changes no checked-out branch, index, commit, or worktree identity metadata.
 The existing Git service reads the selected base for its snapshots, diffs, commit list

@@ -45,7 +45,7 @@ an operation identity for inspection; it is not permission to repeat a write.
 Discard and Remove retain source/history and revoke active use. They do not remove
 Knowledge or the authoring chat. Removal does not change historical revisions.
 
-Otto 0.9 manifests, pretty-JSON specification hashes and dated revision folders
+version 0.9 manifests, pretty-JSON specification hashes and dated revision folders
 remain readable in place. A legacy draft without an exact base revision requires
 explicit base review before publication. No automatic migration, pruning or
 source rewrite occurs while browsing. Local JSON/title edits survive peer changes,

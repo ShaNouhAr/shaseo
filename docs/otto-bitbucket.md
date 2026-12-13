@@ -21,7 +21,7 @@ Settings reads do not probe the API or access native credentials. Replacement an
 removal are explicit. A blank token cannot erase a saved key. Unknown writes
 retain their credential for reconciliation and require explicit reload.
 
-The read-only Otto 0.9 bridge recognizes `forge-connections.json` and its versioned
+The read-only version 0.9 bridge recognizes `forge-connections.json` and its versioned
 `forge` vault identities. The first explicit metadata save preserves unknown
 fields in the new registry without modifying the old file. External editors do
 not participate in the daemon's metadata queue; it is not a cross-process transaction.

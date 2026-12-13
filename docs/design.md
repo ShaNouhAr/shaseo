@@ -305,7 +305,7 @@ New status pills use `<StatusBadge>`. Identity icon badges use `<IdentityIconBad
 
 Chat activity uses Otto's two-color plasma artwork in `src/otto/chat/identity/`.
 The orbit geometry, default theme pairs and Siren, SirenQuestion and Error glyphs
-come from released Otto 0.9.35. Chat tabs replace the provider glyph while working
+come from released version 0.9.35. Chat tabs replace the provider glyph while working
 or requesting attention; idle and completed tabs retain their ordinary glyph.
 
 Workspace activity stays blue, with a visible semantic status dot in its center.

@@ -1,6 +1,6 @@
 # Diff presentation
 
-Settings → Editor → Diffs stores the default presentation on this device. Existing Otto 0.9
+Settings → Editor → Diffs stores the default presentation on this device. Existing version 0.9
 choices carry over with the Changes preferences. Reviewers can select
 **Line** or **Structural** in the toolbar for the current Changes, commit review, or File History.
 Refine and edit cards offer the same presentation control when they have a diff. **Diff preview**
@@ -33,6 +33,6 @@ follows a file through renames, compares consecutive file revisions and offers p
 file-origin information. **File History for selected lines** uses Git's line-range history.
 These reads use the workspace checkout and work without a forge account.
 
-The structural fixtures retain the Difftastic source samples carried by Otto 0.9.35. They check
+The structural fixtures retain the Difftastic source samples carried by version 0.9.35. They check
 alignment, both source sequences, fallback, significant literal edits, and deterministic work
 bounds.

@@ -41,7 +41,7 @@ export function specificationText(kind: ViewKind, value: unknown): string {
   const parsed = ViewSpecification.parse(value);
   if (parsed.diagram_type !== undefined && parsed.diagram_type !== kind)
     throw new ArchitecturalViewError("invalid", "The specification does not match this View type.");
-  // Otto 0.9 receipts hash the pretty-printed JSON value without a final newline.
+  // version 0.9 receipts hash the pretty-printed JSON value without a final newline.
   // Keep that canonical identity so reading a retained source never rewrites it.
   const text = JSON.stringify(parsed, null, 2);
   if (Buffer.byteLength(text) > 524288)

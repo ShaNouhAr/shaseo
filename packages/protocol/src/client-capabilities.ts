@@ -68,7 +68,7 @@ export const CLIENT_CAPS = {
   // Sources without it never receive agent-level background agents in inclusive lists or
   // update subscriptions, because older apps auto-open a tab for every replicated root agent.
   backgroundAgents: "background_agents",
-  // OTTO(prompt-suggestions) COMPAT(promptSuggestions): added in Otto 0.10, remove after 2027-05-21.
+  // OTTO(prompt-suggestions) COMPAT(promptSuggestions): added in version 0.10, remove after 2027-05-21.
   promptSuggestions: "otto_prompt_suggestions",
   browserHost: "browser_host",
   // COMPAT(agentActiveTurnBehaviors): added in v0.17.2, remove after 2027-05-22 once client floor >= v0.17.2.

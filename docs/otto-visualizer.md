@@ -43,7 +43,7 @@ renderer’s per-session camera and replay state. Full history remains in Chat.
 ## Renderer and isolation
 
 `vendor/agent-flow/web` is the Apache-2.0 render layer recovered from the frozen
-Otto 0.9 tree. Upstream collectors, CLI, server, extension and relay are excluded.
+version 0.9 tree. Upstream collectors, CLI, server, extension and relay are excluded.
 `OTTO-PATCHES.md` records render changes. The UI calls the feature Visualizer;
 Settings, About provides the original attribution. The full renderer license is
 embedded in the packaged HTML.

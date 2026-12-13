@@ -4,7 +4,6 @@
 //   paseo  https://github.com/getpaseo/paseo       stable release tags (vX.Y.Z), fetched into
 //                                                  refs/upstream-tags/paseo/* (their tag names
 //                                                  collide with Otto's own v0.9.x tags)
-//   otto   https://github.com/Draek2077/otto-code  branch main
 //
 // Usage (from the repository root, on a clean `main`):
 //   node fork/sync-upstream.mjs status            what is new upstream (exit 10 when an update exists)

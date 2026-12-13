@@ -17,7 +17,7 @@ retain their current behavior.
 
 The feature stores nonsecret preferences in the owning host's
 `terminal/settings.json`, using revision-pinned, atomic writes. Before the first
-save, preserved Otto 0.9 `daemon.terminalTitleMode`, `terminalTitleIncludePaths`
+save, preserved version 0.9 `daemon.terminalTitleMode`, `terminalTitleIncludePaths`
 and `defaultTerminalShell` values are read from `otto-config.json`. That shared
 preservation document remains read-only. Unknown fields in the feature's settings
 are retained. A corrupt file blocks writes. A stale or failed save retains the
@@ -43,7 +43,7 @@ mouse, client rendering and reconnect remain unknown to a host-only check.
 
 ## Existing shell integrations
 
-Paseo keeps its own session environment names. New PTYs also expose the Otto 0.9
+Paseo keeps its own session environment names. New PTYs also expose the version 0.9
 workspace, terminal, activity and hook aliases so existing user shell integrations
 keep working. Current session metadata replaces inherited parent-terminal aliases;
 unrelated user configuration is retained. The existing LF checkout policy already

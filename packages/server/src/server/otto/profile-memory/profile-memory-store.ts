@@ -1,4 +1,4 @@
-/** Host-owned, size-bounded lesson files retain the Otto 0.9 format.
+/** Host-owned, size-bounded lesson files retain the version 0.9 format.
  * A single mutation queue covers both files in transfers and serializes competing writes.
  * Destination entries are stamped before the source is cleared so interrupted transfers can resume.
  */

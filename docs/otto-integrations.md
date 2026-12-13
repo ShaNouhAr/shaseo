@@ -24,7 +24,7 @@ transaction.
 `CredentialVault` defaults to the pinned `@napi-rs/keyring` backend. Docker can use the
 [encrypted file backend](docker.md#shaseo-connectors).
 There is no plaintext fallback. Construction and native binding loading do not
-read or write the keyring. The vault preserves Otto 0.9's service/account identity
+read or write the keyring. The vault preserves version 0.9's service/account identity
 and reads its single-entry and chunked formats without migration. New credential
 identities are immutable; bounded Unicode chunks are published through a final
 manifest pointer. Rotation allocates a new identity before metadata publication.

@@ -4,7 +4,7 @@ import { z } from "zod";
 import { OTTO_WORKTREE_METADATA_DIRECTORY } from "@getpaseo/protocol/otto/identity";
 import { writePrivateFileAtomicSync } from "../../private-files.js";
 
-// Keep Otto 0.9's branch-keyed record: a plain checkout shares its gitdir across branches.
+// Keep version 0.9's branch-keyed record: a plain checkout shares its gitdir across branches.
 const Document = z
   .object({
     version: z.literal(1),

@@ -73,7 +73,7 @@ That same host context supplies the daemon's reserved provider IDs. The plugin u
 the public SDK and host values, avoiding private package imports from desktop resource
 directories or renamed npm installations.
 
-## Preserved Otto 0.9 configuration
+## Preserved version 0.9 configuration
 
 The provider reads `config.json` and the migration's `otto-config.json` sidecar on its
 own host. When new connection fields are absent, defaults come from the preserved
@@ -89,7 +89,7 @@ that legacy endpoint from running; they are never silently ignored. Paseo built-
 collisions remain inactive. These adapters do not reinstate Brain, old provider policy UI or
 deferred feature tooling. Original configuration files are read without rewriting them.
 
-## Otto 0.9 conversation import
+## version 0.9 conversation import
 
 The trusted built-in registration enables a narrow compatibility adapter for old
 OpenAI-compatible handles, including preserved provider aliases. Other plugins keep
@@ -162,7 +162,7 @@ saved history, preventing an accidental history transfer to another service.
 
 The provider supports named endpoints, host-owned credentials, text and image prompts,
 native file/shell tools, MCP over all three standard transports, streaming, approval,
-cancellation, live configuration, compaction, rewind and recovery. Supported Otto 0.9
+cancellation, live configuration, compaction, rewind and recovery. Supported version 0.9
 configuration and conversation imports follow the explicit boundaries above. Unported
 provider policies and feature tooling remain preserved for later review.
 
@@ -278,7 +278,7 @@ so recovery retains captures without rerunning a completed tool.
 
 ### Historical capability review
 
-| Otto 0.9 capability                                    | Current implementation or explicit boundary                                                                                                                                                          |
+| version 0.9 capability                                    | Current implementation or explicit boundary                                                                                                                                                          |
 | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | OpenAI-compatible endpoints and derived provider names | Named connection profiles plus preserved legacy aliases and endpoint-bound private credentials.                                                                                                      |
 | Native agent tools, permission modes and MCP           | Provider-owned file/shell tools, Paseo permission events and daemon-injected MCP over stdio, Streamable HTTP and SSE. Tools from deferred Otto features return with their owning feature.            |

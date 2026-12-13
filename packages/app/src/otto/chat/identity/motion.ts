@@ -1,4 +1,4 @@
-// Released Otto 0.9.35 geometry and timing. No chat/session state lives here.
+// Released version 0.9.35 geometry and timing. No chat/session state lives here.
 export const SPINNER_PERIOD_MS = 5600;
 export const WOBBLE_PERIOD_MS = 1400;
 export const PULSE_PERIOD_MS = 3000;

@@ -18,7 +18,7 @@ The structural SDK contracts are in `@getpaseo/plugin/otto/connectors`. The trus
 
 ## Catalog and configuration
 
-The catalog retains all 30 frozen Otto 0.9 entries: Google Drive, Gmail, Google
+The catalog retains all 30 frozen version 0.9 entries: Google Drive, Gmail, Google
 Calendar, Notion, Jira & Confluence, Box, Dropbox, Slack, Linear, monday.com,
 ClickUp, Trello, Asana, Canva, Webflow, Intercom, HubSpot, Stripe, Square,
 Airtable, Ahrefs, GitHub, Sentry, Supabase, Cloudflare, Netlify, Vercel, DeepWiki,
@@ -123,7 +123,7 @@ The Shaseo settings extension requires `server_info.features.shaseoConnectors`.
 The plugin RPC envelope requires daemon management access. Google registration
 and Bitwarden inputs use single-use encrypted envelopes. Bitwarden runs a private
 CLI subprocess per command. It shares the agent catalog and keeps bulk approval
-in the owner UI. See the [setup guide](shaseo-connectors.md) for limitations.
+in the owner UI. See the [setup guide](shaseo-connector-setup.md) for limitations.
 
 Box and HubSpot retain `https://auth.example.org`, the
 `OTTO_CONNECTOR_AUTH_URL` override, an explicitly empty override's disabled meaning,

@@ -5,4 +5,4 @@ Markdown/diagram rendering path. Formatting is intentionally preserved; the
 formatter excludes this directory. Tests read the fixtures without rewriting them.
 
 `asciidoc.adoc` covers the general viewer. `archdocs-corpus/` covers nested tables,
-inline markers, source blocks and document structure from the Otto 0.9 corpus.
+inline markers, source blocks and document structure from the version 0.9 corpus.

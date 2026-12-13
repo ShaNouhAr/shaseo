@@ -170,7 +170,7 @@ Hidden browser surfaces do not keep suggestion overlays mounted.
 
 The daemon resolves the project from the workspace and owns the history file.
 Its `browser-history/<SHA-256 project id>.json` path and record format preserve
-Otto 0.9 history. Each project retains at most 1,000 distinct HTTP(S) URLs in
+version 0.9 history. Each project retains at most 1,000 distinct HTTP(S) URLs in
 most-recent order. URL credentials are stripped. Unknown stored fields survive
 updates but are not returned to clients. Corrupt or oversized files are reported
 and preserved instead of reset. Writes and clear operations serialize per file.

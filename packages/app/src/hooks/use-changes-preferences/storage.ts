@@ -7,7 +7,7 @@ export const LEGACY_WRAP_LINES_STORAGE_KEY = "diff-wrap-lines";
 export const CHANGES_PREFERENCES_QUERY_KEY = ["changes-preferences"];
 
 const changesPreferencesSchema = z.strictObject({
-  // OTTO(structural-diff): accept the Otto 0.9 presentation in its original settings record.
+  // OTTO(structural-diff): accept the version 0.9 presentation in its original settings record.
   presentation: z.enum(["line", "structural"]).optional(),
   // Preserve these legacy controls while the current UI owns their presentation separately.
   pinnedToolbarItems: z.unknown().optional(),

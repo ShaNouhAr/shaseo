@@ -1,6 +1,4 @@
 import type { ConnectionOffer } from "@getpaseo/protocol/connection-offer";
-// OTTO(relay-migration): migrate saved endpoints before Paseo normalizes the profile.
-import { migrateOttoLegacyRelayProfile } from "@getpaseo/protocol/otto/legacy-relay";
 import {
   normalizeHostPort,
   normalizeLoopbackToLocalhost,
@@ -667,8 +665,7 @@ function readStoredHost(entry: unknown): StoredHostRead | null {
   if (!result.success) {
     return null;
   }
-  // COMPAT(ottoLegacyRelay): added in v0.10.0, remove after 2027-04-21 once 0.9 pairings have migrated.
-  const record = migrateOttoLegacyRelayProfile(result.data); // OTTO(relay-migration)
+  const record = result.data;
   const serverId = record.serverId;
   const storedConnections: StoredHostConnection[] = [];
   const unreadableConnections: unknown[] = [];

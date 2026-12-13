@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
 
-/** Daemon-only credentials. The tuple preserves Otto 0.9's OS-keyring identity. */
+/** Daemon-only credentials. The tuple preserves version 0.9's OS-keyring identity. */
 export interface CredentialVaultKey {
   hostId: string;
   integrationId: string;

@@ -114,7 +114,7 @@ Workflow location is independent of Knowledge and Artifacts. Host defaults and
 project overrides autosave independently using their captured CAS revisions. Changing a location affects
 future creates, never silently moves or hides existing records.
 
-Otto 0.9 global Graph/template libraries are discoverable as read-only legacy
+version 0.9 global Graph/template libraries are discoverable as read-only legacy
 origins; retained runs require canonical project/root/workspace ownership proof.
 Ambiguous duplicate origins require an explicit store key. Legacy records are
 copied into an owning project, never automatically migrated or deleted. Unknown

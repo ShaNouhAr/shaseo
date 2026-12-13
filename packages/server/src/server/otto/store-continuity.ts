@@ -1,6 +1,6 @@
 // Paseo's runtime schemas intentionally strip fields they do not own. Preserve
 // those fields only at the disk boundary so editing a project or chat cannot
-// discard Otto 0.9 settings before their owning features return. Known fields
+// discard version 0.9 settings before their owning features return. Known fields
 // remain entirely Paseo-owned, including explicit removal and record deletion.
 import { readFile } from "node:fs/promises";
 import { writeJsonFileAtomic } from "../atomic-file.js";

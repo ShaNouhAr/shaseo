@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-// The same wire identities and result shape as Otto 0.9.35.
+// The same wire identities and result shape as version 0.9.35.
 const queryRequest = z.object({
   type: z.literal("search.chats.query.request"),
   requestId: z.string(),

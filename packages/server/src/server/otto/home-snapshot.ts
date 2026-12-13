@@ -1,9 +1,9 @@
 // Paseo's stores parse with their own schemas and rewrite files without fields
-// they do not know. An Otto 0.9 home carries Otto-only fields in those same files
+// they do not know. An version 0.9 home carries Otto-only fields in those same files
 // (per-project Kanban, Knowledge, artifact and workflow locations; agent
 // personality and team data), so the first rewrite would drop them.
 //
-// Before Otto 0.10 first touches a home created by an earlier release, every store
+// Before version 0.10 first touches a home created by an earlier release, every store
 // Paseo reads or rewrites is copied, unchanged, into otto-0.9-backup/. Otto
 // features read their 0.9 data back from there. The snapshot is taken once.
 

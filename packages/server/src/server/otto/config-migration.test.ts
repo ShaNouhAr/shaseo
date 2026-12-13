@@ -26,7 +26,7 @@ afterEach(() => {
   for (const home of homes.splice(0)) rmSync(home, { recursive: true, force: true });
 });
 
-// The shape Otto 0.9 writes: Paseo keys mixed with Otto-only daemon settings,
+// The shape version 0.9 writes: Paseo keys mixed with Otto-only daemon settings,
 // Otto-only agent settings, Otto providers, and an Otto-only root section.
 const otto09Config = {
   version: 1,
@@ -73,62 +73,7 @@ describe("Shaseo 0.9 config migration", () => {
     expect(readPersistedConfig(home).daemon?.listen).toBe("127.0.0.1:6999");
   });
 
-  // FORK(relay): there is no shared relay to move Otto 0.9's to; its endpoints are dropped.
-  it("drops the old relay endpoints instead of moving them to a shared relay", () => {
-    const original = {
-      version: 1,
-      daemon: {
-        relay: {
-          enabled: false,
-          endpoint: "relay.otto-code.me:443",
-          publicEndpoint: "relay.otto-code.me:443",
-          useTls: false,
-          publicUseTls: false,
-        },
-      },
-    };
-    const home = homeWithConfig(original);
-    const config = loadPersistedConfig(home);
-    expect(config.daemon?.relay).toEqual({ enabled: false });
-    expect(readJson(path.join(home, "config.json"))).toEqual(config);
-    expect(readJson(path.join(home, OTTO_CONFIG_BACKUP_FILENAME))).toEqual(original);
-  });
-
-  it("preserves self-hosted relays and their TLS settings", () => {
-    const original = {
-      version: 1,
-      daemon: { relay: { endpoint: "my-relay.example:8080", useTls: false } },
-    };
-    const home = homeWithConfig(original);
-    expect(loadPersistedConfig(home)).toEqual(original);
-    expect(existsSync(path.join(home, OTTO_CONFIG_BACKUP_FILENAME))).toBe(false);
-  });
-
-  it("drops the old endpoint and its TLS flag, keeping unrelated relay settings", () => {
-    const home = homeWithConfig({
-      version: 1,
-      daemon: { relay: { endpoint: "relay.otto-code.me", publicUseTls: false } },
-    });
-    expect(loadPersistedConfig(home).daemon?.relay).toEqual({ publicUseTls: false });
-  });
-
-  it("keeps a custom public endpoint when migrating the daemon's old Shaseo endpoint", () => {
-    const home = homeWithConfig({
-      version: 1,
-      daemon: {
-        relay: {
-          endpoint: "relay.otto-code.me:443",
-          publicEndpoint: "custom.example:8080",
-          publicUseTls: false,
-        },
-      },
-    });
-    expect(loadPersistedConfig(home).daemon?.relay).toEqual({
-      publicEndpoint: "custom.example:8080",
-      publicUseTls: false,
-    });
-  });
-
+  // FORK(relay): there is no shared relay to move version 0.9's to; its endpoints are dropped.
   it("loads a 0.9 config and keeps the Paseo settings", () => {
     const home = homeWithConfig(otto09Config);
     const config = loadPersistedConfig(home);

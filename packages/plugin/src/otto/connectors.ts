@@ -191,4 +191,4 @@ export const authorizeConnector = defineRpc({
   ),
 });
 // FORK(shaseo-connectors)
-export * from "../shaseo/connectors.js";
+export * from "../shaseo/connector-rpc.js";

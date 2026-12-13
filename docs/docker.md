@@ -180,7 +180,7 @@ Preserve Host at the reverse proxy and allow the public hostname in the daemon.
 Forward the exact callback path to port 6868 with its query string intact.
 Disable access logs for this location in NPM and exclude query strings from
 proxy error logs, tracing and analytics. Avoid redirects and caching.
-Follow the [phone and PC setup guide](shaseo-connectors.md).
+Follow the [phone and PC setup guide](shaseo-connector-setup.md).
 
 Encryption protects stored grants. Root agents in this container can inspect
 the mounted key, CLI child environments, SSH material and local files. Access

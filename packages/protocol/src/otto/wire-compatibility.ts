@@ -1,5 +1,5 @@
 // COMPAT(otto09WireNames): added in v0.10.0; review removal after 2027-04-21
-// once Otto 0.9 clients/hosts are outside the supported upgrade window.
+// once version 0.9 clients/hosts are outside the supported upgrade window.
 // This transport codec visits protocol-owned locations only. It never walks
 // arbitrary tool results, plugin data or user configuration. Inbound results
 // still pass the complete standard protocol validator before dispatch.

@@ -74,7 +74,7 @@ Protected persistence writes share an ordering queue across store instances. A
 replacement store waits for pending saves before hydration, including the read
 needed to preserve dormant fields. Explicit removals follow those saves.
 
-## Otto 0.9 wire compatibility
+## version 0.9 wire compatibility
 
 The transport codec in `packages/protocol/src/otto/wire-compatibility.ts` contains
 the compatibility boundary for existing Otto clients and hosts. Paseo's internal
@@ -86,7 +86,7 @@ A malformed canonical value still fails validation.
 
 The daemon accepts the previous worktree RPC names and responds using the
 requesting socket's dialect. Other sockets sharing the session retain their own
-dialect. Clients recognize an Otto 0.9 host by its version and existing Brain
+dialect. Clients recognize an version 0.9 host by its version and existing Brain
 capability, without treating a genuine Paseo host as an Otto host. Legacy
 activity-statistics and suggested-task invalidations are ignored while those UIs
 are dormant.

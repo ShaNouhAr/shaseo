@@ -55,7 +55,7 @@ refresh the screen without a settings poller. Credential replacement/removal
 uses Apply key changes and never rides along with a preference autosave.
 
 The dated compatibility overlay reads supported model, speaker and speed values
-from preserved Otto 0.9 settings only when the current configuration has not
+from preserved version 0.9 settings only when the current configuration has not
 selected them. It does not rewrite the old file, reset preferences, move models
 or replace keys. Models remain in the owning host's `models/local-speech` store.
 
@@ -102,7 +102,7 @@ then segments narration at sentence/clause boundaries. The original authored
 punctuation pauses are PCM silence, not UI timers. Prepared segments are not
 normalized a second time. The same narration preparation wraps live voice output.
 
-Device preferences preserve the Otto 0.9 keys and 0..100 volume scale: playback
+Device preferences preserve the version 0.9 keys and 0..100 volume scale: playback
 volume, thinking tone, activity cue enable/mute/volume, and host+chat automatic
 reading. Activity cues use the original default starting/thinking/waiting/done
 lines and the host's selected voice. They are suppressed for automatically read

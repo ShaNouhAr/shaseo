@@ -664,7 +664,7 @@ function parseConfigFile(
     });
   }
 
-  // OTTO(config-migration): move Otto 0.9 settings out of config.json before Paseo's
+  // OTTO(config-migration): move version 0.9 settings out of config.json before Paseo's
   // strict schema sees them; they are kept in otto-config.json.
   const result = PersistedConfigSchema.safeParse(
     migrateOttoConfig(

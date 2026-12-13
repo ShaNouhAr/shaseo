@@ -42,7 +42,7 @@ import { architecturalViewsAvailable } from "./otto/architectural-views/capabili
 import { ottoWorkflowsAvailable } from "./otto/workflows/capabilities.js"; // OTTO(workflows)
 import { scheduleTargetsAvailable } from "./otto/schedules/capabilities.js"; // OTTO(schedules)
 import { ottoBitbucketAvailable } from "../services/otto/bitbucket/available.js"; // OTTO(bitbucket)
-// OTTO(protocol): preserve Otto 0.9 clients without renaming Paseo internals.
+// OTTO(protocol): preserve version 0.9 clients without renaming Paseo internals.
 import {
   encodeOttoServerMessage,
   normalizeOttoClientMessage,

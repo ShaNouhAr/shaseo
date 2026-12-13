@@ -1,4 +1,4 @@
-// Otto 0.9 wrote settings into config.json that Paseo's strict config schema does
+// version 0.9 wrote settings into config.json that Paseo's strict config schema does
 // not know (Otto-only daemon settings, personalities, teams, the OpenAI-compatible
 // and Brain providers, git hosting). Paseo rejects the whole file when it finds
 // them, so a 0.9 home would stop the daemon from starting.
@@ -13,7 +13,6 @@ import { recoverLegacyRoster } from "./agent-profiles/legacy.js";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import type { z } from "zod";
-import { isOttoLegacyRelayEndpoint } from "@getpaseo/protocol/otto/legacy-relay";
 import { writePrivateFileAtomicSync } from "../private-files.js";
 import { ensureOttoHomeSnapshot } from "./home-snapshot.js";
 import { recoverLegacyApiSpeechModels } from "./speech/legacy-api-recovery.js";
@@ -84,7 +83,7 @@ function ownerPath(issuePath: PropertyKey[]): string[] | null {
   return segments;
 }
 
-// Otto 0.9 shipped local speech models Paseo does not (Kokoro v1). The config
+// version 0.9 shipped local speech models Paseo does not (Kokoro v1). The config
 // schema accepts any model id, but Paseo's speech runtime rejects unknown ids and
 // the daemon exits, so an Otto-only selection moves out and Paseo's default
 // applies until Otto's voice models return. A TTS speaker id belongs to its model.
@@ -188,27 +187,6 @@ function mergeMissing(target: JsonObject, source: JsonObject): JsonObject {
   return merged;
 }
 
-// COMPAT(ottoLegacyRelay): added in v0.10.0, remove after 2027-04-21 once 0.9 configs have migrated.
-function migrateOttoRelay(config: unknown): boolean {
-  const relay = readAt(config, ["daemon", "relay"]);
-  if (!isObject(relay)) return false;
-  const endpointMoved =
-    typeof relay.endpoint === "string" && isOttoLegacyRelayEndpoint(relay.endpoint);
-  const publicEndpointMoved =
-    typeof relay.publicEndpoint === "string" && isOttoLegacyRelayEndpoint(relay.publicEndpoint);
-  // FORK(relay): Otto 0.9's relay is gone and there is no shared one to move to; the setting is
-  // dropped, so the relay stays off until the daemon names its own.
-  if (endpointMoved) {
-    delete relay.endpoint;
-    delete relay.useTls;
-  }
-  if (publicEndpointMoved) {
-    delete relay.publicEndpoint;
-    delete relay.publicUseTls;
-  }
-  return endpointMoved || publicEndpointMoved;
-}
-
 /**
  * Returns the Paseo part of a parsed config. When Otto-only values are present,
  * persists them to otto-config.json, keeps a one-time backup of the original
@@ -232,10 +210,9 @@ export function migrateOttoConfig(
   const rosterRecovered =
     isObject(split.paseo) &&
     recoverLegacyRoster(split.paseo, split.otto, path.join(home, OTTO_CONFIG_FILENAME));
-  const relayMoved = migrateOttoRelay(split.paseo);
   const hasOttoSettings = Object.keys(split.otto).length > 0;
   if (!persist) return split.paseo;
-  if (!relayMoved && !hasOttoSettings && !apiModelsRecovered && !rosterRecovered)
+  if (!hasOttoSettings && !apiModelsRecovered && !rosterRecovered)
     return split.paseo;
   // Let Paseo report malformed configuration without rewriting it first.
   if (!schema.safeParse(split.paseo).success) return split.paseo;

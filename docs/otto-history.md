@@ -8,7 +8,7 @@ inside a chat continues to use Paseo's per-chat timeline search.
 
 The daemon captures user and assistant messages from the same projected timeline
 the app displays. It batches changes and runs tokenization, source writes, and
-SQLite full-text search on one worker per host. It also reads Otto 0.9's verified
+SQLite full-text search on one worker per host. It also reads version 0.9's verified
 `chat-search/sources` files. The index is derived; older index and timeline files
 are left in place on upgrade. Indexing does not open chats or start a provider.
 A search can queue bounded recovery from closed Claude, Pi, or Oh My Pi chats
