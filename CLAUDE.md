@@ -4,9 +4,9 @@ Paseo is a mobile app for monitoring and controlling your local AI coding agents
 
 **Supported agents:** Claude Code, Codex, GitHub Copilot, OpenCode, Pi, Antigravity, and Muse Code.
 
-<!-- OTTO(agent-rules) -->
+<!-- SHASEO(agent-rules) -->
 
-**This repository is Shaseo, built on Paseo.** Read [fork/README.md](fork/README.md) and [docs/otto-agents.md](docs/otto-agents.md) (rules for the modules it inherits, under `otto/` directories) first; they win where they conflict with this file.
+**This repository is Shaseo, built on Paseo.** Read [fork/README.md](fork/README.md) and [docs/shaseo-agents.md](docs/shaseo-agents.md) (rules for the modules it inherits, under `shaseo/` directories) first; they win where they conflict with this file.
 
 ## Repository map
 

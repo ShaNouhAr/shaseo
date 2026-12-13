@@ -2,7 +2,7 @@ import { lineNumberGutterWidth } from "@/components/code-insets";
 import { findClusterBreak } from "@marijn/find-cluster-break";
 import {
   buildSplitDiffRows,
-  buildStructuralSplitRows, // OTTO(structural-diff)
+  buildStructuralSplitRows, // SHASEO(structural-diff)
   buildUnifiedDiffLines,
   type ReviewableDiffTarget,
   type SplitDiffDisplayLine,
@@ -250,7 +250,7 @@ function appendNewFileRows(candidate: {
   }
 
   const lines = geometryLines(
-    lineSources(candidate.file, candidate.input.layout, false, candidate.input.structural), // OTTO(structural-diff)
+    lineSources(candidate.file, candidate.input.layout, false, candidate.input.structural), // SHASEO(structural-diff)
     candidate.input,
     candidate.gutterWidth,
   );
@@ -317,7 +317,7 @@ function materializeCells(
   return cells.map((cell) => {
     if (!cell || cell.fragments.length > 0) return cell;
     const sourceLine =
-      file.hunks[cell.sourceIdentity.hunkIndex]?.lines[cell.sourceIdentity.lineIndex]; // OTTO(structural-diff): synthetic fallback headers carry no source.
+      file.hunks[cell.sourceIdentity.hunkIndex]?.lines[cell.sourceIdentity.lineIndex]; // SHASEO(structural-diff): synthetic fallback headers carry no source.
     return measureCell({
       source: {
         ...cell,
@@ -376,7 +376,7 @@ function lineSources(
   structural?: boolean,
 ): Array<[CellSource] | [CellSource | null, CellSource | null]> {
   if (layout === "split") {
-    // OTTO(structural-diff)
+    // SHASEO(structural-diff)
     const plan = structural ? buildStructuralSplitRows(file) : null;
     const rows = plan?.rows ?? buildSplitDiffRows(file);
     const sources = rows.map((row): [CellSource] | [CellSource | null, CellSource | null] => {

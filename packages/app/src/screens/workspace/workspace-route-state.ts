@@ -2,7 +2,7 @@ import type { DaemonHelloRejection } from "@getpaseo/client/internal/daemon-clie
 import type { HostRuntimeConnectionStatus } from "@/runtime/host-runtime";
 import type { WorkspaceDescriptor } from "@/stores/session-store";
 import type { WorkspaceRecoveryModel } from "@/workspace-recovery/model";
-import { OTTO_PRODUCT_NAME } from "@getpaseo/protocol/otto/identity";
+import { SHASEO_PRODUCT_NAME } from "@getpaseo/protocol/shaseo/identity";
 
 export type WorkspaceRouteState =
   | { kind: "ready" }
@@ -114,7 +114,7 @@ export function resolveWorkspaceRouteState(input: {
       return {
         kind: "recoveryUnavailable",
         hostName: input.hostName,
-        message: `Update ${OTTO_PRODUCT_NAME} to unarchive this workspace.`, // OTTO(identity)
+        message: `Update ${SHASEO_PRODUCT_NAME} to unarchive this workspace.`, // SHASEO(identity)
       };
     case "inspectionFailed":
       return {

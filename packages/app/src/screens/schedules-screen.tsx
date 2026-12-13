@@ -41,8 +41,8 @@ import {
   buildScheduleProjectTargets,
 } from "@/schedules/schedule-project-targets";
 import type { ScheduleSummary } from "@getpaseo/protocol/schedule/types";
-import { OTTO_DOCS_URL } from "@getpaseo/protocol/otto/identity";
-import { OttoSchedulesEntry } from "@/otto/schedules/screen"; // OTTO(schedules): one capability boundary; original old-host UI stays intact.
+import { SHASEO_DOCS_URL } from "@getpaseo/protocol/shaseo/identity";
+import { ShaseoSchedulesEntry } from "@/shaseo/schedules/screen"; // SHASEO(schedules): one capability boundary; original old-host UI stays intact.
 
 type FormState =
   | { mode: "closed" }
@@ -63,7 +63,7 @@ export function SchedulesScreen(): ReactElement {
     return <View style={styles.container} />;
   }
 
-  return <OttoSchedulesEntry Legacy={SchedulesScreenContent} />;
+  return <ShaseoSchedulesEntry Legacy={SchedulesScreenContent} />;
 }
 
 function SchedulesScreenContent(): ReactElement {
@@ -330,8 +330,8 @@ function SchedulesEmptyState({
         <Text style={styles.emptyTitle}>No active schedules</Text>
         <Text style={styles.emptyDescription}>Schedules run agents on a cadence.</Text>
         <ExternalLink
-          href={`${OTTO_DOCS_URL}/schedules.md`}
-          /* OTTO(identity) */ label="See docs"
+          href={`${SHASEO_DOCS_URL}/schedules.md`}
+          /* SHASEO(identity) */ label="See docs"
         />
       </View>
       <Button variant="outline" leftIcon={Plus} onPress={onCreate} testID="schedules-empty-new">

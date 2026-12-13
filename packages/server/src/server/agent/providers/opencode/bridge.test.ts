@@ -1,4 +1,4 @@
-// OTTO(identity): expect Otto-facing product text.
+// SHASEO(identity): expect Shaseo-facing product text.
 import type { SessionMessageInfo } from "@opencode/client";
 import { mkdtemp, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";

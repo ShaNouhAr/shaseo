@@ -9,7 +9,7 @@ link:16-orchestration-agents.html[Agent Binding].
 
 == Two engines, one projection
 
-Otto runs orchestrations through two engines that share a single observable type. `Run.kind`
+Shaseo runs orchestrations through two engines that share a single observable type. `Run.kind`
 discriminates them.
 
 [cols="1,1,2"]
@@ -142,7 +142,7 @@ rejects a graph that references an input it never declared.
 
 === Prompt templates (EJS)
 
-Templates are host records under `$OTTO_HOME/prompt-templates/`, not files. `include("id")`
+Templates are host records under `$SHASEO_HOME/prompt-templates/`, not files. `include("id")`
 resolves **against the store, not the filesystem**, nesting is capped at 5 to catch snippet
 cycles, and EJS output escaping is disabled because prompts are text, not markup. A template
 marked `snippet: true` is meant to be included by others.
@@ -220,7 +220,7 @@ Two details are load-bearing and easy to undo by accident:
   mistake - a missing field - into a thrown parse error instead of a correctable tool error.
   Every field is advertised optional; requiredness is enforced in the handler.
 * **`submit_output` is registered past the group and policy gates.** Those gates decide which
-  Otto *capabilities* a node may use. This is not a capability - it is the node's own
+  Shaseo *capabilities* a node may use. This is not a capability - it is the node's own
   deliverable channel, and a deterministic node (the kind most likely to declare fields) would
   otherwise have it stripped along with the `agents` group.
 
@@ -315,7 +315,7 @@ Two invariants protect the counters:
 **Time limit** (`timeoutMs`) must *cancel*, not merely stop waiting - an abandoned agent keeps
 running and keeps spending. On expiry the engine calls the port's `cancelAgent`, marks
 `RunPhase.timedOut`, and fails the node; its retry policy may then catch it, and independent
-branches finish normally. Otto can do this because node agents are managed processes.
+branches finish normally. Shaseo can do this because node agents are managed processes.
 
 == Caps and settlement
 
@@ -352,7 +352,7 @@ page owns the subsystem detail; this one owns the flow.
 . A node decides only after every upstream promise has settled.
 . A condition that cannot be evaluated fails its node; it is never a quiet false.
 . An unknown output-field type accepts; it never fails a run.
-. `submit_output` reaches every provider through the per-agent Otto tool catalog - no provider
+. `submit_output` reaches every provider through the per-agent Shaseo tool catalog - no provider
   branch in the engine.
 . Validation failure is a correctable tool error, not a thrown parse error.
 . A template that cannot render degrades to the inline prompt; nothing else in the engine

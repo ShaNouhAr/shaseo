@@ -1,4 +1,4 @@
-// OTTO(storage): browser fixtures seed the physical Otto storage keys.
+// SHASEO(storage): browser fixtures seed the physical Shaseo storage keys.
 /* eslint-disable no-empty-pattern -- Playwright reads fixture dependencies from destructured parameters. */
 import { randomUUID } from "node:crypto";
 import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
@@ -165,9 +165,9 @@ for (const version of ["0.2.5", "0.7.2", "0.8.0"]) {
       });
       await page.addInitScript(
         ({ seededHost, preferences }) => {
-          localStorage.setItem("@otto:e2e", "1");
-          localStorage.setItem("@otto:daemon-registry", JSON.stringify([seededHost]));
-          localStorage.setItem("@otto:create-agent-preferences", JSON.stringify(preferences));
+          localStorage.setItem("@shaseo:e2e", "1");
+          localStorage.setItem("@shaseo:daemon-registry", JSON.stringify([seededHost]));
+          localStorage.setItem("@shaseo:create-agent-preferences", JSON.stringify(preferences));
         },
         { seededHost: host, preferences: buildCreateAgentPreferences() },
       );

@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-// OTTO(identity): plugin migration hints target Otto and its Paseo API.
+// SHASEO(identity): plugin migration hints target Shaseo and its Paseo API.
 import { randomUUID } from "node:crypto";
 import {
   cp,

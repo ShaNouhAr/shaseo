@@ -11,7 +11,7 @@ interface CollisionStripProps {
   onOpenFile?: (path: string) => void
 }
 
-/** OTTO PATCH (OTTO-PATCHES.md): compact, optional inspection for overlapping
+/** SHASEO PATCH (SHASEO-PATCHES.md): compact, optional inspection for overlapping
  * file work. A cross-session collision has no drawable line in a single-chat
  * canvas, so it must remain discoverable here. */
 export function CollisionStrip({ collisions, onOpenFile }: CollisionStripProps) {
@@ -33,7 +33,7 @@ export function CollisionStrip({ collisions, onOpenFile }: CollisionStripProps) 
         <div className="glass-card mt-1 p-2 space-y-1 max-h-[300px] overflow-y-auto">
           {rows.map(collision => (
             <div key={collision.id} className="rounded px-2 py-1.5" style={{ background: withAlpha(COLORS.toolCardBase, 0.5), border: `1px solid ${COLORS.error}30` }}>
-              <div className="otto-code text-[10px] truncate" title={collision.path} style={{ color: COLORS.error }}>
+              <div className="shaseo-code text-[10px] truncate" title={collision.path} style={{ color: COLORS.error }}>
                 {collision.path}
               </div>
               <div className="text-[9px] leading-snug" style={{ color: COLORS.textPrimary }}>

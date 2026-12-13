@@ -1,7 +1,7 @@
 import { createServer, type Socket } from "node:net";
 import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
 import { connectDaemonClient } from "../support/helpers/daemon-client-loader";
-import { expect, test, type Page } from "../support/helpers/native-schedules"; // OTTO(schedules): original native host capability floor.
+import { expect, test, type Page } from "../support/helpers/native-schedules"; // SHASEO(schedules): original native host capability floor.
 import { gotoAppShell } from "../support/helpers/app";
 import { addRetainedFixtureHostAndReload } from "../support/helpers/hosts";
 import { createScheduleHost } from "../support/helpers/schedule-host";
@@ -188,7 +188,7 @@ async function openSchedulesWithConnectingHost(
   await waitForSidebarHydration(page);
   await page.goto(buildSchedulesRoute());
   await addRetainedFixtureHostAndReload({
-    // OTTO(schedules): retained fixture host helper
+    // SHASEO(schedules): retained fixture host helper
     page,
     serverId: "stalled-schedule-host",
     label: "Connecting host",
@@ -340,7 +340,7 @@ test.describe("Schedules project target", () => {
     const secondary = await createScheduleHost();
     cleanupTasks.push(() => secondary.cleanup());
 
-    // OTTO(schedules): the second host deliberately has no Scheduler role assignment.
+    // SHASEO(schedules): the second host deliberately has no Scheduler role assignment.
     // It must discard the first host's explicit model and require a fresh choice.
     const secondaryConfig = await connectDaemonClient<
       Pick<DaemonClient, "connect" | "close" | "patchDaemonConfig">

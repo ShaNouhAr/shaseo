@@ -14,7 +14,7 @@ export interface PanelInstanceAttributes {
   modified: boolean;
   title?: string;
   suspendPendingSave?: () => () => void;
-  beforeClose?: () => Promise<boolean>; // OTTO(editor): a file-owned PTY can hold an unsaved terminal buffer.
+  beforeClose?: () => Promise<boolean>; // SHASEO(editor): a file-owned PTY can hold an unsaved terminal buffer.
 }
 
 const DEFAULT_ATTRIBUTES: PanelInstanceAttributes = { modified: false };
@@ -37,7 +37,7 @@ function normalizePanelAttributes(attributes: PanelInstanceAttributes): PanelIns
   if (attributes.modified && attributes.suspendPendingSave !== undefined) {
     next.suspendPendingSave = attributes.suspendPendingSave;
   }
-  if (attributes.beforeClose !== undefined) next.beforeClose = attributes.beforeClose; // OTTO(editor)
+  if (attributes.beforeClose !== undefined) next.beforeClose = attributes.beforeClose; // SHASEO(editor)
   return next;
 }
 
@@ -74,12 +74,12 @@ export function setPanelInstanceAttributes(
     previous.modified === next.modified &&
     previous.title === next.title &&
     previous.suspendPendingSave === next.suspendPendingSave &&
-    previous.beforeClose === next.beforeClose // OTTO(editor)
+    previous.beforeClose === next.beforeClose // SHASEO(editor)
   ) {
     return;
   }
   if (next.modified || next.title !== undefined || next.beforeClose)
-    attributesByPanel.set(key, next); // OTTO(editor)
+    attributesByPanel.set(key, next); // SHASEO(editor)
   else attributesByPanel.delete(key);
   attributesRevision += 1;
   for (const listener of listenersByPanel.get(key) ?? []) listener();
@@ -155,10 +155,10 @@ export function usePublishPanelInstanceAttributes(attributes: PanelInstanceAttri
   const modified = attributes.modified;
   const title = normalizePanelTitle(attributes.title);
   const suspendPendingSave = attributes.suspendPendingSave;
-  const beforeClose = attributes.beforeClose; // OTTO(editor)
+  const beforeClose = attributes.beforeClose; // SHASEO(editor)
   useEffect(() => {
     const identity = { serverId, workspaceId, tabId };
-    setPanelInstanceAttributes(identity, { modified, title, suspendPendingSave, beforeClose }); // OTTO(editor)
+    setPanelInstanceAttributes(identity, { modified, title, suspendPendingSave, beforeClose }); // SHASEO(editor)
     return () => setPanelInstanceAttributes(identity, DEFAULT_ATTRIBUTES);
   }, [modified, serverId, suspendPendingSave, beforeClose, tabId, title, workspaceId]);
 }

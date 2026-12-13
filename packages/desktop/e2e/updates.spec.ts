@@ -1,4 +1,4 @@
-// OTTO(identity): match Otto product copy and documentation URLs.
+// SHASEO(identity): match Shaseo product copy and documentation URLs.
 import { expect, test } from "../../app/e2e/support/fixtures";
 import { gotoAppShell, openSettings } from "../../app/e2e/support/helpers/app";
 import { getServerId } from "../../app/e2e/support/helpers/server-id";

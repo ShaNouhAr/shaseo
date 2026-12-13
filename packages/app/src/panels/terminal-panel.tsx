@@ -1,4 +1,4 @@
-import { useTerminalDirectory } from "@/otto/terminal/directory"; // OTTO(terminal-paths)
+import { useTerminalDirectory } from "@/shaseo/terminal/directory"; // SHASEO(terminal-paths)
 import { useCallback } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
@@ -83,15 +83,15 @@ function TerminalPanel() {
   const { isWorkspaceFocused, isPaneFocused } = usePaneFocus();
   const workspaceFields = useWorkspaceFields(serverId, workspaceId, (w) => ({
     workspaceDirectory: w.workspaceDirectory,
-    isGitCheckout: w.projectKind === "git", // OTTO(terminal-paths)
+    isGitCheckout: w.projectKind === "git", // SHASEO(terminal-paths)
   }));
   const workspaceDirectory = workspaceFields?.workspaceDirectory || null;
   const openDirectory = useTerminalDirectory({
     serverId,
     workspaceId,
     root: workspaceDirectory,
-    isGit: workspaceFields?.isGitCheckout ?? false, // OTTO(terminal-paths)
-  }); // OTTO(terminal-paths)
+    isGit: workspaceFields?.isGitCheckout ?? false, // SHASEO(terminal-paths)
+  }); // SHASEO(terminal-paths)
   const isCompact = useIsCompactFormFactor();
   const handleOpenFileExplorer = useCallback(() => {
     if (!workspaceDirectory) {
@@ -123,7 +123,7 @@ function TerminalPanel() {
       terminalId={target.terminalId}
       isWorkspaceFocused={isWorkspaceFocused}
       isPaneFocused={isPaneFocused}
-      onOpenDirectory={openDirectory} // OTTO(terminal-paths)
+      onOpenDirectory={openDirectory} // SHASEO(terminal-paths)
       onOpenFileExplorer={handleOpenFileExplorer}
       onOpenWorkspaceFile={openFileInWorkspace}
       onOpenBrowserUrl={handleOpenBrowserUrl}

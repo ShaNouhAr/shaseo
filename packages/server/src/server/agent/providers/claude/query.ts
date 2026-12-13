@@ -18,7 +18,7 @@ export type ClaudeQueryInput = Parameters<typeof query>[0] & { options: ClaudeOp
 export type ClaudeQueryFactory = (input: ClaudeQueryInput) => Query;
 
 export interface ClaudeQueryContext {
-  ottoReadOnlyGeneration?: true; // OTTO(context-generation): custom command arguments cannot override the isolated SDK policy.
+  shaseoReadOnlyGeneration?: true; // SHASEO(context-generation): custom command arguments cannot override the isolated SDK policy.
   runtimeSettings?: ProviderRuntimeSettings;
   launchEnv?: Record<string, string>;
   /** Start Claude Code as `[...wrap, command, ...args]`. */
@@ -99,9 +99,9 @@ function applyRuntimeSettingsToClaudeOptions(
     ...options,
     spawnClaudeCodeProcess: (spawnOptions) => {
       const resolved = resolveClaudeSpawnCommand(spawnOptions, runtimeSettings);
-      // OTTO(context-generation): preserve executable selection, reject appended CLI policy overrides.
+      // SHASEO(context-generation): preserve executable selection, reject appended CLI policy overrides.
       if (
-        context.ottoReadOnlyGeneration &&
+        context.shaseoReadOnlyGeneration &&
         runtimeSettings?.command?.mode === "append" &&
         runtimeSettings.command.args?.length
       ) {

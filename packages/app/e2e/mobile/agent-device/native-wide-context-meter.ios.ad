@@ -1,4 +1,4 @@
-# OTTO(usage-popup): tap the native usage popup and dismiss its backdrop.
+# SHASEO(usage-popup): tap the native usage popup and dismiss its backdrop.
 context platform=ios timeout=60000 retries=0
 env APP_ID=sh.paseo.debug
 

@@ -3,7 +3,7 @@ import { z } from "zod";
 import { findExecutable } from "../executable-resolution/executable-resolution.js";
 import { runGitCommand } from "../utils/run-git-command.js";
 import { execCommand } from "../utils/spawn.js";
-import { execForgeCommand } from "../utils/otto/forge-command.js"; // OTTO(forge-argv): native Windows CLIs bypass cmd.exe.
+import { execForgeCommand } from "../utils/shaseo/forge-command.js"; // SHASEO(forge-argv): native Windows CLIs bypass cmd.exe.
 
 /**
  * Timeout for the per-host CLI auth probe (`gh`/`glab`/`tea` auth status) used
@@ -157,7 +157,7 @@ export function createForgeCliRunner(options: CreateForgeCliRunnerOptions): Forg
     args: string[],
     runOptions: ForgeCliRunnerOptions,
   ): Promise<ForgeCliRunnerResult> {
-    // OTTO(forge-argv): native Windows CLIs bypass cmd.exe.
+    // SHASEO(forge-argv): native Windows CLIs bypass cmd.exe.
     return execForgeCommand(command, args, {
       cwd: runOptions.cwd,
       envOverlay: { ...options.envOverlay, ...runOptions.envOverlay },

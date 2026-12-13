@@ -11,11 +11,11 @@ import {
   type AgentProfileValue,
 } from "./profile-form-model";
 import { useAgentProfileFormCatalog, useAgentProfileFormControls } from "./use-profile-form-inputs";
-// OTTO(agent-teams): Profile identity travels with the shared form session.
+// SHASEO(agent-teams): Profile identity travels with the shared form session.
 import {
-  useOttoProfileIdentity,
-  type OttoProfileIdentity,
-} from "@/otto/agent-profiles/profile-identity-session";
+  useShaseoProfileIdentity,
+  type ShaseoProfileIdentity,
+} from "@/shaseo/agent-profiles/profile-identity-session";
 
 /**
  * One model per mount. The sheet or drawer host keys its session on mode + profile id,
@@ -44,7 +44,7 @@ export interface AgentProfileFormSession {
   state: AgentProfileFormState;
   isDirty: boolean;
   save: () => Promise<boolean>;
-  ottoIdentity?: OttoProfileIdentity; // OTTO(agent-teams)
+  shaseoIdentity?: ShaseoProfileIdentity; // SHASEO(agent-teams)
 }
 
 /**
@@ -80,7 +80,7 @@ export function useAgentProfileFormSession({
   const state = useAgentProfileFormState(model);
   useAgentProfileFormCatalog({ serverId, model });
   useAgentProfileFormControls({ serverId, model, state });
-  const ottoIdentity = useOttoProfileIdentity(serverId, profile); // OTTO(agent-teams)
+  const shaseoIdentity = useShaseoProfileIdentity(serverId, profile); // SHASEO(agent-teams)
   const mountedRef = useRef(true);
 
   useEffect(() => {
@@ -98,7 +98,7 @@ export function useAgentProfileFormSession({
     model.setSubmitError(null);
     model.setSubmitting(true);
     try {
-      await onSave(ottoIdentity.prepare(value)); // OTTO(agent-teams)
+      await onSave(shaseoIdentity.prepare(value)); // SHASEO(agent-teams)
       // Only notify completion while this session is still active; switching profiles
       // mid-save unmounts this session and must not close the next editor's draft.
       if (mountedRef.current) {
@@ -111,7 +111,7 @@ export function useAgentProfileFormSession({
     } finally {
       model.setSubmitting(false);
     }
-  }, [model, onSave, onSaved, ottoIdentity]);
+  }, [model, onSave, onSaved, shaseoIdentity]);
 
   return useMemo(
     () => ({
@@ -119,8 +119,8 @@ export function useAgentProfileFormSession({
       state,
       isDirty: state.isDirty,
       save,
-      ...(ottoIdentity.extended ? { ottoIdentity } : {}), // OTTO(agent-teams)
+      ...(shaseoIdentity.extended ? { shaseoIdentity } : {}), // SHASEO(agent-teams)
     }),
-    [model, ottoIdentity, save, state],
+    [model, shaseoIdentity, save, state],
   );
 }

@@ -1,6 +1,6 @@
 import { buildSeededHost } from "../support/helpers/daemon-registry";
 import { submitMessage } from "../support/helpers/composer";
-// OTTO(storage): browser fixtures seed the physical Otto storage keys.
+// SHASEO(storage): browser fixtures seed the physical Shaseo storage keys.
 import { writeFile } from "node:fs/promises";
 import path from "node:path";
 import { expect, test, type Page } from "../support/fixtures";
@@ -17,7 +17,7 @@ import {
 
 test.use({ e2eInjectPaseoTools: true });
 
-const SETTINGS_KEY = "@otto:app-settings";
+const SETTINGS_KEY = "@shaseo:app-settings";
 
 async function openParentInRightPane(page: Page, parentId: string, workspaceId: string) {
   await page.setViewportSize({ width: 1400, height: 900 });

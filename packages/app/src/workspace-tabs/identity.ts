@@ -1,6 +1,6 @@
 import { normalizeWorkspaceFileLocation, workspaceFileLocationsEqual } from "@/workspace/file-open";
 import type { WorkspaceDraftTabSetup, WorkspaceTabTarget } from "@/workspace-tabs/model";
-import { normalizeDraftAgentLabels } from "@/otto/chat/identity/profile-binding"; // OTTO(chat-profile): persisted draft handoffs retain captured appearance.
+import { normalizeDraftAgentLabels } from "@/shaseo/chat/identity/profile-binding"; // SHASEO(chat-profile): persisted draft handoffs retain captured appearance.
 
 export function normalizeWorkspaceTabTarget(
   value: WorkspaceTabTarget | null | undefined,
@@ -8,7 +8,7 @@ export function normalizeWorkspaceTabTarget(
   if (!value || typeof value !== "object" || typeof value.kind !== "string") {
     return null;
   }
-  // COMPAT(otto09FileHistoryTab): accept the original persisted fileHistory target through 2027-05-20.
+  // COMPAT(shaseo09FileHistoryTab): accept the original persisted fileHistory target through 2027-05-20.
   const persistedKind: string = value.kind;
   if (persistedKind === "fileHistory" && isPlainRecord(value)) return normalizeFileHistory(value);
   if (value.kind === "draft") {
@@ -45,7 +45,7 @@ export function normalizeWorkspaceTabTarget(
   return normalizeSimpleWorkspaceTabTarget(value);
 }
 
-// OTTO(file-history): selection bounds are part of the persisted target identity.
+// SHASEO(file-history): selection bounds are part of the persisted target identity.
 function normalizeFileHistory(value: Record<string, unknown>): WorkspaceTabTarget | null {
   const path = typeof value.path === "string" ? trimNonEmpty(value.path) : null;
   if (!path) return null;
@@ -87,7 +87,7 @@ function normalizeSimpleWorkspaceTabTarget(value: WorkspaceTabTarget): Workspace
       return workspaceId ? { kind: "setup", workspaceId } : null;
     }
     case "file_history":
-      return normalizeFileHistory(value); // OTTO(file-history)
+      return normalizeFileHistory(value); // SHASEO(file-history)
     case "commit_diff": {
       const sha = trimNonEmpty(value.sha);
       return sha ? { kind: "commit_diff", sha } : null;
@@ -151,7 +151,7 @@ export function workspaceTabTargetsEqual(
   }
   if (left.kind === "file_history" && right.kind === "file_history") {
     return historyIdentity(left) === historyIdentity(right);
-  } // OTTO(file-history)
+  } // SHASEO(file-history)
   return secondaryWorkspaceTabTargetsEqual(left, right);
 }
 
@@ -267,7 +267,7 @@ export function buildDeterministicWorkspaceTabId(target: WorkspaceTabTarget): st
   if (target.kind === "file_history") {
     const range = target.range ? `_${target.range.startLine}_${target.range.endLine}` : "";
     return `file_history_${encodeURIComponent(target.path)}${range}`;
-  } // OTTO(file-history)
+  } // SHASEO(file-history)
   if (target.kind === "commit_diff") {
     return `commit_diff_${target.sha}`;
   }

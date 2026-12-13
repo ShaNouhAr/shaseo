@@ -6,7 +6,7 @@ order: 40
 category: Configuration
 ---
 
-<!-- OTTO(website): retain Shaseo public site and manual content. -->
+<!-- SHASEO(website): retain Shaseo public site and manual content. -->
 
 # Configuration
 
@@ -86,7 +86,7 @@ New worktrees are created under `$SHASEO_HOME/worktrees` by default. To place ne
 ```json
 {
   "worktrees": {
-    "root": "/mnt/fast/otto-worktrees"
+    "root": "/mnt/fast/shaseo-worktrees"
   }
 }
 ```

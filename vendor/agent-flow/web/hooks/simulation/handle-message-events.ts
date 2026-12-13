@@ -18,19 +18,19 @@ export function handleMessage(
     role === 'thinking' ? 'thinking' :
     'assistant'
 
-  // OTTO PATCH (OTTO-PATCHES.md): upstream renamed the main agent to the first
+  // SHASEO PATCH (SHASEO-PATCHES.md): upstream renamed the main agent to the first
   // user message here ("more recognizable than 'orchestrator'") — a demo nicety
-  // for generically-named spawns. Otto's host is authoritative for node names
+  // for generically-named spawns. Shaseo's host is authoritative for node names
   // (agent_spawn `name` is the chat title; agent_rename tracks title changes),
   // so that block CLOBBERED the title with the first prompt on every history
   // replay (refresh backfill, session-switch cold start) — and no rename ever
   // healed it, because the host's rename is edge-triggered on title CHANGE.
   // Removed outright; `task` was written only here for main agents and is not
-  // read by any Otto-embedded surface.
+  // read by any Shaseo-embedded surface.
 
   // Update agent state (but NOT the floating canvas bubbles).
   //
-  // OTTO PATCH (OTTO-PATCHES.md): the on-canvas message bubbles are suppressed.
+  // SHASEO PATCH (SHASEO-PATCHES.md): the on-canvas message bubbles are suppressed.
   // The visualizer is a companion to the real chat the user already has open,
   // so the floating per-message popups duplicated that chat and obscured the
   // orchestration the graph exists to show. Only the visual popup is dropped —
@@ -51,7 +51,7 @@ export function handleMessage(
     }
   }
 
-  // OTTO PATCH: Paseo projects mutable canonical message rows. A streamed
+  // SHASEO PATCH: Paseo projects mutable canonical message rows. A streamed
   // revision replaces that row, rather than appending its entire text again.
   const id = typeof payload.messageId === 'string' ? payload.messageId : undefined
   appendConversation(state.conversations, agentName, { id, type: msgType, content, timestamp: currentTime })
@@ -62,18 +62,18 @@ export function handleContextUpdate(
   state: MutableEventState,
 ): void {
   const agentName = asString(payload.agent)
-  // OTTO PATCH (OTTO-PATCHES.md): `tokens` is optional now — an update may
+  // SHASEO PATCH (SHASEO-PATCHES.md): `tokens` is optional now — an update may
   // carry only `cumulativeTokens` (honest lifetime total for token/cost
   // sums) without clobbering the context-occupancy reading to 0.
   const tokens = typeof payload.tokens === 'number' ? payload.tokens : undefined
   const cumulativeTokens = typeof payload.cumulativeTokens === 'number'
     ? payload.cumulativeTokens
     : undefined
-  // OTTO PATCH (OTTO-PATCHES.md): the host's REAL reported cost for this agent.
+  // SHASEO PATCH (SHASEO-PATCHES.md): the host's REAL reported cost for this agent.
   // Absent leaves the previous value alone rather than zeroing it — an update
   // that carries only occupancy must not erase a cost already established.
   const costUsd = typeof payload.costUsd === 'number' ? payload.costUsd : undefined
-  // OTTO PATCH (OTTO-PATCHES.md): the breakdown is a labeled segment list now —
+  // SHASEO PATCH (SHASEO-PATCHES.md): the breakdown is a labeled segment list now —
   // `{ segments: [{ label, tokens }] }` — because the authoritative source is the
   // provider's own open-ended category list. Entries are validated individually
   // so one malformed slice can't blank the whole readout; an empty result is
@@ -100,9 +100,9 @@ export function handleContextUpdate(
     : undefined
   const agent = state.agents.get(agentName)
   if (agent) {
-    // OTTO PATCH (OTTO-PATCHES.md): a context_update is pure token accounting —
+    // SHASEO PATCH (SHASEO-PATCHES.md): a context_update is pure token accounting —
     // it must NOT drive the lifecycle state. Upstream forced 'thinking' here,
-    // assuming context updates only arrive mid-reasoning. Otto's host pushes a
+    // assuming context updates only arrive mid-reasoning. Shaseo's host pushes a
     // context_update from a store reconcile whenever usage moves, and the final
     // turn usage lands right AFTER the turn ends (the `resting` agent_idle has
     // already rested the node at 'idle'). Forcing 'thinking' flipped that just

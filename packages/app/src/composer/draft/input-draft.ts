@@ -27,7 +27,7 @@ import { useDraftStore, type DraftInput } from "@/stores/draft-store";
 import { useShallow } from "zustand/shallow";
 import type { ComposerTextSource } from "@/composer/text-source";
 import { isWeb } from "@/constants/platform";
-import type { ChatProfileBinding } from "@/otto/chat/identity/profile-binding"; // OTTO(chat-profile): draft handoffs keep explicit Profile identity.
+import type { ChatProfileBinding } from "@/shaseo/chat/identity/profile-binding"; // SHASEO(chat-profile): draft handoffs keep explicit Profile identity.
 
 const NO_METADATA: Record<string, JsonValue> = {};
 

@@ -65,7 +65,7 @@ function makeDeps(
 }
 
 describe("loadAppSettingsFromStorage", () => {
-  // OTTO(action-groups): preserve a 0.9 opt-out and unrelated retained settings.
+  // SHASEO(action-groups): preserve a 0.9 opt-out and unrelated retained settings.
   it.each([true, false, undefined])(
     "restores the action grouping preference %s",
     async (groupConsecutiveActions) => {
@@ -86,7 +86,7 @@ describe("loadAppSettingsFromStorage", () => {
       });
     },
   );
-  // OTTO(editor): adding editor fields must not invalidate the existing device record.
+  // SHASEO(editor): adding editor fields must not invalidate the existing device record.
   it.each([undefined, null])(
     "preserves settings and unknown data when legacy Vim mappings are %s",
     async (vimMappings) => {

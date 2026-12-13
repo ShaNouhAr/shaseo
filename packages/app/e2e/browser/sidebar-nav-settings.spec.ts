@@ -78,8 +78,8 @@ test("fixed footer line keeps its five icons, Help and Settings at the end", asy
   await page.keyboard.press("Escape");
   await expect(addProjectFlow(page)).toBeHidden();
   await openSidebarNavSettings(page);
-  // OTTO(brain-ui): the registered Brain row is configurable even when this host disables its rendering.
-  await expectFooterSettingsKeys(page, ["usage", "plugin:otto-brain:brain"]);
+  // SHASEO(brain-ui): the registered Brain row is configurable even when this host disables its rendering.
+  await expectFooterSettingsKeys(page, ["usage", "plugin:shaseo-brain:brain"]);
   await setFooterItemVisible(page, "usage", false);
   await leaveSettings(page);
   await expectFooterSeparator(page, false);
@@ -238,15 +238,15 @@ test.describe("Sidebar items in Appearance settings", () => {
         { key: "schedules", visible: true },
         { key: "history", visible: false },
         { key: "search", visible: true },
-        // OTTO(architectural-views): the registered header row keeps its own preference.
-        { key: "plugin:otto-architectural-views:views", visible: true },
-        // OTTO(artifacts): this registered row retains its own navigation preference.
-        { key: "plugin:otto-artifacts:artifacts", visible: true },
-        // OTTO(kanban): the built-in contribution participates in persisted navigation preferences.
-        { key: "plugin:otto-kanban:kanban", visible: true },
-        { key: "plugin:otto-project-knowledge:context-management", visible: true }, // OTTO(context-management): preserve the registered navigation preference.
-        { key: "plugin:otto-project-knowledge:knowledge", visible: true }, // OTTO(knowledge): persisted built-in navigation row.
-        { key: "plugin:otto-workflows:workflows", visible: true }, // OTTO(workflows): the new contribution retains its own preference without changing the Paseo rows.
+        // SHASEO(architectural-views): the registered header row keeps its own preference.
+        { key: "plugin:shaseo-architectural-views:views", visible: true },
+        // SHASEO(artifacts): this registered row retains its own navigation preference.
+        { key: "plugin:shaseo-artifacts:artifacts", visible: true },
+        // SHASEO(kanban): the built-in contribution participates in persisted navigation preferences.
+        { key: "plugin:shaseo-kanban:kanban", visible: true },
+        { key: "plugin:shaseo-project-knowledge:context-management", visible: true }, // SHASEO(context-management): preserve the registered navigation preference.
+        { key: "plugin:shaseo-project-knowledge:knowledge", visible: true }, // SHASEO(knowledge): persisted built-in navigation row.
+        { key: "plugin:shaseo-workflows:workflows", visible: true }, // SHASEO(workflows): the new contribution retains its own preference without changing the Paseo rows.
       ]);
 
       await leaveSettings(page);
@@ -318,7 +318,7 @@ test.describe("Sidebar footer rows in Appearance settings", () => {
       );
       await expectFooterSettingsKeys(page, [
         "usage",
-        "plugin:otto-brain:brain",
+        "plugin:shaseo-brain:brain",
         syncKey,
         brokenKey,
       ]);
@@ -336,7 +336,7 @@ test.describe("Sidebar footer rows in Appearance settings", () => {
       await expectFooterSettingsKeys(page, [
         syncKey,
         "usage",
-        "plugin:otto-brain:brain",
+        "plugin:shaseo-brain:brain",
         brokenKey,
       ]);
       await leaveSettings(page);
@@ -360,7 +360,7 @@ test.describe("Sidebar footer rows in Appearance settings", () => {
       await expectFooterSettingsKeys(page, [
         syncKey,
         "usage",
-        "plugin:otto-brain:brain",
+        "plugin:shaseo-brain:brain",
         brokenKey,
       ]);
     });

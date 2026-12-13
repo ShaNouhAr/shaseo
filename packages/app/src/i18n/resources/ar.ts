@@ -1,4 +1,4 @@
-// OTTO(identity): product name values are Otto.
+// SHASEO(identity): product name values are Shaseo.
 import { en, type TranslationResources } from "./en";
 import { pluginSettings } from "./plugin-settings";
 
@@ -348,7 +348,7 @@ export const ar: TranslationResources = {
     loading: "جارٍ التحميل...",
     loadFailed: "تعذّر تحميل الوكلاء المؤرشفين: {{message}}",
   },
-  // OTTO(history): the fork keeps the History screen Paseo 0.21 removed, with its strings.
+  // SHASEO(history): the fork keeps the History screen Paseo 0.21 removed, with its strings.
   agentList: {
     fallbackTitle: "جلسة جديدة",
     dateSections: {
@@ -377,7 +377,7 @@ export const ar: TranslationResources = {
       archive: "أرشيف",
     },
   },
-  // OTTO(history)
+  // SHASEO(history)
   sessions: {
     title: "السجل",
     empty: "لا توجد جلسات بعد",
@@ -1814,9 +1814,9 @@ export const ar: TranslationResources = {
     integrations: {
       cli: {
         statusFailed: "غير قادر على التحقق من حالة تثبيت CLI.",
-        installFailed: "غير قادر على تثبيت OttoCLI.",
+        installFailed: "غير قادر على تثبيت ShaseoCLI.",
         uninstallFailed: "تعذر إلغاء تثبيت Shaseo CLI.",
-        keptForeign: "تم الإبقاء على أمر otto لم يثبته Shaseo. احذفه بنفسك لإلغاء تثبيته.",
+        keptForeign: "تم الإبقاء على أمر shaseo لم يثبته Shaseo. احذفه بنفسك لإلغاء تثبيته.",
       },
     },
   },
@@ -2878,7 +2878,7 @@ export const ar: TranslationResources = {
       providers: "مقدمي الخدمات",
       usage: "الاستخدام",
       terminals: "Terminals",
-      code: "برمجة", // OTTO(editor)
+      code: "برمجة", // SHASEO(editor)
       plugins: "Plugins",
       host: "نظرة عامة",
       daemon: "الخدمة",

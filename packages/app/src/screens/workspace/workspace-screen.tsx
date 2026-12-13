@@ -1,5 +1,5 @@
-import { WorkspaceViewOpenListener } from "@/otto/architectural-views/open-listener"; // OTTO(architectural-views): demand-only display intents, no chat or workspace-selection replacement.
-import { WorkspaceEditorDrops } from "@/otto/editor/workspace-drops"; // OTTO(editor)
+import { WorkspaceViewOpenListener } from "@/shaseo/architectural-views/open-listener"; // SHASEO(architectural-views): demand-only display intents, no chat or workspace-selection replacement.
+import { WorkspaceEditorDrops } from "@/shaseo/editor/workspace-drops"; // SHASEO(editor)
 import {
   AdaptiveWorkspaceChrome,
   type WorkspaceCompactHeaderTabs,
@@ -130,8 +130,8 @@ import { useWorkspace } from "@/stores/session-store-hooks";
 import type { CheckoutStatusPayload } from "@/git/use-status-query";
 import { useWorkspaceArchiveUndoRunning } from "@/workspace/archive-undo";
 import { useStableEvent } from "@/hooks/use-stable-event";
-import { useBrowserCreation } from "@/otto/browser/host/creation"; // OTTO(browser-host): one existing New browser action on every supported client.
-import { HostBrowserWorkspace } from "@/otto/browser/host/workspace"; // OTTO(browser-host): active-workspace metadata demand.
+import { useBrowserCreation } from "@/shaseo/browser/host/creation"; // SHASEO(browser-host): one existing New browser action on every supported client.
+import { HostBrowserWorkspace } from "@/shaseo/browser/host/workspace"; // SHASEO(browser-host): active-workspace metadata demand.
 import { getBrowserRecord } from "@/desktop/browser/store";
 import { getDesktopHost } from "@/desktop/host";
 import { buildProviderCommand } from "@/utils/provider-command-templates";
@@ -220,9 +220,9 @@ import {
   WorkspaceHeaderMenuMobile,
 } from "@/screens/workspace/workspace-header-menu";
 import { PluginHeaderButtons } from "@/plugins";
-import { VisualizerWorkspaceButton } from "@/otto/visualizer/workspace-button"; // OTTO(visualizer): existing header and workspace panel, no second navigation system.
-import { MeetingNotesButton } from "@/otto/zoom-recorder/meeting-notes"; // OTTO(zoom-recorder)
-import { DevelopmentTag } from "@/otto/ui/development-tag"; // OTTO(workspace-chrome): build identity follows the workspace title.
+import { VisualizerWorkspaceButton } from "@/shaseo/visualizer/workspace-button"; // SHASEO(visualizer): existing header and workspace panel, no second navigation system.
+import { MeetingNotesButton } from "@/shaseo/zoom-recorder/meeting-notes"; // SHASEO(zoom-recorder)
+import { DevelopmentTag } from "@/shaseo/ui/development-tag"; // SHASEO(workspace-chrome): build identity follows the workspace title.
 import {
   createWorkspaceFileTabTarget,
   normalizeWorkspaceFileLocation,
@@ -1844,8 +1844,8 @@ function WorkspaceScreenContent({
     normalizedServerId,
     normalizedWorkspaceId,
     isRouteFocused,
-  ); // OTTO(browser-host)
-  const createBrowser = browserCreation.create; // OTTO(browser-host)
+  ); // SHASEO(browser-host)
+  const createBrowser = browserCreation.create; // SHASEO(browser-host)
   const handleCreateBrowserTab = useCallback(
     (input?: { paneId?: string }) => {
       if (!persistenceKey) {
@@ -1907,7 +1907,7 @@ function WorkspaceScreenContent({
       void createBrowser().then((created) => {
         if (created) openTarget({ kind: "browser", browserId: created.browserId });
         return;
-      }); // OTTO(browser-host)
+      }); // SHASEO(browser-host)
     },
     [createTerminal, createWorkspaceTab, persistenceKey, replaceWorkspaceTabTarget, createBrowser],
   );
@@ -1931,7 +1931,7 @@ function WorkspaceScreenContent({
             FOCUSED_PANE_PLACEMENT,
           );
         return;
-      }); // OTTO(browser-host): the selected client/host owns URL opens too.
+      }); // SHASEO(browser-host): the selected client/host owns URL opens too.
     },
     [openWorkspaceTabFocused, persistenceKey, createBrowser],
   );
@@ -2992,7 +2992,7 @@ function WorkspaceScreenContent({
     () => createTerminalMutation.isPending || pendingTerminalCreateInput !== null,
     [createTerminalMutation.isPending, pendingTerminalCreateInput],
   );
-  const showCreateBrowserTab = browserCreation.available; // OTTO(browser-host)
+  const showCreateBrowserTab = browserCreation.available; // SHASEO(browser-host)
   const newTabLauncher = useMemo<NewTabLauncher>(
     () => ({
       showChanges: isGitCheckout,
@@ -3584,7 +3584,7 @@ function WorkspaceScreenContent({
       workspaceKey={persistenceKey}
       sheetPaneHost={sheetPaneHost}
     >
-      {/* OTTO(architectural-views,browser-host): workspace-scoped listeners. */}
+      {/* SHASEO(architectural-views,browser-host): workspace-scoped listeners. */}
       <WorkspaceViewOpenListener
         serverId={normalizedServerId}
         workspaceId={normalizedWorkspaceId}
@@ -3614,7 +3614,7 @@ function WorkspaceScreenContent({
         >
           {renderedWorkspaceScreen}
         </WorkspaceEditorDrops>
-        {/* OTTO(editor): preserve Composer and terminal drops. */}
+        {/* SHASEO(editor): preserve Composer and terminal drops. */}
       </WorkspaceMarkdownLinks>
     </PostUnarchiveOverlayShell>
   );

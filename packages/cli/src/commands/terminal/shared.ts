@@ -51,7 +51,7 @@ export async function connectTerminalClient(target: DaemonTarget) {
     const error: CommandError = {
       code: "DAEMON_NOT_RUNNING",
       message: `Cannot connect to daemon at ${daemonHost}: ${message}`,
-      // OTTO(identity)
+      // SHASEO(identity)
       details: "Start the daemon with: shaseo daemon start",
     };
     throw error;

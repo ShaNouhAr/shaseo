@@ -4,8 +4,8 @@ import { useTranslation } from "react-i18next";
 import { AudioCaptureStartError, type AudioCaptureStartFailure } from "@/audio";
 import { DictationStreamSender } from "@/dictation/dictation-stream-sender";
 import { useDictationAudioSource } from "@/hooks/use-dictation-audio-source";
-import { useSpeechDictationPriority } from "@/otto/speech/dictation-priority"; // OTTO(speech): microphone capture has priority over readout/cues.
-import type { WakeDictationStart } from "@/otto/speech/wake/dictation-session"; // OTTO(wake-word)
+import { useSpeechDictationPriority } from "@/shaseo/speech/dictation-priority"; // SHASEO(speech): microphone capture has priority over readout/cues.
+import type { WakeDictationStart } from "@/shaseo/speech/wake/dictation-session"; // SHASEO(wake-word)
 import { generateMessageId } from "@/types/stream";
 import { AttemptGuard } from "@/utils/attempt-guard";
 import {
@@ -41,8 +41,8 @@ export function useDictation(options: UseDictationOptions): UseDictationResult {
   const latestPartialTranscriptRef = useRef("");
 
   const onTranscriptRef = useRef(onTranscript);
-  const onCaptureEndRef = useRef(options.ottoOnCaptureEnd); // OTTO(wake-word)
-  onCaptureEndRef.current = options.ottoOnCaptureEnd; // OTTO(wake-word)
+  const onCaptureEndRef = useRef(options.shaseoOnCaptureEnd); // SHASEO(wake-word)
+  onCaptureEndRef.current = options.shaseoOnCaptureEnd; // SHASEO(wake-word)
   useEffect(() => {
     onTranscriptRef.current = onTranscript;
   }, [onTranscript]);
@@ -236,7 +236,7 @@ export function useDictation(options: UseDictationOptions): UseDictationResult {
   const captureSource = useDictationAudioSource({
     onPcmSegment: (audioData) => {
       senderRef.current?.enqueueSegment(audioData);
-      options.ottoOnPcmSegment?.(audioData); // OTTO(wake-word): observe only active dictation for silence.
+      options.shaseoOnPcmSegment?.(audioData); // SHASEO(wake-word): observe only active dictation for silence.
     },
     onError: (err) => {
       onErrorRef.current?.(err);
@@ -250,7 +250,7 @@ export function useDictation(options: UseDictationOptions): UseDictationResult {
       handleDictationFailure(new Error("Dictation was interrupted by another audio source."));
     },
   });
-  const audio = useSpeechDictationPriority(captureSource); // OTTO(speech)
+  const audio = useSpeechDictationPriority(captureSource); // SHASEO(speech)
   const audioStopRef = useRef(audio.stop);
   useEffect(() => {
     audioStopRef.current = audio.stop;
@@ -329,7 +329,7 @@ export function useDictation(options: UseDictationOptions): UseDictationResult {
       return;
     }
     actionGateRef.current.cancelling = true;
-    onCaptureEndRef.current?.(); // OTTO(wake-word): explicit cancellation wins over the silence timer.
+    onCaptureEndRef.current?.(); // SHASEO(wake-word): explicit cancellation wins over the silence timer.
     stopDurationTracking();
     setDuration(0);
     setError(null);
@@ -367,7 +367,7 @@ export function useDictation(options: UseDictationOptions): UseDictationResult {
     }
 
     actionGateRef.current.confirming = true;
-    onCaptureEndRef.current?.(); // OTTO(wake-word): manual insert/send cannot be overridden during transcription.
+    onCaptureEndRef.current?.(); // SHASEO(wake-word): manual insert/send cannot be overridden during transcription.
     setError(null);
     stopDurationTracking();
     setIsProcessing(true);

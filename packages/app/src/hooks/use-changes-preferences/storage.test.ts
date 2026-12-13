@@ -108,7 +108,7 @@ describe("changes preferences inlineDiff", () => {
 });
 
 describe("saveChangesPreferences", () => {
-  // OTTO(structural-diff): preserve a 0.9.35 saved default and the other Changes settings.
+  // SHASEO(structural-diff): preserve a 0.9.35 saved default and the other Changes settings.
   it("round-trips legacy Structural and keeps unrelated preferences when switching to Line", async () => {
     const legacy = {
       presentation: "structural",

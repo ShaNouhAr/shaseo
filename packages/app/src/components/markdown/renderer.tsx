@@ -104,7 +104,7 @@ export interface MarkdownRendererProps extends MarkdownImageContext {
   muted?: boolean;
   selectable?: boolean;
   streaming?: boolean;
-  contextMenuItems?: ComponentProps<typeof EnrichedMarkdownText>["contextMenuItems"]; // OTTO(knowledge): native source-backed review actions; unchanged when absent.
+  contextMenuItems?: ComponentProps<typeof EnrichedMarkdownText>["contextMenuItems"]; // SHASEO(knowledge): native source-backed review actions; unchanged when absent.
   agentCommands?: boolean;
   /**
    * Which link and image destinations are allowed.
@@ -222,7 +222,7 @@ const MarkdownPart = memo(function MarkdownPart({
   selectable = true,
   streaming = false,
   preStabilized = false,
-  contextMenuItems, // OTTO(knowledge)
+  contextMenuItems, // SHASEO(knowledge)
   agentCommands: _agentCommands,
   destinations = "host",
   forgeShorthand = true,
@@ -323,7 +323,7 @@ const MarkdownPart = memo(function MarkdownPart({
                 uniProps={pickMarkdownStyle({ compact, muted, isCompactLayout })}
                 flavor="github"
                 selectable={selectable}
-                contextMenuItems={contextMenuItems} // OTTO(knowledge)
+                contextMenuItems={contextMenuItems} // SHASEO(knowledge)
                 md4cFlags={softBreaks === "join" ? JOINED_SOFT_BREAKS_MD4C_FLAGS : MD4C_FLAGS}
                 linkRecognition={linkRecognition}
                 enableTaskListItemToggle={false}

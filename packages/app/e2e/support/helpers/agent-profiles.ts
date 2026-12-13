@@ -1,4 +1,4 @@
-// OTTO(storage): browser fixtures seed the physical Otto storage keys.
+// SHASEO(storage): browser fixtures seed the physical Shaseo storage keys.
 import { expect, type Locator, type Page } from "@playwright/test";
 import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
 import type { AgentProfile } from "@getpaseo/protocol/messages";
@@ -59,20 +59,20 @@ export async function stageLegacyFavoritesForHostMigration(
   await gotoAppShell(page);
   await page.evaluate(
     ({ favorites: storedFavorites, serverId: hostId }) => {
-      const preferencesKey = "@otto:create-agent-preferences";
+      const preferencesKey = "@shaseo:create-agent-preferences";
       const raw = localStorage.getItem(preferencesKey);
       const preferences = raw ? JSON.parse(raw) : {};
       localStorage.setItem(
         preferencesKey,
         JSON.stringify({ ...preferences, favoriteModels: storedFavorites }),
       );
-      localStorage.removeItem(`@otto:legacy-favorites-to-agent-profiles:v1:${hostId}`);
+      localStorage.removeItem(`@shaseo:legacy-favorites-to-agent-profiles:v1:${hostId}`);
 
       // Preserve this upgrade-shaped storage across the fixture's next-page
       // default seed; a reload is the startup boundary under test.
-      const nonce = localStorage.getItem("@otto:e2e-seed-nonce");
+      const nonce = localStorage.getItem("@shaseo:e2e-seed-nonce");
       if (nonce) {
-        localStorage.setItem("@otto:e2e-disable-default-seed-once", nonce);
+        localStorage.setItem("@shaseo:e2e-disable-default-seed-once", nonce);
       }
     },
     { favorites, serverId },

@@ -1,5 +1,5 @@
 import {
-  isInternalLinkScheme, // OTTO(identity)
+  isInternalLinkScheme, // SHASEO(identity)
   parseInternalLink,
   type PaseoInternalLinkTarget,
 } from "./internal-link.js";
@@ -56,7 +56,7 @@ export function normalizePersistedExternalProtocol(raw: string): string | null {
     return null;
   }
   if (
-    isInternalLinkScheme(trimmed) || // OTTO(identity)
+    isInternalLinkScheme(trimmed) || // SHASEO(identity)
     ALWAYS_ALLOWED_WEB_PROTOCOLS.has(trimmed) ||
     HARD_BLOCKED_EXTERNAL_PROTOCOLS.has(trimmed)
   ) {
@@ -87,7 +87,7 @@ export function classifyLink(rawUrl: unknown): LinkClassification {
   }
 
   if (isInternalLinkScheme(protocol)) {
-    // OTTO(identity): Otto's scheme and Paseo's both name in-app links.
+    // SHASEO(identity): Shaseo's scheme and Paseo's both name in-app links.
     const target = parseInternalLink(rawUrl);
     if (target) {
       return { kind: "internal", url: parsed.href, target };

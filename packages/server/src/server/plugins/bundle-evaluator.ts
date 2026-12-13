@@ -4,7 +4,7 @@ import * as pluginProviderRuntime from "@getpaseo/plugin/server/provider";
 import * as pluginAcpRuntime from "@getpaseo/plugin/server/acp";
 import * as pluginUsageRuntime from "@getpaseo/plugin/server/usage";
 import * as pluginServerRuntime from "@getpaseo/plugin/server";
-import { ottoPluginServerModules } from "../otto/plugin-server-modules.js"; // OTTO(schedules): explicit Shaseo namespaces outside the upstream evaluator.
+import { shaseoPluginServerModules } from "../shaseo/plugin-server-modules.js"; // SHASEO(schedules): explicit Shaseo namespaces outside the upstream evaluator.
 import type { PluginServerContribution } from "@getpaseo/plugin/server";
 import * as zod from "zod";
 import { isPluginClientOnlySdkSpecifier } from "./plugin-sdk-specifiers.js";
@@ -16,7 +16,7 @@ function runtimeRequire(name: string): unknown {
     throw new Error(`${name} is available only in plugin client code`);
   }
   if (name === "@getpaseo/plugin") return pluginSharedRuntime;
-  if (ottoPluginServerModules.has(name)) return ottoPluginServerModules.get(name); // OTTO(schedules)
+  if (shaseoPluginServerModules.has(name)) return shaseoPluginServerModules.get(name); // SHASEO(schedules)
   if (name === "@getpaseo/plugin/server") return pluginServerRuntime;
   if (name === "@getpaseo/plugin/server/provider") return pluginProviderRuntime;
   if (name === "@getpaseo/plugin/server/acp") return pluginAcpRuntime;

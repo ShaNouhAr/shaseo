@@ -18,7 +18,7 @@ import { usageFromV2 } from "./mapping.js";
 import {
   openCodeActivityUsage,
   type OpenCodeUsageSnapshot,
-} from "../../../../otto/activity/opencode-usage.js"; // OTTO(activity)
+} from "../../../../shaseo/activity/opencode-usage.js"; // SHASEO(activity)
 import { latestTurnMetrics } from "./metrics.js";
 
 import { commands } from "./commands.js";
@@ -157,7 +157,7 @@ interface TurnOptions {
   updateInfo?(info: SessionInfo): void;
   emit(event: AgentStreamEvent): void;
   reconcile(): Promise<TurnSnapshot>;
-  activitySnapshot(): OpenCodeUsageSnapshot; // OTTO(activity)
+  activitySnapshot(): OpenCodeUsageSnapshot; // SHASEO(activity)
   scheduleReconcile(): void;
   clearPermissions(): Promise<void>;
   reportReconciliationError(error: unknown): void;
@@ -170,7 +170,7 @@ interface Turn {
   settle(): void;
   accepted: boolean;
   requestDenied: boolean;
-  activityBaseline?: OpenCodeUsageSnapshot; // OTTO(activity)
+  activityBaseline?: OpenCodeUsageSnapshot; // SHASEO(activity)
   interruptRequested: boolean;
   baselineIdleTime: number | undefined;
 }
@@ -247,7 +247,7 @@ export class SessionTurns {
     const output =
       options?.outputSchema === undefined ? undefined : structuredOutput(options.outputSchema);
     const turn = this.createTurn(submitted, false, output);
-    turn.activityBaseline = this.options.activitySnapshot(); // OTTO(activity): before invoking the prompt.
+    turn.activityBaseline = this.options.activitySnapshot(); // SHASEO(activity): before invoking the prompt.
     void this.submit(turn, prompt, accept, options);
     return { turnId: turn.id };
   }
@@ -473,7 +473,7 @@ export class SessionTurns {
         usage: usageFromV2(snapshot.info),
         activityUsage: turn.activityBaseline
           ? openCodeActivityUsage(turn.activityBaseline, snapshot.info)
-          : undefined, // OTTO(activity)
+          : undefined, // SHASEO(activity)
         metrics: latestTurnMetrics(snapshot.history),
       });
     } catch (error) {

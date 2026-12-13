@@ -479,7 +479,7 @@ export interface ViewedTimelineUiBridge {
 }
 
 export interface ViewedTimelineSync extends ViewedTimelineUiBridge {
-  /** OTTO(speech): explicit background consumers share the canonical stream owner without becoming visible tabs. */
+  /** SHASEO(speech): explicit background consumers share the canonical stream owner without becoming visible tabs. */
   replaceBackgroundAgentIds(sourceId: string, agentIds: string[]): void;
   /**
    * The agent tabs that currently exist in workspace layout. This only ever *releases*
@@ -792,7 +792,7 @@ function sameAgentIds(left: string[], right: string[]): boolean {
 
 export function createViewedTimelineSync(ports: ViewedTimelineSyncPorts): ViewedTimelineMembership {
   const sources = new Map<string, string[]>();
-  const backgroundSources = new Map<string, string[]>(); // OTTO(speech): separate demand from actual viewport visibility.
+  const backgroundSources = new Map<string, string[]>(); // SHASEO(speech): separate demand from actual viewport visibility.
   const catchUps = new Map<string, CatchUpState>();
   const catchUpGenerations = new Map<string, number>();
   // Fetches can outlive their catch-up generation when superseded or when a tab closes.
@@ -1312,7 +1312,7 @@ export function createViewedTimelineSync(ports: ViewedTimelineSyncPorts): Viewed
     }
     commitDesiredMembership(
       normalizeAgentIds([...openedAgentIds, ...visible, ...[...backgroundSources.values()].flat()]),
-    ); // OTTO(speech)
+    ); // SHASEO(speech)
   };
 
   return {
@@ -1357,7 +1357,7 @@ export function createViewedTimelineSync(ports: ViewedTimelineSyncPorts): Viewed
       }
       startAcknowledgedCatchUps();
     },
-    // OTTO(speech): no remember-opened side effects; releasing this source releases only its own demand.
+    // SHASEO(speech): no remember-opened side effects; releasing this source releases only its own demand.
     replaceBackgroundAgentIds(sourceId, agentIds) {
       const normalized = normalizeAgentIds(agentIds);
       if (normalized.length === 0) backgroundSources.delete(sourceId);
@@ -1439,7 +1439,7 @@ export function createViewedTimelineSync(ports: ViewedTimelineSyncPorts): Viewed
       observation = null;
       membershipNeedsRetry = false;
       sources.clear();
-      backgroundSources.clear(); // OTTO(speech)
+      backgroundSources.clear(); // SHASEO(speech)
       membershipGeneration += 1;
       for (const agentId of desired) cancelCatchUp(agentId);
       desired = [];

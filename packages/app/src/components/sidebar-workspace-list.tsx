@@ -7,8 +7,8 @@ import {
 } from "@/components/sidebar/sidebar-metrics";
 import { SidebarToastStage } from "@/components/sidebar/sidebar-toast-region";
 import { PressHighlight as Pressable } from "@/components/ui/press-highlight";
-import { useHostFeature } from "@/runtime/host-features"; // OTTO(workspace-lifecycle)
-import { openWorkspaceLifecyclePicker } from "@/otto/workspace-git/lifecycle-picker"; // OTTO(workspace-lifecycle)
+import { useHostFeature } from "@/runtime/host-features"; // SHASEO(workspace-lifecycle)
+import { openWorkspaceLifecyclePicker } from "@/shaseo/workspace-git/lifecycle-picker"; // SHASEO(workspace-lifecycle)
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import {
   View,
@@ -264,7 +264,7 @@ interface SidebarWorkspaceListProps {
 }
 
 interface ProjectHeaderRowProps {
-  hasActiveChat?: boolean; // OTTO(chat-identity): independent of aggregate question/error status.
+  hasActiveChat?: boolean; // SHASEO(chat-identity): independent of aggregate question/error status.
   project: SidebarProjectEntry;
   displayName: string;
   iconDataUri: string | null;
@@ -486,8 +486,8 @@ function ProjectMenuItems({
     if (!settingsTarget) return;
     router.navigate(buildProjectSettingsRoute(settingsTarget.serverId, settingsTarget.projectId));
   }, [settingsTarget]);
-  // COMPAT(ottoWorkspaceLifecycle): added v0.10.0; remove after 2027-05-20.
-  const canReopen = useHostFeature(settingsTarget?.serverId, "ottoWorkspaceLifecycle");
+  // COMPAT(shaseoWorkspaceLifecycle): added v0.10.0; remove after 2027-05-20.
+  const canReopen = useHostFeature(settingsTarget?.serverId, "shaseoWorkspaceLifecycle");
   const reopen = useCallback(() => {
     if (settingsTarget) openWorkspaceLifecyclePicker({ kind: "reopen", ...settingsTarget });
   }, [settingsTarget]);
@@ -519,7 +519,7 @@ function ProjectMenuItems({
           Reopen worktree…
         </ContextMenuItem>
       ) : null}
-      {/* OTTO(workspace-lifecycle) */}
+      {/* SHASEO(workspace-lifecycle) */}
       {canOpenInNewWindow ? (
         <ContextMenuItem
           testID={`sidebar-project-menu-open-new-window-${projectViewKey}`}

@@ -1,4 +1,4 @@
-import { unassignedRoster } from "../support/helpers/otto-provider-roster"; // OTTO(profiles)
+import { unassignedRoster } from "../support/helpers/shaseo-provider-roster"; // SHASEO(profiles)
 import type { Locator } from "@playwright/test";
 import { expect, test, type Page } from "../support/fixtures";
 import { expectAgentIdle, expectAgentReadyToInterrupt } from "../support/helpers/agent-stream";

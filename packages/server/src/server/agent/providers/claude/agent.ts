@@ -7,7 +7,7 @@ import { assertChangesAreLive, validateProviderOptions } from "../../provider-op
 import {
   workflowClaudeOptions,
   type WorkflowLaunchPolicy,
-} from "../../../otto/workflows/provider-policy.js"; // OTTO(workflows): last-applied, owned-session tool ceiling.
+} from "../../../shaseo/workflows/provider-policy.js"; // SHASEO(workflows): last-applied, owned-session tool ceiling.
 import type { ChildProcess } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import fs from "node:fs";
@@ -28,7 +28,7 @@ import {
   type Query,
   type SDKMessage,
   type SDKPartialAssistantMessage,
-  type SDKPromptSuggestionMessage, // OTTO(prompt-suggestions)
+  type SDKPromptSuggestionMessage, // SHASEO(prompt-suggestions)
   type SDKResultMessage,
   type SDKSystemMessage,
   type SDKUserMessage,
@@ -100,8 +100,8 @@ import { discoverClaudeModels, killExitingClaudeModelDiscoveries } from "./model
 import {
   claudePromptSuggestionsEnabled,
   toClaudePromptSuggestion,
-} from "../../../otto/prompt-suggestions.js"; // OTTO(prompt-suggestions)
-import { readOnlyClaudeOptions } from "../../../otto/context-management/native-generation-policy.js"; // OTTO(context-generation)
+} from "../../../shaseo/prompt-suggestions.js"; // SHASEO(prompt-suggestions)
+import { readOnlyClaudeOptions } from "../../../shaseo/context-management/native-generation-policy.js"; // SHASEO(context-generation)
 import {
   claudeQuery,
   probeClaudeLaunchVersion,
@@ -529,8 +529,8 @@ type ClaudeImportDescriptorResult =
   | { type: "unreadable"; error: Error };
 
 interface ClaudeAgentSessionOptions {
-  ottoWorkflowPolicy?: WorkflowLaunchPolicy; // OTTO(workflows)
-  ottoReadOnlyGeneration?: true; // OTTO(context-generation)
+  shaseoWorkflowPolicy?: WorkflowLaunchPolicy; // SHASEO(workflows)
+  shaseoReadOnlyGeneration?: true; // SHASEO(context-generation)
   defaults?: { agents?: Record<string, AgentDefinition> };
   runtimeSettings?: ProviderRuntimeSettings;
   handle?: AgentPersistenceHandle;
@@ -1873,8 +1873,8 @@ export class ClaudeAgentClient implements AgentClient {
       launchEnv: launchContext?.env,
       wrap: launchContext?.wrap,
       persistSession: options?.persistSession,
-      ottoReadOnlyGeneration: launchContext?.ottoReadOnlyGeneration, // OTTO(context-generation)
-      ottoWorkflowPolicy: launchContext?.ottoWorkflowPolicy, // OTTO(workflows)
+      shaseoReadOnlyGeneration: launchContext?.shaseoReadOnlyGeneration, // SHASEO(context-generation)
+      shaseoWorkflowPolicy: launchContext?.shaseoWorkflowPolicy, // SHASEO(workflows)
       logger: this.logger,
       queryFactory: this.queryFactory,
       resolveBinary: this.resolveBinary,
@@ -2549,7 +2549,7 @@ class ClaudeContextUsageState {
       const usage: AgentUsage = {
         inputTokens: message.usage.input_tokens,
         cachedInputTokens: message.usage.cache_read_input_tokens,
-        cacheCreationInputTokens: message.usage.cache_creation_input_tokens, // OTTO(activity)
+        cacheCreationInputTokens: message.usage.cache_creation_input_tokens, // SHASEO(activity)
         outputTokens: message.usage.output_tokens,
         totalCostUsd: message.total_cost_usd,
         // FORK(turn-tokens): the turn is over; clear the live counter it merges into.
@@ -2626,8 +2626,8 @@ class ClaudeContextUsageState {
 }
 
 class ClaudeAgentSession implements AgentSession {
-  // OTTO(observed-subagents): existing query only, never resume or interrupt the parent.
-  async ottoStopObservedSubagent(subagentId: string): Promise<void> {
+  // SHASEO(observed-subagents): existing query only, never resume or interrupt the parent.
+  async shaseoStopObservedSubagent(subagentId: string): Promise<void> {
     const query = this.query;
     const taskId = this.taskProtocolSource.runningTaskId(subagentId);
     if (this.closed || !query || !taskId || typeof query.stopTask !== "function") {
@@ -2645,8 +2645,8 @@ class ClaudeAgentSession implements AgentSession {
   private readonly defaults?: { agents?: Record<string, AgentDefinition> };
   private readonly runtimeSettings?: ProviderRuntimeSettings;
   private readonly persistSession?: boolean;
-  private readonly ottoReadOnlyGeneration?: true; // OTTO(context-generation)
-  private readonly ottoWorkflowPolicy?: WorkflowLaunchPolicy; // OTTO(workflows)
+  private readonly shaseoReadOnlyGeneration?: true; // SHASEO(context-generation)
+  private readonly shaseoWorkflowPolicy?: WorkflowLaunchPolicy; // SHASEO(workflows)
   private readonly logger: Logger;
   private readonly queryFactory?: ClaudeQueryFactory;
   private readonly resolveBinary: () => Promise<string>;
@@ -2790,8 +2790,8 @@ class ClaudeAgentSession implements AgentSession {
     this.runtimeSettings = options.runtimeSettings;
     this.harnessEnvironment = this.buildSdkEnv();
     this.persistSession = options.persistSession;
-    this.ottoReadOnlyGeneration = options.ottoReadOnlyGeneration; // OTTO(context-generation)
-    this.ottoWorkflowPolicy = options.ottoWorkflowPolicy; // OTTO(workflows)
+    this.shaseoReadOnlyGeneration = options.shaseoReadOnlyGeneration; // SHASEO(context-generation)
+    this.shaseoWorkflowPolicy = options.shaseoWorkflowPolicy; // SHASEO(workflows)
     this.logger = options.logger.child({ agentId: this.agentId });
     this.queryFactory = options.queryFactory;
     this.resolveBinary = options.resolveBinary;
@@ -4171,7 +4171,7 @@ class ClaudeAgentSession implements AgentSession {
           launchEnv: this.launchEnv,
           wrap: this.wrap,
           queryFactory: this.queryFactory,
-          ottoReadOnlyGeneration: this.ottoReadOnlyGeneration, // OTTO(context-generation)
+          shaseoReadOnlyGeneration: this.shaseoReadOnlyGeneration, // SHASEO(context-generation)
           onChildProcess: (child) => {
             this.childProcess = child;
             child.once("exit", (code, signal) => this.handleRuntimeExit(child, code, signal));
@@ -4315,13 +4315,15 @@ class ClaudeAgentSession implements AgentSession {
     });
   }
 
-  // OTTO(prompt-suggestions)
+  // SHASEO(prompt-suggestions)
   private shouldRequestPromptSuggestions(configured?: boolean): boolean {
     return claudePromptSuggestionsEnabled({
       configured,
       environment: this.harnessEnvironment["CLAUDE_CODE_ENABLE_PROMPT_SUGGESTION"],
       ordinaryChat:
-        !this.ottoReadOnlyGeneration && !this.ottoWorkflowPolicy && this.persistSession !== false,
+        !this.shaseoReadOnlyGeneration &&
+        !this.shaseoWorkflowPolicy &&
+        this.persistSession !== false,
     });
   }
 
@@ -4389,7 +4391,7 @@ class ClaudeAgentSession implements AgentSession {
       ...(effort ? { effort } : {}),
       ...providerOptions,
       ...settingsOptions,
-      // OTTO(prompt-suggestions): keep the 0.9 default for ordinary chats.
+      // SHASEO(prompt-suggestions): keep the 0.9 default for ordinary chats.
       promptSuggestions: this.shouldRequestPromptSuggestions(providerOptions.promptSuggestions),
       // Provider subagent panes render the child's nested transcript.
       forwardSubagentText: true,
@@ -4429,9 +4431,9 @@ class ClaudeAgentSession implements AgentSession {
         ...this.runtimeSettings.disallowedTools,
       ];
     }
-    return this.ottoReadOnlyGeneration
+    return this.shaseoReadOnlyGeneration
       ? readOnlyClaudeOptions(base)
-      : workflowClaudeOptions(base, this.ottoWorkflowPolicy); // OTTO(context-generation) OTTO(workflows): both policies apply after ordinary options and remain separate.
+      : workflowClaudeOptions(base, this.shaseoWorkflowPolicy); // SHASEO(context-generation) SHASEO(workflows): both policies apply after ordinary options and remain separate.
   }
 
   private async buildSettingsOptions(
@@ -4976,7 +4978,7 @@ class ClaudeAgentSession implements AgentSession {
    * timeline.
    */
   private consumeSessionSideband(message: SDKMessage): boolean {
-    // OTTO(prompt-suggestions): the SDK emits this after the result.
+    // SHASEO(prompt-suggestions): the SDK emits this after the result.
     if (message.type === "prompt_suggestion") {
       this.consumePromptSuggestion(message);
       return true;
@@ -4991,7 +4993,7 @@ class ClaudeAgentSession implements AgentSession {
     return true;
   }
 
-  // OTTO(prompt-suggestions): discard predictions once a new turn owns the session.
+  // SHASEO(prompt-suggestions): discard predictions once a new turn owns the session.
   private consumePromptSuggestion(message: SDKPromptSuggestionMessage): void {
     if (this.activeForegroundTurnId || this.autonomousTurn || this.mainTurnInFlight) return;
     if (!this.shouldRequestPromptSuggestions(this.config.providerOptions?.promptSuggestions))

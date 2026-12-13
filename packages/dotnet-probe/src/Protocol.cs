@@ -1,7 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace Otto.DotnetProbe;
+namespace Shaseo.DotnetProbe;
 
 /// <summary>
 /// The wire shapes. Deliberately anaemic records: the daemon re-validates everything it reads

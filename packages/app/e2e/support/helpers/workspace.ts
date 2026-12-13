@@ -1,4 +1,4 @@
-// OTTO(identity): fixture paths and labels follow Otto's persisted identity.
+// SHASEO(identity): fixture paths and labels follow Shaseo's persisted identity.
 import { execSync } from "node:child_process";
 import { mkdtemp, readFile, writeFile, rm, mkdir, realpath } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -227,7 +227,7 @@ export async function readWorktreeBaseMetadata(
     .toString()
     .trim();
   const metadata = JSON.parse(
-    await readFile(path.join(gitDir, "otto", "worktree.json"), "utf8"),
+    await readFile(path.join(gitDir, "shaseo", "worktree.json"), "utf8"),
   ) as { baseRefName?: string; baseRef?: string };
   if (!metadata.baseRefName) {
     throw new Error(`worktree.json has no baseRefName: ${worktreePath}`);

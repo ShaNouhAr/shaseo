@@ -1,5 +1,5 @@
-import { OTTO_DEFAULT_DAEMON_PORT } from "./otto/identity.js";
-export const DEFAULT_SSH_DAEMON_PORT = OTTO_DEFAULT_DAEMON_PORT; // OTTO(identity)
+import { SHASEO_DEFAULT_DAEMON_PORT } from "./shaseo/identity.js";
+export const DEFAULT_SSH_DAEMON_PORT = SHASEO_DEFAULT_DAEMON_PORT; // SHASEO(identity)
 
 export interface SshTransportTarget {
   host: string;

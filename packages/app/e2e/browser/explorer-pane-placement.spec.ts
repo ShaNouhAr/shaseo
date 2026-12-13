@@ -1,4 +1,4 @@
-// OTTO(identity): match Otto product copy and documentation URLs.
+// SHASEO(identity): match Shaseo product copy and documentation URLs.
 // Locks two behaviours that used to break together on web/desktop:
 // 1) with the explorer pane focused, a newly appearing agent must auto-open into the
 //    MAIN pane in the background — the explorer pane is a background surface and must
@@ -198,7 +198,7 @@ test.describe("explorer pane tab placement", () => {
       await chip.click({ position: { x: 12, y: 13 }, timeout: 5_000 });
       await expect(chip).toHaveAttribute("aria-selected", "true", { timeout: 5_000 });
 
-      // OTTO(knowledge): plugin launcher rows change the rail height. Focus the
+      // SHASEO(knowledge): plugin launcher rows change the rail height. Focus the
       // content gutter rather than a fixed point that can now hit Agent.
       const emptyPane = newTabPaneChild(page);
       await page

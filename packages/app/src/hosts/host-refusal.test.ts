@@ -1,4 +1,4 @@
-// OTTO(identity): user-visible strings name the Otto product.
+// SHASEO(identity): user-visible strings name the Shaseo product.
 import { describe, expect, it } from "vitest";
 import type { TFunction } from "i18next";
 import { en } from "@/i18n/resources/en";

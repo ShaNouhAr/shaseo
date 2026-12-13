@@ -1,13 +1,13 @@
-import { initialRoster } from "@getpaseo/protocol/otto/starter-roster"; // OTTO(agent-teams)
+import { initialRoster } from "@getpaseo/protocol/shaseo/starter-roster"; // SHASEO(agent-teams)
 import { createSpeechService, type SpeechService } from "./speech/speech-runtime.js"; // FORK(speech-off)
-import { activityPluginId } from "@getpaseo/protocol/otto/activity"; // OTTO(activity)
-import { ActivityStore } from "./otto/activity/store.js"; // OTTO(activity)
-import { metadataRoster } from "./otto/agent-profiles/author.js"; // OTTO(agent-teams)
+import { activityPluginId } from "@getpaseo/protocol/shaseo/activity"; // SHASEO(activity)
+import { ActivityStore } from "./shaseo/activity/store.js"; // SHASEO(activity)
+import { metadataRoster } from "./shaseo/agent-profiles/author.js"; // SHASEO(agent-teams)
 import {
-  OTTO_APP_BASE_URL,
-  OTTO_PASEO_BASE_VERSION,
-  OTTO_URL_SCHEME,
-} from "@getpaseo/protocol/otto/identity";
+  SHASEO_APP_BASE_URL,
+  SHASEO_PASEO_BASE_VERSION,
+  SHASEO_URL_SCHEME,
+} from "@getpaseo/protocol/shaseo/identity";
 import { createRealpathAwarePathMatcher } from "../utils/path.js";
 import { unarchiveWorkspaceAgents } from "./workspace-archive-service.js";
 import { createRestartRecovery } from "./agent/restart-recovery/index.js";
@@ -32,14 +32,14 @@ import { describeHookWorkspace } from "./plugins/lifecycle/index.js";
 import express from "express";
 import { createServer as createHTTPServer, type IncomingMessage, type ServerResponse } from "http";
 import { constants, existsSync, unlinkSync } from "fs";
-import { mkdir, open, stat } from "fs/promises"; // OTTO(history): retain existing timeline files at startup.
+import { mkdir, open, stat } from "fs/promises"; // SHASEO(history): retain existing timeline files at startup.
 import {
   getCachedHostMachineKind,
   primeHostMachineKind,
   type HostMachineKind,
 } from "./host-machine-kind.js";
-import { createNativeHostBrowser } from "./otto/browser/host/native.js"; // OTTO(browser-host): lazy page/runtime ownership.
-import { OTTO_BROWSER_HOST_ID } from "./otto/browser/host/service.js"; // OTTO(browser-host)
+import { createNativeHostBrowser } from "./shaseo/browser/host/native.js"; // SHASEO(browser-host): lazy page/runtime ownership.
+import { SHASEO_BROWSER_HOST_ID } from "./shaseo/browser/host/service.js"; // SHASEO(browser-host)
 import { getHostName } from "./host-name.js";
 import { applyWindowsNoDefaultCurrentDirectoryInExePath } from "./paseo-env.js";
 import path from "node:path";
@@ -125,11 +125,11 @@ import { formatAttachmentContentDisposition } from "./file-download/content-disp
 import type { OpenAiSpeechProviderConfig } from "./speech/providers/openai/config.js";
 import type { LocalSpeechProviderConfig } from "./speech/providers/local/config.js";
 import type { RequestedSpeechProviders } from "./speech/speech-types.js";
-import { invokeOttoBuiltin, type OttoBuiltinRoute } from "./otto/plugin-rpc.js"; // OTTO(feature-host)
-import { TerminalHost } from "./otto/terminal/host.js"; // OTTO(terminal)
-import { EditorHost } from "./otto/editor/service.js"; // OTTO(editor)
-import { TerminalEditorHost } from "./otto/editor/terminal.js"; // OTTO(editor)
-import { releaseArchivedEditorWorkspace } from "./otto/editor/workspace-lifecycle.js"; // OTTO(editor)
+import { invokeShaseoBuiltin, type ShaseoBuiltinRoute } from "./shaseo/plugin-rpc.js"; // SHASEO(feature-host)
+import { TerminalHost } from "./shaseo/terminal/host.js"; // SHASEO(terminal)
+import { EditorHost } from "./shaseo/editor/service.js"; // SHASEO(editor)
+import { TerminalEditorHost } from "./shaseo/editor/terminal.js"; // SHASEO(editor)
+import { releaseArchivedEditorWorkspace } from "./shaseo/editor/workspace-lifecycle.js"; // SHASEO(editor)
 import { createSpeechSettingsOwner } from "./speech/speech-settings.js";
 import { AgentManager } from "./agent/agent-manager.js";
 import {
@@ -139,12 +139,12 @@ import {
 } from "./agent/timeline/index.js";
 import { openDaemonDatabase, type DaemonDatabase } from "./database/index.js";
 import { AgentStorage } from "./agent/agent-storage.js";
-import { ChatSearchService } from "./otto/history/search/service.js"; // OTTO(chat-search)
+import { ChatSearchService } from "./shaseo/history/search/service.js"; // SHASEO(chat-search)
 import { ChatShareService } from "./fork/chat-share/service.js"; // FORK(chat-share)
-import { createOfflineHistoryReader } from "./otto/history/search/offline-history.js"; // OTTO(chat-search)
-import { stopObservedSubagent } from "./otto/observed-subagents/host.js"; // OTTO(observed-subagents)
-import { dispatchSuggestion } from "./otto/suggested-tasks/host.js"; // OTTO(suggested-tasks)
-import { listSearchChats } from "./otto/history/search/host.js"; // OTTO(chat-search)
+import { createOfflineHistoryReader } from "./shaseo/history/search/offline-history.js"; // SHASEO(chat-search)
+import { stopObservedSubagent } from "./shaseo/observed-subagents/host.js"; // SHASEO(observed-subagents)
+import { dispatchSuggestion } from "./shaseo/suggested-tasks/host.js"; // SHASEO(suggested-tasks)
+import { listSearchChats } from "./shaseo/history/search/host.js"; // SHASEO(chat-search)
 import { attachAgentStoragePersistence } from "./persistence-hooks.js";
 import { createAgentMcpServer } from "./agent/mcp-server.js";
 import {
@@ -181,11 +181,11 @@ import { isPaseoToolPolicyEnabled, resolvePaseoToolPolicy } from "./agent/paseo-
 import { BrowserToolsBroker } from "./browser-tools/broker.js";
 import { DaemonConfigBrowserToolsPolicy } from "./browser-tools/policy.js";
 import { WorkspaceGitServiceImpl } from "./workspace-git-service.js";
-import { fileHistoryHost } from "./otto/workspace-git/file-history-host.js"; // OTTO(file-history)
-import { releaseMovedViewAuthor } from "./otto/workspace-git/view-authoring.js"; // OTTO(workspace-lifecycle)
-import { createOttoWorkspaceLifecycle } from "./otto/workspace-git/lifecycle.js"; // OTTO(workspace-lifecycle)
-import { WorkspaceGitHost, initialGitFetchPolicy } from "./otto/workspace-git/host.js"; // OTTO(git-fetch)
-import { GitFetchSettingsStore } from "./otto/workspace-git/settings.js"; // OTTO(git-fetch)
+import { fileHistoryHost } from "./shaseo/workspace-git/file-history-host.js"; // SHASEO(file-history)
+import { releaseMovedViewAuthor } from "./shaseo/workspace-git/view-authoring.js"; // SHASEO(workspace-lifecycle)
+import { createShaseoWorkspaceLifecycle } from "./shaseo/workspace-git/lifecycle.js"; // SHASEO(workspace-lifecycle)
+import { WorkspaceGitHost, initialGitFetchPolicy } from "./shaseo/workspace-git/host.js"; // SHASEO(git-fetch)
+import { GitFetchSettingsStore } from "./shaseo/workspace-git/settings.js"; // SHASEO(git-fetch)
 import { resolveWorkspaceIdForPath } from "./resolve-workspace-id-for-path.js";
 import {
   archiveByScope,
@@ -274,42 +274,45 @@ import {
   parseServiceTunnelExposureId,
   TunnelManager,
 } from "./tunnels/index.js";
-import { BrainDaemonService } from "./otto/brain/service.js"; // OTTO(brain-host): one controller for all app consumers.
-import { KanbanDaemonService } from "./otto/kanban/service.js"; // OTTO(kanban): host-owned projects and forge transport.
-import { createRetainedKanbanToolPolicy } from "./otto/kanban/tool-policy.js"; // OTTO(kanban): inert, read-only retained tool ceilings.
-import { createHostIntegrations } from "../services/otto/integrations/host.js"; // OTTO(integration): shared daemon-owned credentials.
-import { prepareConnectorTools } from "../services/otto/connectors/catalog.js"; // OTTO(connectors)
-import { bitbucketProjectForCwd } from "../services/otto/bitbucket/project.js"; // OTTO(bitbucket)
-import { KnowledgeDaemonService } from "./otto/project-knowledge/host.js"; // OTTO(knowledge)
-import { contextAgents } from "./otto/context-management/agents.js"; // OTTO(context-management)
-import { ContextManagementService } from "./otto/context-management/host.js"; // OTTO(context-management)
-import { BrowserHistoryHost } from "./otto/browser/history-host.js"; // OTTO(browser-history): canonical workspace/project scope.
-import { PreviewHost } from "./otto/preview/host.js"; // OTTO(preview)
-import { PreviewManager } from "./otto/preview/manager.js"; // OTTO(preview)
-import { createPreviewProcessPorts, previewProtectedPorts } from "./otto/preview/process-ports.js"; // OTTO(preview)
-import { createRetainedToolPolicy } from "./otto/retained-tool-policy.js"; // OTTO(preview)
-import { ArtifactDaemonService } from "./otto/artifacts/service.js"; // OTTO(artifacts): one daemon owner for UI and tools.
-import { ArchitecturalViewsService } from "./otto/architectural-views/service.js"; // OTTO(architectural-views): one project-bound owner.
-import { createViewAuthoring } from "./otto/architectural-views/authoring.js"; // OTTO(architectural-views): normal Paseo chat creation and first-turn dispatch.
-import { documentBuiltinAvailable } from "./otto/architectural-views/capabilities.js"; // OTTO(architectural-views): document owner/asset readiness stays outside startup branching.
-import { createWorkflowComposition } from "./otto/workflows/composition.js"; // OTTO(workflows): isolated owner over existing Paseo sessions.
-import { createScheduleComposition } from "./otto/schedules/composition.js"; // OTTO(schedules): target/storage ports for Paseo's single scheduler.
-import { ScheduleNativePolicy } from "./otto/schedules/native-policy.js"; // OTTO(schedules): reuse canonical provider/workspace policy.
-import { createScheduleApi } from "./otto/schedules/api.js"; // OTTO(schedules): one owner for authenticated app/CLI/MCP actions.
-import { createWorkflowArtifactPort } from "./otto/workflows/artifact-source.js"; // OTTO(workflows): live ownership, not editable labels.
-import { BrowserAdmissions } from "./otto/browser/admission.js"; // OTTO(browser-admission)
-import { lookup as lookupBrowserDestination } from "node:dns/promises"; // OTTO(browser-admission): only explicit navigation resolves DNS.
-import { createContextTextGeneration } from "./otto/context-management/text-generation.js"; // OTTO(context-compaction): provider-owned, tool-free generation only.
-import { createNativeContextGeneration } from "./otto/context-management/native-generation.js"; // OTTO(context-generation): native enforcement, no AgentManager chat registration.
-import { resolveStructuredGenerationProviders } from "./agent/structured-generation-providers.js"; // OTTO(context-compaction): reuse canonical model selection without launching a normal agent.
-import { nativeContextInspector } from "./otto/context-management/native-host.js"; // OTTO(context-management): read-only native conventions.
-import { createKnowledgeGenerationSource } from "./otto/project-knowledge/generation.js"; // OTTO(knowledge): use the existing provider-neutral generation boundary.
-import { roleResolver } from "./otto/agent-profiles/role-selection.js"; // OTTO(role-pickers)
-import { ProfileMemoryStore } from "./otto/profile-memory/profile-memory-store.js"; // OTTO(profile-memory)
-import { ProfileMemoryService } from "./otto/profile-memory/profile-memory-service.js"; // OTTO(profile-memory)
-import { createArtifactGeneration } from "./otto/artifacts/generation.js"; // OTTO(artifacts): cancellable provider-owned utility sessions.
-import { createArtifactDataGeneration } from "./otto/artifacts/data-generation.js"; // OTTO(schedules): JSON-only updates, never HTML regeneration.
-import type { ArtifactCompletionPorts } from "./otto/artifacts/completion.js";
+import { BrainDaemonService } from "./shaseo/brain/service.js"; // SHASEO(brain-host): one controller for all app consumers.
+import { KanbanDaemonService } from "./shaseo/kanban/service.js"; // SHASEO(kanban): host-owned projects and forge transport.
+import { createRetainedKanbanToolPolicy } from "./shaseo/kanban/tool-policy.js"; // SHASEO(kanban): inert, read-only retained tool ceilings.
+import { createHostIntegrations } from "../services/shaseo/integrations/host.js"; // SHASEO(integration): shared daemon-owned credentials.
+import { prepareConnectorTools } from "../services/shaseo/connectors/catalog.js"; // SHASEO(connectors)
+import { bitbucketProjectForCwd } from "../services/shaseo/bitbucket/project.js"; // SHASEO(bitbucket)
+import { KnowledgeDaemonService } from "./shaseo/project-knowledge/host.js"; // SHASEO(knowledge)
+import { contextAgents } from "./shaseo/context-management/agents.js"; // SHASEO(context-management)
+import { ContextManagementService } from "./shaseo/context-management/host.js"; // SHASEO(context-management)
+import { BrowserHistoryHost } from "./shaseo/browser/history-host.js"; // SHASEO(browser-history): canonical workspace/project scope.
+import { PreviewHost } from "./shaseo/preview/host.js"; // SHASEO(preview)
+import { PreviewManager } from "./shaseo/preview/manager.js"; // SHASEO(preview)
+import {
+  createPreviewProcessPorts,
+  previewProtectedPorts,
+} from "./shaseo/preview/process-ports.js"; // SHASEO(preview)
+import { createRetainedToolPolicy } from "./shaseo/retained-tool-policy.js"; // SHASEO(preview)
+import { ArtifactDaemonService } from "./shaseo/artifacts/service.js"; // SHASEO(artifacts): one daemon owner for UI and tools.
+import { ArchitecturalViewsService } from "./shaseo/architectural-views/service.js"; // SHASEO(architectural-views): one project-bound owner.
+import { createViewAuthoring } from "./shaseo/architectural-views/authoring.js"; // SHASEO(architectural-views): normal Paseo chat creation and first-turn dispatch.
+import { documentBuiltinAvailable } from "./shaseo/architectural-views/capabilities.js"; // SHASEO(architectural-views): document owner/asset readiness stays outside startup branching.
+import { createWorkflowComposition } from "./shaseo/workflows/composition.js"; // SHASEO(workflows): isolated owner over existing Paseo sessions.
+import { createScheduleComposition } from "./shaseo/schedules/composition.js"; // SHASEO(schedules): target/storage ports for Paseo's single scheduler.
+import { ScheduleNativePolicy } from "./shaseo/schedules/native-policy.js"; // SHASEO(schedules): reuse canonical provider/workspace policy.
+import { createScheduleApi } from "./shaseo/schedules/api.js"; // SHASEO(schedules): one owner for authenticated app/CLI/MCP actions.
+import { createWorkflowArtifactPort } from "./shaseo/workflows/artifact-source.js"; // SHASEO(workflows): live ownership, not editable labels.
+import { BrowserAdmissions } from "./shaseo/browser/admission.js"; // SHASEO(browser-admission)
+import { lookup as lookupBrowserDestination } from "node:dns/promises"; // SHASEO(browser-admission): only explicit navigation resolves DNS.
+import { createContextTextGeneration } from "./shaseo/context-management/text-generation.js"; // SHASEO(context-compaction): provider-owned, tool-free generation only.
+import { createNativeContextGeneration } from "./shaseo/context-management/native-generation.js"; // SHASEO(context-generation): native enforcement, no AgentManager chat registration.
+import { resolveStructuredGenerationProviders } from "./agent/structured-generation-providers.js"; // SHASEO(context-compaction): reuse canonical model selection without launching a normal agent.
+import { nativeContextInspector } from "./shaseo/context-management/native-host.js"; // SHASEO(context-management): read-only native conventions.
+import { createKnowledgeGenerationSource } from "./shaseo/project-knowledge/generation.js"; // SHASEO(knowledge): use the existing provider-neutral generation boundary.
+import { roleResolver } from "./shaseo/agent-profiles/role-selection.js"; // SHASEO(role-pickers)
+import { ProfileMemoryStore } from "./shaseo/profile-memory/profile-memory-store.js"; // SHASEO(profile-memory)
+import { ProfileMemoryService } from "./shaseo/profile-memory/profile-memory-service.js"; // SHASEO(profile-memory)
+import { createArtifactGeneration } from "./shaseo/artifacts/generation.js"; // SHASEO(artifacts): cancellable provider-owned utility sessions.
+import { createArtifactDataGeneration } from "./shaseo/artifacts/data-generation.js"; // SHASEO(schedules): JSON-only updates, never HTML regeneration.
+import type { ArtifactCompletionPorts } from "./shaseo/artifacts/completion.js";
 import { BuiltinPluginLoader } from "./plugins/builtin/index.js";
 import { ManagedPluginSources } from "./plugins/managed-source.js";
 
@@ -456,7 +459,7 @@ export interface PaseoDaemonConfig {
   appendSystemPrompt?: string;
   terminalProfiles?: TerminalProfile[];
   agentProfiles?: AgentProfile[];
-  agentTeams?: MutableDaemonConfig["agentTeams"]; // OTTO(agent-teams)
+  agentTeams?: MutableDaemonConfig["agentTeams"]; // SHASEO(agent-teams)
   skillSelection?: AgentSkillSelection;
   pluginsEnabled?: boolean;
   plugins?: Record<string, PluginSource>;
@@ -532,7 +535,7 @@ export interface PaseoDaemon {
 }
 
 export interface PaseoDaemonDependencies {
-  // OTTO(paseo-version): versioned compatibility hosts inject the plugin API separately.
+  // SHASEO(paseo-version): versioned compatibility hosts inject the plugin API separately.
   pluginApiVersion?: string;
   builtinPlugins?: BuiltinPluginLoader;
   lazyTerminalWorker?: boolean;
@@ -642,7 +645,7 @@ function createInitialMutableDaemonConfig(config: ResolvedDaemonSettings): Mutab
     cors: { allowedOrigins: config.corsAllowedOrigins },
     trustedProxies: config.trustedProxies ?? ["loopback"],
     git: config.git ?? resolveGitProcessPolicy({ env: process.env }),
-    app: { baseUrl: config.appBaseUrl ?? OTTO_APP_BASE_URL /* OTTO(identity) */ },
+    app: { baseUrl: config.appBaseUrl ?? SHASEO_APP_BASE_URL /* SHASEO(identity) */ },
     ...(config.providerCatalogRefreshTimeoutMs !== undefined
       ? { catalogRefreshTimeoutMs: config.providerCatalogRefreshTimeoutMs }
       : {}),
@@ -666,7 +669,7 @@ function createInitialMutableDaemonConfig(config: ResolvedDaemonSettings): Mutab
     initialConfig.terminalProfiles = config.terminalProfiles;
   }
 
-  Object.assign(initialConfig, initialRoster(config.agentProfiles, config.agentTeams)); // OTTO(agent-teams)
+  Object.assign(initialConfig, initialRoster(config.agentProfiles, config.agentTeams)); // SHASEO(agent-teams)
 
   return initialConfig;
 }
@@ -685,7 +688,7 @@ export async function createPaseoDaemon(
   for (const warning of config.deprecatedConfigWarnings ?? []) {
     logger.warn(warning);
   }
-  // OTTO(history): keep historical Otto timeline files on upgrade, even when this daemon does not use them.
+  // SHASEO(history): keep historical Shaseo timeline files on upgrade, even when this daemon does not use them.
   await mkdir(config.paseoHome, { recursive: true });
   const database = openDaemonDatabase({
     path: path.join(config.paseoHome, "paseo.db"),
@@ -735,7 +738,7 @@ async function assemblePaseoDaemon({
   const elapsed = () => `${(performance.now() - bootstrapStart).toFixed(0)}ms`;
   const daemonVersion = config.daemonVersion ?? resolveDaemonVersion(import.meta.url);
   const initialMutableConfig = createInitialMutableDaemonConfig(config);
-  // FORK(speech-off): Paseo's speech service as shipped; Otto's speech host is not composed.
+  // FORK(speech-off): Paseo's speech service as shipped; Shaseo's speech host is not composed.
   const speechService =
     dependencies.speechService ??
     createSpeechService({
@@ -775,93 +778,94 @@ async function assemblePaseoDaemon({
   });
   const browserToolsPolicy = new DaemonConfigBrowserToolsPolicy(daemonConfigStore);
   const browserAdmissions = new BrowserAdmissions({
-    previewTarget: async (input) => ottoPreview?.navigationTarget(input) ?? null,
+    previewTarget: async (input) => shaseoPreview?.navigationTarget(input) ?? null,
     lookup: (hostname) => lookupBrowserDestination(hostname, { all: true }),
-  }); // OTTO(browser-admission): inert until a browser command.
+  }); // SHASEO(browser-admission): inert until a browser command.
   const browserToolsBroker = new BrowserToolsBroker({
-    ottoAdmission: (input, next) => browserAdmissions.execute(input, next),
-    ottoNewTabHostId: () => (ottoHostBrowser ? OTTO_BROWSER_HOST_ID : undefined), // OTTO(browser-host): stable daemon host, independent of desktop connection order.
-  }); // OTTO(browser-admission)
+    shaseoAdmission: (input, next) => browserAdmissions.execute(input, next),
+    shaseoNewTabHostId: () => (shaseoHostBrowser ? SHASEO_BROWSER_HOST_ID : undefined), // SHASEO(browser-host): stable daemon host, independent of desktop connection order.
+  }); // SHASEO(browser-admission)
   const tunnelManager = new TunnelManager({ logger });
-  // OTTO(paseo-version): plugins target the Paseo API, so the plugin host reports
-  // the Paseo base release instead of Otto's version.
-  const ottoActivity = new ActivityStore(config.paseoHome, logger); // OTTO(activity): load only on an event or explicit view.
-  const ottoBrain = new BrainDaemonService(config.paseoHome); // OTTO(brain-host): inert until demand/action or saved startup intent.
-  let ottoKanban: KanbanDaemonService | null = null; // OTTO(kanban): bound after registry/server identity creation, before plugins start.
-  let ottoFileHistory: ReturnType<typeof fileHistoryHost> | null = null; // OTTO(file-history)
-  let ottoWorkspaceLifecycle: ReturnType<typeof createOttoWorkspaceLifecycle> | null = null; // OTTO(workspace-lifecycle)
-  let ottoWorkspaceGit: WorkspaceGitHost | null = null; // OTTO(git-fetch): same canonical workspace/Git owners.
-  let ottoIntegrations: ReturnType<typeof createHostIntegrations> | null = null; // OTTO(integration)
-  let ottoContext: ContextManagementService | null = null; // OTTO(context-management): composed after AgentManager.
-  let ottoBrowserHistory: BrowserHistoryHost | null = null; // OTTO(browser-history): no startup reads or writes.
-  let ottoPreview: PreviewHost | null = null; // OTTO(preview): inert until an explicit scoped request.
-  let previewManager: PreviewManager | null = null; // OTTO(preview): owns only children it creates.
-  let ottoHostBrowser: ReturnType<typeof createNativeHostBrowser> | null = null; // OTTO(browser-host): composition never launches Chromium.
-  let ottoKnowledge: KnowledgeDaemonService | null = null; // OTTO(knowledge)
-  let ottoArtifacts: ArtifactDaemonService | null = null; // OTTO(artifacts): inert until scoped demand.
-  let ottoViews: ArchitecturalViewsService | null = null; // OTTO(architectural-views): no startup content reads, watchers or renderer processes.
-  let ottoWorkflows: ReturnType<typeof createWorkflowComposition> | null = null; // OTTO(workflows)
-  let ottoSchedules: ReturnType<typeof createScheduleApi> | null = null; // OTTO(schedules)
-  const ottoTerminal = new TerminalHost(
+  // SHASEO(paseo-version): plugins target the Paseo API, so the plugin host reports
+  // the Paseo base release instead of Shaseo's version.
+  const shaseoActivity = new ActivityStore(config.paseoHome, logger); // SHASEO(activity): load only on an event or explicit view.
+  const shaseoBrain = new BrainDaemonService(config.paseoHome); // SHASEO(brain-host): inert until demand/action or saved startup intent.
+  let shaseoKanban: KanbanDaemonService | null = null; // SHASEO(kanban): bound after registry/server identity creation, before plugins start.
+  let shaseoFileHistory: ReturnType<typeof fileHistoryHost> | null = null; // SHASEO(file-history)
+  let shaseoWorkspaceLifecycle: ReturnType<typeof createShaseoWorkspaceLifecycle> | null = null; // SHASEO(workspace-lifecycle)
+  let shaseoWorkspaceGit: WorkspaceGitHost | null = null; // SHASEO(git-fetch): same canonical workspace/Git owners.
+  let shaseoIntegrations: ReturnType<typeof createHostIntegrations> | null = null; // SHASEO(integration)
+  let shaseoContext: ContextManagementService | null = null; // SHASEO(context-management): composed after AgentManager.
+  let shaseoBrowserHistory: BrowserHistoryHost | null = null; // SHASEO(browser-history): no startup reads or writes.
+  let shaseoPreview: PreviewHost | null = null; // SHASEO(preview): inert until an explicit scoped request.
+  let previewManager: PreviewManager | null = null; // SHASEO(preview): owns only children it creates.
+  let shaseoHostBrowser: ReturnType<typeof createNativeHostBrowser> | null = null; // SHASEO(browser-host): composition never launches Chromium.
+  let shaseoKnowledge: KnowledgeDaemonService | null = null; // SHASEO(knowledge)
+  let shaseoArtifacts: ArtifactDaemonService | null = null; // SHASEO(artifacts): inert until scoped demand.
+  let shaseoViews: ArchitecturalViewsService | null = null; // SHASEO(architectural-views): no startup content reads, watchers or renderer processes.
+  let shaseoWorkflows: ReturnType<typeof createWorkflowComposition> | null = null; // SHASEO(workflows)
+  let shaseoSchedules: ReturnType<typeof createScheduleApi> | null = null; // SHASEO(schedules)
+  const shaseoTerminal = new TerminalHost(
     config.paseoHome,
     () => serverId,
     () => terminalManager,
-  ); // OTTO(terminal): inert until an explicit settings/action request.
-  // FORK(speech-off): Otto's speech host is not composed in the fork, so its built-in stays
-  // unavailable and clients hide Otto speech surfaces.
-  const ottoSpeech = null as {
+  ); // SHASEO(terminal): inert until an explicit settings/action request.
+  // FORK(speech-off): Shaseo's speech host is not composed in the fork, so its built-in stays
+  // unavailable and clients hide Shaseo speech surfaces.
+  const shaseoSpeech = null as {
     invoke(method: string, input: unknown, clientId?: string): Promise<unknown> | undefined;
     releaseClient(clientId: string): void;
     close(): void;
   } | null;
-  const ottoEditor = new EditorHost(config.paseoHome, () => serverId, logger); // OTTO(editor): no reads or server launches during construction.
-  const ottoTerminalEditor = new TerminalEditorHost(
+  const shaseoEditor = new EditorHost(config.paseoHome, () => serverId, logger); // SHASEO(editor): no reads or server launches during construction.
+  const shaseoTerminalEditor = new TerminalEditorHost(
     () => serverId,
     () => terminalManager,
     () => workspaceRegistry,
-  ); // OTTO(editor): reuse Paseo PTYs and active workspace identity.
-  // OTTO(feature-host): one registry of shared built-in owners; no dispatch growth in Paseo's session path.
-  const ottoRoutes: Readonly<Record<string, OttoBuiltinRoute>> = {
-    [activityPluginId]: (method, input) => ottoActivity.invoke(method, input), // OTTO(activity)
-    "otto-observed-subagents": (method, input) => stopObservedSubagent(agentManager, method, input), // OTTO(observed-subagents)
-    "otto-workflows": (method, input) => ottoWorkflows?.invoke(method, input), // OTTO(workflows)
-    "otto-suggested-tasks": (method, input) =>
-      dispatchSuggestion({ agentManager, agentStorage, createAgent, logger }, method, input), // OTTO(suggested-tasks)
-    "otto-schedules": (method, input) => ottoSchedules?.invoke(method, input), // OTTO(schedules)
-    "otto-editor": (method, input, clientId) =>
-      ottoTerminalEditor.invoke(method, input) ?? ottoEditor.invoke(method, input, clientId), // OTTO(editor)
-    "otto-terminal": (method, input) => ottoTerminal.invoke(method, input),
-    "otto-workspace-git": (method, input) =>
-      ottoFileHistory?.(method, input) ??
-      ottoWorkspaceLifecycle?.invoke(method, input) ??
-      ottoWorkspaceGit?.invoke(method, input), // OTTO(workspace-lifecycle, git-fetch)
-    "otto-speech": (method, input, clientId) => ottoSpeech?.invoke(method, input, clientId),
-    "otto-artifacts": (method, input) => ottoArtifacts?.invoke(method, input),
-    "otto-architectural-views": (method, input, clientId) =>
-      ottoViews?.invoke(method, input, clientId), // OTTO(architectural-views)
-    "otto-brain": (method, input, clientId) => ottoBrain.invoke(method, input, clientId),
-    "otto-browser": (method, input, _clientId, source) =>
-      ottoBrowserHistory?.invoke(method, input) ??
-      ottoPreview?.invoke(method, input) ??
-      ottoHostBrowser?.invoke(method, input, source),
-    "otto-kanban": (method, input, clientId) => ottoKanban?.invoke(method, input, clientId),
-    "otto-integrations": (method, input) => ottoIntegrations?.rpc.invoke(method, input),
-    "otto-project-knowledge": (method, input, clientId) =>
-      ottoContext?.invoke(method, input) ?? ottoKnowledge?.invoke(method, input, clientId),
+  ); // SHASEO(editor): reuse Paseo PTYs and active workspace identity.
+  // SHASEO(feature-host): one registry of shared built-in owners; no dispatch growth in Paseo's session path.
+  const shaseoRoutes: Readonly<Record<string, ShaseoBuiltinRoute>> = {
+    [activityPluginId]: (method, input) => shaseoActivity.invoke(method, input), // SHASEO(activity)
+    "shaseo-observed-subagents": (method, input) =>
+      stopObservedSubagent(agentManager, method, input), // SHASEO(observed-subagents)
+    "shaseo-workflows": (method, input) => shaseoWorkflows?.invoke(method, input), // SHASEO(workflows)
+    "shaseo-suggested-tasks": (method, input) =>
+      dispatchSuggestion({ agentManager, agentStorage, createAgent, logger }, method, input), // SHASEO(suggested-tasks)
+    "shaseo-schedules": (method, input) => shaseoSchedules?.invoke(method, input), // SHASEO(schedules)
+    "shaseo-editor": (method, input, clientId) =>
+      shaseoTerminalEditor.invoke(method, input) ?? shaseoEditor.invoke(method, input, clientId), // SHASEO(editor)
+    "shaseo-terminal": (method, input) => shaseoTerminal.invoke(method, input),
+    "shaseo-workspace-git": (method, input) =>
+      shaseoFileHistory?.(method, input) ??
+      shaseoWorkspaceLifecycle?.invoke(method, input) ??
+      shaseoWorkspaceGit?.invoke(method, input), // SHASEO(workspace-lifecycle, git-fetch)
+    "shaseo-speech": (method, input, clientId) => shaseoSpeech?.invoke(method, input, clientId),
+    "shaseo-artifacts": (method, input) => shaseoArtifacts?.invoke(method, input),
+    "shaseo-architectural-views": (method, input, clientId) =>
+      shaseoViews?.invoke(method, input, clientId), // SHASEO(architectural-views)
+    "shaseo-brain": (method, input, clientId) => shaseoBrain.invoke(method, input, clientId),
+    "shaseo-browser": (method, input, _clientId, source) =>
+      shaseoBrowserHistory?.invoke(method, input) ??
+      shaseoPreview?.invoke(method, input) ??
+      shaseoHostBrowser?.invoke(method, input, source),
+    "shaseo-kanban": (method, input, clientId) => shaseoKanban?.invoke(method, input, clientId),
+    "shaseo-integrations": (method, input) => shaseoIntegrations?.rpc.invoke(method, input),
+    "shaseo-project-knowledge": (method, input, clientId) =>
+      shaseoContext?.invoke(method, input) ?? shaseoKnowledge?.invoke(method, input, clientId),
   };
-  // OTTO(feature-host): these routes have no optional runtime dependency.
-  const permanentOttoRoutes = new Set([
-    activityPluginId, // OTTO(activity)
-    "otto-editor",
-    "otto-terminal",
-    "otto-brain",
-    "otto-observed-subagents",
-    "otto-suggested-tasks",
+  // SHASEO(feature-host): these routes have no optional runtime dependency.
+  const permanentShaseoRoutes = new Set([
+    activityPluginId, // SHASEO(activity)
+    "shaseo-editor",
+    "shaseo-terminal",
+    "shaseo-brain",
+    "shaseo-observed-subagents",
+    "shaseo-suggested-tasks",
   ]);
   const pluginRuntime: PluginService = new PluginService(
     logger,
     daemonConfigStore,
-    dependencies.pluginApiVersion ?? OTTO_PASEO_BASE_VERSION,
+    dependencies.pluginApiVersion ?? SHASEO_PASEO_BASE_VERSION,
     {
       tunnelManager,
       usageAgents: {
@@ -893,41 +897,41 @@ async function assemblePaseoDaemon({
           logger.error({ err: stopError }, "Failed to stop daemon after required plugin failure");
         });
       },
-      // OTTO(feature-host): existing authenticated plugin RPC, unchanged relay framing.
-      ottoRpc: {
+      // SHASEO(feature-host): existing authenticated plugin RPC, unchanged relay framing.
+      shaseoRpc: {
         has: (pluginId) =>
-          (pluginId === "otto-workflows" && ottoWorkflows !== null) || // OTTO(workflows)
-          (pluginId === "otto-schedules" && ottoSchedules !== null) || // OTTO(schedules)
-          permanentOttoRoutes.has(pluginId) || // OTTO(feature-host)
-          (pluginId === "otto-workspace-git" && ottoWorkspaceGit !== null) || // OTTO(git-fetch)
-          (pluginId === "otto-speech" && ottoSpeech !== null) || // OTTO(speech)
-          documentBuiltinAvailable(pluginId, ottoArtifacts, ottoViews) || // OTTO(architectural-views): no renderer assets, no capability.
-          (pluginId === "otto-browser" && ottoBrowserHistory !== null) || // OTTO(browser-history)
-          (pluginId === "otto-kanban" && ottoKanban !== null) ||
-          (pluginId === "otto-integrations" && ottoIntegrations !== null) ||
-          (pluginId === "otto-project-knowledge" && ottoKnowledge !== null), // OTTO(knowledge)
+          (pluginId === "shaseo-workflows" && shaseoWorkflows !== null) || // SHASEO(workflows)
+          (pluginId === "shaseo-schedules" && shaseoSchedules !== null) || // SHASEO(schedules)
+          permanentShaseoRoutes.has(pluginId) || // SHASEO(feature-host)
+          (pluginId === "shaseo-workspace-git" && shaseoWorkspaceGit !== null) || // SHASEO(git-fetch)
+          (pluginId === "shaseo-speech" && shaseoSpeech !== null) || // SHASEO(speech)
+          documentBuiltinAvailable(pluginId, shaseoArtifacts, shaseoViews) || // SHASEO(architectural-views): no renderer assets, no capability.
+          (pluginId === "shaseo-browser" && shaseoBrowserHistory !== null) || // SHASEO(browser-history)
+          (pluginId === "shaseo-kanban" && shaseoKanban !== null) ||
+          (pluginId === "shaseo-integrations" && shaseoIntegrations !== null) ||
+          (pluginId === "shaseo-project-knowledge" && shaseoKnowledge !== null), // SHASEO(knowledge)
         invoke: (pluginId, method, input, clientId, source) =>
-          invokeOttoBuiltin(ottoRoutes, pluginId, method, input, clientId, source), // OTTO(feature-host)
+          invokeShaseoBuiltin(shaseoRoutes, pluginId, method, input, clientId, source), // SHASEO(feature-host)
         releaseClient: (clientId) => {
-          void ottoEditor
+          void shaseoEditor
             .releaseClient(clientId)
-            .catch((error) => logger.warn({ err: error }, "Editor client cleanup failed")); // OTTO(editor)
-          ottoSpeech?.releaseClient(clientId); // OTTO(speech)
-          ottoBrain.releaseClient(clientId);
-          void ottoViews
+            .catch((error) => logger.warn({ err: error }, "Editor client cleanup failed")); // SHASEO(editor)
+          shaseoSpeech?.releaseClient(clientId); // SHASEO(speech)
+          shaseoBrain.releaseClient(clientId);
+          void shaseoViews
             ?.releaseClient(clientId)
-            .catch((error) => logger.warn({ err: error }, "View observation cleanup failed")); // OTTO(architectural-views)
-          ottoKanban?.releaseClient(clientId); // OTTO(kanban): stop polling after paired-session teardown.
-          void ottoKnowledge
+            .catch((error) => logger.warn({ err: error }, "View observation cleanup failed")); // SHASEO(architectural-views)
+          shaseoKanban?.releaseClient(clientId); // SHASEO(kanban): stop polling after paired-session teardown.
+          void shaseoKnowledge
             ?.releaseClient(clientId)
-            .catch((error) => logger.warn({ err: error }, "Knowledge observation cleanup failed")); // OTTO(knowledge)
+            .catch((error) => logger.warn({ err: error }, "Knowledge observation cleanup failed")); // SHASEO(knowledge)
         },
       },
     },
   );
 
   const serverId = getOrCreateServerId(config.paseoHome, { logger });
-  ottoIntegrations = createHostIntegrations(
+  shaseoIntegrations = createHostIntegrations(
     config.paseoHome,
     serverId,
     {
@@ -964,7 +968,7 @@ async function assemblePaseoDaemon({
         ];
       });
     },
-  ); // OTTO(integration): closures remain inert until the registries exist; no keyring access or migration at startup. // OTTO(bitbucket,connectors)
+  ); // SHASEO(integration): closures remain inert until the registries exist; no keyring access or migration at startup. // SHASEO(bitbucket,connectors)
   const daemonKeyPair = await loadOrCreateDaemonKeyPair(config.paseoHome, logger);
   const managedProcesses = createBootstrapManagedProcessRegistry(config, logger);
   // Reconcile the helper-process ledger in the background so it never blocks the
@@ -1004,7 +1008,7 @@ async function assemblePaseoDaemon({
       logger,
       getTerminalActivityUrl: () => loopbackAgentEndpoint?.getTerminalActivityUrl() ?? null,
       eagerLaunch: !dependencies.lazyTerminalWorker,
-      getOttoPreferences: () => ottoTerminal.store.read().preferences, // OTTO(terminal): snapshot only when creating a new PTY.
+      getShaseoPreferences: () => shaseoTerminal.store.read().preferences, // SHASEO(terminal): snapshot only when creating a new PTY.
     }),
     pluginRuntime,
   );
@@ -1014,12 +1018,12 @@ async function assemblePaseoDaemon({
   const workspaceSetupRuntime = new WorkspaceSetupRuntime();
   const workspaceArchiveOperations = new WorkspaceArchiveOperations();
   let configuredHostnames = config.hostnames ?? config.allowedHosts;
-  let appBaseUrl = config.appBaseUrl ?? OTTO_APP_BASE_URL /* OTTO(identity) */;
+  let appBaseUrl = config.appBaseUrl ?? SHASEO_APP_BASE_URL /* SHASEO(identity) */;
   daemonConfigStore.onFieldChange("hostnames", (value) => {
     configuredHostnames = value as HostnamesConfig | undefined;
   });
   daemonConfigStore.onFieldChange("app.baseUrl", (value) => {
-    appBaseUrl = typeof value === "string" ? value : OTTO_APP_BASE_URL /* OTTO(identity) */;
+    appBaseUrl = typeof value === "string" ? value : SHASEO_APP_BASE_URL /* SHASEO(identity) */;
   });
   let wsServer: VoiceAssistantWebSocketServer | null = null;
   let scriptHealthMonitor!: ScriptHealthMonitor;
@@ -1063,12 +1067,12 @@ async function assemblePaseoDaemon({
 
   // FORK(shaseo-connectors): after Host validation, before static routes and URL logging.
   app.get("/integrations/google/callback", (req, res) => {
-    ottoIntegrations!.connectors.googleCallback(req, res);
+    shaseoIntegrations!.connectors.googleCallback(req, res);
   });
   // CORS - allow same-origin + configured origins
   const fixedAllowedOrigins = [
-    // Packaged desktop renderers use the custom otto:// protocol scheme.
-    `${OTTO_URL_SCHEME}://app`, // OTTO(identity)
+    // Packaged desktop renderers use the custom shaseo:// protocol scheme.
+    `${SHASEO_URL_SCHEME}://app`, // SHASEO(identity)
     // For TCP, add localhost variants
     ...(listenTarget.type === "tcp"
       ? [
@@ -1241,37 +1245,37 @@ async function assemblePaseoDaemon({
     workspaceRegistry,
   });
   const github = createGitHubService();
-  ottoBrowserHistory = new BrowserHistoryHost({
+  shaseoBrowserHistory = new BrowserHistoryHost({
     home: config.paseoHome,
     hostId: serverId,
     workspaces: workspaceRegistry,
-  }); // OTTO(browser-history): inert until an authenticated workspace request.
+  }); // SHASEO(browser-history): inert until an authenticated workspace request.
   previewManager = new PreviewManager(
     createPreviewProcessPorts(previewProtectedPorts(listenTarget)),
-  ); // OTTO(preview): construction never starts a child or probes a port.
-  ottoPreview = new PreviewHost({
+  ); // SHASEO(preview): construction never starts a child or probes a port.
+  shaseoPreview = new PreviewHost({
     hostId: serverId,
     manager: previewManager,
     workspaces: workspaceRegistry,
     broker: browserToolsBroker,
-  }); // OTTO(preview)
-  ottoHostBrowser = createNativeHostBrowser({
+  }); // SHASEO(preview)
+  shaseoHostBrowser = createNativeHostBrowser({
     home: config.paseoHome,
     hostId: serverId,
     broker: browserToolsBroker,
     workspaces: workspaceRegistry,
     reportError: (error) => logger.error({ err: error }, "Host Browser runtime failed"),
-  }); // OTTO(browser-host): profile/process resources remain lazy until explicit page creation.
-  ottoHostBrowser.register(); // OTTO(browser-host)
-  const knowledgeGeneration = createKnowledgeGenerationSource(); // OTTO(knowledge): inert until AgentManager composition below.
-  // OTTO(artifacts,schedules): both utility formats share provider selection without sharing sessions.
+  }); // SHASEO(browser-host): profile/process resources remain lazy until explicit page creation.
+  shaseoHostBrowser.register(); // SHASEO(browser-host)
+  const knowledgeGeneration = createKnowledgeGenerationSource(); // SHASEO(knowledge): inert until AgentManager composition below.
+  // SHASEO(artifacts,schedules): both utility formats share provider selection without sharing sessions.
   const resolveRole = roleResolver(
     () => daemonConfigStore.get(),
     (provider, cwd) => providerSnapshotManager.getProvider({ provider, cwd, wait: true }),
-  ); // OTTO(role-pickers)
+  ); // SHASEO(role-pickers)
   const artifactCompletion = (): ArtifactCompletionPorts => ({
     resolveRole,
-    profileBrief: (id, cwd) => profileMemory.previewBrief(id, cwd), // OTTO(profile-memory): only explicitly Profile-bound generation reads lessons.
+    profileBrief: (id, cwd) => profileMemory.previewBrief(id, cwd), // SHASEO(profile-memory): only explicitly Profile-bound generation reads lessons.
     providers: providerSnapshotManager,
     candidates: (cwd) =>
       resolveStructuredGenerationProviders({
@@ -1280,79 +1284,79 @@ async function assemblePaseoDaemon({
         daemonConfig: metadataRoster(daemonConfigStore.get()),
       }),
   });
-  ottoArtifacts = new ArtifactDaemonService({
-    onCreated: () => ottoActivity.increment("artifactsCreated"),
+  shaseoArtifacts = new ArtifactDaemonService({
+    onCreated: () => shaseoActivity.increment("artifactsCreated"),
     hostId: serverId,
     home: config.paseoHome,
-    metadata: projectRegistry.ottoMetadata,
+    metadata: projectRegistry.shaseoMetadata,
     workspaces: workspaceRegistry,
     projects: () => projectRegistry!.list(),
-    reportGenerationError: (error) => logger.error({ err: error }, "Artifact generation failed"), // OTTO(artifacts): provider errors stay in host diagnostics, never RPC responses.
+    reportGenerationError: (error) => logger.error({ err: error }, "Artifact generation failed"), // SHASEO(artifacts): provider errors stay in host diagnostics, never RPC responses.
     generation: (request) => createArtifactGeneration(artifactCompletion())(request),
-    schedules: { inspect: (id) => scheduleService.inspect(id) }, // OTTO(artifacts): provenance reads the owning scheduler, never prompt-derived labels alone.
+    schedules: { inspect: (id) => scheduleService.inspect(id) }, // SHASEO(artifacts): provenance reads the owning scheduler, never prompt-derived labels alone.
     workflows: createWorkflowArtifactPort(
-      () => ottoWorkflows?.service.host ?? null,
-      () => ottoWorkflows?.service.library ?? null,
-    ), // OTTO(workflows): lazy cross-feature adapter.
-  }); // OTTO(artifacts): one cancellable owner, no startup work or Context isolation changes.
-  ottoKnowledge = new KnowledgeDaemonService({
+      () => shaseoWorkflows?.service.host ?? null,
+      () => shaseoWorkflows?.service.library ?? null,
+    ), // SHASEO(workflows): lazy cross-feature adapter.
+  }); // SHASEO(artifacts): one cancellable owner, no startup work or Context isolation changes.
+  shaseoKnowledge = new KnowledgeDaemonService({
     hostId: serverId,
     home: config.paseoHome,
-    metadata: projectRegistry.ottoMetadata,
+    metadata: projectRegistry.shaseoMetadata,
     workspaces: workspaceRegistry,
-    generation: knowledgeGeneration.forSelection, // OTTO(knowledge): no launch during startup/read.
-  }); // OTTO(knowledge): scoped demand, no startup file writes.
-  ottoViews = new ArchitecturalViewsService({
+    generation: knowledgeGeneration.forSelection, // SHASEO(knowledge): no launch during startup/read.
+  }); // SHASEO(knowledge): scoped demand, no startup file writes.
+  shaseoViews = new ArchitecturalViewsService({
     hostId: serverId,
     home: config.paseoHome,
-    knowledge: ottoKnowledge,
-    metadata: projectRegistry.ottoMetadata,
+    knowledge: shaseoKnowledge,
+    metadata: projectRegistry.shaseoMetadata,
     report: (error) => logger.warn({ err: error }, "Architectural View operation diagnostic"),
-  }); // OTTO(architectural-views): same canonical Knowledge/project allocation.
-  ottoKanban = new KanbanDaemonService({
+  }); // SHASEO(architectural-views): same canonical Knowledge/project allocation.
+  shaseoKanban = new KanbanDaemonService({
     hostId: serverId,
-    metadata: projectRegistry.ottoMetadata,
+    metadata: projectRegistry.shaseoMetadata,
     github: github.projectBoards,
-    writes: github.projectBoardWrites, // OTTO(kanban): provider effects share the normal CLI policy.
-    atlassian: ottoIntegrations.atlassian, // OTTO(kanban): reuse shared host authorization.
-    operationDirectory: path.join(config.paseoHome, "kanban", "operations"), // OTTO(kanban): durable write admission belongs to this isolated daemon home.
-  }); // OTTO(kanban)
-  const ottoGitFetchSettings = new GitFetchSettingsStore(config.paseoHome); // OTTO(git-fetch)
+    writes: github.projectBoardWrites, // SHASEO(kanban): provider effects share the normal CLI policy.
+    atlassian: shaseoIntegrations.atlassian, // SHASEO(kanban): reuse shared host authorization.
+    operationDirectory: path.join(config.paseoHome, "kanban", "operations"), // SHASEO(kanban): durable write admission belongs to this isolated daemon home.
+  }); // SHASEO(kanban)
+  const shaseoGitFetchSettings = new GitFetchSettingsStore(config.paseoHome); // SHASEO(git-fetch)
   const forgeResolver = createForgeResolver({
     createService: (forge) =>
       forge === "github"
         ? github
         : forge === "bitbucket-cloud"
-          ? ottoIntegrations.bitbucket // OTTO(bitbucket): reuse private owning-host credentials.
+          ? shaseoIntegrations.bitbucket // SHASEO(bitbucket): reuse private owning-host credentials.
           : createForgeService(forge),
   });
   const workspaceGitService = new WorkspaceGitServiceImpl({
     logger,
     paseoHome: config.paseoHome,
     worktreesRoot: config.worktreesRoot,
-    ottoFetchPolicy: initialGitFetchPolicy(ottoGitFetchSettings, () =>
+    shaseoFetchPolicy: initialGitFetchPolicy(shaseoGitFetchSettings, () =>
       logger.warn(
         "Git fetch settings are unreadable; automatic fetch stays disabled until they can be read.",
       ),
-    ), // OTTO(git-fetch): never activate an unreadable old opt-out.
+    ), // SHASEO(git-fetch): never activate an unreadable old opt-out.
     deps: {
       forgeResolver,
     },
   });
-  ottoWorkspaceGit = new WorkspaceGitHost({
-    store: ottoGitFetchSettings,
+  shaseoWorkspaceGit = new WorkspaceGitHost({
+    store: shaseoGitFetchSettings,
     hostId: serverId,
     workspace: (id) => workspaceRegistry.get(id),
-    // OTTO(git-fetch): the cadence preference is stored; Paseo 0.18's scheduler owns the timing.
+    // SHASEO(git-fetch): the cadence preference is stored; Paseo 0.18's scheduler owns the timing.
     policy: () => {},
     fetch: (cwd) => workspaceGitService.fetchWorkspace(cwd),
     setBase: async (cwd, input) => {
-      // OTTO(diff-base): reuse the existing snapshot owner and push subscriptions.
+      // SHASEO(diff-base): reuse the existing snapshot owner and push subscriptions.
       const { setComparisonBaseAndRefresh } =
-        await import("./otto/workspace-git/comparison-base.js");
+        await import("./shaseo/workspace-git/comparison-base.js");
       return setComparisonBaseAndRefresh(cwd, input, workspaceGitService);
     },
-  }); // OTTO(git-fetch): composition performs no Git command or settings write.
+  }); // SHASEO(git-fetch): composition performs no Git command or settings write.
   const workspaceRuntimeStore = createWorkspaceRuntimeStore();
   workspaceGitService.onSnapshotUpdated((snapshot) => workspaceRuntimeStore.set(snapshot));
   workspaceRegistry.subscribeToMutations(async (mutation) => {
@@ -1417,12 +1421,12 @@ async function assemblePaseoDaemon({
   const initialAgentManagerState = providerSnapshotManager.getAgentManagerProviderState();
   // FORK(chat-share): read-only live chat shares; the relay offer is bound with the websocket server.
   const shaseoChatShares = await ChatShareService.open({ paseoHome: config.paseoHome, logger });
-  // OTTO(chat-search): one index per host, started only by a real capture or query.
-  const ottoChatSearch = new ChatSearchService({
-    offlineHistory: createOfflineHistoryReader(agentStorage), // OTTO(chat-search): bounded native reads on explicit search.
+  // SHASEO(chat-search): one index per host, started only by a real capture or query.
+  const shaseoChatSearch = new ChatSearchService({
+    offlineHistory: createOfflineHistoryReader(agentStorage), // SHASEO(chat-search): bounded native reads on explicit search.
     home: config.paseoHome,
     logger,
-    snapshot: (id): Promise<import("./otto/history/search/service.js").SearchTimeline | null> =>
+    snapshot: (id): Promise<import("./shaseo/history/search/service.js").SearchTimeline | null> =>
       agentManager.getSearchTimeline(id),
     list: () =>
       listSearchChats({
@@ -1443,16 +1447,16 @@ async function assemblePaseoDaemon({
     clients: initialAgentManagerState.clients,
     providerDefinitions: initialAgentManagerState.providerDefinitions,
     registry: agentStorage,
-    ottoChatSearch, // OTTO(chat-search)
+    shaseoChatSearch, // SHASEO(chat-search)
     shaseoChatShares, // FORK(chat-share)
-    ottoActivity, // OTTO(activity)
+    shaseoActivity, // SHASEO(activity)
     readProfileCatalog: (provider, cwd) =>
-      providerSnapshotManager.getProvider({ provider, cwd, wait: true }), // OTTO(agent-teams)
-    profileMemory, // OTTO(profile-memory)
-    readProfileRoster: () => daemonConfigStore.get(), // OTTO(agent-teams)
+      providerSnapshotManager.getProvider({ provider, cwd, wait: true }), // SHASEO(agent-teams)
+    profileMemory, // SHASEO(profile-memory)
+    readProfileRoster: () => daemonConfigStore.get(), // SHASEO(agent-teams)
     timeline,
     appendSystemPrompt: config.appendSystemPrompt,
-    ottoKnowledgePrompt: ottoKnowledge.sessionPrompt.bind(ottoKnowledge), // OTTO(knowledge): registry-bound, inert until an interactive session opens.
+    shaseoKnowledgePrompt: shaseoKnowledge.sessionPrompt.bind(shaseoKnowledge), // SHASEO(knowledge): registry-bound, inert until an interactive session opens.
     onWorkspaceStateMayHaveChanged: ({ cwd }) => {
       workspaceGitService.onWorkspaceStateMayHaveChanged(cwd);
     },
@@ -1471,9 +1475,9 @@ async function assemblePaseoDaemon({
     },
     logger,
   });
-  ottoViews.setAuthoring(
+  shaseoViews.setAuthoring(
     createViewAuthoring({
-      host: ottoViews,
+      host: shaseoViews,
       agents: agentManager,
       storage: agentStorage,
       providers: providerSnapshotManager,
@@ -1483,27 +1487,27 @@ async function assemblePaseoDaemon({
         daemonConfigStore.get(),
       ),
     }),
-  ); // OTTO(architectural-views): caller-selected normal provider and permissions.
-  ottoContext = new ContextManagementService({
-    hasDirtyFile: (file) => ottoEditor.hasDirtyFile(file), // OTTO(refine)
-    profileBrief: (id, cwd) => profileMemory.previewBrief(id, cwd), // OTTO(profile-memory)
+  ); // SHASEO(architectural-views): caller-selected normal provider and permissions.
+  shaseoContext = new ContextManagementService({
+    hasDirtyFile: (file) => shaseoEditor.hasDirtyFile(file), // SHASEO(refine)
+    profileBrief: (id, cwd) => profileMemory.previewBrief(id, cwd), // SHASEO(profile-memory)
     hostId: serverId,
     home: config.paseoHome,
     workspaces: workspaceRegistry,
-    agents: contextAgents(agentManager, agentStorage), // OTTO(context-management): sanitized live/persisted projection, never resumes sessions.
+    agents: contextAgents(agentManager, agentStorage), // SHASEO(context-management): sanitized live/persisted projection, never resumes sessions.
     nativeInspection: nativeContextInspector({
       providers: () => daemonConfigStore.get().providers ?? {},
       sessionEnvironment: (id) => agentManager.usageSession(id)?.env,
-    }), // OTTO(context-management): no provider launch; only discovery path fields leave the adapter.
-    providerOwner: (id) => pluginRuntime.ottoProviderOwner(id),
+    }), // SHASEO(context-management): no provider launch; only discovery path fields leave the adapter.
+    providerOwner: (id) => pluginRuntime.shaseoProviderOwner(id),
     invoke: (id, method, input) => pluginRuntime.invokePluginRpc(id, method, input),
     generation: (selection) =>
       createContextTextGeneration(
         {
-          providerOwner: (id) => pluginRuntime.ottoProviderOwner(id),
+          providerOwner: (id) => pluginRuntime.shaseoProviderOwner(id),
           native: createNativeContextGeneration(() =>
             providerSnapshotManager.getAgentManagerProviderState(),
-          ), // OTTO(context-generation)
+          ), // SHASEO(context-generation)
           invoke: (id, method, input) => pluginRuntime.invokePluginRpc(id, method, input),
           candidates: (cwd) =>
             resolveStructuredGenerationProviders({
@@ -1513,14 +1517,14 @@ async function assemblePaseoDaemon({
             }),
         },
         selection,
-      ), // OTTO(context-compaction): API/Brain providers cannot expose tools or create a chat here.
-  }); // OTTO(context-management): no reads, watches or writes during registration.
+      ), // SHASEO(context-compaction): API/Brain providers cannot expose tools or create a chat here.
+  }); // SHASEO(context-management): no reads, watches or writes during registration.
   knowledgeGeneration.initialize({
     agentManager,
     providerSnapshotManager,
     readDaemonConfig: () => metadataRoster(daemonConfigStore.get()),
-    logger, // OTTO(knowledge): Paseo 0.18 structured generation logs its provider fallbacks.
-  }); // OTTO(knowledge): wire only after both sides of the host/agent dependency exist.
+    logger, // SHASEO(knowledge): Paseo 0.18 structured generation logs its provider fallbacks.
+  }); // SHASEO(knowledge): wire only after both sides of the host/agent dependency exist.
   const syncPluginProviders = () => {
     agentManager.updateProviderRegistry(
       providerSnapshotManager.replacePluginProviders(pluginRuntime.getProviderRegistrations()),
@@ -1574,25 +1578,25 @@ async function assemblePaseoDaemon({
   });
   await workspaceLabelService.initialize();
   logger.info({ elapsed: elapsed() }, "Workspace registries bootstrapped");
-  // OTTO(workflows): no ordinary chat subscriptions, provider launches or history scans.
-  ottoWorkflows = createWorkflowComposition({
-    onStarted: () => ottoActivity.increment("runsOrchestrated"),
+  // SHASEO(workflows): no ordinary chat subscriptions, provider launches or history scans.
+  shaseoWorkflows = createWorkflowComposition({
+    onStarted: () => shaseoActivity.increment("runsOrchestrated"),
     home: config.paseoHome,
     hostId: serverId,
     hostLabel: serverId,
     logger,
-    metadata: projectRegistry.ottoMetadata,
+    metadata: projectRegistry.shaseoMetadata,
     workspaces: { get: (id) => workspaceRegistry!.get(id) },
     agents: agentManager,
     storage: agentStorage,
     providers: providerSnapshotManager,
     readConfig: () => daemonConfigStore.get(),
   });
-  await ottoWorkflows.initialize();
+  await shaseoWorkflows.initialize();
   const teardownArchivedWorkspaceRuntime = (workspaceId: string): void => {
-    void releaseArchivedEditorWorkspace(ottoEditor, workspaceRegistry, workspaceId).catch((error) =>
-      logger.warn({ err: error, workspaceId }, "Archived editor cleanup failed"),
-    ); // OTTO(editor)
+    void releaseArchivedEditorWorkspace(shaseoEditor, workspaceRegistry, workspaceId).catch(
+      (error) => logger.warn({ err: error, workspaceId }, "Archived editor cleanup failed"),
+    ); // SHASEO(editor)
     void closeWorkspaceServiceTunnels(tunnelManager, workspaceId);
     scriptRuntimeStore.removeForWorkspace(workspaceId);
     releaseWorkspaceServicePortPlan(workspaceId);
@@ -1685,9 +1689,9 @@ async function assemblePaseoDaemon({
   const emitWorkspaceUpdatesExternal = async (workspaceIds: Iterable<string>) => {
     await wsServer?.publishWorkspaceUpdates(workspaceIds);
   };
-  // OTTO(workspace-lifecycle): reuse the canonical registries, checkout ownership and broadcasts.
-  ottoFileHistory = fileHistoryHost({ serverId: () => serverId, workspaces: workspaceRegistry }); // OTTO(file-history)
-  ottoWorkspaceLifecycle = createOttoWorkspaceLifecycle({
+  // SHASEO(workspace-lifecycle): reuse the canonical registries, checkout ownership and broadcasts.
+  shaseoFileHistory = fileHistoryHost({ serverId: () => serverId, workspaces: workspaceRegistry }); // SHASEO(file-history)
+  shaseoWorkspaceLifecycle = createShaseoWorkspaceLifecycle({
     serverId: () => serverId,
     paseoHome: config.paseoHome,
     worktreesRoot: config.worktreesRoot,
@@ -1708,7 +1712,7 @@ async function assemblePaseoDaemon({
       releaseMovedViewAuthor({
         ...input,
         hostId: serverId,
-        views: ottoViews,
+        views: shaseoViews,
         workspaces: workspaceRegistry,
       }),
   });
@@ -2008,23 +2012,23 @@ async function assemblePaseoDaemon({
     );
   };
   const scheduleNativePolicy = new ScheduleNativePolicy({
-    resolveRole, // OTTO(schedule-profiles)
+    resolveRole, // SHASEO(schedule-profiles)
     home: config.paseoHome,
     hostId: serverId,
     hostLabel: serverId,
-    metadata: projectRegistry.ottoMetadata,
+    metadata: projectRegistry.shaseoMetadata,
     storage: agentStorage,
     workspaces: workspaceRegistry,
     providers: providerSnapshotManager,
-  }); // OTTO(schedules): canonical provider and project preflight; no separate catalog or auth.
+  }); // SHASEO(schedules): canonical provider and project preflight; no separate catalog or auth.
   const scheduleTargets = createScheduleComposition({
     home: config.paseoHome,
     hostId: serverId,
     hostLabel: serverId,
-    metadata: projectRegistry.ottoMetadata,
+    metadata: projectRegistry.shaseoMetadata,
     projects: () => projectRegistry!.list(),
-    workflows: ottoWorkflows.schedules,
-    artifacts: ottoArtifacts,
+    workflows: shaseoWorkflows.schedules,
+    artifacts: shaseoArtifacts,
     generateData: createArtifactDataGeneration(artifactCompletion()),
     native: {
       manager: agentManager,
@@ -2035,10 +2039,10 @@ async function assemblePaseoDaemon({
           "Native Schedule late cleanup needs inspection",
         ),
     },
-  }); // OTTO(schedules): owners are ready before the original clock starts.
+  }); // SHASEO(schedules): owners are ready before the original clock starts.
   const scheduleService = new ScheduleService({
-    onRunStarted: () => ottoActivity.increment("schedulesExecuted"), // OTTO(activity)
-    resolveRole, // OTTO(schedule-profiles)
+    onRunStarted: () => shaseoActivity.increment("schedulesExecuted"), // SHASEO(activity)
+    resolveRole, // SHASEO(schedule-profiles)
     paseoHome: config.paseoHome,
     logger,
     agentManager,
@@ -2047,10 +2051,10 @@ async function assemblePaseoDaemon({
     createDirectoryWorkspace: createScheduleLocalWorkspaceExternal,
     createPaseoWorktreeWorkspace: createSchedulePaseoWorktreeExternal,
     archiveWorkspace: archiveScheduleWorkspaceExternal,
-    store: scheduleTargets.registry, // OTTO(schedules): includes retained legacy and independently resolved project stores.
-    otto: scheduleTargets.runtime, // OTTO(schedules): same claim/admission/settlement owner.
+    store: scheduleTargets.registry, // SHASEO(schedules): includes retained legacy and independently resolved project stores.
+    shaseo: scheduleTargets.runtime, // SHASEO(schedules): same claim/admission/settlement owner.
   });
-  ottoSchedules = createScheduleApi({
+  shaseoSchedules = createScheduleApi({
     targets: scheduleTargets,
     scheduler: scheduleService,
     policy: scheduleNativePolicy,
@@ -2059,7 +2063,7 @@ async function assemblePaseoDaemon({
         { err: error, scheduleId },
         "Schedule settlement could not be persisted; inspect retained history",
       ),
-  }); // OTTO(schedules): register real owners only; the target editor capability is added with UI acceptance.
+  }); // SHASEO(schedules): register real owners only; the target editor capability is added with UI acceptance.
   // Only occurrences before recovery count as downtime. Later slots wait for plugin startup.
   await scheduleService.recover();
 
@@ -2183,33 +2187,33 @@ async function assemblePaseoDaemon({
   const createAgentToolHostDependencies = (
     runtime: PaseoToolRuntimeContext,
   ): PaseoToolHostDependencies => ({
-    onBackgroundTaskStarted: () => ottoActivity.increment("backgroundTasksInvoked"), // OTTO(activity)
-    ottoWorkflows: ottoWorkflows?.tools(runtime.callerAgentId), // OTTO(workflows): caller-bound authority, shared app/CLI/MCP owner.
-    ottoSchedules: ottoSchedules ?? undefined, // OTTO(schedules): same owner as UI and CLI, never a parallel scheduler.
+    onBackgroundTaskStarted: () => shaseoActivity.increment("backgroundTasksInvoked"), // SHASEO(activity)
+    shaseoWorkflows: shaseoWorkflows?.tools(runtime.callerAgentId), // SHASEO(workflows): caller-bound authority, shared app/CLI/MCP owner.
+    shaseoSchedules: shaseoSchedules ?? undefined, // SHASEO(schedules): same owner as UI and CLI, never a parallel scheduler.
     scheduleToolPolicy: createRetainedToolPolicy("schedules", config.paseoHome, () =>
       daemonConfigStore.get(),
-    ), // OTTO(schedules)
-    ottoPreview: ottoPreview ?? undefined, // OTTO(preview)
+    ), // SHASEO(schedules)
+    shaseoPreview: shaseoPreview ?? undefined, // SHASEO(preview)
     previewToolPolicy: createRetainedToolPolicy("preview", config.paseoHome, () =>
       daemonConfigStore.get(),
-    ), // OTTO(preview)
-    ottoKnowledge: ottoKnowledge ?? undefined, // OTTO(knowledge)
-    ottoArtifacts: ottoArtifacts ?? undefined, // OTTO(artifacts)
-    ottoViews: ottoViews ?? undefined, // OTTO(architectural-views)
+    ), // SHASEO(preview)
+    shaseoKnowledge: shaseoKnowledge ?? undefined, // SHASEO(knowledge)
+    shaseoArtifacts: shaseoArtifacts ?? undefined, // SHASEO(artifacts)
+    shaseoViews: shaseoViews ?? undefined, // SHASEO(architectural-views)
     viewToolPolicy: createRetainedToolPolicy("knowledge", config.paseoHome, () =>
       daemonConfigStore.get(),
-    ), // OTTO(architectural-views): preserve host/provider ceilings.
+    ), // SHASEO(architectural-views): preserve host/provider ceilings.
     artifactToolPolicy: createRetainedToolPolicy("artifacts", config.paseoHome, () =>
       daemonConfigStore.get(),
-    ), // OTTO(artifacts)
-    ottoMoveChat: ottoWorkspaceLifecycle?.move, // OTTO(workspace-lifecycle)
+    ), // SHASEO(artifacts)
+    shaseoMoveChat: shaseoWorkspaceLifecycle?.move, // SHASEO(workspace-lifecycle)
     workspaceMovePolicy: createRetainedToolPolicy("workspaces", config.paseoHome, () =>
       daemonConfigStore.get(),
     ),
-    ottoKanban: ottoKanban ?? undefined, // OTTO(kanban): one host boundary for app and agent tools.
+    shaseoKanban: shaseoKanban ?? undefined, // SHASEO(kanban): one host boundary for app and agent tools.
     kanbanToolPolicy: createRetainedKanbanToolPolicy(config.paseoHome, () =>
       daemonConfigStore.get(),
-    ), // OTTO(kanban): live primary + retained ceilings, no startup reads or writes.
+    ), // SHASEO(kanban): live primary + retained ceilings, no startup reads or writes.
     changeRequestWatches,
     finishSubscriptions: () => finishSubscriptions,
     agentMessages: () => {
@@ -2303,20 +2307,20 @@ async function assemblePaseoDaemon({
   });
   const getCurrentToolsConfig = () => resolveDaemonToolsFromMutableConfig(daemonConfigStore.get());
   let mcpEnabled = config.mcpEnabled ?? true;
-  // OTTO(connectors): both native tool loops and CLI MCP use the same prepared
+  // SHASEO(connectors): both native tool loops and CLI MCP use the same prepared
   // catalog. Unbound control-plane/voice/generation contexts receive no connectors.
   const prepareAgentToolDependencies = async (runtime: PaseoToolRuntimeContext) => {
     const toolHost = createAgentToolHostDependencies(runtime);
     const caller = runtime.callerAgentId ? agentManager.getAgent(runtime.callerAgentId) : null;
     const enabled =
       mcpEnabled && getCurrentToolsConfig().enabled && toolHost.paseoToolPolicy?.enabled !== false;
-    const ottoConnectorTools = await prepareConnectorTools({
-      host: ottoIntegrations!.connectors,
+    const shaseoConnectorTools = await prepareConnectorTools({
+      host: shaseoIntegrations!.connectors,
       runtime,
       cwd: runtime.callerCwd ?? caller?.cwd,
       enabled,
     });
-    return { ...toolHost, ottoConnectorTools };
+    return { ...toolHost, shaseoConnectorTools };
   };
   const createAgentToolCatalog = async (runtime: PaseoToolRuntimeContext) =>
     createPaseoToolCatalog(await prepareAgentToolDependencies(runtime));
@@ -2688,10 +2692,10 @@ async function assemblePaseoDaemon({
             await pluginRuntime.start();
             // Scheduled runs open agents, so dispatch waits until plugins have started.
             await scheduleService.start();
-            // OTTO(brain-startup): saved enable+autostart applies once at daemon startup,
+            // SHASEO(brain-startup): saved enable+autostart applies once at daemon startup,
             // only for a running built-in. Reads/saves and Remote mode never start a host.
-            if (pluginRuntime.catalog().some((plugin) => plugin.id === "otto-brain")) {
-              void ottoBrain.applyStartupIntent().catch(() => {
+            if (pluginRuntime.catalog().some((plugin) => plugin.id === "shaseo-brain")) {
+              void shaseoBrain.applyStartupIntent().catch(() => {
                 logger.warn(
                   "Saved Brain startup failed; open Brain settings to start it explicitly",
                 );
@@ -2783,29 +2787,29 @@ async function assemblePaseoDaemon({
       await tunnelManager.closeAll().catch(() => undefined);
       unsubscribeObservedUsage();
       await pluginRuntime.stopAllPlugins().catch(() => undefined);
-      ottoSpeech?.close(); // OTTO(speech)
-      await ottoBrain.close(); // OTTO(brain-host): release waits/feed; never stop independent host jobs.
-      await ottoEditor.close(); // OTTO(editor): bounded language-server teardown on startup failure.
-      await ottoKnowledge?.close(); // OTTO(knowledge): awaited observer teardown.
-      await ottoSchedules?.close(); // OTTO(schedules): reject pending API admissions before scheduler/target teardown.
+      shaseoSpeech?.close(); // SHASEO(speech)
+      await shaseoBrain.close(); // SHASEO(brain-host): release waits/feed; never stop independent host jobs.
+      await shaseoEditor.close(); // SHASEO(editor): bounded language-server teardown on startup failure.
+      await shaseoKnowledge?.close(); // SHASEO(knowledge): awaited observer teardown.
+      await shaseoSchedules?.close(); // SHASEO(schedules): reject pending API admissions before scheduler/target teardown.
       await scheduleService
         .stop()
-        .catch((cleanupError) => logger.warn({ err: cleanupError }, "Schedule cleanup failed")); // OTTO(schedules): revoke target waits before their owning services stop.
-      await ottoArtifacts?.close(); // OTTO(artifacts): revoke late generation publication.
-      await ottoViews?.close(); // OTTO(architectural-views): release feeds/cache and bounded renderer children.
-      await ottoWorkflows?.close(); // OTTO(workflows): settle owned sessions before provider teardown.
-      await ottoKanban?.close(); // OTTO(kanban): no polling survives daemon startup failure.
-      await ottoIntegrations?.close(); // OTTO(bitbucket,connectors): release polls, clients and callback listeners.
-      await ottoHostBrowser
+        .catch((cleanupError) => logger.warn({ err: cleanupError }, "Schedule cleanup failed")); // SHASEO(schedules): revoke target waits before their owning services stop.
+      await shaseoArtifacts?.close(); // SHASEO(artifacts): revoke late generation publication.
+      await shaseoViews?.close(); // SHASEO(architectural-views): release feeds/cache and bounded renderer children.
+      await shaseoWorkflows?.close(); // SHASEO(workflows): settle owned sessions before provider teardown.
+      await shaseoKanban?.close(); // SHASEO(kanban): no polling survives daemon startup failure.
+      await shaseoIntegrations?.close(); // SHASEO(bitbucket,connectors): release polls, clients and callback listeners.
+      await shaseoHostBrowser
         ?.close()
         .catch((cleanupError) =>
           logger.error({ err: cleanupError }, "Host Browser cleanup failed"),
-        ); // OTTO(browser-host)
+        ); // SHASEO(browser-host)
       await previewManager
         ?.close()
         .catch((cleanupError) =>
           logger.error({ err: cleanupError }, "Preview process cleanup failed"),
-        ); // OTTO(preview): preserve the original startup error.
+        ); // SHASEO(preview): preserve the original startup error.
       await agentProviderRuntime.shutdown().catch(() => undefined);
       await listeners.stop();
       await loopbackAgentEndpoint?.stop().catch(() => undefined);
@@ -2841,11 +2845,11 @@ async function assemblePaseoDaemon({
       await idleRuntimeCleanup.close();
       // Freeze both ingress and registration before taking the agent closure snapshot.
       wsServer?.prepareForShutdown();
-      await ottoSchedules?.close(); // OTTO(schedules): no API admission survives shutdown; owning jobs are stopped below.
+      await shaseoSchedules?.close(); // SHASEO(schedules): no API admission survives shutdown; owning jobs are stopped below.
       await scheduleService
         .stop()
-        .catch((error) => logger.warn({ err: error }, "Schedule cleanup failed")); // OTTO(schedules): stop the clock and revoke publication before target/provider teardown.
-      await ottoWorkflows?.close(); // OTTO(workflows): close only owned runs before Paseo takes its agent shutdown snapshot.
+        .catch((error) => logger.warn({ err: error }, "Schedule cleanup failed")); // SHASEO(schedules): stop the clock and revoke publication before target/provider teardown.
+      await shaseoWorkflows?.close(); // SHASEO(workflows): close only owned runs before Paseo takes its agent shutdown snapshot.
       await changeRequestWatches.close();
       await finishSubscriptions.close();
       // Queued messages stay saved. Only a dispatch already in flight is given time to commit.
@@ -2873,12 +2877,12 @@ async function assemblePaseoDaemon({
         shutdownFlushTimedOut = true;
         logger.warn({ err: error }, "Agent shutdown tasks did not finish before provider shutdown");
       });
-      await ottoActivity.flush().catch(
-        (error: unknown) => logger.warn({ err: error }, "Failed to flush Shaseo activity"), // OTTO(activity)
+      await shaseoActivity.flush().catch(
+        (error: unknown) => logger.warn({ err: error }, "Failed to flush Shaseo activity"), // SHASEO(activity)
       );
       await shaseoChatShares.close(); // FORK(chat-share)
-      await ottoChatSearch.close().catch((error: unknown) => {
-        // OTTO(chat-search)
+      await shaseoChatSearch.close().catch((error: unknown) => {
+        // SHASEO(chat-search)
         logger.warn({ err: error }, "Chat search shutdown did not finish");
       });
       detachAgentStoragePersistence();
@@ -2903,16 +2907,16 @@ async function assemblePaseoDaemon({
         label: "close active tunnels",
       }).catch((error) => logger.warn({ err: error }, "Failed to close active tunnels"));
       await pluginRuntime.stopAllPlugins();
-      await ottoBrain.close(); // OTTO(brain-host)
-      await ottoEditor.close(); // OTTO(editor): language servers and observation waits share the daemon lifetime.
-      await ottoKnowledge?.close(); // OTTO(knowledge)
-      await ottoArtifacts?.close(); // OTTO(artifacts)
-      await ottoViews?.close(); // OTTO(architectural-views)
-      await ottoKanban?.close(); // OTTO(kanban)
-      await ottoIntegrations?.close(); // OTTO(bitbucket,connectors)
-      await ottoHostBrowser
+      await shaseoBrain.close(); // SHASEO(brain-host)
+      await shaseoEditor.close(); // SHASEO(editor): language servers and observation waits share the daemon lifetime.
+      await shaseoKnowledge?.close(); // SHASEO(knowledge)
+      await shaseoArtifacts?.close(); // SHASEO(artifacts)
+      await shaseoViews?.close(); // SHASEO(architectural-views)
+      await shaseoKanban?.close(); // SHASEO(kanban)
+      await shaseoIntegrations?.close(); // SHASEO(bitbucket,connectors)
+      await shaseoHostBrowser
         ?.close()
-        .catch((error) => logger.error({ err: error }, "Host Browser cleanup failed")); // OTTO(browser-host)
+        .catch((error) => logger.error({ err: error }, "Host Browser cleanup failed")); // SHASEO(browser-host)
       await previewManager
         ?.close()
         .catch((error) =>
@@ -2920,7 +2924,7 @@ async function assemblePaseoDaemon({
             { err: error },
             "Preview process cleanup failed; some owned children may remain",
           ),
-        ); // OTTO(preview): report ownership uncertainty while continuing daemon cleanup.
+        ); // SHASEO(preview): report ownership uncertainty while continuing daemon cleanup.
       try {
         if (keepTerminals) {
           await terminalManager.detach();
@@ -2934,7 +2938,7 @@ async function assemblePaseoDaemon({
         terminalShutdownError = error;
         logger.error({ err: error }, "Terminal shutdown failed");
       }
-      ottoSpeech?.close(); // OTTO(speech): abort owned playback before releasing the shared engine.
+      shaseoSpeech?.close(); // SHASEO(speech): abort owned playback before releasing the shared engine.
       await speechService.stop();
       await relayRuntime?.stop().catch(() => undefined);
       await listeners.stop();

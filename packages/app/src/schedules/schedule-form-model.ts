@@ -95,7 +95,7 @@ export interface ScheduleFormState {
   selectedServerId: string | null;
   selectedProvider: AgentProvider | null;
   selectedModel: string;
-  agentProfile?: string; // OTTO(schedule-profiles)
+  agentProfile?: string; // SHASEO(schedule-profiles)
   selectedMode: string;
   selectedThinkingOptionId: string;
   workingDir: string;
@@ -676,7 +676,7 @@ function buildInitialState(snapshot: ScheduleFormSnapshot): ScheduleFormState {
     selectedServerId,
     selectedProvider: config?.provider ?? null,
     selectedModel: initialModel,
-    agentProfile: scheduleBinding(config), // OTTO(schedule-profiles)
+    agentProfile: scheduleBinding(config), // SHASEO(schedule-profiles)
     selectedMode: initialMode,
     selectedThinkingOptionId: initialThinking,
     workingDir,
@@ -916,7 +916,7 @@ export function openScheduleForm(snapshot: ScheduleFormSnapshot): ScheduleFormMo
       ...nextState,
       selectedProvider: null,
       selectedModel: "",
-      agentProfile: undefined, // OTTO(schedule-profiles)
+      agentProfile: undefined, // SHASEO(schedule-profiles)
       selectedMode: "",
       selectedThinkingOptionId: "",
       modelSelectorProviders: [],
@@ -1089,7 +1089,7 @@ export function openScheduleForm(snapshot: ScheduleFormSnapshot): ScheduleFormMo
         ...state,
         selectedProvider: provider,
         selectedModel,
-        agentProfile, // OTTO(schedule-profiles)
+        agentProfile, // SHASEO(schedule-profiles)
         selectedMode: pickModeForProvider({
           entries: providerEntries,
           provider,

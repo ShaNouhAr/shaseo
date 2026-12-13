@@ -1,4 +1,4 @@
-// OTTO(identity): match Otto product copy and documentation URLs.
+// SHASEO(identity): match Shaseo product copy and documentation URLs.
 import { existsSync } from "node:fs";
 import overviewCorpus from "../../../protocol/tests/fixtures/plugin-overview.json";
 import { approveClientPluginsInUi } from "../support/helpers/plugin-execution-approval";

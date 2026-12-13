@@ -3,7 +3,7 @@ import type { CommandCenterContribution } from "@/command-center/contributions";
 import { getCommandCenterIcon } from "@/command-center/icon";
 import { pluginIconComponent } from "../icons";
 import type { InstalledPlugin } from "../types";
-// OTTO(kanban): commands share the canonical, host-bound workspace context.
+// SHASEO(kanban): commands share the canonical, host-bound workspace context.
 import {
   createPluginCapabilities,
   createPluginWorkspaceActionContext,

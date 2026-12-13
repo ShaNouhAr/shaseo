@@ -1,0 +1,1 @@
+{ "id": "shaseo-browser", "name": "Shaseo Browser", "requirements": { "paseo": ">=0.12.0" } }

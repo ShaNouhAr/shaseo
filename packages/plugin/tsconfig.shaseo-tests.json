@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "noEmit": true, "rootDir": "." },
+  "include": [
+    "src/server/shaseo-brain.test.ts",
+    "src/shaseo/kanban/**/*.test.ts",
+    "src/shaseo/preview/**/*.test.ts",
+    "src/shaseo/workflows/**/*.test.ts",
+    "src/shaseo/schedules/**/*.test.ts",
+    "src/shaseo/openai/server/preview.test.ts",
+    "src/shaseo/openai/server/workflow-access.test.ts"
+  ],
+  "exclude": ["node_modules", "dist"]
+}

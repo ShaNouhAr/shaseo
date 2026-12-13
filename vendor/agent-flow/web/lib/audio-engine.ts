@@ -31,7 +31,7 @@ export class AudioEngine {
     }
   }
 
-  /** OTTO PATCH (OTTO-PATCHES.md): host-controlled master volume (0..1).
+  /** SHASEO PATCH (SHASEO-PATCHES.md): host-controlled master volume (0..1).
    * Applied live when unmuted; stored for the next `ensureContext` otherwise
    * (the AudioContext is created lazily on the first sound). */
   setVolume(volume: number) {

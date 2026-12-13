@@ -1,5 +1,5 @@
-import { unassignedRoster } from "../support/helpers/otto-provider-roster"; // OTTO(profiles)
-// OTTO(storage): browser fixtures seed the physical Otto storage keys.
+import { unassignedRoster } from "../support/helpers/shaseo-provider-roster"; // SHASEO(profiles)
+// SHASEO(storage): browser fixtures seed the physical Shaseo storage keys.
 import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
 import { test, expect, type Page } from "../support/fixtures";
 import {
@@ -15,7 +15,7 @@ import { seedWorkspace } from "../support/helpers/seed-client";
 import { waitForSidebarHydration } from "../support/helpers/workspace-ui";
 import { expectRememberedModel, expectSavedSelection } from "../support/helpers/model-memory";
 
-// OTTO(agent-teams): exercise ordinary provider preferences on a host without a Chatter override.
+// SHASEO(agent-teams): exercise ordinary provider preferences on a host without a Chatter override.
 test.use({ e2eDaemonConfig: { daemon: unassignedRoster } });
 
 const PROVIDER = "remembered-model-recovery";
@@ -26,7 +26,7 @@ async function rememberModel(page: Page) {
   await page.addInitScript(
     ({ provider, model }) => {
       localStorage.setItem(
-        "@otto:create-agent-preferences",
+        "@shaseo:create-agent-preferences",
         JSON.stringify({
           provider,
           providerPreferences: { [provider]: { model } },

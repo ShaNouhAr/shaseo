@@ -14,7 +14,7 @@ import {
 } from "./errors.js";
 
 export interface BrowserHostClient {
-  defaultTimeoutMs?: number; // OTTO(browser-host): daemon-owned runtime startup can outlast a native tab request.
+  defaultTimeoutMs?: number; // SHASEO(browser-host): daemon-owned runtime startup can outlast a native tab request.
   id: string;
   hostKind: string;
   label?: string;
@@ -24,8 +24,8 @@ export interface BrowserHostClient {
 }
 
 export interface BrowserToolsExecuteInput {
-  ottoBrowserHostId?: string; // OTTO(browser-host): daemon-owned create destination, never a wire field.
-  ottoPreviewServerId?: string; // OTTO(preview): daemon-owned create authority, never accepted on the wire.
+  shaseoBrowserHostId?: string; // SHASEO(browser-host): daemon-owned create destination, never a wire field.
+  shaseoPreviewServerId?: string; // SHASEO(preview): daemon-owned create authority, never accepted on the wire.
   command: BrowserAutomationCommand;
   agentId?: string;
   cwd?: string;
@@ -54,9 +54,9 @@ type HostSelection =
   | { ok: false; payload: BrowserToolsResponsePayload };
 
 export interface BrowserToolsBrokerOptions {
-  ottoNewTabHostId?: () => string | undefined; // OTTO(browser-host): daemon composition selects hosted creates; existing IDs keep host affinity.
-  // OTTO(browser-admission): policy wraps the same broker; direct execution retains affinity and host ownership.
-  ottoAdmission?: (
+  shaseoNewTabHostId?: () => string | undefined; // SHASEO(browser-host): daemon composition selects hosted creates; existing IDs keep host affinity.
+  // SHASEO(browser-admission): policy wraps the same broker; direct execution retains affinity and host ownership.
+  shaseoAdmission?: (
     input: BrowserToolsExecuteInput,
     next: (input: BrowserToolsExecuteInput) => Promise<BrowserToolsResponsePayload>,
   ) => Promise<BrowserToolsResponsePayload>;
@@ -74,12 +74,12 @@ export class BrowserToolsBroker {
   private readonly browserHostByBrowserId = new Map<string, string>();
   private readonly hostIdKey = randomBytes(32);
   private registrationSequence = 0;
-  private readonly ottoAdmission: BrowserToolsBrokerOptions["ottoAdmission"]; // OTTO(browser-admission)
-  private readonly ottoNewTabHostId: BrowserToolsBrokerOptions["ottoNewTabHostId"]; // OTTO(browser-host)
+  private readonly shaseoAdmission: BrowserToolsBrokerOptions["shaseoAdmission"]; // SHASEO(browser-admission)
+  private readonly shaseoNewTabHostId: BrowserToolsBrokerOptions["shaseoNewTabHostId"]; // SHASEO(browser-host)
 
   public constructor(options: BrowserToolsBrokerOptions) {
-    this.ottoAdmission = options.ottoAdmission; // OTTO(browser-admission)
-    this.ottoNewTabHostId = options.ottoNewTabHostId; // OTTO(browser-host)
+    this.shaseoAdmission = options.shaseoAdmission; // SHASEO(browser-admission)
+    this.shaseoNewTabHostId = options.shaseoNewTabHostId; // SHASEO(browser-host)
     this.defaultTimeoutMs = options.defaultTimeoutMs ?? DEFAULT_BROWSER_TOOLS_TIMEOUT_MS;
     this.createRequestId = options.createRequestId ?? (() => `browser_${randomUUID()}`);
   }
@@ -141,10 +141,10 @@ export class BrowserToolsBroker {
   }
 
   public async execute(input: BrowserToolsExecuteInput): Promise<BrowserToolsResponsePayload> {
-    // OTTO(browser-admission): Preview and ordinary creates share one admission queue, not separate tab stacks.
+    // SHASEO(browser-admission): Preview and ordinary creates share one admission queue, not separate tab stacks.
     const request = { ...input, requestId: input.requestId ?? this.createRequestId() };
     const next = (value: BrowserToolsExecuteInput) => this.executeDirect(value);
-    return this.ottoAdmission ? this.ottoAdmission(request, next) : next(request);
+    return this.shaseoAdmission ? this.shaseoAdmission(request, next) : next(request);
   }
 
   private async executeDirect(
@@ -181,8 +181,8 @@ export class BrowserToolsBroker {
       command.command === "new_tab"
         ? this.selectHostForNewTab(
             requestId,
-            // OTTO(browser-host): daemon-owned create destination and stable default host.
-            input.browserHostId ?? input.ottoBrowserHostId ?? this.ottoNewTabHostId?.(),
+            // SHASEO(browser-host): daemon-owned create destination and stable default host.
+            input.browserHostId ?? input.shaseoBrowserHostId ?? this.shaseoNewTabHostId?.(),
           )
         : this.selectHostForTab(command.args.browserId, requestId);
     if (!host.ok) {
@@ -201,7 +201,7 @@ export class BrowserToolsBroker {
     return this.sendRequest({
       host: host.value,
       request: request.data,
-      timeoutMs: input.timeoutMs ?? host.value.client.defaultTimeoutMs ?? this.defaultTimeoutMs, // OTTO(browser-host)
+      timeoutMs: input.timeoutMs ?? host.value.client.defaultTimeoutMs ?? this.defaultTimeoutMs, // SHASEO(browser-host)
     });
   }
 

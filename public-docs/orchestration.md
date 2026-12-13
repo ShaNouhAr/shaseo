@@ -6,7 +6,7 @@ order: 30
 category: Orchestration
 ---
 
-<!-- OTTO(website): retain Shaseo public site and manual content. -->
+<!-- SHASEO(website): retain Shaseo public site and manual content. -->
 
 # Orchestration
 
@@ -53,7 +53,7 @@ shaseo run --provider codex --background \
 shaseo ls -a
 ```
 
-The first command starts a worker and returns immediately; the second lists agents from active workspaces, including archived agents. When an Shaseo agent runs the command, the worker becomes its subagent in the same workspace. From your own terminal, it starts in a new local workspace.
+The first command starts a worker and returns immediately; the second lists agents from active workspaces, including archived agents. When a Shaseo agent runs the command, the worker becomes its subagent in the same workspace. From your own terminal, it starts in a new local workspace.
 
 ## Native subagents and Shaseo subagents
 
@@ -105,7 +105,7 @@ Use Shaseo to create a heartbeat every 10 minutes. Keep checking this PR, fix an
 new CI failures, and stop when all checks pass or after two hours.
 ```
 
-The base [`/otto` orchestration skill](/docs/skills) teaches agents how to create heartbeats, so you only need to ask. A heartbeat continues the current conversation; a [schedule](/docs/schedules) is better for standalone cron-style jobs such as daily triage.
+The base [`/shaseo` orchestration skill](/docs/skills) teaches agents how to create heartbeats, so you only need to ask. A heartbeat continues the current conversation; a [schedule](/docs/schedules) is better for standalone cron-style jobs such as daily triage.
 
 You do not need to name MCP tools in your prompts. Ask for the workflow; the agent uses the tools underneath.
 

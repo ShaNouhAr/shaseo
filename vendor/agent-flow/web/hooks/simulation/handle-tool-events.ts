@@ -4,15 +4,15 @@ import { TOOL_DEDUP_WINDOW_S } from '@/lib/canvas-constants'
 import { pushTimelineBlock, type ProcessEventContext, type MutableEventState } from './process-event'
 import { appendConversation, asString, asBoolean, LABEL_LEN_PARTICLE, LABEL_LEN_TIMELINE } from './types'
 
-// OTTO PATCH (OTTO-PATCHES.md): distance a discovery card rests from the node
+// SHASEO PATCH (SHASEO-PATCHES.md): distance a discovery card rests from the node
 // center, and the golden-angle used to fan successive cards around it so a burst
 // of findings doesn't stack on one spot.
 const DISCOVERY_ORBIT = NODE.radiusMain + 96
 const DISCOVERY_FAN_ANGLE = 2.399963 // ~137.5°, the golden angle
 
-/** OTTO PATCH (OTTO-PATCHES.md): turn a payload.discovery ({type,label,content})
+/** SHASEO PATCH (SHASEO-PATCHES.md): turn a payload.discovery ({type,label,content})
  * into a floating Discovery card near the agent. Upstream's web/ never consumed
- * this field (nothing wrote state.discoveries); Otto's adapter derives notable
+ * this field (nothing wrote state.discoveries); Shaseo's adapter derives notable
  * findings from tool results and this wire renders them, reusing the existing
  * draw / hit-test / detail-popup / theming and the DISCOVERY_HOLD_S fade. */
 function pushDiscovery(
@@ -78,7 +78,7 @@ export function handleToolCallStart(
     }
     if (isDuplicate) return
 
-    // OTTO PATCH (OTTO-PATCHES.md): record a later identical attempt against
+    // SHASEO PATCH (SHASEO-PATCHES.md): record a later identical attempt against
     // each earlier failure, even after its canvas card has faded away.
     for (const [id, failure] of state.failedToolCalls) {
       if (failure.agentId === agentName && failure.toolName === toolName && failure.args === args.slice(0, 500)) {
@@ -124,7 +124,7 @@ export function handleToolCallStart(
       pushTimelineBlock(entry, currentTime, { type: 'tool_call', label: `${toolName}: ${args}`.slice(0, LABEL_LEN_TIMELINE), color: COLORS.tool }, ctx)
     }
 
-    // OTTO PATCH: canonical file semantics are independent of provider tool names.
+    // SHASEO PATCH: canonical file semantics are independent of provider tool names.
     // Frozen demo events retain their original Read/Edit/Write identities.
     const fileAccess = payload.fileAccess === 'read' || payload.fileAccess === 'write'
       ? payload.fileAccess : toolName === 'Read' ? 'read'
@@ -240,7 +240,7 @@ export function handleToolCallEnd(
       toolName,
     })
 
-    // OTTO PATCH (OTTO-PATCHES.md): render a discovery card for a notable result.
+    // SHASEO PATCH (SHASEO-PATCHES.md): render a discovery card for a notable result.
     pushDiscovery(payload.discovery, agent, agentName, currentTime, state)
   }
 }

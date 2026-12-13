@@ -1,5 +1,5 @@
-import { useChatSearchJump } from "@/otto/history/chat-search-jump"; // OTTO(chat-search)
-import { useChatProfileColors } from "@/otto/chat/identity/use-profile-colors"; // OTTO(chat-profile): presentation-only subscription to the canonical agent.
+import { useChatSearchJump } from "@/shaseo/history/chat-search-jump"; // SHASEO(chat-search)
+import { useChatProfileColors } from "@/shaseo/chat/identity/use-profile-colors"; // SHASEO(chat-profile): presentation-only subscription to the canonical agent.
 import { ChatFind, ChatFindExpansion } from "@/agent-stream/chat-find";
 import { TurnTokenStats } from "@/fork/turn-tokens/turn-token-stats"; // FORK(turn-tokens)
 import { permissionRequestTitle } from "@/agent-stream/permission-title";
@@ -406,7 +406,7 @@ const AgentStreamViewComponent = forwardRef<AgentStreamViewHandle, AgentStreamVi
 
     // Get serverId (fallback to agent's serverId if not provided)
     const resolvedServerId = serverId ?? context.serverId ?? "";
-    const chatSpinnerColors = useChatProfileColors(resolvedServerId, agentId); // OTTO(chat-profile)
+    const chatSpinnerColors = useChatProfileColors(resolvedServerId, agentId); // SHASEO(chat-profile)
     const transformTimelineItem = useInstalledTimelineTransform(resolvedServerId);
 
     const client = useSessionStore((state) => state.sessions[resolvedServerId]?.client ?? null);
@@ -616,7 +616,7 @@ const AgentStreamViewComponent = forwardRef<AgentStreamViewHandle, AgentStreamVi
     const handleTimelineHistoryLoadError = useCallback(() => {
       toast?.error(t("agentStream.historyLoadFailed"));
     }, [t, toast]);
-    // OTTO(chat-search): a user-selected result uses Paseo's existing window and reveal.
+    // SHASEO(chat-search): a user-selected result uses Paseo's existing window and reveal.
     useChatSearchJump({
       serverId: resolvedServerId,
       agentId,
@@ -1072,7 +1072,7 @@ const AgentStreamViewComponent = forwardRef<AgentStreamViewHandle, AgentStreamVi
       () =>
         isTurnActive || bottomTurnFooterHost ? (
           <TurnFooter
-            spinnerColors={chatSpinnerColors} // OTTO(chat-profile)
+            spinnerColors={chatSpinnerColors} // SHASEO(chat-profile)
             isRunning={isTurnActive}
             inFlightTurnStartedAt={baseRenderModel.turnTiming.runningStartedAt}
             host={bottomTurnFooterHost}
@@ -1085,7 +1085,7 @@ const AgentStreamViewComponent = forwardRef<AgentStreamViewHandle, AgentStreamVi
         ) : null,
       [
         turnTokenStats, // FORK(turn-tokens)
-        chatSpinnerColors, // OTTO(chat-profile)
+        chatSpinnerColors, // SHASEO(chat-profile)
         handleForkAssistantTurn,
         handleForkInFlightTurn,
         readOnly,

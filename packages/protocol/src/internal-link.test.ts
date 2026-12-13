@@ -1,4 +1,4 @@
-// OTTO(identity): links are built with the Otto scheme; Paseo's `paseo:` links still parse.
+// SHASEO(identity): links are built with the Shaseo scheme; Paseo's `paseo:` links still parse.
 import { describe, expect, it } from "vitest";
 import {
   buildInternalLink,

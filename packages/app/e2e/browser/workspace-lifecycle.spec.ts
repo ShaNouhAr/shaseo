@@ -1,6 +1,6 @@
 import { test, expect } from "../support/fixtures";
 import { connectSeedClient } from "../support/helpers/seed-client";
-import { expectWorkspaceAbsentFromSidebar } from "../support/helpers/sidebar"; // OTTO(workspace-lifecycle)
+import { expectWorkspaceAbsentFromSidebar } from "../support/helpers/sidebar"; // SHASEO(workspace-lifecycle)
 import {
   createAgentChatFromLauncher,
   createStandaloneTerminalFromLauncher,
@@ -42,7 +42,7 @@ test.describe("Workspace lifecycle", () => {
     });
   });
 
-  // OTTO(workspace-lifecycle): a move preserves the agent session and its checkout.
+  // SHASEO(workspace-lifecycle): a move preserves the agent session and its checkout.
   test("moves a chat from its tab without moving its transcript or working directory", async ({
     page,
     withWorkspace,
@@ -62,8 +62,8 @@ test.describe("Workspace lifecycle", () => {
       const tab = page.getByTestId(`workspace-tab-agent_${agentId}`).first();
       await tab.click({ button: "right" });
       await page.getByTestId(/^workspace-tab-context-.*-move-chat$/).click();
-      const picker = page.getByTestId("otto-workspace-move");
-      await picker.getByTestId(`otto-workspace-choice-${destination.workspaceId}`).click();
+      const picker = page.getByTestId("shaseo-workspace-move");
+      await picker.getByTestId(`shaseo-workspace-choice-${destination.workspaceId}`).click();
       await expect
         .poll(() => findPlacement(client, agentId))
         .toEqual({ workspaceId: destination.workspaceId, cwd: source.repoPath });
@@ -74,7 +74,7 @@ test.describe("Workspace lifecycle", () => {
     }
   });
 
-  // OTTO(workspace-lifecycle): exercise the archived record through the real Git checkout.
+  // SHASEO(workspace-lifecycle): exercise the archived record through the real Git checkout.
   test("reopens an archived worktree with the original workspace ID", async ({
     page,
     withWorkspace,
@@ -91,8 +91,8 @@ test.describe("Workspace lifecycle", () => {
         .first()
         .click({ button: "right" });
       await page.getByTestId(/^sidebar-project-menu-reopen-/).click();
-      const picker = page.getByTestId("otto-workspace-reopen");
-      await picker.getByTestId(`otto-workspace-choice-${workspace.workspaceId}`).click();
+      const picker = page.getByTestId("shaseo-workspace-reopen");
+      await picker.getByTestId(`shaseo-workspace-choice-${workspace.workspaceId}`).click();
       await expect(picker).toHaveCount(0);
       await expect(
         page.getByTestId(new RegExp(`^sidebar-workspace-row-.*:${workspace.workspaceId}$`)),

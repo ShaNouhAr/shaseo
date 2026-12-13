@@ -1,8 +1,8 @@
-<!-- OTTO(identity): Otto container names, paths, configuration, and registry. -->
+<!-- SHASEO(identity): Shaseo container names, paths, configuration, and registry. -->
 
-# Running Otto in Docker
+# Running Shaseo in Docker
 
-Otto publishes a container image for running the daemon on a server, VM, NAS,
+Shaseo publishes a container image for running the daemon on a server, VM, NAS,
 or homelab box. The image also serves the bundled browser web UI, so one
 container gives you both the daemon API and a self-hosted UI.
 
@@ -15,26 +15,26 @@ The official image:
 - builds `@getpaseo/server` and `@shaseo/cli` from source-built workspace tarballs
 - runs the daemon as the non-root `paseo` user
 - listens on `0.0.0.0:6868` inside the container
-- enables the bundled daemon web UI with `OTTO_WEB_UI_ENABLED=true`
-- stores daemon state and agent credentials under `/home/otto`
+- enables the bundled daemon web UI with `SHASEO_WEB_UI_ENABLED=true`
+- stores daemon state and agent credentials under `/home/shaseo`
 - leaves agent CLIs out of the base image
 
 Open the container's HTTP origin, for example `http://localhost:6868`, to load
 the web UI. The served app receives a same-origin connection hint and connects
 back to that daemon. Static UI files load without daemon auth; API and
-WebSocket requests still require `OTTO_PASSWORD` when one is configured.
+WebSocket requests still require `SHASEO_PASSWORD` when one is configured.
 
 Host-side CLI commands select the container explicitly, for example `paseo project ls --host 127.0.0.1:6868`. Without an endpoint selector the CLI looks for a local home’s supervisor. Container environment settings are deployment overrides; worker restart preserves them. Your container manager owns full supervisor replacement.
 
 ## Quick Start
 
 ```bash
-docker run -d --name otto \
+docker run -d --name shaseo \
   -p 6868:6868 \
-  -e OTTO_PASSWORD=change-me \
-  -v "$PWD/otto-home:/home/otto" \
+  -e SHASEO_PASSWORD=change-me \
+  -v "$PWD/shaseo-home:/home/shaseo" \
   -v "$PWD:/workspace" \
-  ghcr.io/draek2077/otto:latest
+  ghcr.io/draek2077/shaseo:latest
 ```
 
 Then open:
@@ -43,8 +43,8 @@ Then open:
 http://localhost:6868
 ```
 
-If you set `OTTO_PASSWORD`, enter the same password when adding the direct
-daemon connection in the web UI or another Otto client.
+If you set `SHASEO_PASSWORD`, enter the same password when adding the direct
+daemon connection in the web UI or another Shaseo client.
 
 ## Docker Compose
 
@@ -61,27 +61,27 @@ Minimal example:
 ```yaml
 services:
   paseo:
-    image: ghcr.io/draek2077/otto:latest
+    image: ghcr.io/draek2077/shaseo:latest
     restart: unless-stopped
     ports:
       - "6868:6868"
     environment:
-      OTTO_PASSWORD: "change-me"
+      SHASEO_PASSWORD: "change-me"
     volumes:
-      - ./otto-home:/home/otto
+      - ./shaseo-home:/home/shaseo
       - ./workspace:/workspace
 ```
 
 ## Installing Agents
 
 The base image does not preinstall Claude Code, Codex, OpenCode, Copilot, Pi, or
-other agent CLIs. That keeps the default image small and avoids coupling Otto
+other agent CLIs. That keeps the default image small and avoids coupling Shaseo
 releases to third-party agent release cycles.
 
 Create a child image for the agents you use:
 
 ```Dockerfile
-FROM ghcr.io/draek2077/otto:latest
+FROM ghcr.io/draek2077/shaseo:latest
 
 USER root
 RUN npm install -g @openai/codex @anthropic-ai/claude-code opencode-ai
@@ -110,25 +110,25 @@ docker exec -it --user paseo paseo codex
 docker exec -it --user paseo paseo claude
 ```
 
-Agent credentials and config persist in `/home/otto`, alongside daemon state.
+Agent credentials and config persist in `/home/shaseo`, alongside daemon state.
 Provider environment variables such as `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`,
 `OPENAI_BASE_URL`, or `ANTHROPIC_BASE_URL` can be passed through `docker run -e`
-or `compose.environment`; Otto passes them to launched agents.
+or `compose.environment`; Shaseo passes them to launched agents.
 
 ## Volumes
 
-| Mount        | Purpose                                                                 |
-| ------------ | ----------------------------------------------------------------------- |
-| `/home/otto` | Otto state under `.paseo` plus agent config such as `.codex`, `.claude` |
-| `/workspace` | Code that Otto and launched agents can read and write                   |
+| Mount          | Purpose                                                                   |
+| -------------- | ------------------------------------------------------------------------- |
+| `/home/shaseo` | Shaseo state under `.paseo` plus agent config such as `.codex`, `.claude` |
+| `/workspace`   | Code that Shaseo and launched agents can read and write                   |
 
 The image defaults:
 
-| Variable      | Default            |
-| ------------- | ------------------ |
-| `HOME`        | `/home/otto`       |
-| `OTTO_HOME`   | `/home/otto/.otto` |
-| `OTTO_LISTEN` | `0.0.0.0:6868`     |
+| Variable        | Default                |
+| --------------- | ---------------------- |
+| `HOME`          | `/home/shaseo`         |
+| `SHASEO_HOME`   | `/home/shaseo/.shaseo` |
+| `SHASEO_LISTEN` | `0.0.0.0:6868`         |
 
 If you bind-mount host directories on Linux, make sure the container user can
 write them. The built-in `paseo` user has uid/gid `1000:1000`. For a different
@@ -152,12 +152,12 @@ service. Preserve its persistent home volume and actual home paths.
 services:
   shaseo:
     environment:
-      HOME: /home/otto
-      SHASEO_HOME: /home/otto/.shaseo
-      OTTO_HOME: /home/otto/.shaseo
+      HOME: /home/shaseo
+      SHASEO_HOME: /home/shaseo/.shaseo
+      SHASEO_HOME: /home/shaseo/.shaseo
       SHASEO_PUBLIC_URL: https://shaseo.example.org
       SHASEO_VAULT_KEY_FILE: /run/secrets/shaseo_vault
-      OTTO_GOOGLE_OAUTH_CLIENT_FILE: /run/secrets/google_client
+      SHASEO_GOOGLE_OAUTH_CLIENT_FILE: /run/secrets/google_client
     secrets:
       - shaseo_vault
       - google_client
@@ -170,7 +170,7 @@ secrets:
 
 Set the two host paths in Compose's environment. To configure Google from the app,
 omit the Google file variable and both `google_client` references. The `SHASEO_`
-prefix wins over `OTTO_` for connector variables. The vault selects AES-256-GCM
+prefix wins over `SHASEO_` for connector variables. The vault selects AES-256-GCM
 when the key file variable is set. Missing or invalid keys fail closed. Keep
 the entire home, including `integrations/vault-v1`, authorization pointers and
 `integrations/bitwarden/<id>`, together. Switching backends does not migrate old
@@ -190,7 +190,7 @@ stays unlocked across restarts until the owner or an agent locks it.
 
 ## Reverse Proxies
 
-When serving Otto behind a reverse proxy, forward normal HTTP requests and
+When serving Shaseo behind a reverse proxy, forward normal HTTP requests and
 WebSocket upgrades to the same daemon port.
 
 Caddy example:
@@ -219,26 +219,26 @@ server {
 }
 ```
 
-If you reach the daemon by DNS name, set `OTTO_HOSTNAMES` so host-header
+If you reach the daemon by DNS name, set `SHASEO_HOSTNAMES` so host-header
 validation allows that name:
 
 ```yaml
 environment:
-  OTTO_HOSTNAMES: "paseo.example.com,.lan"
+  SHASEO_HOSTNAMES: "paseo.example.com,.lan"
 ```
 
 IPs and `localhost` are allowed by default.
 
 ## Security
 
-- Set `OTTO_PASSWORD` for any published port or network-reachable deployment.
+- Set `SHASEO_PASSWORD` for any published port or network-reachable deployment.
 - Prefer HTTPS at the reverse proxy for direct browser access.
-- Use the [official Otto relay](https://github.com/getpaseo/paseo-relay) for
+- Use the [official Shaseo relay](https://github.com/getpaseo/paseo-relay) for
   untrusted networks or mobile access when you do not want to expose the daemon
   port directly.
 - The container is the isolation boundary for agents. Agents can read and write
   whatever you mount into `/workspace` and whatever credentials you place in
-  `/home/otto`.
+  `/home/shaseo`.
 - The bundled web UI static files are public on the daemon origin. The daemon
   API and WebSocket remain protected by password auth when configured.
 
@@ -254,16 +254,16 @@ To assert the source tree version while building:
 
 ```bash
 docker build \
-  --build-arg OTTO_VERSION=0.1.102 \
+  --build-arg SHASEO_VERSION=0.1.102 \
   -t paseo:0.1.102 \
   -f docker/base/Dockerfile \
   .
 ```
 
 The Docker workflow builds the image on `main` as a non-publishing check.
-Stable `vX.Y.Z` tag pushes publish `ghcr.io/draek2077/otto:X.Y.Z` and
-`ghcr.io/draek2077/otto:latest`. Beta tags publish only the exact prerelease tag, such as
-`ghcr.io/draek2077/otto:0.1.102-beta.1`, and do not update `latest`.
+Stable `vX.Y.Z` tag pushes publish `ghcr.io/draek2077/shaseo:X.Y.Z` and
+`ghcr.io/draek2077/shaseo:latest`. Beta tags publish only the exact prerelease tag, such as
+`ghcr.io/draek2077/shaseo:0.1.102-beta.1`, and do not update `latest`.
 
 To replace a Docker image in place without rebuilding desktop, APK, or EAS
 mobile release artifacts, dispatch the Docker workflow manually instead of
@@ -284,12 +284,12 @@ The published image is multi-arch for `linux/amd64` and `linux/arm64`.
 
 ## Troubleshooting
 
-- **The web UI loads but cannot connect**: if `OTTO_PASSWORD` is set, add a
+- **The web UI loads but cannot connect**: if `SHASEO_PASSWORD` is set, add a
   direct connection with the same password.
-- **403 Host not allowed**: set `OTTO_HOSTNAMES` to the DNS names you use.
+- **403 Host not allowed**: set `SHASEO_HOSTNAMES` to the DNS names you use.
 - **Provider not available**: install that agent CLI in a child image or mount a
   runtime where the binary is on `PATH`.
 - **Permission errors in `/workspace`**: make the mounted directory writable by
   uid/gid `1000:1000`, or run the container as the host uid/gid.
 - **Logs**: inspect `docker logs paseo` or
-  `/home/otto/.otto/daemon.log` inside the container.
+  `/home/shaseo/.shaseo/daemon.log` inside the container.

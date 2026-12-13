@@ -1,10 +1,10 @@
 import { mkdir, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { PluginIdSchema } from "@getpaseo/protocol/messages";
-// OTTO(paseo-version): plugin SDK requirement follows the recorded Paseo base.
-import { OTTO_PASEO_BASE_VERSION } from "@getpaseo/protocol/otto/identity";
+// SHASEO(paseo-version): plugin SDK requirement follows the recorded Paseo base.
+import { SHASEO_PASEO_BASE_VERSION } from "@getpaseo/protocol/shaseo/identity";
 
-// OTTO(identity): product name in the overview and greeting templates.
+// SHASEO(identity): product name in the overview and greeting templates.
 const OVERVIEW = `<!--
 OVERVIEW.md is required to list your plugin in the registry. Keep it beside
 paseo-plugin.json in your repository at the pinned commit and in your npm package.
@@ -57,7 +57,7 @@ function createTsConfig(serverOnly: boolean) {
   };
 }
 
-// OTTO(paseo-version): the SDK version comes from the recorded Paseo base, not the CLI.
+// SHASEO(paseo-version): the SDK version comes from the recorded Paseo base, not the CLI.
 function createPackageJson(id: string, serverOnly: boolean) {
   return {
     name: id,
@@ -86,7 +86,7 @@ function createPackageJson(id: string, serverOnly: boolean) {
         ],
     scripts: { typecheck: "tsc --noEmit" },
     devDependencies: {
-      "@getpaseo/plugin": `^${OTTO_PASEO_BASE_VERSION}`, // FORK(identity)
+      "@getpaseo/plugin": `^${SHASEO_PASEO_BASE_VERSION}`, // FORK(identity)
       ...(serverOnly
         ? {}
         : {
@@ -155,7 +155,7 @@ export function createGreeting({ name }: RpcInput<typeof greetingRpc>) {
 }
 `;
 
-// OTTO(identity)
+// SHASEO(identity)
 const CLIENT_GREETING = `import type { PluginScreenProps } from "@getpaseo/plugin/client";
 import { useRpc } from "@getpaseo/plugin/client";
 import { useMutation } from "@tanstack/react-query";
@@ -257,7 +257,7 @@ export async function scaffoldPluginDirectory(
     throw new Error(`Plugin directory must be empty: ${directory}`);
   }
 
-  const packageJson = createPackageJson(id, serverOnly); // OTTO(paseo-version)
+  const packageJson = createPackageJson(id, serverOnly); // SHASEO(paseo-version)
   const tsconfig = createTsConfig(serverOnly);
   const files = new Map<string, string>([
     [
@@ -268,7 +268,7 @@ export async function scaffoldPluginDirectory(
           $comment:
             'Add "name": "My plugin" to set a display name. Add "icon": "assets/icon.png" for a PNG inside the package. Capture default media screenshots in English (Settings -> Language -> English) using paths relative to this manifest or HTTPS URLs, and put localized screenshots in translations.<locale>.media. Include local assets in package.json files.',
           media: [],
-          requirements: { paseo: `>=${OTTO_PASEO_BASE_VERSION}` },
+          requirements: { paseo: `>=${SHASEO_PASEO_BASE_VERSION}` },
         },
         null,
         2,

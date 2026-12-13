@@ -9,7 +9,7 @@ export function commitFileDiffQueryOptions(input: {
   path: string;
   client: Pick<DaemonClient, "getCommitFileDiff"> | null;
   enabled: boolean;
-  includeStructuralSource?: boolean; // OTTO(structural-diff)
+  includeStructuralSource?: boolean; // SHASEO(structural-diff)
 }) {
   const baseKey = checkoutCommitFileDiffQueryKey(input.serverId, input.cwd, input.sha, input.path);
   return {

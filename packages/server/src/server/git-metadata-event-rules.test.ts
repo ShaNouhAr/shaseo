@@ -21,8 +21,8 @@ describe("Git metadata event rules", () => {
     ["worktree", "index", { kind: "owner", refreshBase: false }],
     ["worktree", "HEAD", { kind: "owner", refreshBase: true }],
     ["worktree", "config.worktree", { kind: "owner", refreshBase: true }],
-    // OTTO(identity): metadata changes refresh the Otto checkout's base.
-    ["worktree", "otto/worktree.json", { kind: "owner", refreshBase: true }],
+    // SHASEO(identity): metadata changes refresh the Shaseo checkout's base.
+    ["worktree", "shaseo/worktree.json", { kind: "owner", refreshBase: true }],
     ["common", "paseo/worktree.json", { kind: "owner", refreshBase: true }],
     ["worktree", "COMMIT_EDITMSG", { kind: "ignore" }],
     ["worktree", "ORIG_HEAD", { kind: "ignore" }],

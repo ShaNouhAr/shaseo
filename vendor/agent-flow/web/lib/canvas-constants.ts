@@ -209,7 +209,7 @@ export const AGENT_DRAW = {
   /** Ambient outer hex ring offset from agent radius */
   outerRingOffset: 3,
   /** Shadow blur for depth shadow.
-      OTTO PATCH (see OTTO-PATCHES.md): zero offsets — canvas shadow offsets
+      SHASEO PATCH (see SHASEO-PATCHES.md): zero offsets — canvas shadow offsets
       apply in untransformed device space, so under the camera transform the
       offset smeared the shadow to one side (visible only top/left at typical
       zoom) instead of reading as depth. A centered blur halos evenly. */
@@ -219,11 +219,11 @@ export const AGENT_DRAW = {
   /** Agent name label Y offset from agent radius */
   labelYOffset: 8,
   /** Agent name label width multiplier of radius.
-      OTTO PATCH (see OTTO-PATCHES.md): 3 → 4 so agent names keep a few more
+      SHASEO PATCH (see SHASEO-PATCHES.md): 3 → 4 so agent names keep a few more
       characters before the ellipsis (main ~14 → ~18 chars at 10px mono). */
   labelWidthMultiplier: 4,
   /** Sub-agent label width multiplier of radius.
-      OTTO PATCH (see OTTO-PATCHES.md): sub nodes are smaller (radius 20 vs 28),
+      SHASEO PATCH (see SHASEO-PATCHES.md): sub nodes are smaller (radius 20 vs 28),
       so a shared multiplier leaves their labels disproportionately short. 5.6
       lands sub labels on the same ~112px cap as main nodes (20×5.6 = 28×4). */
   labelWidthMultiplierSub: 5.6,
@@ -267,7 +267,7 @@ export const CONTEXT_BAR = {
   /** Font for token count label */
   fontSize: 7,
   /** Y padding below bar for label.
-      OTTO PATCH (see OTTO-PATCHES.md): 9 → 2. The value was tuned for an
+      SHASEO PATCH (see SHASEO-PATCHES.md): 9 → 2. The value was tuned for an
       alphabetic baseline, but drawAgentLabel leaves textBaseline at 'top' and
       never restores it, so this measured the label's TOP edge and left a 9px
       hole between the bar and its own caption. drawContextComposition now sets
@@ -300,7 +300,7 @@ export const STATS_OVERLAY = {
   borderRadius: 3,
   fontSize: 8,
   textPaddingY: 4,
-  /** OTTO PATCH: vertical clearance between the stats box and the cost pill
+  /** SHASEO PATCH: vertical clearance between the stats box and the cost pill
    *  when both overlays are on for one node (see draw-agents drawStatsOverlay). */
   stackGap: 3,
 } as const

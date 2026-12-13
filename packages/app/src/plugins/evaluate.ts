@@ -1,12 +1,12 @@
 import { requirePluginText } from "@getpaseo/plugin/client/host";
-import { ottoClientModule } from "@/otto/plugin-client-modules"; // OTTO(context-management): owned contracts and trusted UI registry.
+import { shaseoClientModule } from "@/shaseo/plugin-client-modules"; // SHASEO(context-management): owned contracts and trusted UI registry.
 import type { createPluginHosts } from "./hosts";
 import { openExternalUrl } from "@/utils/open-external-url";
 import * as pluginUiRuntime from "./react-native/ui";
 import { useRevealedText } from "@/hooks/use-revealed-text";
 import { useSettings } from "./settings/use-settings";
 import * as pluginSharedRuntime from "@getpaseo/plugin";
-// OTTO(provider-harness): connection definitions are the only client-safe harness export.
+// SHASEO(provider-harness): connection definitions are the only client-safe harness export.
 import * as pluginClientRuntime from "@getpaseo/plugin/client";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
@@ -157,8 +157,8 @@ export type PluginClientRuntime = Pick<
   | "addHeaderButton"
 > & {
   hosts: ReturnType<typeof createPluginHosts>;
-  // OTTO(brain-ui): app-owned components supplied only to the trusted built-in.
-  ottoBrain?: typeof import("@getpaseo/plugin/client/otto-brain");
+  // SHASEO(brain-ui): app-owned components supplied only to the trusted built-in.
+  shaseoBrain?: typeof import("@getpaseo/plugin/client/shaseo-brain");
   sidebarViewStore?: SidebarViewSelectionStore;
   lifetimeSignal?: AbortSignal;
 };
@@ -349,7 +349,7 @@ export function runPluginClientBundle(
     if (!isComponentType(contribution.Component)) {
       throw new Error(`Sidebar item ${normalizedId} is not a component`);
     }
-    // OTTO(sidebar-icons): validate and retain feature-owned settings artwork.
+    // SHASEO(sidebar-icons): validate and retain feature-owned settings artwork.
     if (contribution.icon !== undefined)
       parsePluginIcon(`Sidebar item ${normalizedId}`, contribution.icon);
     ids.add(normalizedId);
@@ -969,19 +969,23 @@ export function runPluginClientBundle(
   };
   const uiRuntime = { ...pluginUiRuntime, Shortcut: shortcutRuntime.Shortcut };
   const runtimeRequire = (name: string): unknown => {
-    // OTTO(brain-ui): arbitrary plugins cannot borrow the built-in's daemon controller.
-    if (name === "@getpaseo/plugin/client/otto-brain" && id === "otto-brain" && runtime.ottoBrain)
-      return runtime.ottoBrain;
+    // SHASEO(brain-ui): arbitrary plugins cannot borrow the built-in's daemon controller.
+    if (
+      name === "@getpaseo/plugin/client/shaseo-brain" &&
+      id === "shaseo-brain" &&
+      runtime.shaseoBrain
+    )
+      return runtime.shaseoBrain;
     // COMPAT(pluginReactNativeEntrypoint): added in v0.13.0, remove after 2027-04-20
     if (name === "@getpaseo/plugin/client/react-native") return pluginReactNativeCompatRuntime;
     if (name === "@getpaseo/plugin/client/ui") return uiRuntime;
-    const ottoModule = ottoClientModule(id, name); // OTTO(context-management)
-    if (ottoModule !== undefined) return ottoModule;
+    const shaseoModule = shaseoClientModule(id, name); // SHASEO(context-management)
+    if (shaseoModule !== undefined) return shaseoModule;
     if (name === "react") return React;
     if (name === "react/jsx-runtime") return ReactJsxRuntime;
     if (name === "react-native") return pluginReactNativeRuntime;
     if (name === "@getpaseo/plugin") return pluginSharedRuntime;
-    // OTTO(provider-harness): no Node-side provider code enters the client runtime.
+    // SHASEO(provider-harness): no Node-side provider code enters the client runtime.
     if (name === "@getpaseo/plugin/client")
       return {
         ...pluginClientRuntime,

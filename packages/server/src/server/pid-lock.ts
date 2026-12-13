@@ -5,8 +5,8 @@ import { ensurePrivateDirectory } from "./private-files.js";
 import { join } from "node:path";
 import { uptime } from "node:os";
 import { getHostName } from "./host-name.js";
-// OTTO(identity): use the same lock file as earlier Otto releases.
-import { OTTO_DAEMON_PID_FILENAME } from "@getpaseo/protocol/otto/identity";
+// SHASEO(identity): use the same lock file as earlier Shaseo releases.
+import { SHASEO_DAEMON_PID_FILENAME } from "@getpaseo/protocol/shaseo/identity";
 
 export interface PidLockInfo {
   pid: number;
@@ -153,7 +153,7 @@ export function isPidLockOwnerRunning(lock: PidLockInfo): boolean {
 }
 
 function getPidFilePath(paseoHome: string): string {
-  return join(paseoHome, OTTO_DAEMON_PID_FILENAME); // OTTO(identity)
+  return join(paseoHome, SHASEO_DAEMON_PID_FILENAME); // SHASEO(identity)
 }
 
 async function touchPidLockFile(pidPath: string): Promise<void> {
@@ -206,7 +206,7 @@ export function isSamePidLock(left: PidLockInfo, right: PidLockInfo): boolean {
 
 function createLockHeldError(lock: PidLockInfo): PidLockError {
   return new PidLockError(
-    // OTTO(identity)
+    // SHASEO(identity)
     `Another Shaseo daemon is already running (PID ${lock.pid}, started ${lock.startedAt})`,
     lock,
   );
@@ -258,7 +258,7 @@ async function writeNewPidLock(pidPath: string, lockInfo: PidLockInfo): Promise<
     const raceLock = await readPidLock(pidPath);
     if (raceLock) {
       throw new PidLockError(
-        // OTTO(identity)
+        // SHASEO(identity)
         `Another Shaseo daemon is already running (PID ${raceLock.pid})`,
         raceLock,
       );

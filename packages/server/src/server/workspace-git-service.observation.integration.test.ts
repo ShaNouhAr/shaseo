@@ -180,7 +180,7 @@ test("recursive observation updates tracked state and prunes ignored storms", as
   const remainingIgnoredDir = path.join(repoDir, "cache");
   const newlyTrackedPath = path.join(ignoredDir, "tracked.txt");
   mkdirSync(path.join(repoDir, ".git"), { recursive: true });
-  // OTTO(test): a checkout already has metadata when its watcher starts.
+  // SHASEO(test): a checkout already has metadata when its watcher starts.
   writeFileSync(path.join(repoDir, ".git", "HEAD"), "ref: refs/heads/main\n");
   mkdirSync(path.dirname(trackedPath), { recursive: true });
   mkdirSync(ignoredDir, { recursive: true });
@@ -330,7 +330,7 @@ test("recursive observation updates tracked state and prunes ignored storms", as
         workspaceRefreshQueuedCount: 0,
       });
     },
-    // OTTO(test): working-tree and Git metadata subscriptions each perform a
+    // SHASEO(test): working-tree and Git metadata subscriptions each perform a
     // liveness check. A five-second assertion preempted valid macOS startup.
     {
       timeout:
@@ -338,7 +338,7 @@ test("recursive observation updates tracked state and prunes ignored storms", as
     },
   );
 
-  // OTTO(test): require a real edit before asserting Git work on a native event.
+  // SHASEO(test): require a real edit before asserting Git work on a native event.
   writeFileSync(trackedPath, "warmup\n");
   await vi.waitFor(
     () => {

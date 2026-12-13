@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-// OTTO(chat-profile): explicit identity is captured separately from provider configuration.
+// SHASEO(chat-profile): explicit identity is captured separately from provider configuration.
 import type { AgentProfile } from "@getpaseo/protocol/messages";
 import {
   materializeAgentProfile,

@@ -1,6 +1,6 @@
 import type { Theme } from "@/styles/theme";
 import type { SidebarStateBucket } from "@/utils/sidebar-agent-state";
-import { workspaceActivityBlue } from "@/otto/chat/identity/palette"; // OTTO(chat-identity): released semantic blue without modifying Paseo's theme.
+import { workspaceActivityBlue } from "@/shaseo/chat/identity/palette"; // SHASEO(chat-identity): released semantic blue without modifying Paseo's theme.
 
 export function getStatusDotColor(input: {
   theme: Theme;
@@ -9,10 +9,10 @@ export function getStatusDotColor(input: {
 }): string | null {
   const { theme, bucket, showDoneAsInactive = false } = input;
 
-  // OTTO(chat-identity): match 0.9.35's shared semantic status family. The blue activity
+  // SHASEO(chat-identity): match 0.9.35's shared semantic status family. The blue activity
   // ring is independent of this dot, so an error or question stays visible while work continues.
   if (bucket === "needs_input") {
-    return theme.colors.statusWarning; // OTTO(chat-identity): shared semantic status tints, as in 0.9.35.
+    return theme.colors.statusWarning; // SHASEO(chat-identity): shared semantic status tints, as in 0.9.35.
   }
   if (bucket === "failed") {
     return theme.colors.statusDanger;

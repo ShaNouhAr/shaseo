@@ -11,7 +11,7 @@ const withFdroidAutolinking = require("./plugins/with-fdroid-autolinking");
 const withPasteInput = require("./plugins/with-paste-input");
 const withAndroidScroll = require("./modules/paseo-scroll/app.plugin");
 const withAndroidDisplayMetrics = require("./modules/paseo-display-metrics/app.plugin");
-const withOttoSpeechBackground = require("./plugins/with-otto-speech-background"); // OTTO(speech)
+const withShaseoSpeechBackground = require("./plugins/with-shaseo-speech-background"); // SHASEO(speech)
 const { getNativeReleaseVersion } = require("./native-release-version");
 const appVariant = process.env.APP_VARIANT ?? "production";
 const isFdroidBuild = process.env.PASEO_FDROID_BUILD === "1";
@@ -74,7 +74,7 @@ function resolveSecretFile(params) {
 
 const variants = {
   production: {
-    // FORK(identity): Shaseo names and package ids (installs next to Otto). Google services are
+    // FORK(identity): Shaseo names and package ids (installs next to Shaseo). Google services are
     // optional: without your own Firebase files there is no FCM push.
     name: "Shaseo",
     packageId: "fr.shanouhar.shaseo",
@@ -88,7 +88,7 @@ const variants = {
     }),
   },
   development: {
-    name: "Shaseo Debug", // OTTO(identity)
+    name: "Shaseo Debug", // SHASEO(identity)
     packageId: "fr.shanouhar.shaseo.debug",
     googleServicesFile: resolveSecretFile({
       envKey: "GOOGLE_SERVICES_FILE_DEBUG",
@@ -176,7 +176,7 @@ export default {
       withAndroidTransparentNavigationBar,
       ...buildProfile.notificationPlugins,
       "expo-audio",
-      withOttoSpeechBackground, // OTTO(speech): playback only; never enable background recording.
+      withShaseoSpeechBackground, // SHASEO(speech): playback only; never enable background recording.
       [
         "expo-gradle-jvmargs",
         {

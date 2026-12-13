@@ -1,4 +1,7 @@
-import { OTTO_APP_BASE_URL, OTTO_DEFAULT_DAEMON_PORT } from "@getpaseo/protocol/otto/identity";
+import {
+  SHASEO_APP_BASE_URL,
+  SHASEO_DEFAULT_DAEMON_PORT,
+} from "@getpaseo/protocol/shaseo/identity";
 import { configurationEnvironment } from "./config-environment.js";
 import { existsSync } from "node:fs";
 import path from "node:path";
@@ -38,8 +41,8 @@ export {
 } from "./persisted-config.js";
 export { getMainListenAddress } from "./listeners.js";
 
-const DEFAULT_PORT = OTTO_DEFAULT_DAEMON_PORT; // OTTO(identity)
-const DEFAULT_APP_BASE_URL = OTTO_APP_BASE_URL; // OTTO(identity)
+const DEFAULT_PORT = SHASEO_DEFAULT_DAEMON_PORT; // SHASEO(identity)
+const DEFAULT_APP_BASE_URL = SHASEO_APP_BASE_URL; // SHASEO(identity)
 const DEFAULT_TRUSTED_PROXIES = ["loopback"];
 
 interface ResolveBundledWebUiDistDirInput {
@@ -561,7 +564,7 @@ function resolveProfileLists(persisted: ReturnType<typeof loadPersistedConfig>) 
   return {
     terminalProfiles: persisted.daemon?.terminalProfiles,
     agentProfiles: persisted.daemon?.agentProfiles,
-    agentTeams: persisted.daemon?.agentTeams, // OTTO(agent-teams)
+    agentTeams: persisted.daemon?.agentTeams, // SHASEO(agent-teams)
   };
 }
 
@@ -618,7 +621,7 @@ export type ResolvedDaemonSettings = Pick<
   | "appendSystemPrompt"
   | "terminalProfiles"
   | "agentProfiles"
-  | "agentTeams" // OTTO(agent-teams)
+  | "agentTeams" // SHASEO(agent-teams)
   | "skillSelection"
   | "pluginsEnabled"
   | "plugins"
@@ -850,7 +853,7 @@ function resolveLogOverrideControlledPaths(env: NodeJS.ProcessEnv): string[] {
 }
 
 export function resolveSpeechOverrideControlledPaths(
-  // OTTO(speech): reuse the same environment ownership after a provider change.
+  // SHASEO(speech): reuse the same environment ownership after a provider change.
   env: NodeJS.ProcessEnv,
   persisted: PersistedConfig,
 ): string[] {

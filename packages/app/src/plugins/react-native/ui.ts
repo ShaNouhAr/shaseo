@@ -9,8 +9,8 @@ export {
 } from "@/components/settings";
 
 export { ExternalLink } from "@/components/ui/external-link";
-// OTTO(provider-settings): expose existing controls through the Otto-owned bridge.
-export { SettingsButton, SettingsExpander } from "@/otto/plugin-settings-ui";
+// SHASEO(provider-settings): expose existing controls through the Shaseo-owned bridge.
+export { SettingsButton, SettingsExpander } from "@/shaseo/plugin-settings-ui";
 
 export { SidebarRow, SidebarSeparator } from "@/plugins/sidebar-items/kit";
 export { ComposerPill } from "@/plugins/composer-pill-items/kit";

@@ -6,7 +6,7 @@ import {
   manageBitwarden,
   type bitwardenAction,
   type vaultState,
-} from "@getpaseo/plugin/otto/connectors";
+} from "@getpaseo/plugin/shaseo/connectors";
 import type { z } from "zod";
 import { SettingsCard, SettingsRow, SettingsInput } from "@/components/settings";
 import { Button } from "@/components/ui/button";

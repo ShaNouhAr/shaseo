@@ -28,7 +28,7 @@ import {
 import { z } from "zod";
 
 export interface PluginProviderMetadata {
-  ottoWorkflowReadMode?: "plan"; // OTTO(workflows): matches the additive runtime schema below.
+  shaseoWorkflowReadMode?: "plan"; // SHASEO(workflows): matches the additive runtime schema below.
   requiresConfiguration?: boolean;
   catalogRefresh?: ProviderCatalogRefreshMode;
   hasCatalogCacheKey?: boolean;
@@ -290,7 +290,7 @@ const providerMetadataSchema = z
     iconPath: z.string().optional(),
     docsUrl: z.string().optional(),
     requiresConfiguration: z.boolean().optional(),
-    ottoWorkflowReadMode: z.literal("plan").optional(), // OTTO(workflows): additive trusted-provider metadata.
+    shaseoWorkflowReadMode: z.literal("plan").optional(), // SHASEO(workflows): additive trusted-provider metadata.
     catalogRefresh: ProviderCatalogRefreshModeSchema.optional(),
     hasCatalogCacheKey: z.boolean().optional(),
     hasStatus: z.boolean().optional(),

@@ -1,7 +1,7 @@
 import type { Agent, FileCollisionNotice } from '@/lib/agent-types'
 import { COLORS } from '@/lib/colors'
 
-/** OTTO PATCH (OTTO-PATCHES.md): transient trail between agents whose file
+/** SHASEO PATCH (SHASEO-PATCHES.md): transient trail between agents whose file
  * touches overlapped. Cross-session notices still appear in the DOM strip
  * when one endpoint is outside the selected session. */
 export function drawCollisionTrails(

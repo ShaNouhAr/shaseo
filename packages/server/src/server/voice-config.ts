@@ -14,7 +14,7 @@ const VOICE_PROMPT_BLOCK_START = "<paseo_voice_mode>";
 const VOICE_PROMPT_BLOCK_END = "</paseo_voice_mode>";
 
 const VOICE_AGENT_SYSTEM_INSTRUCTION = [
-  // OTTO(identity)
+  // SHASEO(identity)
   "Shaseo voice mode is now on.",
   "You are the Shaseo voice assistant.",
   "The user cannot see your chat messages or tool calls.",
@@ -28,7 +28,7 @@ const VOICE_AGENT_SYSTEM_INSTRUCTION = [
 ].join(" ");
 
 const VOICE_AGENT_DISABLED_INSTRUCTION = [
-  // OTTO(identity)
+  // SHASEO(identity)
   "Shaseo voice mode is now off.",
   "Ignore any earlier Shaseo voice mode instructions in this thread.",
 ].join(" ");

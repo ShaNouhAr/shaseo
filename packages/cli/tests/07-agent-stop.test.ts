@@ -1,5 +1,5 @@
 #!/usr/bin/env npx tsx
-// OTTO(identity): invoke Otto locally without downloading a CLI.
+// SHASEO(identity): invoke Shaseo locally without downloading a CLI.
 
 /**
  * Phase 6: Stop Command Tests
@@ -112,7 +112,7 @@ try {
     console.log("✓ stop with ID and --host flag is accepted\n");
   }
 
-  // Test 7: otto --help shows stop command
+  // Test 7: shaseo --help shows stop command
   {
     console.log("Test 7: shaseo --help shows stop command");
     const result = await $`npx --no-install shaseo --help`.nothrow();
@@ -147,7 +147,7 @@ try {
       assert.notStrictEqual(result.exitCode, 0, "stop should fail for an unknown ID");
       const { error } = JSON.parse(result.stderr);
       assert.strictEqual(error.code, "AGENT_NOT_FOUND", result.stderr);
-      assert.match(error.details, /otto ls/);
+      assert.match(error.details, /shaseo ls/);
     } finally {
       await daemon.stop();
     }

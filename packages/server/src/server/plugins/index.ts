@@ -1,8 +1,8 @@
 import type { PluginSessionsRuntime } from "./agent-tools.js";
 import type { PluginLifecycle } from "./lifecycle/index.js";
-import type { OttoBuiltinRpc } from "../otto/plugin-rpc.js"; // OTTO(feature-host): daemon-owned built-in effects.
-import { withOttoHostRpcIds } from "../otto/builtin-plugins.js"; // OTTO(git-fetch): reserve essential host RPCs without loading workers.
-import { ottoProviderRegistration } from "../otto/plugin-provider-compat.js"; // OTTO(provider-history)
+import type { ShaseoBuiltinRpc } from "../shaseo/plugin-rpc.js"; // SHASEO(feature-host): daemon-owned built-in effects.
+import { withShaseoHostRpcIds } from "../shaseo/builtin-plugins.js"; // SHASEO(git-fetch): reserve essential host RPCs without loading workers.
+import { shaseoProviderRegistration } from "../shaseo/plugin-provider-compat.js"; // SHASEO(provider-history)
 import path from "node:path";
 import { stat, rm } from "node:fs/promises";
 import type pino from "pino";
@@ -49,7 +49,7 @@ import type { UsageReportEntry } from "@getpaseo/protocol/messages";
 const BUILTIN_PROVIDER_ID_SET: ReadonlySet<string> = new Set(BUILTIN_PROVIDER_IDS);
 
 interface PluginRuntimePort {
-  hasMethod?: PluginRuntime["hasMethod"]; // OTTO(context-management): read-only method capability.
+  hasMethod?: PluginRuntime["hasMethod"]; // SHASEO(context-management): read-only method capability.
   sessionAttachments?: PluginRuntime["sessionAttachments"];
   isToolPluginAvailable?: PluginRuntime["isToolPluginAvailable"];
   callTool?: PluginRuntime["callTool"];
@@ -91,7 +91,7 @@ interface PluginRuntimePort {
 }
 
 interface PluginServiceDependencies {
-  ottoRpc?: OttoBuiltinRpc; // OTTO(feature-host)
+  shaseoRpc?: ShaseoBuiltinRpc; // SHASEO(feature-host)
   usageAgents?: AgentUsageLookup;
   tunnelManager?: TunnelManager;
   settingsDirectory?: string;
@@ -181,7 +181,7 @@ export class PluginService {
       });
     this.managedSources = dependencies.managedSources ?? null;
     this.builtinPlugins = dependencies.builtinPlugins ?? new BuiltinPluginLoader(undefined, []);
-    this.builtinPluginIds = withOttoHostRpcIds(this.builtinPlugins.ids); // OTTO(git-fetch): same install protection and RPC allowlist.
+    this.builtinPluginIds = withShaseoHostRpcIds(this.builtinPlugins.ids); // SHASEO(git-fetch): same install protection and RPC allowlist.
     this.runtime.subscribe((pluginId, error) => {
       this.removeProviderRegistrations(pluginId);
       this.removeUsageSources(pluginId);
@@ -300,8 +300,8 @@ export class PluginService {
     this.runtime.bindPaseoSessionHost(sessionHost);
   }
 
-  // OTTO(context-management): inspect by registered capability, including aliases and third-party providers.
-  ottoProviderOwner(providerId: string): string | undefined {
+  // SHASEO(context-management): inspect by registered capability, including aliases and third-party providers.
+  shaseoProviderOwner(providerId: string): string | undefined {
     for (const [pluginId, ids] of this.providerIdsByPlugin)
       if (
         ids.includes(providerId) &&
@@ -802,9 +802,11 @@ export class PluginService {
     });
   }
 
-  // OTTO(feature-host): advertise only a registered built-in/host route's concrete daemon bridge.
+  // SHASEO(feature-host): advertise only a registered built-in/host route's concrete daemon bridge.
   supportsBuiltinRpc(pluginId: string): boolean {
-    return this.builtinPluginIds.has(pluginId) && this.dependencies.ottoRpc?.has(pluginId) === true;
+    return (
+      this.builtinPluginIds.has(pluginId) && this.dependencies.shaseoRpc?.has(pluginId) === true
+    );
   }
 
   invokePluginRpc(
@@ -812,18 +814,24 @@ export class PluginService {
     method: string,
     input: unknown,
     clientId = "",
-    source?: import("../otto/browser/host/views.js").HostBrowserSource, // OTTO(browser-frames): internal source port, never a public plugin capability.
+    source?: import("../shaseo/browser/host/views.js").HostBrowserSource, // SHASEO(browser-frames): internal source port, never a public plugin capability.
   ): Promise<unknown> {
-    // OTTO(feature-host): only registered built-ins may use daemon-owned services.
+    // SHASEO(feature-host): only registered built-ins may use daemon-owned services.
     if (this.builtinPluginIds.has(pluginId)) {
-      const handled = this.dependencies.ottoRpc?.invoke(pluginId, method, input, clientId, source); // OTTO(browser-frames)
+      const handled = this.dependencies.shaseoRpc?.invoke(
+        pluginId,
+        method,
+        input,
+        clientId,
+        source,
+      ); // SHASEO(browser-frames)
       if (handled) return handled;
     }
     return this.runtime.invoke(pluginId, method, input);
   }
 
   releaseClient(clientId: string): void {
-    this.dependencies.ottoRpc?.releaseClient(clientId); // OTTO(feature-host): drop stream demand on disconnect.
+    this.dependencies.shaseoRpc?.releaseClient(clientId); // SHASEO(feature-host): drop stream demand on disconnect.
   }
 
   subscribePluginRpc(pluginId: string, method: string, input: unknown): PluginRuntimeSubscription {
@@ -1108,7 +1116,7 @@ export class PluginService {
           command: provider.command,
           launchWrap: provider.launchWrap,
           requiresConfiguration: provider.requiresConfiguration,
-          ottoWorkflowReadMode: provider.ottoWorkflowReadMode, // OTTO(workflows): do not infer tool authority from provider names.
+          shaseoWorkflowReadMode: provider.shaseoWorkflowReadMode, // SHASEO(workflows): do not infer tool authority from provider names.
           catalogRefresh: provider.catalogRefresh,
           status: provider.hasStatus
             ? (request) => {
@@ -1136,10 +1144,10 @@ export class PluginService {
     );
     const ids = registrations.map((provider) => provider.id);
     for (const provider of registrations) {
-      // OTTO(provider-history): bind our native archives and legacy handles to this host.
+      // SHASEO(provider-history): bind our native archives and legacy handles to this host.
       this.providers.set(
         provider.id,
-        ottoProviderRegistration({
+        shaseoProviderRegistration({
           registration: { ...provider },
           pluginId,
           settingsDirectory: this.dependencies.settingsDirectory,

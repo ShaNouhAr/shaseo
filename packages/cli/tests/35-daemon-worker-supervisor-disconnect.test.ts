@@ -1,5 +1,5 @@
 #!/usr/bin/env npx tsx
-// OTTO(identity): invoke Otto locally without downloading a CLI.
+// SHASEO(identity): invoke Shaseo locally without downloading a CLI.
 
 /**
  * Regression: a supervised daemon worker must exit when its supervisor IPC

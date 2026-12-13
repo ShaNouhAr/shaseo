@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { OTTO_DEFAULT_DAEMON_PORT } from "@getpaseo/protocol/otto/identity";
+import { SHASEO_DEFAULT_DAEMON_PORT } from "@getpaseo/protocol/shaseo/identity";
 import {
   canSwitchToForm,
   commitHost,
@@ -30,8 +30,8 @@ const OFFER_LINK = `https://app.paseo.sh/#offer=${Buffer.from(
   }),
 ).toString("base64url")}`;
 
-// OTTO(identity): the form opens on Otto's daemon port.
-const DEFAULT_PORT = String(OTTO_DEFAULT_DAEMON_PORT);
+// SHASEO(identity): the form opens on Shaseo's daemon port.
+const DEFAULT_PORT = String(SHASEO_DEFAULT_DAEMON_PORT);
 
 function form(fields: Partial<Omit<DirectConnectionForm, "mode">>): DirectConnectionInput {
   const { host = "", ...rest } = fields;

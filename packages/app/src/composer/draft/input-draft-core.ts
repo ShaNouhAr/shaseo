@@ -43,7 +43,7 @@ export function buildDraftAgentControls(input: {
     onSetMetadata,
   } = input;
   return {
-    selectedProfileName: formState.chatProfile?.name, // OTTO(agent-teams)
+    selectedProfileName: formState.chatProfile?.name, // SHASEO(agent-teams)
     providerDefinitions: formState.providerDefinitions,
     selectedProvider: formState.selectedProvider,
     modeOptions: formState.modeOptions,

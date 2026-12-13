@@ -69,7 +69,7 @@ a graph *tunable* is the rest:
 
 == Accounting
 
-This is the part that came free and must stay free. Every node is an ordinary Otto agent,
+This is the part that came free and must stay free. Every node is an ordinary Shaseo agent,
 parented to the orchestrator, so activity stats, the usage ledger, per-personality stats
 and the sub-agent roll-up all work with no orchestration-specific plumbing. The rules
 from the audit architecture apply unchanged:
@@ -93,7 +93,7 @@ and paints node state from the same handlers it uses for local runs, so remote a
 are identical downstream. We already have both halves.
 
 One lesson from its protocol worth *not* copying: its frames are asymmetric (`{type,
-data}` inbound, `{message, data}` outbound) with no versioning. Otto's RPC namespacing and
+data}` inbound, `{message, data}` outbound) with no versioning. Shaseo's RPC namespacing and
 compatibility rules already prevent that class of problem - keep orchestration events
 inside them rather than inventing a side channel.
 

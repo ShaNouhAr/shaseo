@@ -1,12 +1,12 @@
 const fs = require("fs");
 const path = require("path");
-const { verifyWakeWordResources } = require("./otto/verify-wake-word"); // OTTO(wake-word)
+const { verifyWakeWordResources } = require("./shaseo/verify-wake-word"); // SHASEO(wake-word)
 
 const { smokePackagedDesktopApp } = require("../e2e/packaged-app-smoke.js");
 
 const { installLinuxLauncher } = require("./linux-sandbox");
 
-const EXECUTABLE_NAME = "Shaseo"; // OTTO(identity)
+const EXECUTABLE_NAME = "Shaseo"; // SHASEO(identity)
 
 // electron-builder arch enum → Node.js arch string
 const ARCH_MAP = { 0: "ia32", 1: "x64", 2: "armv7l", 3: "arm64", 4: "universal" };
@@ -115,15 +115,15 @@ function fmtMB(bytes) {
 exports.default = async function afterPack(context) {
   const platform = context.electronPlatformName;
   const arch = ARCH_MAP[context.arch] || process.arch;
-  // OTTO(wake-word): fail the installer before distributing corrupt/missing models.
+  // SHASEO(wake-word): fail the installer before distributing corrupt/missing models.
   verifyWakeWordResources(
     platform === "darwin"
       ? path.join(context.appOutDir, `${EXECUTABLE_NAME}.app`, "Contents", "Resources")
       : path.join(context.appOutDir, "resources"),
   );
 
-  // OTTO(zoom-recorder): x64 Windows and Linux must ship a usable native helper.
-  require("./otto/verify-zoom-recorder.js").verifyZoomRecorder(context.appOutDir, platform, arch);
+  // SHASEO(zoom-recorder): x64 Windows and Linux must ship a usable native helper.
+  require("./shaseo/verify-zoom-recorder.js").verifyZoomRecorder(context.appOutDir, platform, arch);
   pruneNativeModules(context.appOutDir, platform, arch);
 
   if (platform === "linux") {

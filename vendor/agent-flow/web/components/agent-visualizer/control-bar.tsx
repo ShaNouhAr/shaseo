@@ -131,7 +131,7 @@ function LiveControlBar({
           {formatTime(currentTime)}
         </span>
 
-        {/* Read-only event track. OTTO PATCH: h-9 (not h-6) matches the Review
+        {/* Read-only event track. SHASEO PATCH: h-9 (not h-6) matches the Review
             bar's 36px play button — the tallest child there — so the glass card
             is the same height in both modes; items-center keeps the thin track
             line vertically centered. */}

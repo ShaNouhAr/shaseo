@@ -7,8 +7,8 @@ import {
   EditorQueryResult,
   observeEditor,
   EditorObservation,
-} from "@getpaseo/plugin/otto/editor";
-import { EditorHost } from "./src/server/otto/editor/service.js";
+} from "@getpaseo/plugin/shaseo/editor";
+import { EditorHost } from "./src/server/shaseo/editor/service.js";
 
 // CI installs csharp-ls and its SDK into the disposable job. Developer machines
 // are never changed by a test, and absence is not represented as semantic proof.

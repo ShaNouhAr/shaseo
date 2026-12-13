@@ -27,7 +27,7 @@ const openAgentSchema: OutputSchema<OpenAgentResult> = {
 export function addOpenOptions(command: Command): Command {
   return (
     command
-      // OTTO(identity)
+      // SHASEO(identity)
       .description("Open an existing agent in Shaseo Desktop")
       .argument("<agent-id>", "Existing agent ID")
       .option("--server <server-id>", "Server ID (defaults to the local daemon)")
@@ -67,7 +67,7 @@ async function resolveAgentTarget(
       const error: CommandError = {
         code: "AGENT_NOT_FOUND",
         message: `Agent not found: ${agentId}`,
-        // OTTO(identity)
+        // SHASEO(identity)
         details: 'Use "shaseo ls" to list available agents',
       };
       throw error;

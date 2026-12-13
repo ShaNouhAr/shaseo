@@ -8,15 +8,15 @@ const { chromium } = require("playwright");
 const { extractFile } = require("@electron/asar");
 const { WebSocket } = require("ws");
 const assert = require("node:assert/strict");
-const { smokeArtifactPreview } = require("./otto-artifacts.electron.cjs"); // OTTO(artifacts): observe the real packaged preview boundary.
+const { smokeArtifactPreview } = require("./shaseo-artifacts.electron.cjs"); // SHASEO(artifacts): observe the real packaged preview boundary.
 
-// OTTO(identity): verify the shipped Otto executable, CLI, origin, and pid file.
+// SHASEO(identity): verify the shipped Shaseo executable, CLI, origin, and pid file.
 const {
-  OTTO_PRODUCT_NAME,
-  OTTO_CLI_COMMAND,
-  OTTO_URL_SCHEME,
-} = require("@getpaseo/protocol/otto/identity");
-const EXECUTABLE_NAME = OTTO_PRODUCT_NAME;
+  SHASEO_PRODUCT_NAME,
+  SHASEO_CLI_COMMAND,
+  SHASEO_URL_SCHEME,
+} = require("@getpaseo/protocol/shaseo/identity");
+const EXECUTABLE_NAME = SHASEO_PRODUCT_NAME;
 const SMOKE_TIMEOUT_MS = 60_000;
 const DAEMON_STATUS_CALL_TIMEOUT_MS = 10_000;
 const ARTIFACT_PAGE_TIMEOUT_MS = 5_000;
@@ -88,14 +88,14 @@ function getExecutablePath(appPath) {
 
 function getCliShimPath(appPath) {
   if (process.platform === "darwin") {
-    return path.join(appPath, "Contents", "Resources", "bin", OTTO_CLI_COMMAND);
+    return path.join(appPath, "Contents", "Resources", "bin", SHASEO_CLI_COMMAND);
   }
 
   if (process.platform === "win32") {
-    return path.join(appPath, "resources", "bin", `${OTTO_CLI_COMMAND}.cmd`);
+    return path.join(appPath, "resources", "bin", `${SHASEO_CLI_COMMAND}.cmd`);
   }
 
-  return path.join(appPath, "resources", "bin", OTTO_CLI_COMMAND);
+  return path.join(appPath, "resources", "bin", SHASEO_CLI_COMMAND);
 }
 
 function getMacMainExecutablePath(appPath) {
@@ -760,7 +760,7 @@ async function writeSmokeArtifacts({ page, stdout, stderr, userData, daemonHome,
       path.join(artifactDir, "renderer.json"),
       `${JSON.stringify(renderer, null, 2)}\n`,
     );
-    // OTTO(artifacts): preserve child-frame state when a real preview cannot render.
+    // SHASEO(artifacts): preserve child-frame state when a real preview cannot render.
     const frames = await Promise.all(
       page.frames().map(async (frame) => ({
         url: frame.url(),
@@ -890,7 +890,7 @@ async function waitForPackagedAppPage(browser, deadline) {
     const page = browser
       .contexts()
       .flatMap((context) => context.pages())
-      .find((candidate) => candidate.url().startsWith(`${OTTO_URL_SCHEME}://app/`));
+      .find((candidate) => candidate.url().startsWith(`${SHASEO_URL_SCHEME}://app/`));
     if (page) {
       return page;
     }
@@ -1092,7 +1092,7 @@ async function smokeCliShim({ appPath, env }) {
 
 async function smokeColdCliDaemonStart({ appPath }) {
   const home = createTempDir("paseo-smoke-cli-daemon-home-");
-  const pidPath = path.join(home, `${OTTO_CLI_COMMAND}.pid`);
+  const pidPath = path.join(home, `${SHASEO_CLI_COMMAND}.pid`);
   const port = await reserveLocalTcpPort();
   const listen = `127.0.0.1:${port}`;
   const env = createDefaultDaemonEnv({ HOME: home, USERPROFILE: home });
@@ -1410,7 +1410,7 @@ async function smokePackagedDesktopApp({
       deadline,
     });
     page = await waitForPackagedAppPage(browser, deadline);
-    // OTTO(artifacts): renderer/CSP diagnostics are evidence, never a smoke-only app path.
+    // SHASEO(artifacts): renderer/CSP diagnostics are evidence, never a smoke-only app path.
     page.on("pageerror", (error) => stderr.push(`Renderer error: ${error.message}\n`));
     page.on("console", (message) => {
       if (message.type() === "error") stderr.push(`Renderer console: ${message.text()}\n`);
@@ -1429,7 +1429,7 @@ async function smokePackagedDesktopApp({
     console.log("Packaged desktop smoke: renderer-started desktop daemon reported running");
     await assertBuiltinPluginsStarted(listen);
     console.log("Packaged desktop smoke: every built-in plugin started");
-    await smokeArtifactPreview({ page, listen, daemonHome, cdpPort }); // OTTO(artifacts): no provider/model launches.
+    await smokeArtifactPreview({ page, listen, daemonHome, cdpPort }); // SHASEO(artifacts): no provider/model launches.
     await smokeCliShim({ appPath, env });
     await smokeCliTerminal({ appPath, env });
     if (expectedSandbox !== undefined) {

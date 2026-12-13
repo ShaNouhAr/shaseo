@@ -7,12 +7,12 @@ import {
 } from "@getpaseo/protocol/paseo-config-schema";
 import { READ_ONLY_GIT_ENV } from "../../checkout-git-utils.js";
 import { runGitCommand } from "../../../utils/run-git-command.js";
-// OTTO(identity): compare the config filename selected for this checkout.
+// SHASEO(identity): compare the config filename selected for this checkout.
 import {
   PASEO_CONFIG_FILE_NAME,
   resolvePaseoConfigFileName,
 } from "../../../utils/paseo-config-file.js";
-import { OTTO_PROJECT_CONFIG_FILE } from "@getpaseo/protocol/otto/identity";
+import { SHASEO_PROJECT_CONFIG_FILE } from "@getpaseo/protocol/shaseo/identity";
 
 const HEX_OID_PATTERN = /^[0-9a-f]{40,64}$/i;
 const MISSING_IN_REV_PATTERN =
@@ -159,10 +159,10 @@ async function readCommittedSetupFromGit(
   repoRoot: string,
   revision: string,
 ): Promise<readonly string[]> {
-  // OTTO(identity): the checkout's own config name first, then the other one, so a checkout
+  // SHASEO(identity): the checkout's own config name first, then the other one, so a checkout
   // whose working tree has neither file still finds the committed config.
   const preferred = resolvePaseoConfigFileName(repoRoot);
-  const fileNames = [OTTO_PROJECT_CONFIG_FILE, PASEO_CONFIG_FILE_NAME].filter(
+  const fileNames = [SHASEO_PROJECT_CONFIG_FILE, PASEO_CONFIG_FILE_NAME].filter(
     (name) => name !== preferred,
   );
   for (const fileName of [preferred, ...fileNames]) {

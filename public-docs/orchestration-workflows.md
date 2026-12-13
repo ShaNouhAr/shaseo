@@ -6,7 +6,7 @@ order: 31
 category: Orchestration
 ---
 
-<!-- OTTO(website): retain Shaseo public site and manual content. -->
+<!-- SHASEO(website): retain Shaseo public site and manual content. -->
 
 # Common orchestration workflows
 
@@ -100,6 +100,6 @@ Open the **Subagents track** near the composer to inspect delegated work.
 | Conversation | Full agent session you can talk to             | Read-only timeline                             |
 | Controls     | Follow up, change settings, archive, or detach | Lifecycle managed by the provider              |
 
-An Shaseo subagent in another workspace still belongs to its parent's track. It also opens as a tab in its own workspace. To make it a top-level agent, detach it in the app or with [`shaseo agent detach`](/docs/cli#agent-modes).
+A Shaseo subagent in another workspace still belongs to its parent's track. It also opens as a tab in its own workspace. To make it a top-level agent, detach it in the app or with [`shaseo agent detach`](/docs/cli#agent-modes).
 
 See the [MCP reference](/docs/mcp#chats) for workspace and parentage rules.

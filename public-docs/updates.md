@@ -6,7 +6,7 @@ order: 5
 category: Getting started
 ---
 
-<!-- OTTO(website): retain Shaseo public site and manual content. -->
+<!-- SHASEO(website): retain Shaseo public site and manual content. -->
 
 # Updates
 

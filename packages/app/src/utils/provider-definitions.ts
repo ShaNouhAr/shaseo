@@ -1,6 +1,6 @@
 import type { ProviderSnapshotEntry } from "@getpaseo/protocol/agent-types";
-// OTTO(provider-identity): keep display labels separate from stable provider IDs.
-import { ottoProviderLabel } from "@/otto/provider-identity";
+// SHASEO(provider-identity): keep display labels separate from stable provider IDs.
+import { shaseoProviderLabel } from "@/shaseo/provider-identity";
 import {
   type AgentModeColorTier,
   type AgentModeIcon,
@@ -28,8 +28,8 @@ export function buildProviderDefinitions(
 
   return snapshotEntries.map((entry) => ({
     id: entry.provider,
-    // OTTO(provider-identity)
-    label: ottoProviderLabel(entry.provider, entry.label ?? entry.provider),
+    // SHASEO(provider-identity)
+    label: shaseoProviderLabel(entry.provider, entry.label ?? entry.provider),
     description: entry.description ?? "",
     defaultModeId: entry.defaultModeId ?? null,
     modes: buildProviderModes(entry),
@@ -40,8 +40,8 @@ export function resolveProviderLabel(
   provider: string,
   snapshotEntries: ProviderSnapshotEntry[] | undefined,
 ): string {
-  // OTTO(provider-identity)
-  return ottoProviderLabel(
+  // SHASEO(provider-identity)
+  return shaseoProviderLabel(
     provider,
     snapshotEntries?.find((entry) => entry.provider === provider)?.label ?? provider,
   );

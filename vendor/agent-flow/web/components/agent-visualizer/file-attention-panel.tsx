@@ -11,7 +11,7 @@ interface FileAttentionPanelProps {
   onOpenFile?: (filePath: string) => void
 }
 
-// OTTO patch (OTTO-PATCHES.md): no ✕ / onClose — the Files toolbar toggle
+// SHASEO patch (SHASEO-PATCHES.md): no ✕ / onClose — the Files toolbar toggle
 // closes this panel. Anchored to the shared top-right corner (top: 42, matching
 // the Cost panel) so the mutually-exclusive Files/Cost pair sits in one spot.
 export function FileAttentionPanel({ visible, fileAttention, onOpenFile }: FileAttentionPanelProps) {
@@ -49,11 +49,11 @@ export function FileAttentionPanel({ visible, fileAttention, onOpenFile }: FileA
             const heatColor = heatRatio > 0.7 ? COLORS.error :
               heatRatio > 0.4 ? COLORS.tool :
                 COLORS.holoBase
-            // OTTO patch: a path is openable when the host wired an open
+            // SHASEO patch: a path is openable when the host wired an open
             // handler and it's non-empty — not only POSIX-absolute paths. The
             // original `startsWith('/')` gate silently made every Windows
             // absolute path (`C:\…`) and every workspace-relative path
-            // non-clickable. See OTTO-PATCHES.md.
+            // non-clickable. See SHASEO-PATCHES.md.
             const canOpen = Boolean(onOpenFile) && file.path.trim().length > 0
             const displayPath = truncatePath(file.path)
 
@@ -71,7 +71,7 @@ export function FileAttentionPanel({ visible, fileAttention, onOpenFile }: FileA
               >
                 {/* Filename */}
                 <div className="flex items-center justify-between">
-                  <span className="otto-code text-[9px] font-mono truncate" style={{ color: heatColor, maxWidth: 160 }}>
+                  <span className="shaseo-code text-[9px] font-mono truncate" style={{ color: heatColor, maxWidth: 160 }}>
                     {displayPath}
                   </span>
                   <span className="text-[9px] font-mono" style={{ color: COLORS.textMuted }}>

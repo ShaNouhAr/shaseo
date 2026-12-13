@@ -14,7 +14,7 @@ import {
 
 const SUBAGENT_SEGMENTS: ComposerTrackPillSegment[] = [{ bucket: null, text: "3 subagents" }];
 
-// OTTO(chat-identity): inspect the real gradient artwork in the Chromium DOM.
+// SHASEO(chat-identity): inspect the real gradient artwork in the Chromium DOM.
 vi.mock("react-native-svg", async (original) => ({
   ...(await original<typeof import("react-native-svg")>()),
   default: "svg",

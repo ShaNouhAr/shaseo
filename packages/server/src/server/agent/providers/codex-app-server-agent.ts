@@ -68,7 +68,7 @@ import os from "node:os";
 import path from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { z } from "zod";
-import { readOnlyCodexConfig } from "../../otto/context-management/native-generation-policy.js"; // OTTO(context-generation)
+import { readOnlyCodexConfig } from "../../shaseo/context-management/native-generation-policy.js"; // SHASEO(context-generation)
 import { renderPromptAttachmentAsText } from "../prompt-attachments.js";
 import { composeAgentSystemPrompt, composeSystemPromptParts } from "../system-prompt.js";
 import { CodexInstructionSnapshot } from "./codex/instruction-snapshot.js";
@@ -356,7 +356,7 @@ interface CodexAppServerProcessPort {
 }
 
 interface CodexAppServerAgentDeps {
-  ottoReadOnlyGeneration?: true; // OTTO(context-generation)
+  shaseoReadOnlyGeneration?: true; // SHASEO(context-generation)
   appServerProcess?: CodexAppServerProcessPort;
   environment?: Record<string, string>;
   runtimeSettings?: ProviderRuntimeSettings;
@@ -3856,7 +3856,7 @@ export class CodexAppServerAgentSession implements AgentSession {
   > | null = null;
   private configuredDeveloperInstructions: string | undefined;
   private resolvedSandboxPolicy: Record<string, unknown> | null = null;
-  private ottoReadOnlyMcpServers: string[] = []; // OTTO(context-generation): resolved native/profile MCP names, never a saved setting.
+  private shaseoReadOnlyMcpServers: string[] = []; // SHASEO(context-generation): resolved native/profile MCP names, never a saved setting.
   private currentThreadId: string | null = null;
   // Codex writes a new thread's rollout at its first turn. Until then the thread exists only
   // in this app-server, so no other app-server can resume it and it is not reported.
@@ -4194,13 +4194,13 @@ export class CodexAppServerAgentSession implements AgentSession {
         await this.client.request("config/read", { cwd: this.config.cwd ?? null }),
       );
       const config = toObjectRecord(response?.config);
-      // OTTO(context-generation): remember names only; never return or persist native MCP credentials.
-      if (this.deps.ottoReadOnlyGeneration) {
+      // SHASEO(context-generation): remember names only; never return or persist native MCP credentials.
+      if (this.deps.shaseoReadOnlyGeneration) {
         if (!config) throw new Error("Native read-only config could not be validated");
         const servers = toObjectRecord(config.mcp_servers);
         if (config.mcp_servers !== undefined && !servers)
-          throw new Error("Native MCP configuration could not be validated"); // OTTO(context-generation)
-        this.ottoReadOnlyMcpServers = Object.keys(servers ?? {});
+          throw new Error("Native MCP configuration could not be validated"); // SHASEO(context-generation)
+        this.shaseoReadOnlyMcpServers = Object.keys(servers ?? {});
       }
       this.resolvedWorkspaceWrite = readSandboxWorkspaceWrite(config?.sandbox_workspace_write);
       this.configuredDeveloperInstructions =
@@ -4208,7 +4208,7 @@ export class CodexAppServerAgentSession implements AgentSession {
           ? config.developer_instructions
           : undefined;
     } catch (error) {
-      if (this.deps.ottoReadOnlyGeneration) throw error; // OTTO(context-generation): config opacity cannot grant a writable run.
+      if (this.deps.shaseoReadOnlyGeneration) throw error; // SHASEO(context-generation): config opacity cannot grant a writable run.
       this.logger.debug({ error }, "Failed to read resolved Codex config");
     }
   }
@@ -6536,8 +6536,8 @@ export class CodexAppServerAgentSession implements AgentSession {
     const { params, approvalPolicy, sandbox } = this.buildThreadStartRequest(model);
     const rawResponse = await this.client.request("thread/start", params);
     this.rememberResolvedSandboxPolicy(rawResponse);
-    // OTTO(context-generation): managed policy must acknowledge the sandbox before any prompt.
-    if (this.deps.ottoReadOnlyGeneration && this.resolvedSandboxPolicy?.type !== "readOnly") {
+    // SHASEO(context-generation): managed policy must acknowledge the sandbox before any prompt.
+    if (this.deps.shaseoReadOnlyGeneration && this.resolvedSandboxPolicy?.type !== "readOnly") {
       throw new Error("Codex did not acknowledge a read-only Context generation sandbox.");
     }
     const response = toObjectRecord(rawResponse);
@@ -6616,9 +6616,9 @@ export class CodexAppServerAgentSession implements AgentSession {
         }
       }
     }
-    const configured = this.deps.ottoReadOnlyGeneration
-      ? readOnlyCodexConfig(innerConfig, this.ottoReadOnlyMcpServers)
-      : applyCodexToolPolicy(innerConfig, this.config.toolPolicy); // OTTO(context-generation)
+    const configured = this.deps.shaseoReadOnlyGeneration
+      ? readOnlyCodexConfig(innerConfig, this.shaseoReadOnlyMcpServers)
+      : applyCodexToolPolicy(innerConfig, this.config.toolPolicy); // SHASEO(context-generation)
     return Object.keys(configured).length > 0 ? configured : null;
   }
 
@@ -8983,8 +8983,8 @@ export class CodexAppServerAgentClient implements AgentClient {
       {
         ...this.sessionDeps(launchContext?.env),
         environment,
-        ottoReadOnlyGeneration: launchContext?.ottoReadOnlyGeneration,
-      }, // OTTO(context-generation)
+        shaseoReadOnlyGeneration: launchContext?.shaseoReadOnlyGeneration,
+      }, // SHASEO(context-generation)
       options?.persistSession === false,
       goalsEnabled,
       autoReviewEnabled,

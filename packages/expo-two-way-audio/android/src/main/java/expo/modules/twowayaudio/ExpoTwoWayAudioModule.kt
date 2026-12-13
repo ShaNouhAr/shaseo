@@ -19,7 +19,7 @@ class ExpoTwoWayAudioModule : Module() {
 
     override fun definition() = ModuleDefinition {
         Name("ExpoTwoWayAudio")
-        OnDestroy { audioEngine?.stopWakeWordDetection(true) } // OTTO(wake-word): revoke idle capture on bridge teardown.
+        OnDestroy { audioEngine?.stopWakeWordDetection(true) } // SHASEO(wake-word): revoke idle capture on bridge teardown.
         AsyncFunction("initialize") { promise: Promise ->
             try {
                 if (audioEngine != null) {
@@ -98,14 +98,14 @@ class ExpoTwoWayAudioModule : Module() {
             throw UnsupportedOperationException("getMicrophoneModeIOS is only supported on iOS")
         }
 
-        // OTTO(wake-word): device-local capability and control, never daemon PCM.
+        // SHASEO(wake-word): device-local capability and control, never daemon PCM.
         Function("getWakeWordCapabilities") {
             val available = appContext.reactContext?.let { AndroidWakeWordDetector.isAvailable(it) } ?: false
             mapOf("available" to available, "safePhraseSupported" to available,
                 "modelVersion" to AndroidWakeWordDetector.modelVersion)
         }
         AsyncFunction("startWakeWordDetection") { phrase: String, sensitivity: Double ->
-            check(appContext.currentActivity?.hasWindowFocus() == true) { "Hey Otto can listen only while Otto is in the foreground." }
+            check(appContext.currentActivity?.hasWindowFocus() == true) { "Hey Shaseo can listen only while Shaseo is in the foreground." }
             if (audioEngine == null) {
                 audioEngine = appContext.reactContext?.let { AudioEngine(it) }
             }
@@ -147,13 +147,13 @@ class ExpoTwoWayAudioModule : Module() {
             ON_OUTPUT_VOLUME_LEVEL_EVENT,
             ON_RECORDING_CHANGE_EVENT,
             ON_AUDIO_INTERRUPTION_EVENT,
-            "onWakeWordDetected" // OTTO(wake-word)
+            "onWakeWordDetected" // SHASEO(wake-word)
         )
     }
 
     private fun setupCallbacks() {
         audioEngine?.apply {
-            onWakeWordDetectedCallback = { sendEvent("onWakeWordDetected", bundleOf("data" to "Hey Otto")) } // OTTO(wake-word)
+            onWakeWordDetectedCallback = { sendEvent("onWakeWordDetected", bundleOf("data" to "Hey Shaseo")) } // SHASEO(wake-word)
             onMicDataCallback = { data ->
                 sendEvent(ON_MIC_DATA_EVENT, bundleOf("data" to data))
             }

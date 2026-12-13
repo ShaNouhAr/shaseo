@@ -13,7 +13,7 @@ describe("canonical CLI surface", () => {
     expect(lazyHelp).toBe(fullHelp);
   });
 
-  // OTTO(brain-cli): the root must recognize Brain before project-path classification.
+  // SHASEO(brain-cli): the root must recognize Brain before project-path classification.
   it("registers Brain management with nested target and output selection", async () => {
     const cli = await createCli();
     const brain = cli.commands.find((command) => command.name() === "brain")!;

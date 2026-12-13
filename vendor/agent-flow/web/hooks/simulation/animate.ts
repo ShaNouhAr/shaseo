@@ -87,7 +87,7 @@ function cleanupFaded(
   let newAgents = agents
   let newToolCalls = toolCalls
   let filteredEdges = edges
-  // OTTO PATCH (OTTO-PATCHES.md): deleted agents leave the token sum — bank
+  // SHASEO PATCH (SHASEO-PATCHES.md): deleted agents leave the token sum — bank
   // their totals so the top-bar token/cost readout stays honest.
   let retiredTokensDelta = 0
   let retiredCostUsdDelta = 0

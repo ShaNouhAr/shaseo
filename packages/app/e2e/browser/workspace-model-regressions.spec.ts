@@ -1,5 +1,5 @@
-import { unassignedRoster } from "../support/helpers/otto-provider-roster"; // OTTO(profiles)
-// OTTO(storage): browser fixtures seed the physical Otto storage keys.
+import { unassignedRoster } from "../support/helpers/shaseo-provider-roster"; // SHASEO(profiles)
+// SHASEO(storage): browser fixtures seed the physical Shaseo storage keys.
 import { test, expect } from "../support/fixtures";
 import { expectWorkspaceTabVisible } from "../support/helpers/archive-tab";
 import {
@@ -228,7 +228,7 @@ test.describe("Workspace model regressions", () => {
 
       await page.addInitScript(() => {
         localStorage.setItem(
-          "@otto:create-agent-preferences",
+          "@shaseo:create-agent-preferences",
           JSON.stringify({
             provider: "mock",
             providerPreferences: {

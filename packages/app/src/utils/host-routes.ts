@@ -504,7 +504,7 @@ export const HOST_SECTION_SLUGS = [
   "voice",
   "usage",
   "terminals",
-  "code", // OTTO(editor): canonical host-scoped language-server settings.
+  "code", // SHASEO(editor): canonical host-scoped language-server settings.
   "plugins",
   "devices",
   "daemon",

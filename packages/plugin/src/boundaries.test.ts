@@ -15,51 +15,51 @@ const entries = {
   "./server/acp": "server",
   "./internal/lifecycle": "server",
   "./internal/windows-command": "server",
-  // OTTO(provider-harness): every owned export retains the SDK's runtime boundary proof.
-  "./server/otto-openai": "server",
-  "./server/otto-brain": "server",
-  "./server/otto-kanban": "server", // OTTO(kanban): concrete host library stays Node-only.
-  "./server/otto-preview": "server", // OTTO(preview): shared daemon/provider launch parser remains Node-only.
-  "./server/otto-browser": "server", // OTTO(browser-host): shared snapshot/ref engine, never a UI module.
-  "./otto/preview": "shared", // OTTO(preview): structural RPC data contains no Node imports.
-  "./otto/artifacts": "shared", // OTTO(artifacts): bounded structural contracts only.
-  "./otto/architectural-views": "shared", // OTTO(architectural-views): structural data and explicit bounded JSON preflight.
-  "./otto/workflows": "shared", // OTTO(workflows): documents and scoped RPC only; no engine/agent runtime.
-  "./otto/schedules": "shared", // OTTO(schedules): structural targets/origins/audit, never scheduler or provider execution.
-  "./otto/workflows/judge-verdict": "shared", // OTTO(workflows): structured verdict declarations and pure interpretation.
-  "./otto/connectors": "shared", // OTTO(connectors): catalog and structural RPC only; no authorization runtime.
-  "./otto/speech": "shared", // OTTO(speech): structural selections and bounded RPC only.
-  "./otto/suggested-task": "shared", // OTTO(suggested-tasks): structural timeline card only.
-  "./otto/terminal": "shared", // OTTO(terminal): structural host preferences and diagnostics only.
-  "./otto/workspace-git": "shared", // OTTO(git-fetch): structural preferences/RPC only, never a Git process or UI import.
-  "./otto/editor": "shared", // OTTO(editor): bounded structural editor RPCs.
-  "./otto/editor-solution": "shared", // OTTO(editor): read-only solution DTOs, no SDK/runtime imports.
-  "./otto/editor-links": "shared", // OTTO(editor): pure host-relative path formatting.
-  "./otto/editor-images": "shared", // OTTO(editor): pure image asset naming and link formatting.
-  "./otto/host-browser": "shared", // OTTO(browser-host): structural viewer/command contracts, no runtime code.
-  "./otto/kanban": "shared", // OTTO(kanban): structural RPC/model definitions only.
-  "./otto/openai-settings": "shared",
-  "./otto/atlassian-settings": "shared", // OTTO(integration): structural contracts, never credentials or native binding.
-  "./otto/bitbucket-connections": "shared", // OTTO(bitbucket): host-scoped structural contracts, no credential runtime.
-  "./otto/project-knowledge": "shared", // OTTO(knowledge): structural records and scoped RPC only.
-  "./otto/context-management": "shared", // OTTO(context-management): structural reports/RPC, no provider or filesystem code.
-  "./otto/browser-history": "shared", // OTTO(browser-history): host-scoped structural RPC only.
+  // SHASEO(provider-harness): every owned export retains the SDK's runtime boundary proof.
+  "./server/shaseo-openai": "server",
+  "./server/shaseo-brain": "server",
+  "./server/shaseo-kanban": "server", // SHASEO(kanban): concrete host library stays Node-only.
+  "./server/shaseo-preview": "server", // SHASEO(preview): shared daemon/provider launch parser remains Node-only.
+  "./server/shaseo-browser": "server", // SHASEO(browser-host): shared snapshot/ref engine, never a UI module.
+  "./shaseo/preview": "shared", // SHASEO(preview): structural RPC data contains no Node imports.
+  "./shaseo/artifacts": "shared", // SHASEO(artifacts): bounded structural contracts only.
+  "./shaseo/architectural-views": "shared", // SHASEO(architectural-views): structural data and explicit bounded JSON preflight.
+  "./shaseo/workflows": "shared", // SHASEO(workflows): documents and scoped RPC only; no engine/agent runtime.
+  "./shaseo/schedules": "shared", // SHASEO(schedules): structural targets/origins/audit, never scheduler or provider execution.
+  "./shaseo/workflows/judge-verdict": "shared", // SHASEO(workflows): structured verdict declarations and pure interpretation.
+  "./shaseo/connectors": "shared", // SHASEO(connectors): catalog and structural RPC only; no authorization runtime.
+  "./shaseo/speech": "shared", // SHASEO(speech): structural selections and bounded RPC only.
+  "./shaseo/suggested-task": "shared", // SHASEO(suggested-tasks): structural timeline card only.
+  "./shaseo/terminal": "shared", // SHASEO(terminal): structural host preferences and diagnostics only.
+  "./shaseo/workspace-git": "shared", // SHASEO(git-fetch): structural preferences/RPC only, never a Git process or UI import.
+  "./shaseo/editor": "shared", // SHASEO(editor): bounded structural editor RPCs.
+  "./shaseo/editor-solution": "shared", // SHASEO(editor): read-only solution DTOs, no SDK/runtime imports.
+  "./shaseo/editor-links": "shared", // SHASEO(editor): pure host-relative path formatting.
+  "./shaseo/editor-images": "shared", // SHASEO(editor): pure image asset naming and link formatting.
+  "./shaseo/host-browser": "shared", // SHASEO(browser-host): structural viewer/command contracts, no runtime code.
+  "./shaseo/kanban": "shared", // SHASEO(kanban): structural RPC/model definitions only.
+  "./shaseo/openai-settings": "shared",
+  "./shaseo/atlassian-settings": "shared", // SHASEO(integration): structural contracts, never credentials or native binding.
+  "./shaseo/bitbucket-connections": "shared", // SHASEO(bitbucket): host-scoped structural contracts, no credential runtime.
+  "./shaseo/project-knowledge": "shared", // SHASEO(knowledge): structural records and scoped RPC only.
+  "./shaseo/context-management": "shared", // SHASEO(context-management): structural reports/RPC, no provider or filesystem code.
+  "./shaseo/browser-history": "shared", // SHASEO(browser-history): host-scoped structural RPC only.
   "./client": "client",
   "./client/host": "client",
   "./client/ui": "client",
-  "./client/otto-brain": "client",
-  "./client/otto-knowledge": "client", // OTTO(knowledge): app-only presentation bridge.
-  "./client/otto-preview": "client", // OTTO(preview): trusted app-owned workspace controls.
-  "./client/otto-artifacts": "client", // OTTO(artifacts): app-owned presentation bridge.
-  "./client/otto-architectural-views": "client", // OTTO(architectural-views): trusted app-only viewer/chat presentation.
-  "./client/otto-workflows": "client", // OTTO(workflows): trusted presentation bridge.
-  "./client/otto-schedules": "client", // OTTO(schedules): app-owned storage Settings bridge.
-  "./client/otto-visualizer": "client", // OTTO(visualizer): presentation never enters a server module.
-  "./client/otto-bitbucket": "client", // OTTO(bitbucket): app-owned settings bridge.
-  "./client/otto-connectors": "client", // OTTO(connectors): app-owned Settings presentation.
-  "./client/otto-speech": "client", // OTTO(speech): app-owned Settings presentation.
-  "./client/otto-widgets": "client", // OTTO(widgets): app-owned, sandboxed timeline presentation.
-  "./client/otto-suggested-tasks": "client", // OTTO(suggested-tasks): app-owned timeline actions.
+  "./client/shaseo-brain": "client",
+  "./client/shaseo-knowledge": "client", // SHASEO(knowledge): app-only presentation bridge.
+  "./client/shaseo-preview": "client", // SHASEO(preview): trusted app-owned workspace controls.
+  "./client/shaseo-artifacts": "client", // SHASEO(artifacts): app-owned presentation bridge.
+  "./client/shaseo-architectural-views": "client", // SHASEO(architectural-views): trusted app-only viewer/chat presentation.
+  "./client/shaseo-workflows": "client", // SHASEO(workflows): trusted presentation bridge.
+  "./client/shaseo-schedules": "client", // SHASEO(schedules): app-owned storage Settings bridge.
+  "./client/shaseo-visualizer": "client", // SHASEO(visualizer): presentation never enters a server module.
+  "./client/shaseo-bitbucket": "client", // SHASEO(bitbucket): app-owned settings bridge.
+  "./client/shaseo-connectors": "client", // SHASEO(connectors): app-owned Settings presentation.
+  "./client/shaseo-speech": "client", // SHASEO(speech): app-owned Settings presentation.
+  "./client/shaseo-widgets": "client", // SHASEO(widgets): app-owned, sandboxed timeline presentation.
+  "./client/shaseo-suggested-tasks": "client", // SHASEO(suggested-tasks): app-owned timeline actions.
 } as const;
 const manifest = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
 // Compatibility entrypoints inherit the boundary of their one re-export target.
@@ -73,9 +73,9 @@ const clientModule = /^client\//;
 const sharedDependencies = new Set([
   "zod",
   "@getpaseo/protocol/agent-types",
-  "@getpaseo/protocol/otto/profile-binding", // OTTO(agent-profiles): structural Workflow snapshots.
-  "@getpaseo/protocol/otto/checkout-diff", // OTTO(file-history): shared structural diff data.
-  "@getpaseo/protocol/schedule/types", // OTTO(schedules): pure DTOs and provider manifest types.
+  "@getpaseo/protocol/shaseo/profile-binding", // SHASEO(agent-profiles): structural Workflow snapshots.
+  "@getpaseo/protocol/shaseo/checkout-diff", // SHASEO(file-history): shared structural diff data.
+  "@getpaseo/protocol/schedule/types", // SHASEO(schedules): pure DTOs and provider manifest types.
   "@getpaseo/protocol/browser-automation/rpc-schemas",
 ]);
 

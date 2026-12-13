@@ -36,7 +36,7 @@ export interface HostFilterProps {
   hang?: boolean;
   triggerTestID?: string;
   hostOptionTestID?: (serverId: string) => string;
-  // OTTO(history): optional per-option data, loaded only while the picker is open.
+  // SHASEO(history): optional per-option data, loaded only while the picker is open.
   optionDescriptions?: Readonly<Record<string, string>>;
   onPickerOpenChange?: (open: boolean) => void;
 }
@@ -55,8 +55,8 @@ export function HostFilter({
   hang = false,
   triggerTestID,
   hostOptionTestID,
-  optionDescriptions, // OTTO(history)
-  onPickerOpenChange, // OTTO(history)
+  optionDescriptions, // SHASEO(history)
+  onPickerOpenChange, // SHASEO(history)
 }: HostFilterProps): ReactElement {
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const filterAnchorRef = useRef<View>(null);
@@ -66,7 +66,7 @@ export function HostFilter({
     [hosts, includeAllHost, selectedHost],
   );
 
-  // OTTO(history)
+  // SHASEO(history)
   const handleOpenChange = useCallback(
     (open: boolean) => {
       setIsFilterOpen(open);
@@ -116,14 +116,14 @@ export function HostFilter({
       value={selectedHost}
       onSelect={onSelectHost}
       open={isFilterOpen}
-      onOpenChange={handleOpenChange} // OTTO(history)
+      onOpenChange={handleOpenChange} // SHASEO(history)
       anchorRef={filterAnchorRef}
       includeAllHost={includeAllHost}
       searchable={false}
       title="Filter by host"
       desktopPlacement="bottom-start"
       hostOptionTestID={hostOptionTestID}
-      optionDescriptions={optionDescriptions} // OTTO(history)
+      optionDescriptions={optionDescriptions} // SHASEO(history)
     >
       <View style={slotStyle}>
         <ComboboxTrigger

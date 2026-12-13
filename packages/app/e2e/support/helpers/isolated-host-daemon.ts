@@ -14,7 +14,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { WebSocket } from "ws";
 import { withDisabledE2ESpeechEnv } from "./speech-env";
-import { stopFixtureDaemon } from "./otto-stop-fixture"; // OTTO(dev-shutdown)
+import { stopFixtureDaemon } from "./shaseo-stop-fixture"; // SHASEO(dev-shutdown)
 import { killProcessTree, spawnTsx } from "./spawn-node";
 
 const execFileAsync = promisify(execFile);

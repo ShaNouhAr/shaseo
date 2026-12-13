@@ -5,7 +5,7 @@ import {
   CredentialVaultUnavailableError,
   type CredentialVault,
   type CredentialVaultKey,
-} from "../../otto/integrations/credential-vault.js";
+} from "../../shaseo/integrations/credential-vault.js";
 
 function missing(error: unknown) {
   return error instanceof Error && "code" in error && error.code === "ENOENT";

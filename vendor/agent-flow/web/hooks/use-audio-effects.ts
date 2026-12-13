@@ -8,15 +8,15 @@ export function useAudioEffects(
   agents: Map<string, Agent>,
   toolCalls: Map<string, ToolCallNode>,
   isReviewing: boolean,
-  // OTTO PATCH (OTTO-PATCHES.md): host-controlled master volume (0..1), or
+  // SHASEO PATCH (SHASEO-PATCHES.md): host-controlled master volume (0..1), or
   // null when the host hasn't sent one. Authoritative when present — a value
   // of 0 means muted, > 0 means audible at that level.
   hostVolume: number | null = null,
-  // OTTO PATCH: notified whenever the user flips the in-page mute toggle, so the
-  // host can persist the preference (localStorage resets every run on Otto's
+  // SHASEO PATCH: notified whenever the user flips the in-page mute toggle, so the
+  // host can persist the preference (localStorage resets every run on Shaseo's
   // fresh webview partition, so it can't be the durable store).
   onMuteChange: ((muted: boolean) => void) | null = null,
-  // OTTO PATCH (OTTO-PATCHES.md): one-shot signal set by the simulation on a
+  // SHASEO PATCH (SHASEO-PATCHES.md): one-shot signal set by the simulation on a
   // frame that settled hydrate-flagged (backfilled) events — the spawn/tool
   // transitions those produce must not sound. Read-and-cleared here.
   suppressRef: RefObject<boolean> | null = null,
@@ -41,7 +41,7 @@ export function useAudioEffects(
     return () => { audioRef.current?.dispose(); audioRef.current = null }
   }, [])
 
-  // OTTO PATCH: apply the host-seeded master volume. Drives the engine AND the
+  // SHASEO PATCH: apply the host-seeded master volume. Drives the engine AND the
   // mute state so the in-page mute toggle's icon reflects reality (volume 0 =
   // muted). The engine stores the level even before its AudioContext exists,
   // so a volume set before the first sound still takes effect.
@@ -56,7 +56,7 @@ export function useAudioEffects(
 
   // Detect tool/agent state transitions and play sounds (live mode only)
   useEffect(() => {
-    // OTTO PATCH: always advance the diff baseline, even in a muted window
+    // SHASEO PATCH: always advance the diff baseline, even in a muted window
     // (seek / review / hydrate). Skipping it left prevAgentStatesRef stale so
     // the next audible frame diffed the full graph as "new" and burst every
     // accumulated spawn/tool sound at once (e.g. the first live event after a
@@ -68,7 +68,7 @@ export function useAudioEffects(
     prevAgentStatesRef.current = newAgentStates
     prevToolStatesRef.current = newToolStates
 
-    // OTTO PATCH: consume the one-shot hydrate-settle signal (see suppressRef).
+    // SHASEO PATCH: consume the one-shot hydrate-settle signal (see suppressRef).
     const suppressed = suppressRef?.current === true
     if (suppressRef && suppressRef.current) suppressRef.current = false
 
@@ -91,7 +91,7 @@ export function useAudioEffects(
       const nowMuted = audioRef.current.toggleMute()
       setIsMuted(nowMuted)
       try { localStorage.setItem(SOUND_PREF_KEY, nowMuted ? 'off' : 'on') } catch { /* ignore */ }
-      // OTTO PATCH: let the host persist the preference (localStorage is ephemeral here).
+      // SHASEO PATCH: let the host persist the preference (localStorage is ephemeral here).
       onMuteChange?.(nowMuted)
     }
   }, [onMuteChange])

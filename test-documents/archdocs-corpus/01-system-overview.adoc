@@ -1,7 +1,7 @@
 = System Overview
-:description: The context diagram and the eight governing systems of Otto.
+:description: The context diagram and the eight governing systems of Shaseo.
 
-Otto is a local-first client–server system: a Node.js *daemon* on the developer's
+Shaseo is a local-first client–server system: a Node.js *daemon* on the developer's
 machine spawns and supervises AI coding agents, and *clients* (mobile, web, desktop,
 CLI) observe and control them over one WebSocket protocol. Code never leaves the
 machine; remote access rides an end-to-end-encrypted relay.
@@ -18,10 +18,10 @@ flowchart LR
   end
   RELAY["Relay<br/>(Cloudflare Worker, E2EE,<br/>zero-knowledge)"]
   subgraph host [Developer machine]
-    DAEMON["Otto daemon<br/>(Node.js)"]
+    DAEMON["Shaseo daemon<br/>(Node.js)"]
     PROV["Agent providers<br/>Claude · Codex · OpenCode ·<br/>Pi · ACP · OpenAI-compat"]
     REPO[("Workspaces &<br/>git repos")]
-    HOME[("$OTTO_HOME<br/>state & config")]
+    HOME[("$SHASEO_HOME<br/>state & config")]
   end
   FORGE["Git hosting<br/>GitHub · Bitbucket"]
   APP -- "WebSocket (JSON + binary frames)" --> DAEMON
@@ -57,7 +57,7 @@ old clients must parse new daemons and vice versa.
 
 |*2. Agent Runtime*
 |The lifecycle of an agent: create → run → interrupt → archive. Provider adapters
-normalize five-plus agent CLIs/SDKs into one `AgentClient` interface; the Otto tool
+normalize five-plus agent CLIs/SDKs into one `AgentClient` interface; the Shaseo tool
 catalog and permission flow give every provider the same tooling.
 |daemon `agent/agent-manager.ts`, `agent/providers/`, `agent/tools/`, `mcp-server.ts`
 
@@ -76,7 +76,7 @@ and PR flows through a provider-neutral git-hosting layer.
 app `git/`
 
 |*5. IDE Services*
-|The frontier-harness tooling Otto levels up to every provider: terminals (PTY
+|The frontier-harness tooling Shaseo levels up to every provider: terminals (PTY
 workers), file/editor RPCs, preview dev-servers, browser verification tools brokered
 to real app tabs, HTML artifacts, service proxy.
 |daemon `terminal/`, `server/session/files/`, `preview/`, `browser-tools/`,

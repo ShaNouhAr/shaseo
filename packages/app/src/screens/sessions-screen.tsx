@@ -17,13 +17,13 @@ import { type AgentHistoryHostError, useAgentHistory } from "@/hooks/use-agent-h
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import { useImportSession } from "@/hooks/use-import-session";
 import { useHosts } from "@/runtime/host-runtime";
-import { buildNewWorkspaceRoute } from "@/utils/host-routes"; // OTTO(history): Paseo 0.21 replaced Open project with New workspace.
-import { useHistoryToolbar } from "@/otto/history/history-toolbar"; // OTTO(history)
+import { buildNewWorkspaceRoute } from "@/utils/host-routes"; // SHASEO(history): Paseo 0.21 replaced Open project with New workspace.
+import { useHistoryToolbar } from "@/shaseo/history/history-toolbar"; // SHASEO(history)
 
 /** Long enough that a typed word is one request, short enough to feel live. */
 const SEARCH_DEBOUNCE_MS = 200;
 
-const HistorySpinner = withUnistyles(LoadingSpinner, (theme) => ({ color: theme.colors.accent })); // OTTO(history)
+const HistorySpinner = withUnistyles(LoadingSpinner, (theme) => ({ color: theme.colors.accent })); // SHASEO(history)
 
 /**
  * A host that failed while others answered. Without this the list silently
@@ -55,10 +55,10 @@ function resolveEmptyText(input: {
   t: TFunction;
   isSearching: boolean;
   isAllHosts: boolean;
-  isFiltered?: boolean; // OTTO(history)
+  isFiltered?: boolean; // SHASEO(history)
 }): string {
   if (input.isSearching) return input.t("sessions.noMatches");
-  if (input.isFiltered) return "No sessions match these filters"; // OTTO(history)
+  if (input.isFiltered) return "No sessions match these filters"; // SHASEO(history)
   if (input.isAllHosts) return input.t("sessions.empty");
   return "No sessions for this host";
 }
@@ -81,7 +81,7 @@ function SessionsScreenContent() {
   const [searchInput, setSearchInput] = useState("");
   const search = useDebouncedValue(searchInput, SEARCH_DEBOUNCE_MS).trim();
   const historyServerId = selectedHost === ALL_HOSTS_OPTION_ID ? null : selectedHost;
-  // OTTO(history): keep the existing History route and pager; scope them from the shared controls.
+  // SHASEO(history): keep the existing History route and pager; scope them from the shared controls.
   const { scope, toolbar } = useHistoryToolbar({
     hosts,
     selectedHost,
@@ -101,7 +101,7 @@ function SessionsScreenContent() {
   } = useAgentHistory({
     serverId: historyServerId,
     search,
-    scope, // OTTO(history)
+    scope, // SHASEO(history)
   });
   const isSearching = isSearchSupported && search.length > 0;
 
@@ -126,9 +126,9 @@ function SessionsScreenContent() {
     t,
     isSearching,
     isAllHosts: selectedHost === ALL_HOSTS_OPTION_ID,
-    isFiltered: Boolean(scope), // OTTO(history)
+    isFiltered: Boolean(scope), // SHASEO(history)
   });
-  const showFilterRow = toolbar !== null || isSearchSupported; // OTTO(history)
+  const showFilterRow = toolbar !== null || isSearchSupported; // SHASEO(history)
   const showLoadError = isError && agents.length === 0;
 
   const handleBack = useCallback(() => {
@@ -231,7 +231,7 @@ const styles = StyleSheet.create((theme) => ({
     backgroundColor: theme.colors.surface0,
   },
   filterContainer: {
-    // OTTO(history): scope and actions can wrap; search owns a full row.
+    // SHASEO(history): scope and actions can wrap; search owns a full row.
     gap: theme.spacing[2],
     paddingHorizontal: {
       xs: theme.spacing[3],

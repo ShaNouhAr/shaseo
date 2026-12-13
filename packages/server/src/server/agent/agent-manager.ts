@@ -1,4 +1,4 @@
-import type { ActivityStore } from "../otto/activity/store.js"; // OTTO(activity)
+import type { ActivityStore } from "../shaseo/activity/store.js"; // SHASEO(activity)
 import { AsyncLocalStorage } from "node:async_hooks"; // FORK(profile-lane)
 import type { ChatShareService } from "../fork/chat-share/service.js"; // FORK(chat-share)
 import { withTurnOutputTokens } from "../fork/turn-tokens/counter.js"; // FORK(turn-tokens)
@@ -8,12 +8,12 @@ import {
   rosterReader,
   resolveHostProfile,
   selectProfile,
-} from "../otto/agent-profiles/selection.js"; // OTTO(agent-teams)
+} from "../shaseo/agent-profiles/selection.js"; // SHASEO(agent-teams)
 import {
   bindProfile,
   presentationLabel,
   profileIntentLabel,
-} from "@getpaseo/protocol/otto/agent-teams"; // OTTO(agent-teams)
+} from "@getpaseo/protocol/shaseo/agent-teams"; // SHASEO(agent-teams)
 import type {
   AttachedAgentTool,
   PluginSessionsRuntime,
@@ -38,7 +38,7 @@ import { randomUUID } from "node:crypto";
 import {
   appendKnowledgeSessionPrompt,
   type KnowledgeSessionPrompt,
-} from "../otto/project-knowledge/session-prompt.js"; // OTTO(knowledge): runtime-only project catalog.
+} from "../shaseo/project-knowledge/session-prompt.js"; // SHASEO(knowledge): runtime-only project catalog.
 import { basename, resolve } from "node:path";
 import { stat } from "node:fs/promises";
 import {
@@ -56,9 +56,9 @@ import type { Logger } from "pino";
 import type { ProviderPaseoToolsPolicy } from "@getpaseo/protocol/provider-config";
 import { z } from "zod";
 import type { TerminalManager } from "../../terminal/terminal-manager.js";
-import type { ChatSearchService, SearchTimeline } from "../otto/history/search/service.js"; // OTTO(chat-search)
-import { normalizeWidgetTimelineItem } from "../otto/widgets/widget-timeline.js"; // OTTO(widgets)
-import { redactSuggestionPrompt } from "../otto/suggested-tasks/host.js"; // OTTO(suggested-tasks)
+import type { ChatSearchService, SearchTimeline } from "../shaseo/history/search/service.js"; // SHASEO(chat-search)
+import { normalizeWidgetTimelineItem } from "../shaseo/widgets/widget-timeline.js"; // SHASEO(widgets)
+import { redactSuggestionPrompt } from "../shaseo/suggested-tasks/host.js"; // SHASEO(suggested-tasks)
 
 import {
   AgentTurnStartCanceledError,
@@ -117,12 +117,12 @@ import {
 import {
   prepareWorkflowLaunch,
   isControlledWorkflowConductor,
-} from "../otto/workflows/provider-policy.js"; // OTTO(workflows): captured launch identity and final runtime ceiling.
+} from "../shaseo/workflows/provider-policy.js"; // SHASEO(workflows): captured launch identity and final runtime ceiling.
 import {
   assertWorkflowTurn,
   assertWorkflowInteractiveControl,
   assertWorkflowConfigurationChange,
-} from "../otto/workflows/turn-authority.js"; // OTTO(workflows): runtime-only ownership fence; ordinary sessions pass unchanged.
+} from "../shaseo/workflows/turn-authority.js"; // SHASEO(workflows): runtime-only ownership fence; ordinary sessions pass unchanged.
 import {
   assertScheduleTurnAvailable,
   assertScheduleTurn,
@@ -132,7 +132,7 @@ import {
   ownsScheduleTurn,
   retainScheduleProviderOperation,
   type ScheduleTurnReceipt,
-} from "../otto/schedules/turn-authority.js"; // OTTO(schedules): private exact-turn receipts and late-provider-operation fence.
+} from "../shaseo/schedules/turn-authority.js"; // SHASEO(schedules): private exact-turn receipts and late-provider-operation fence.
 import { answerFromToolPolicy, inheritToolPolicy, preapprovedMcpTools } from "./tool-policy.js";
 import { startAgentRun } from "./agent-prompt.js";
 import {
@@ -432,7 +432,7 @@ interface NormalizeConfigOptions {
   env?: Record<string, string>;
   /** Defaults to interactive. A history load reads persisted state and runs nothing. */
   purpose?: AgentResumePurpose;
-  workspaceId?: string; // OTTO(knowledge): the authoritative session binding.
+  workspaceId?: string; // SHASEO(knowledge): the authoritative session binding.
 }
 
 interface TimeoutOptions {
@@ -465,7 +465,7 @@ function buildStoredAgentConfig(record: StoredAgentRecord): AgentSessionConfig {
     config.providerOptions = record.config.providerOptions;
   }
   if (record.config.toolPolicy != null) config.toolPolicy = record.config.toolPolicy;
-  if (record.config.ottoProfile) config.ottoProfile = record.config.ottoProfile; // OTTO(agent-teams)
+  if (record.config.shaseoProfile) config.shaseoProfile = record.config.shaseoProfile; // SHASEO(agent-teams)
   if (record.config.systemPrompt != null) {
     config.systemPrompt = record.config.systemPrompt;
   }
@@ -641,13 +641,13 @@ export interface AgentManagerOptions {
   /** Resolve project-resource trust by opaque workspace ID. Missing/error is untrusted. */
   resolveWorkspaceProjectResourceApproval?: (workspaceId: string, cwd: string) => Promise<boolean>;
   appendSystemPrompt?: string;
-  profileMemory?: import("../otto/profile-memory/profile-memory-service.js").ProfileMemoryService; // OTTO(profile-memory)
-  readProfileCatalog?: Parameters<typeof resolveHostProfile>[3]; // OTTO(agent-teams)
-  readProfileRoster?: () => Parameters<typeof bindProfile>[0]; // OTTO(agent-teams)
-  ottoKnowledgePrompt?: KnowledgeSessionPrompt; // OTTO(knowledge): canonical workspace-bound metadata only.
-  ottoChatSearch?: ChatSearchService; // OTTO(chat-search): observes canonical rows; never runs agents.
+  profileMemory?: import("../shaseo/profile-memory/profile-memory-service.js").ProfileMemoryService; // SHASEO(profile-memory)
+  readProfileCatalog?: Parameters<typeof resolveHostProfile>[3]; // SHASEO(agent-teams)
+  readProfileRoster?: () => Parameters<typeof bindProfile>[0]; // SHASEO(agent-teams)
+  shaseoKnowledgePrompt?: KnowledgeSessionPrompt; // SHASEO(knowledge): canonical workspace-bound metadata only.
+  shaseoChatSearch?: ChatSearchService; // SHASEO(chat-search): observes canonical rows; never runs agents.
   shaseoChatShares?: ChatShareService; // FORK(chat-share): read-only live shares, reached by sessions.
-  ottoActivity?: ActivityStore; // OTTO(activity)
+  shaseoActivity?: ActivityStore; // SHASEO(activity)
   agentStreamCoalesceWindowMs?: number;
   rescueTimeouts?: AgentManagerRescueTimeouts;
   beforeSteerUnavailableFallback?: (input: {
@@ -921,7 +921,7 @@ type ActiveManagedAgent =
 type LiveManagedAgent = ActiveManagedAgent;
 type AgentLabelPatch = Record<string, string | null>;
 
-// OTTO(agent-teams): label patches applied in memory (removed from Paseo 0.18's helpers).
+// SHASEO(agent-teams): label patches applied in memory (removed from Paseo 0.18's helpers).
 function applyLabelPatch(
   labels: Record<string, string>,
   patch: AgentLabelPatch,
@@ -1112,7 +1112,7 @@ function validateAgentId(agentId: string, source: string): string {
 }
 
 function toTimelineEntry(event: Extract<AgentStreamEvent, { type: "timeline" }>): TimelineEntry {
-  // OTTO(widgets, suggested-tasks): hydration can enter here without a live stream event.
+  // SHASEO(widgets, suggested-tasks): hydration can enter here without a live stream event.
   const item =
     event.item.type === "tool_call" && event.item.detail?.type === "unknown"
       ? redactSuggestionPrompt(normalizeWidgetTimelineItem(event.item))
@@ -1449,15 +1449,15 @@ export class AgentManager {
   private readonly resolvePaseoToolPolicy: (
     provider: AgentProvider,
   ) => ProviderPaseoToolsPolicy | undefined;
-  private readonly configsWithProfileLessons = new WeakSet<AgentSessionConfig>(); // OTTO(profile-memory)
-  readonly profileMemory: AgentManagerOptions["profileMemory"]; // OTTO(profile-memory)
-  private readonly readProfileCatalog: AgentManagerOptions["readProfileCatalog"]; // OTTO(agent-teams)
-  private readonly readProfileRoster: NonNullable<AgentManagerOptions["readProfileRoster"]>; // OTTO(agent-teams)
+  private readonly configsWithProfileLessons = new WeakSet<AgentSessionConfig>(); // SHASEO(profile-memory)
+  readonly profileMemory: AgentManagerOptions["profileMemory"]; // SHASEO(profile-memory)
+  private readonly readProfileCatalog: AgentManagerOptions["readProfileCatalog"]; // SHASEO(agent-teams)
+  private readonly readProfileRoster: NonNullable<AgentManagerOptions["readProfileRoster"]>; // SHASEO(agent-teams)
   private appendSystemPrompt: string;
-  private readonly ottoKnowledgePrompt?: KnowledgeSessionPrompt; // OTTO(knowledge)
-  readonly ottoChatSearch?: ChatSearchService; // OTTO(chat-search)
+  private readonly shaseoKnowledgePrompt?: KnowledgeSessionPrompt; // SHASEO(knowledge)
+  readonly shaseoChatSearch?: ChatSearchService; // SHASEO(chat-search)
   readonly shaseoChatShares?: ChatShareService; // FORK(chat-share)
-  private readonly ottoActivity: AgentManagerOptions["ottoActivity"]; // OTTO(activity)
+  private readonly shaseoActivity: AgentManagerOptions["shaseoActivity"]; // SHASEO(activity)
   private onAgentAttention?: AgentAttentionCallback;
   private onAgentArchived?: AgentArchivedCallback;
   private onWorkspaceStateMayHaveChanged?: (params: { cwd: string }) => void;
@@ -1470,10 +1470,10 @@ export class AgentManager {
   private acceptingAgentRegistrations = true;
 
   constructor(options: AgentManagerOptions) {
-    this.profileMemory = options.profileMemory; // OTTO(profile-memory)
-    this.ottoActivity = options.ottoActivity; // OTTO(activity)
-    this.readProfileCatalog = options.readProfileCatalog; // OTTO(agent-teams)
-    this.readProfileRoster = rosterReader(options.readProfileRoster); // OTTO(agent-teams)
+    this.profileMemory = options.profileMemory; // SHASEO(profile-memory)
+    this.shaseoActivity = options.shaseoActivity; // SHASEO(activity)
+    this.readProfileCatalog = options.readProfileCatalog; // SHASEO(agent-teams)
+    this.readProfileRoster = rosterReader(options.readProfileRoster); // SHASEO(agent-teams)
     this.pluginLifecycle = options.pluginLifecycle;
     this.pluginSessions = options.pluginSessions;
     this.timeline = options.timeline ?? new AgentTimeline();
@@ -1488,8 +1488,8 @@ export class AgentManager {
     this.resolvePaseoToolPolicy = options.resolvePaseoToolPolicy ?? (() => undefined);
     this.resolveWorkspaceProjectResourceApproval = options.resolveWorkspaceProjectResourceApproval;
     this.appendSystemPrompt = options.appendSystemPrompt ?? "";
-    this.ottoKnowledgePrompt = options.ottoKnowledgePrompt; // OTTO(knowledge)
-    this.ottoChatSearch = options.ottoChatSearch; // OTTO(chat-search)
+    this.shaseoKnowledgePrompt = options.shaseoKnowledgePrompt; // SHASEO(knowledge)
+    this.shaseoChatSearch = options.shaseoChatSearch; // SHASEO(chat-search)
     this.shaseoChatShares = options.shaseoChatShares; // FORK(chat-share)
     this.logger = options.logger.child({ module: "agent", component: "agent-manager" });
     this.rescueTimeouts = {
@@ -2344,7 +2344,7 @@ export class AgentManager {
     return await this.timeline.fetch({ agentId: id }, options);
   }
 
-  // OTTO(chat-search): copy only user-visible conversation rows, without hydrating a session.
+  // SHASEO(chat-search): copy only user-visible conversation rows, without hydrating a session.
   // The timeline now lives in the daemon database, so the copy is read from it and is complete.
   async getSearchTimeline(id: string): Promise<(SearchTimeline & { epoch: string }) | null> {
     const agent = this.agents.get(id);
@@ -2366,7 +2366,7 @@ export class AgentManager {
     return await this.providerSubagents.list(parentAgentId);
   }
 
-  // OTTO(observed-subagents): preserve Paseo's descriptors, live feed, and parent lifecycle.
+  // SHASEO(observed-subagents): preserve Paseo's descriptors, live feed, and parent lifecycle.
   async stopObservedSubagent(
     parentId: string,
     subagentId: string,
@@ -2381,11 +2381,11 @@ export class AgentManager {
       !child ||
       child.status !== "running" ||
       child.provider !== parent.provider ||
-      !session?.ottoStopObservedSubagent
+      !session?.shaseoStopObservedSubagent
     ) {
       throw new Error("This provider subagent is no longer stoppable.");
     }
-    await session.ottoStopObservedSubagent(subagentId);
+    await session.shaseoStopObservedSubagent(subagentId);
   }
 
   listAgentBackgroundWork(agentId: string): AgentBackgroundWorkItem[] {
@@ -2579,13 +2579,13 @@ export class AgentManager {
           convert: (values) => this.convertLegacyOptions(request.config.provider, values),
         }),
         internal: config.internal,
-        // OTTO(schedule-profiles): the public hook sees only the portable config. Preserve the
+        // SHASEO(schedule-profiles): the public hook sees only the portable config. Preserve the
         // binding captured by the owning daemon before provisioning this scheduled workspace.
-        ottoProfile: config.ottoProfile,
+        shaseoProfile: config.shaseoProfile,
       };
       options = { ...options, env: request.env, metadata: request.metadata ?? options.metadata };
     }
-    // OTTO(agent-teams): the transported id is intent. Only the owning host supplies prompt and identity.
+    // SHASEO(agent-teams): the transported id is intent. Only the owning host supplies prompt and identity.
     const intended = options.labels?.[profileIntentLabel];
     if (intended) {
       const { profile, binding } = await resolveHostProfile(
@@ -2599,7 +2599,7 @@ export class AgentManager {
       config = applyCreationProfile(config, profile, binding);
       const labels: Record<string, string> = {
         ...options.labels,
-        "otto.profile": presentationLabel(binding),
+        "shaseo.profile": presentationLabel(binding),
       };
       delete labels[profileIntentLabel];
       options = { ...options, labels };
@@ -2610,7 +2610,7 @@ export class AgentManager {
     const { storedConfig, launchConfig, paseoToolPolicy } = await this.prepareSessionConfig(
       config,
       resolvedAgentId,
-      { env: options?.env, workspaceId: options.workspaceId }, // OTTO(knowledge)
+      { env: options?.env, workspaceId: options.workspaceId }, // SHASEO(knowledge)
     );
     this.requireEnabledProvider(storedConfig.provider);
     const client = await this.requireAvailableClient({
@@ -2653,8 +2653,8 @@ export class AgentManager {
     });
     this.syncAgentMcpTokenAfterLaunch(resolvedAgentId, providerLaunchConfig);
     if (!agent.internal) {
-      this.ottoActivity?.increment("agentsCreated"); // OTTO(activity)
-      if (agent.labels?.[PARENT_AGENT_ID_LABEL]) this.ottoActivity?.increment("subagentsInvoked");
+      this.shaseoActivity?.increment("agentsCreated"); // SHASEO(activity)
+      if (agent.labels?.[PARENT_AGENT_ID_LABEL]) this.shaseoActivity?.increment("subagentsInvoked");
       this.pluginLifecycle?.emit("agent.create.after", {
         agent: describeHookAgent({ ...agent, title: agent.config.title }),
       });
@@ -2739,7 +2739,7 @@ export class AgentManager {
     const { storedConfig, launchConfig, paseoToolPolicy } = await this.prepareSessionConfig(
       mergedConfig,
       resolvedAgentId,
-      { purpose, env: launchEnv, workspaceId: options?.workspaceId }, // OTTO(knowledge): use the authoritative session binding, never infer another workspace.
+      { purpose, env: launchEnv, workspaceId: options?.workspaceId }, // SHASEO(knowledge): use the authoritative session binding, never infer another workspace.
     );
     const client = this.requireClient(handle.provider);
     await this.requireProviderAvailableForSession(handle.provider, {
@@ -2838,7 +2838,7 @@ export class AgentManager {
         cwd: input.cwd,
       },
       resolvedAgentId,
-      { resolveDefaultModel: false, workspaceId: input.workspaceId }, // OTTO(knowledge)
+      { resolveDefaultModel: false, workspaceId: input.workspaceId }, // SHASEO(knowledge)
     );
     this.paseoToolPolicies.set(resolvedAgentId, paseoToolPolicy);
     const launchContext = await this.buildLaunchContext(
@@ -3510,7 +3510,7 @@ export class AgentManager {
     options?: {
       rehydrateFromDisk?: boolean;
       requireVoiceSpeak?: boolean;
-      profileLabels?: Record<string, string>; // OTTO(agent-teams)
+      profileLabels?: Record<string, string>; // SHASEO(agent-teams)
     },
   ): Promise<{ agent: ManagedAgent; rewind: RewindSettlement }> {
     return this.launchAgent(agentId, () => this.reopenAgentSession(agentId, overrides, options));
@@ -3542,13 +3542,13 @@ export class AgentManager {
     options: {
       rehydrateFromDisk?: boolean;
       requireVoiceSpeak?: boolean;
-      profileLabels?: Record<string, string>; // OTTO(agent-teams)
+      profileLabels?: Record<string, string>; // SHASEO(agent-teams)
     } = {},
   ): Promise<{ agent: ManagedAgent; rewind: RewindSettlement }> {
-    assertScheduleTurnAvailable(this, agentId); // OTTO(schedules)
+    assertScheduleTurnAvailable(this, agentId); // SHASEO(schedules)
     this.assertAcceptingAgentRegistrations();
     let existing = this.requireSessionAgent(agentId);
-    assertWorkflowConfigurationChange(existing); // OTTO(workflows): reload cannot remove a captured run's launch ceiling.
+    assertWorkflowConfigurationChange(existing); // SHASEO(workflows): reload cannot remove a captured run's launch ceiling.
     if (this.hasInFlightRun(agentId)) {
       await this.cancelAgentRunBefore(agentId, "reload");
       existing = this.requireSessionAgent(agentId);
@@ -3570,7 +3570,7 @@ export class AgentManager {
     const { storedConfig, launchConfig, paseoToolPolicy } = await this.prepareSessionConfig(
       refreshConfig,
       agentId,
-      { env: existing.launchEnv, workspaceId: existing.workspaceId }, // OTTO(knowledge)
+      { env: existing.launchEnv, workspaceId: existing.workspaceId }, // SHASEO(knowledge)
     );
     const hadPreviousPaseoToolPolicy = this.paseoToolPolicies.has(agentId);
     const previousPaseoToolPolicy = this.paseoToolPolicies.get(agentId);
@@ -3626,7 +3626,7 @@ export class AgentManager {
       handedToRegistration = true;
       const registered = this.registerSession(session, storedConfig, agentId, {
         launchedOptions,
-        labels: reloadLabels(existing.labels, options.profileLabels), // OTTO(agent-teams)
+        labels: reloadLabels(existing.labels, options.profileLabels), // SHASEO(agent-teams)
         metadata: existing.metadata,
         workspaceId: existing.workspaceId,
         owner: existing.owner,
@@ -4287,7 +4287,7 @@ export class AgentManager {
       this.withLiveInteractiveSessionUnlocked(
         agentId,
         async (agent) => {
-          assertWorkflowConfigurationChange(agent); // OTTO(workflows): preserve the reviewed permission ceiling.
+          assertWorkflowConfigurationChange(agent); // SHASEO(workflows): preserve the reviewed permission ceiling.
           const notice = (await agent.session.setMode(modeId)) ?? null;
           await this.drainSessionEvents(agentId);
           const currentMode = (await agent.session.getCurrentMode()) ?? modeId;
@@ -4306,13 +4306,13 @@ export class AgentManager {
     );
   }
 
-  // OTTO(agent-teams): serialize raw and Profile picks across clients. Refuse a prompt swap that would interrupt a turn or lose provider history.
+  // SHASEO(agent-teams): serialize raw and Profile picks across clients. Refuse a prompt swap that would interrupt a turn or lose provider history.
   selectChatProfile(agentId: string, profileId: string | null, rawModel?: string | null) {
     return this.runLifecycleMutation(agentId, () =>
       this.profileLane.run(agentId, async () => {
         const agent = this.requireSessionAgent(agentId);
         assertWorkflowConfigurationChange(agent);
-        if ((profileId || agent.config.ottoProfile) && this.hasInFlightRun(agentId))
+        if ((profileId || agent.config.shaseoProfile) && this.hasInFlightRun(agentId))
           throw new Error("Wait for the current turn to finish before changing its Profile.");
         const selected =
           profileId === null
@@ -4323,7 +4323,7 @@ export class AgentManager {
                 agent.config,
                 this.readProfileCatalog,
               );
-        return selectProfile(agent.config, agent.labels["otto.profile"], selected, rawModel, {
+        return selectProfile(agent.config, agent.labels["shaseo.profile"], selected, rawModel, {
           refreshMemory: async (next) =>
             this.configsWithProfileLessons.has(agent.config) ||
             Boolean(
@@ -4337,10 +4337,10 @@ export class AgentManager {
           setModel: (model) => this.setAgentModel(agentId, model),
           setMode: (mode) => this.setAgentMode(agentId, mode),
           setThinking: (effort) => this.setAgentThinkingOption(agentId, effort),
-          setFeature: (key, value) => this.setAgentOptions(agentId, { [key]: value }), // OTTO(agent-teams): Paseo 0.18 option patch
+          setFeature: (key, value) => this.setAgentOptions(agentId, { [key]: value }), // SHASEO(agent-teams): Paseo 0.18 option patch
           writeBinding: async (binding, label) => {
-            agent.config.ottoProfile = binding;
-            await this.writeLabels(agentId, { "otto.profile": label });
+            agent.config.shaseoProfile = binding;
+            await this.writeLabels(agentId, { "shaseo.profile": label });
           },
           resume: async (overrides, label) => {
             if (this.hasInFlightRun(agentId) || !agent.persistence)
@@ -4348,7 +4348,7 @@ export class AgentManager {
                 "Switch this Profile when the chat is idle and its provider session can resume.",
               );
             await this.reloadSession(agentId, overrides, {
-              profileLabels: applyLabelPatch(agent.labels, { "otto.profile": label }),
+              profileLabels: applyLabelPatch(agent.labels, { "shaseo.profile": label }),
             });
           },
         });
@@ -4365,7 +4365,7 @@ export class AgentManager {
       this.withLiveInteractiveSessionUnlocked(
         agentId,
         async (agent) => {
-          assertWorkflowConfigurationChange(agent); // OTTO(workflows): model seats are immutable for the run.
+          assertWorkflowConfigurationChange(agent); // SHASEO(workflows): model seats are immutable for the run.
           const normalizedModelId =
             typeof modelId === "string" && modelId.trim().length > 0 ? modelId : null;
 
@@ -4399,7 +4399,7 @@ export class AgentManager {
       this.withLiveInteractiveSessionUnlocked(
         agentId,
         async (agent) => {
-          assertWorkflowConfigurationChange(agent); // OTTO(workflows): preserve the captured model configuration.
+          assertWorkflowConfigurationChange(agent); // SHASEO(workflows): preserve the captured model configuration.
           const normalizedThinkingOptionId =
             typeof thinkingOptionId === "string" && thinkingOptionId.trim().length > 0
               ? thinkingOptionId
@@ -4449,7 +4449,7 @@ export class AgentManager {
       this.withLiveInteractiveSessionUnlocked(
         agentId,
         async (agent) => {
-          assertWorkflowConfigurationChange(agent); // OTTO(workflows): options may widen native tool authority.
+          assertWorkflowConfigurationChange(agent); // SHASEO(workflows): options may widen native tool authority.
           const patch = this.convertLegacyOptions(agent.provider, requested);
           let ended: ProviderOptionsPatch = {};
           let sent: ProviderOptionsPatch = {};
@@ -4835,7 +4835,7 @@ export class AgentManager {
     return nextRecord;
   }
 
-  // OTTO(workspace-lifecycle): move only the owning workspace stamp, in the same
+  // SHASEO(workspace-lifecycle): move only the owning workspace stamp, in the same
   // lifecycle lane as a persisted resume. The runtime, cwd and transcript stay intact.
   async moveChatWorkspace(input: {
     agentId: string;
@@ -5093,10 +5093,10 @@ export class AgentManager {
     options?: AgentPromptSubmissionOptions,
     onAccepted?: () => boolean | void | Promise<boolean | void>,
   ): Promise<boolean> {
-    assertScheduleTurnAvailable(this, agentId); // OTTO(schedules)
+    assertScheduleTurnAvailable(this, agentId); // SHASEO(schedules)
     const agent = await this.findOutOfBandRecipient(agentId);
     if (!agent) return false;
-    assertWorkflowInteractiveControl(agent, isControlledWorkflowConductor(this, agent.id)); // OTTO(workflows): no side-effect command can bypass run ownership.
+    assertWorkflowInteractiveControl(agent, isControlledWorkflowConductor(this, agent.id)); // SHASEO(workflows): no side-effect command can bypass run ownership.
     // Providers parse slash commands from the raw text, so a command another agent sent
     // must reach them without its sender envelope.
     const agentMessage = typeof prompt === "string" ? parseAgentMessage(prompt) : null;
@@ -5274,15 +5274,15 @@ export class AgentManager {
     }
   }
 
-  // OTTO(workflows): revoke late consumption and release only the pending run this iterator owns.
-  private admitOttoForegroundTurn(
+  // SHASEO(workflows): revoke late consumption and release only the pending run this iterator owns.
+  private admitShaseoForegroundTurn(
     agent: ActiveManagedAgent,
     agentId: string,
     options: AgentPromptSubmissionOptions | undefined,
     pendingRun: PendingForegroundRun,
   ): void {
     try {
-      assertScheduleTurn(options, agentId, "execute"); // OTTO(schedules)
+      assertScheduleTurn(options, agentId, "execute"); // SHASEO(schedules)
       assertWorkflowTurn(agent, options, "execute", isControlledWorkflowConductor(this, agentId));
     } catch (error) {
       this.runs.settleForegroundRun(agentId, pendingRun.token);
@@ -5311,7 +5311,7 @@ export class AgentManager {
       this.trackPendingSubmittedPrompt(options, effectivePrompt);
       const result = await startScheduleProviderTurn(this, agentId, options, () =>
         agent.session.startTurn(effectivePrompt, toProviderRunOptions(options)),
-      ); // OTTO(schedules): a timed-out pending start cannot release a later turn into that session.
+      ); // SHASEO(schedules): a timed-out pending start cannot release a later turn into that session.
       if (pendingRun.settled) {
         this.clearPendingSubmittedPrompt(options);
         throw new Error(`Agent ${agentId} run was canceled before its turn started`);
@@ -5489,8 +5489,8 @@ export class AgentManager {
   ): AsyncGenerator<AgentStreamEvent> {
     if (this.collectingRuntimes.has(agentId) || (!this.agents.has(agentId) && this.registry))
       return this.streamAfterRuntimeCollection(agentId, prompt, options, promptStart);
-    assertScheduleTurnAvailable(this, agentId); // OTTO(schedules)
-    assertScheduleTurn(options, agentId, "admit"); // OTTO(schedules)
+    assertScheduleTurnAvailable(this, agentId); // SHASEO(schedules)
+    assertScheduleTurn(options, agentId, "admit"); // SHASEO(schedules)
     const existingAgent = this.requireSessionAgent(agentId);
     if (this.historySessions.has(existingAgent.session))
       return this.streamAfterHistoryLoad(agentId, prompt, options, promptStart);
@@ -5499,7 +5499,7 @@ export class AgentManager {
       options,
       "admit",
       isControlledWorkflowConductor(this, agentId),
-    ); // OTTO(workflows): consume the host's private one-use admission.
+    ); // SHASEO(workflows): consume the host's private one-use admission.
     this.logger.trace(
       {
         agentId,
@@ -5520,7 +5520,7 @@ export class AgentManager {
       this.runs.hasRun(agentId) ||
       this.hasOtherProviderSwitchReservation(agentId, switchReservationToken)
     ) {
-      assertScheduleTurnIdle(options, true); // OTTO(schedules): a proven idle-claim rejection has no provider effects.
+      assertScheduleTurnIdle(options, true); // SHASEO(schedules): a proven idle-claim rejection has no provider effects.
       this.logger.trace(
         {
           agentId,
@@ -5548,7 +5548,7 @@ export class AgentManager {
     }
 
     const streamForwarder = async function* streamForwarder(this: AgentManager) {
-      this.admitOttoForegroundTurn(agent, agentId, options, pendingRun); // OTTO(workflows, schedules)
+      this.admitShaseoForegroundTurn(agent, agentId, options, pendingRun); // SHASEO(workflows, schedules)
       let turnStream: ReturnType<AgentRunState["createTurnStream"]> | null = null;
       const startedTurn = await this.startPendingForegroundTurn({
         agent,
@@ -5573,7 +5573,7 @@ export class AgentManager {
       const turnStartedAt = new Date();
       agent.activeForegroundTurnId = turnId;
       this.openActiveTurn(agent, turnId, turnStartedAt);
-      recordScheduleTurn(options, agentId, turnId, agent.session); // OTTO(schedules): receipt binds this provider session, not a reusable turn-id string.
+      recordScheduleTurn(options, agentId, turnId, agent.session); // SHASEO(schedules): receipt binds this provider session, not a reusable turn-id string.
       agent.attention = { requiresAttention: false };
       agent.lifecycle = "running";
       this.touchUpdatedAt(agent);
@@ -5875,9 +5875,9 @@ export class AgentManager {
     options?: AgentPromptSubmissionOptions,
     promptStart?: ForegroundPromptStart,
   ): Promise<AsyncGenerator<AgentStreamEvent>> {
-    assertScheduleTurnAvailable(this, agentId); // OTTO(schedules)
+    assertScheduleTurnAvailable(this, agentId); // SHASEO(schedules)
     const snapshot = this.requireAgent(agentId);
-    assertWorkflowInteractiveControl(snapshot, isControlledWorkflowConductor(this, agentId)); // OTTO(workflows): replacement would bypass worker settlement/caps.
+    assertWorkflowInteractiveControl(snapshot, isControlledWorkflowConductor(this, agentId)); // SHASEO(workflows): replacement would bypass worker settlement/caps.
     this.requireSessionAgent(agentId);
     return this.replaceRunInForegroundLane(agentId, prompt, options, promptStart);
   }
@@ -5887,9 +5887,9 @@ export class AgentManager {
     prompt: AgentPromptInput,
     options?: AgentPromptSteerOptions,
   ): Promise<SteerResult> {
-    assertScheduleTurnAvailable(this, agentId); // OTTO(schedules)
+    assertScheduleTurnAvailable(this, agentId); // SHASEO(schedules)
     const agent = this.requireSessionAgent(agentId);
-    assertWorkflowInteractiveControl(agent, isControlledWorkflowConductor(this, agentId)); // OTTO(workflows): only the owning engine may continue a worker.
+    assertWorkflowInteractiveControl(agent, isControlledWorkflowConductor(this, agentId)); // SHASEO(workflows): only the owning engine may continue a worker.
     const expectedTurnId = agent.activeForegroundTurnId ?? agent.activeTurnId;
     if (!expectedTurnId || !agent.session.steerActiveTurn) {
       return { status: "unavailable" };
@@ -5929,13 +5929,13 @@ export class AgentManager {
     options?: AgentPromptSteerOptions,
     promptStart?: ForegroundPromptStart,
   ): Promise<ActiveTurnSteerDispatchResult> {
-    assertScheduleTurnAvailable(this, agentId); // OTTO(schedules)
+    assertScheduleTurnAvailable(this, agentId); // SHASEO(schedules)
     const allowReplace = options?.allowReplace ?? true;
     // A turn that is still starting has no id to steer yet. Replacing it would drop its
     // prompt, so wait until it is accepted (or fails) and steer the turn it became.
     await this.runs.waitForForegroundStart(agentId);
     const agent = this.requireSessionAgent(agentId);
-    assertWorkflowInteractiveControl(agent, isControlledWorkflowConductor(this, agentId)); // OTTO(workflows): enforce the same fence for direct steering callers.
+    assertWorkflowInteractiveControl(agent, isControlledWorkflowConductor(this, agentId)); // SHASEO(workflows): enforce the same fence for direct steering callers.
     const expectedTurnId = agent.activeForegroundTurnId ?? agent.activeTurnId;
     if (!expectedTurnId) {
       return { status: "inactive" };
@@ -6326,14 +6326,14 @@ export class AgentManager {
     agentId: string,
     receipt?: ScheduleTurnReceipt,
   ): Promise<AgentRunCancellationResult> {
-    // OTTO(schedules): compare the private session/turn receipt inside the existing mutation queue.
+    // SHASEO(schedules): compare the private session/turn receipt inside the existing mutation queue.
     return this.cancelRun(agentId, "stop", receipt);
   }
 
   private async cancelRun(
     agentId: string,
     cause: RunCancellationCause,
-    receipt?: ScheduleTurnReceipt, // OTTO(schedules)
+    receipt?: ScheduleTurnReceipt, // SHASEO(schedules)
   ): Promise<AgentRunCancellationResult> {
     if (cause === "stop") {
       const existingStop = this.activeStopCancellations.get(agentId);
@@ -6413,18 +6413,18 @@ export class AgentManager {
     agentId,
     cause,
     stopEntry,
-    receipt, // OTTO(schedules)
+    receipt, // SHASEO(schedules)
   }: {
     agentId: string;
     cause: RunCancellationCause;
     stopEntry?: ActiveStopCancellation;
-    receipt?: ScheduleTurnReceipt; // OTTO(schedules)
+    receipt?: ScheduleTurnReceipt; // SHASEO(schedules)
   }): Promise<AgentRunCancellationResult> {
     const agent = this.requireSessionAgent(agentId);
-    // OTTO(schedules): do not cancel a replacement session or a later manual turn.
+    // SHASEO(schedules): do not cancel a replacement session or a later manual turn.
     if (receipt && !ownsScheduleTurn(receipt, agentId, agent.activeForegroundTurnId, agent.session))
       return { status: "not_running" };
-    assertScheduleTurnAvailable(this, agentId); // OTTO(schedules): a pending start/interrupt cannot be superseded by another cancellation.
+    assertScheduleTurnAvailable(this, agentId); // SHASEO(schedules): a pending start/interrupt cannot be superseded by another cancellation.
     const run =
       this.runs.getRun(agentId) ??
       (agent.lifecycle === "running" ? this.runs.trackAutonomousRun(agentId, null) : null);
@@ -6450,7 +6450,7 @@ export class AgentManager {
       session: agent.session,
       agentId,
       stopEntry,
-      scheduleOwned: !!receipt, // OTTO(schedules)
+      scheduleOwned: !!receipt, // SHASEO(schedules)
     });
     const settlement = await this.waitWithTimeout({
       operation: run.settledPromise,
@@ -6533,12 +6533,12 @@ export class AgentManager {
     session,
     agentId,
     stopEntry,
-    scheduleOwned = false, // OTTO(schedules)
+    scheduleOwned = false, // SHASEO(schedules)
   }: {
     session: AgentSession;
     agentId: string;
     stopEntry?: ActiveStopCancellation;
-    scheduleOwned?: boolean; // OTTO(schedules)
+    scheduleOwned?: boolean; // SHASEO(schedules)
   }): Promise<boolean> {
     const startForce = () => {
       if (!stopEntry || typeof session.forceInterrupt !== "function") return null;
@@ -6564,7 +6564,7 @@ export class AgentManager {
     }
 
     try {
-      // OTTO(schedules): keep the lease beyond waitWithTimeout until the real interrupt settles.
+      // SHASEO(schedules): keep the lease beyond waitWithTimeout until the real interrupt settles.
       const interruptPromise = scheduleOwned
         ? retainScheduleProviderOperation(this, agentId, () => session.interrupt())
         : session.interrupt();
@@ -6653,7 +6653,7 @@ export class AgentManager {
   }
 
   async rewind(agentId: string, messageId: string, mode: RewindMode): Promise<void> {
-    assertScheduleTurnAvailable(this, agentId); // OTTO(schedules)
+    assertScheduleTurnAvailable(this, agentId); // SHASEO(schedules)
     let agent = this.requireSessionAgent(agentId);
     if (this.historySessions.has(agent.session)) {
       agent = await this.ensureInteractiveSession(agentId);
@@ -6878,12 +6878,12 @@ export class AgentManager {
     await this.discardRetainedAgentState(agentId);
   }
 
-  // OTTO(history): share the normal resume/restore lifecycle lane. Never close
+  // SHASEO(history): share the normal resume/restore lifecycle lane. Never close
   // a live runtime because an older History confirmation said it was archived.
   async deleteReviewedArchive(
-    review: import("../otto/history/archive-review.js").ReviewedArchiveRecord,
+    review: import("../shaseo/history/archive-review.js").ReviewedArchiveRecord,
   ): Promise<
-    import("../otto/history/archive-review.js").ArchiveRecordRemoval & { workspaceId?: string }
+    import("../shaseo/history/archive-review.js").ArchiveRecordRemoval & { workspaceId?: string }
   > {
     return this.runLifecycleMutation(review.agentId, async () => {
       if (this.agents.has(review.agentId)) return { status: "changed" };
@@ -6892,7 +6892,7 @@ export class AgentManager {
       const result = await registry.removeReviewedArchive(review);
       if (result.status !== "deleted") return result;
       const retainedTimeline = await this.deleteAgentState(review.agentId)
-        .then(() => this.ottoChatSearch?.forget(review.agentId)) // OTTO(chat-search): this is an actual deletion.
+        .then(() => this.shaseoChatSearch?.forget(review.agentId)) // SHASEO(chat-search): this is an actual deletion.
         .then(
           () => false,
           (error: unknown) => {
@@ -7591,7 +7591,7 @@ export class AgentManager {
     this.agentStreamCoalescer.flushAndDiscard(agent.id);
     // The flushed output belongs before the closed state.
     await this.timeline.settled({ agentId: agent.id });
-    this.captureClosedSearchTimeline(agent.id); // OTTO(chat-search): copy rows before releasing the owner.
+    this.captureClosedSearchTimeline(agent.id); // SHASEO(chat-search): copy rows before releasing the owner.
     this.agents.delete(agent.id);
     this.previousStatuses.delete(agent.id);
     if (agent.unsubscribeSession) {
@@ -7623,10 +7623,10 @@ export class AgentManager {
     };
   }
 
-  // OTTO(chat-search): search storage failure must not change Paseo's close or reload outcome.
+  // SHASEO(chat-search): search storage failure must not change Paseo's close or reload outcome.
   // The agent is looked up before the first await, so this runs while the closing agent is known.
   private captureClosedSearchTimeline(agentId: string): void {
-    const search = this.ottoChatSearch;
+    const search = this.shaseoChatSearch;
     if (!search) return;
     void this.getSearchTimeline(agentId)
       .then((timeline) => (timeline ? search.capture(agentId, timeline) : undefined))
@@ -7829,19 +7829,19 @@ export class AgentManager {
     }
   }
 
-  // OTTO(activity): an already restored descriptor is not a new invocation.
+  // SHASEO(activity): an already restored descriptor is not a new invocation.
   private async countSubagentInvocation(
     agent: ActiveManagedAgent,
     event: ProviderSubagentStreamEvent["event"],
   ): Promise<void> {
     if (
-      this.ottoActivity &&
+      this.shaseoActivity &&
       !agent.internal &&
       event.type === "upsert" &&
       event.status === "running" &&
       !(await this.providerSubagents.get(agent.id, event.id))
     ) {
-      this.ottoActivity.incrementOnce("subagentsInvoked", agent.id, event.id);
+      this.shaseoActivity.incrementOnce("subagentsInvoked", agent.id, event.id);
     }
   }
 
@@ -7849,13 +7849,13 @@ export class AgentManager {
     agent: ActiveManagedAgent,
     event: AgentStreamEvent,
   ): Promise<void> {
-    // OTTO(prompt-suggestions): this is composer metadata, outside logs, hooks and turn waiters.
+    // SHASEO(prompt-suggestions): this is composer metadata, outside logs, hooks and turn waiters.
     if (event.type === "prompt_suggestion") {
       this.dispatch({ type: "agent_stream", agentId: agent.id, event });
       return;
     }
     if (event.type === "provider_subagent") {
-      await this.countSubagentInvocation(agent, event.event); // OTTO(activity)
+      await this.countSubagentInvocation(agent, event.event); // SHASEO(activity)
       const update = await this.providerSubagents.apply(agent.id, event.provider, event.event);
       if (!update) return;
       if (event.event.type === "upsert" && event.event.status === "running") {
@@ -8407,7 +8407,7 @@ export class AgentManager {
 
       if (options?.fromHistory) {
         await this.timeline.append({ agentId: agent.id }, [toTimelineEntry({ ...event, item })]);
-        this.noteSearchableChange(agent.id, item); // OTTO(chat-search)
+        this.noteSearchableChange(agent.id, item); // SHASEO(chat-search)
         continue;
       }
 
@@ -8420,20 +8420,20 @@ export class AgentManager {
    * Decides what a completed turn shows and records it on the turn's footer row, so
    * the live event and a later timeline fetch agree.
    */
-  // OTTO(activity)
+  // SHASEO(activity)
   private recordActivityUsage(
     agent: ActiveManagedAgent,
     event: Extract<AgentStreamEvent, { type: "turn_completed" }>,
   ): void {
-    if (!this.ottoActivity) return;
+    if (!this.shaseoActivity) return;
     const usage = event.provider === "opencode" ? event.activityUsage : event.usage;
     if (!usage) return;
-    const generation = agent.internal ? agent.config.ottoActivityGeneration : undefined;
+    const generation = agent.internal ? agent.config.shaseoActivityGeneration : undefined;
     if (agent.internal && !generation) return;
     let kind: "generation" | "subagent" | "chat" = "chat";
     if (generation) kind = "generation";
     else if (agent.labels?.[PARENT_AGENT_ID_LABEL]) kind = "subagent";
-    this.ottoActivity.record({
+    this.shaseoActivity.record({
       agentId: agent.internal ? undefined : agent.id,
       provider: event.provider,
       model: agent.runtimeInfo?.model ?? agent.config.model,
@@ -8463,7 +8463,7 @@ export class AgentManager {
     if (terminalDisposition === "stale") return;
     if (event.usage) {
       agent.lastUsage = { ...agent.lastUsage, ...event.usage };
-      this.recordActivityUsage(agent, event); // OTTO(activity): settled live events only.
+      this.recordActivityUsage(agent, event); // SHASEO(activity): settled live events only.
     }
     // If no usage on turn_completed, keep lastUsage as-is so context window
     // data accumulated during streaming isn't lost when the provider omits
@@ -8739,7 +8739,7 @@ export class AgentManager {
       onRecorded?: () => void;
     },
   ): Promise<void> {
-    const projectedItem = redactSuggestionPrompt(normalizeWidgetTimelineItem(item)); // OTTO(widgets, suggested-tasks)
+    const projectedItem = redactSuggestionPrompt(normalizeWidgetTimelineItem(item)); // SHASEO(widgets, suggested-tasks)
     const event: AgentStreamEvent = {
       type: "timeline",
       item: projectedItem,
@@ -8785,21 +8785,21 @@ export class AgentManager {
       },
     );
     this.reportUnpublished(agentId, result);
-    this.noteSearchableChange(agentId, projectedItem); // OTTO(chat-search)
+    this.noteSearchableChange(agentId, projectedItem); // SHASEO(chat-search)
     const activityAgent = this.agents.get(agentId);
     if (activityAgent && !activityAgent.internal) {
-      this.ottoActivity?.recordTimeline(agentId, projectedItem, turnId); // OTTO(activity)
+      this.shaseoActivity?.recordTimeline(agentId, projectedItem, turnId); // SHASEO(activity)
     }
   }
 
-  // OTTO(chat-search): coalesce writes; no disk or worker traffic in the live stream path.
+  // SHASEO(chat-search): coalesce writes; no disk or worker traffic in the live stream path.
   private noteSearchableChange(agentId: string, item: AgentTimelineItem): void {
     if (
-      this.ottoChatSearch &&
+      this.shaseoChatSearch &&
       (item.type === "user_message" || item.type === "assistant_message") &&
       !this.agents.get(agentId)?.internal
     ) {
-      this.ottoChatSearch.changed(agentId);
+      this.shaseoChatSearch.changed(agentId);
     }
   }
 
@@ -9305,7 +9305,7 @@ export class AgentManager {
     options: NormalizeConfigOptions = {},
   ): Promise<AgentSessionConfig> {
     const normalized: AgentSessionConfig = { ...this.withConvertedOptions(config) };
-    delete normalized.daemonAppendSystemPrompt; // OTTO(knowledge): runtime instructions must not reenter stored/imported config.
+    delete normalized.daemonAppendSystemPrompt; // SHASEO(knowledge): runtime instructions must not reenter stored/imported config.
 
     // Always resolve cwd to absolute path for consistent history file lookup
     if (normalized.cwd) {
@@ -9424,11 +9424,11 @@ export class AgentManager {
         mcpAuthToken,
       }),
     );
-    // OTTO(knowledge): compose fresh metadata for create/resume/import/refresh;
+    // SHASEO(knowledge): compose fresh metadata for create/resume/import/refresh;
     // never persist the index or mutate the provider-neutral stored config.
     const launchConfig = await appendKnowledgeSessionPrompt({
       config: baseLaunchConfig,
-      source: this.ottoKnowledgePrompt,
+      source: this.shaseoKnowledgePrompt,
       workspaceId: options.workspaceId,
       purpose: options.purpose,
       toolsEnabled: generalEnabled,
@@ -9439,8 +9439,8 @@ export class AgentManager {
           "Project Knowledge catalog is unavailable",
         ),
     });
-    // OTTO(profile-memory): only the transient provider prompt receives accrued lessons.
-    const profile = storedConfig.ottoProfile;
+    // SHASEO(profile-memory): only the transient provider prompt receives accrued lessons.
+    const profile = storedConfig.shaseoProfile;
     if (profile && this.profileMemory) {
       const brief = await this.profileMemory.resolveBriefForSpawn({
         personalityId: profile.id,
@@ -9499,12 +9499,13 @@ export class AgentManager {
   }
 
   private applyDaemonAppendSystemPrompt(config: AgentSessionConfig): AgentSessionConfig {
-    // OTTO(agent-teams): snapshots survive resume; explicitly authored chat instructions take precedence.
+    // SHASEO(agent-teams): snapshots survive resume; explicitly authored chat instructions take precedence.
     const daemonAppendSystemPrompt =
-      config.ottoProfile?.respectGlobal === false ? "" : this.appendSystemPrompt.trim();
+      config.shaseoProfile?.respectGlobal === false ? "" : this.appendSystemPrompt.trim();
     const next = { ...config };
-    if (!next.systemPrompt && next.ottoProfile?.prompt) next.systemPrompt = next.ottoProfile.prompt;
-    delete next.ottoProfile;
+    if (!next.systemPrompt && next.shaseoProfile?.prompt)
+      next.systemPrompt = next.shaseoProfile.prompt;
+    delete next.shaseoProfile;
     delete next.daemonAppendSystemPrompt;
 
     return daemonAppendSystemPrompt
@@ -9589,7 +9590,7 @@ export class AgentManager {
         ...agentIdentityEnv({ agentId, cwd, opening }),
       },
     };
-    // OTTO(connectors): the catalog needs the new session's scope and purpose.
+    // SHASEO(connectors): the catalog needs the new session's scope and purpose.
     await this.attachLaunchPaseoTools({
       context,
       agentId,
@@ -9623,13 +9624,13 @@ export class AgentManager {
   }
 
   private async attachLaunchPaseoTools(options: {
-    scope: { cwd: string; purpose?: PluginSessionOpenRequest["purpose"] }; // OTTO(connectors)
+    scope: { cwd: string; purpose?: PluginSessionOpenRequest["purpose"] }; // SHASEO(connectors)
     context: AgentLaunchContext;
     agentId: string;
     paseoToolPolicy: ProviderPaseoToolsPolicy | undefined;
     toolSupport: ReturnType<AgentManager["resolveSessionToolSupport"]>;
   }): Promise<void> {
-    const { scope, context, agentId, paseoToolPolicy, toolSupport } = options; // OTTO(connectors)
+    const { scope, context, agentId, paseoToolPolicy, toolSupport } = options; // SHASEO(connectors)
     const { voiceActive, generalEnabled, useNativeTools } = toolSupport;
     if (
       this.paseoToolCatalogFactory &&
@@ -9639,8 +9640,8 @@ export class AgentManager {
       const catalog = await this.paseoToolCatalogFactory({
         callerAgentId: agentId,
         paseoToolPolicy,
-        callerCwd: scope.cwd, // OTTO(connectors): use the actual new-session scope before registry publication.
-        callerPurpose: scope.purpose ?? "interactive", // OTTO(connectors)
+        callerCwd: scope.cwd, // SHASEO(connectors): use the actual new-session scope before registry publication.
+        callerPurpose: scope.purpose ?? "interactive", // SHASEO(connectors)
         ...(useNativeTools && voiceActive && !generalEnabled ? { voiceOnly: true } : {}),
       });
       if (useNativeTools) context.paseoTools = catalog;
@@ -9675,7 +9676,7 @@ export class AgentManager {
       this,
       launchContext.paseoTools ? stripInternalPaseoMcpServer(merged) : merged,
       launchContext,
-    ); // OTTO(workflows): ordinary sessions keep the same object and path.
+    ); // SHASEO(workflows): ordinary sessions keep the same object and path.
   }
 
   private async requireAvailableClient(options: { provider: AgentProvider }): Promise<AgentClient> {

@@ -1,4 +1,4 @@
-// OTTO(identity): test the installed Otto identity.
+// SHASEO(identity): test the installed Shaseo identity.
 import { describe, expect, it } from "vitest";
 import {
   DaemonConnectionRegistrationError,

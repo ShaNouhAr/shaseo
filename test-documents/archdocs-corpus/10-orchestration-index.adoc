@@ -1,15 +1,15 @@
 = Orchestration - Architecture Index
 :description: Master table of contents for the agentic orchestration system: every subsystem needed to make user-authored agent graphs real.
 
-This is the architecture record for *Orchestration* - Otto's system for executing
+This is the architecture record for *Orchestration* - Shaseo's system for executing
 user-authored graphs of AI agents across every provider, local models included. It is
 deliberately kept as its own 10-series page set: the feature is in build, and merging it
-into the link:00-index.html[main Otto set] is a later step (renumber, link from the
+into the link:00-index.html[main Shaseo set] is a later step (renumber, link from the
 master ToC, fold subsystem gotchas into `docs/`).
 
 [IMPORTANT]
 ====
-*Two engines, one projection - and this set is being reconciled to code.* Otto executes
+*Two engines, one projection - and this set is being reconciled to code.* Shaseo executes
 orchestrations two ways, discriminated by `Run.kind`:
 link:13-orchestration-runs.html[*phase runs*] (a conducting agent declares a typed plan) and
 link:14-orchestration-graphs.html[*graph runs*] (the daemon executes a user-authored DAG
@@ -42,7 +42,7 @@ the graphs actually work, and which templates to build - is `projects/graph-temp
 
 An *orchestration* is one execution of a *graph*: a user-authored, host-level template
 of agent nodes wired together, which the daemon executes deterministically in a real
-workspace. Every node is an ordinary Otto agent with a personality, a model, a tool
+workspace. Every node is an ordinary Shaseo agent with a personality, a model, a tool
 authority and a working directory. The root node hosts the chat you watch.
 
 The thesis in one line: *an orchestration is a decision the user fixes in advance that
@@ -131,9 +131,9 @@ built; do not read rows here as shipped. Bold entries have a dedicated section i
 * **4.3 Pause & interrupt** - gate suspension, typed resume payloads, rehydration on boot
 * **4.4 Orphan reclamation** - leases, visibility timeouts, adopting a still-live agent
 
-=== 5. Agent binding (Otto's differentiator)
+=== 5. Agent binding (Shaseo's differentiator)
 * **5.1 Seat resolution** - team role → personality → bare model, with snapshot semantics
-* **5.2 Tool authority** - per-node allowlist over the eight Otto tool groups, read-only
+* **5.2 Tool authority** - per-node allowlist over the eight Shaseo tool groups, read-only
 * **5.3 Environment isolation** - shared cwd vs per-node worktree, ports, env
 * **5.4 Prompt assembly** - brief, node instruction, upstream material, artifact refs
 * **5.5 Lifecycle** - spawn, whole-subtree settle, output extraction, failure detection
@@ -147,7 +147,7 @@ built; do not read rows here as shipped. Bold entries have a dedicated section i
 
 === 7. Data plane
 * **7.1 Node output contract** - summary, artifacts, structured fields, evidence
-* **7.2 Artifact references** - workspace files vs Otto artifacts; addressing and reads
+* **7.2 Artifact references** - workspace files vs Shaseo artifacts; addressing and reads
 * **7.3 Structured output** - declaring a node's output schema, and what enforces it
 * 7.4 Retention - how long node outputs and evidence live
 

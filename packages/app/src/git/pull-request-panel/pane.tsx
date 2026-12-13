@@ -1,8 +1,8 @@
 import { useCallback, useMemo, useState } from "react";
 import {
-  withOttoBitbucketPrContext,
-  OttoBitbucketThreadAction,
-} from "@/otto/bitbucket/thread-actions"; // OTTO(bitbucket): isolated optional discussion controls.
+  withShaseoBitbucketPrContext,
+  ShaseoBitbucketThreadAction,
+} from "@/shaseo/bitbucket/thread-actions"; // SHASEO(bitbucket): isolated optional discussion controls.
 import { Image, Pressable, Text, View, type ViewStyle } from "react-native";
 import { StyleSheet, withUnistyles } from "react-native-unistyles";
 import CircleCheck from "lucide-react-native/icons/circle-check";
@@ -475,7 +475,7 @@ export function PullRequestPane({
       })
     : null;
 
-  return withOttoBitbucketPrContext(
+  return withShaseoBitbucketPrContext(
     { serverId, cwd, number: data.number, forge: data.forge },
     <PullRequestPaneSplit activityOpen={activityOpen}>
       <>
@@ -617,7 +617,7 @@ export function PullRequestPane({
           : null}
       </View>
     </PullRequestPaneSplit>,
-  ); // OTTO(bitbucket): preserve the canonical PR pane and refresh owner.
+  ); // SHASEO(bitbucket): preserve the canonical PR pane and refresh owner.
 }
 
 function stateLabelStyle(state: PrState) {
@@ -1107,7 +1107,7 @@ function ThreadBlock({
             brandLabel={brandLabel}
             onAddToChat={onAddToChat}
           />
-          <OttoBitbucketThreadAction thread={thread} /> {/* OTTO(bitbucket) */}
+          <ShaseoBitbucketThreadAction thread={thread} /> {/* SHASEO(bitbucket) */}
           {replies.length > 0 ? (
             <View style={styles.replyRail}>
               {replies.map((reply) => (

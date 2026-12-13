@@ -1,7 +1,7 @@
 const { getDefaultConfig } = require("expo/metro-config");
 const { resolve } = require("metro-resolver");
 const path = require("path");
-const { metroResourcePolicy } = require("./otto/metro-resource-policy.cjs"); // OTTO(metro-resources): bounded Windows work and preserved upstream exclusions.
+const { metroResourcePolicy } = require("./shaseo/metro-resource-policy.cjs"); // SHASEO(metro-resources): bounded Windows work and preserved upstream exclusions.
 
 const projectRoot = __dirname;
 const appNodeModulesRoot = path.resolve(projectRoot, "node_modules");
@@ -29,8 +29,8 @@ const resourcePolicy = metroResourcePolicy({
   platform: process.platform,
   maxWorkers: config.maxWorkers,
   blockList: config.resolver.blockList,
-}); // OTTO(metro-resources): generated output and runtime state never become watched source copies.
-config.maxWorkers = resourcePolicy.maxWorkers; // OTTO(metro-resources)
+}); // SHASEO(metro-resources): generated output and runtime state never become watched source copies.
+config.maxWorkers = resourcePolicy.maxWorkers; // SHASEO(metro-resources)
 
 // Inline requires: a named, default or namespace import becomes a `require` at each use, so a
 // module evaluates when the code that uses it first runs, not when the bundle loads. Cold start
@@ -68,7 +68,7 @@ config.resolver.extraNodeModules = {
 };
 config.resolver.blockList = [
   ...resourcePolicy.blockList,
-  new RegExp( // OTTO(metro-resources): extend, never replace, Expo's exclusions.
+  new RegExp( // SHASEO(metro-resources): extend, never replace, Expo's exclusions.
     `(^${escapedAppSrcRoot}${pathSeparatorPattern}.*\\.(test|spec)\\.(ts|tsx)$|${pathSeparatorPattern}__tests__${pathSeparatorPattern}.*)$`,
   ),
 ];
@@ -107,10 +107,10 @@ function resolveWithCustomWebOverlay(context, moduleName, platform) {
   return defaultResolveRequest(context, moduleName, platform);
 }
 
-// OTTO(storage): Paseo-named storage keys resolve to the names version 0.9 stored
-// data under; see src/otto/async-storage.ts. The wrapper itself gets the real module.
+// SHASEO(storage): Paseo-named storage keys resolve to the names version 0.9 stored
+// data under; see src/shaseo/async-storage.ts. The wrapper itself gets the real module.
 const ASYNC_STORAGE_MODULE = "@react-native-async-storage/async-storage";
-const OTTO_ASYNC_STORAGE_MODULE = path.resolve(__dirname, "src/otto/async-storage.ts");
+const SHASEO_ASYNC_STORAGE_MODULE = path.resolve(__dirname, "src/shaseo/async-storage.ts");
 
 config.resolver.resolveRequest = (context, moduleName, platform) => {
   if (
@@ -121,12 +121,12 @@ config.resolver.resolveRequest = (context, moduleName, platform) => {
   ) {
     return defaultResolveRequest(context, moduleName.replace(/-prod$/, "-profiling"), platform);
   }
-  // OTTO(storage): app imports of AsyncStorage go through Otto's key-mapping wrapper.
+  // SHASEO(storage): app imports of AsyncStorage go through Shaseo's key-mapping wrapper.
   if (
     moduleName === ASYNC_STORAGE_MODULE &&
-    path.resolve(context.originModulePath) !== OTTO_ASYNC_STORAGE_MODULE
+    path.resolve(context.originModulePath) !== SHASEO_ASYNC_STORAGE_MODULE
   ) {
-    return defaultResolveRequest(context, OTTO_ASYNC_STORAGE_MODULE, platform);
+    return defaultResolveRequest(context, SHASEO_ASYNC_STORAGE_MODULE, platform);
   }
   if (isFdroidBuild && platform === "android" && fdroidModuleOverrides[moduleName]) {
     return resolveWithCustomWebOverlay(context, fdroidModuleOverrides[moduleName], platform);

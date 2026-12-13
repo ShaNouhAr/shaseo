@@ -4,8 +4,8 @@ import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import pino from "pino";
-// OTTO(paseo-version): mirror bootstrap's API version when checking Paseo plugins.
-import { OTTO_PASEO_BASE_VERSION } from "../packages/protocol/dist/otto/identity.js";
+// SHASEO(paseo-version): mirror bootstrap's API version when checking Paseo plugins.
+import { SHASEO_PASEO_BASE_VERSION } from "../packages/protocol/dist/shaseo/identity.js";
 import {
   builtinPlugins,
   resolveBuiltinPluginsRoot,
@@ -30,12 +30,12 @@ test("built output compiles and starts every listed built-in", async () => {
   const { version } = JSON.parse(
     await readFile(path.join(repoRoot, "packages/server/package.json"), "utf8"),
   );
-  // OTTO(provider-home): match the daemon's resolved <home>/plugin-settings layout.
+  // SHASEO(provider-home): match the daemon's resolved <home>/plugin-settings layout.
   const scratch = path.join(repoRoot, ".tmp");
   await mkdir(scratch, { recursive: true });
   const hostHome = await mkdtemp(path.join(scratch, "builtin-dist-home-"));
   const settingsDirectory = path.join(hostHome, "plugin-settings");
-  const runtime = new PluginRuntime(pino({ level: "silent" }), OTTO_PASEO_BASE_VERSION, {
+  const runtime = new PluginRuntime(pino({ level: "silent" }), SHASEO_PASEO_BASE_VERSION, {
     settingsDirectory,
   });
   runtime.bindPaseoSessionHost({
@@ -75,11 +75,11 @@ test("built output compiles and starts every listed built-in", async () => {
       assert.ok(bundles.serverBundle, `${id} must compile a server bundle`);
       await runtime.startBuiltinPlugin({ id, directory });
       assert.ok(runtime.catalog().some((plugin) => plugin.id === id));
-      // OTTO(brain-provider): a compiled screen bundle alone is not a registered chat provider.
-      if (id === "otto-brain") {
+      // SHASEO(brain-provider): a compiled screen bundle alone is not a registered chat provider.
+      if (id === "shaseo-brain") {
         const provider = runtime
           .getProviderRegistrations(id)
-          .find((entry) => entry.id === "otto-brain");
+          .find((entry) => entry.id === "shaseo-brain");
         assert.ok(provider, "The packaged Brain plugin must register its stable provider ID");
         assert.equal(provider.label, "Shaseo Brain");
         assert.equal(provider.iconPath, "brain.svg");

@@ -23,7 +23,7 @@ import { useDaemonStatus } from "@/desktop/hooks/use-daemon-status";
 import { useDesktopSettings, type DesktopSettings } from "@/desktop/settings/desktop-settings";
 import { resolveAppVersion } from "@/utils/app-version";
 import { CODE_SURFACE_DATASET } from "@/styles/code-surface";
-import { OTTO_DOCS_URL } from "@getpaseo/protocol/otto/identity";
+import { SHASEO_DOCS_URL } from "@getpaseo/protocol/shaseo/identity";
 
 type DesktopDaemonSettings = DesktopSettings["daemon"];
 
@@ -479,7 +479,7 @@ export function LocalDaemonSection() {
   );
 }
 
-const ADVANCED_DAEMON_SETTINGS_URL = `${OTTO_DOCS_URL}/configuration.md`; // OTTO(identity)
+const ADVANCED_DAEMON_SETTINGS_URL = `${SHASEO_DOCS_URL}/configuration.md`; // SHASEO(identity)
 
 const styles = StyleSheet.create((theme) => ({
   actionGroup: {

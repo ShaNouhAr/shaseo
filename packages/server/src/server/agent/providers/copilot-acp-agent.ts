@@ -1,5 +1,5 @@
 import type { Logger } from "pino";
-import { generateCopilotContextText } from "../../otto/context-management/copilot-generation.js"; // OTTO(context-generation): native SDK utility denies every tool; normal ACP chats stay unchanged.
+import { generateCopilotContextText } from "../../shaseo/context-management/copilot-generation.js"; // SHASEO(context-generation): native SDK utility denies every tool; normal ACP chats stay unchanged.
 import type { SessionConfigOption } from "@agentclientprotocol/sdk";
 
 import type {
@@ -103,11 +103,11 @@ function readCopilotVersionLabel(output: string): string | undefined {
 export class CopilotACPAgentClient extends ACPAgentClient {
   readonly installation: AgentClientInstallation;
 
-  ottoGenerateContextText(
+  shaseoGenerateContextText(
     input: Parameters<typeof generateCopilotContextText>[0],
   ): Promise<string> {
     return generateCopilotContextText(input, this.runtimeSettings);
-  } // OTTO(context-generation)
+  } // SHASEO(context-generation)
   constructor(options: CopilotACPAgentClientOptions) {
     super({
       provider: "copilot",

@@ -1,4 +1,4 @@
-# OTTO(ci): line-ending rules for Windows builds and bundled binary models.
+# SHASEO(ci): line-ending rules for Windows builds and bundled binary models.
 # Normalize all text files to LF so Windows checkouts (core.autocrlf=true)
 # match what CI checks: oxfmt flags CRLF working-tree files, making local
 # `npm run format:check` fail on files that are clean in the index.

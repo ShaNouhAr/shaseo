@@ -1,0 +1,5 @@
+{
+  "id": "shaseo-speech",
+  "name": "Shaseo Speech",
+  "requirements": { "paseo": ">=0.12.0" }
+}

@@ -3,24 +3,24 @@ import { randomBytes } from "node:crypto";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { ConnectorHost } from "../../../otto/connectors/host.js";
-import { FileIntegrationRegistry } from "../../../otto/integrations/registry.js";
-import { IntegrationAuthorizationSecrets } from "../../../otto/integrations/authorization-secrets.js";
+import { ConnectorHost } from "../../../shaseo/connectors/host.js";
+import { FileIntegrationRegistry } from "../../../shaseo/integrations/registry.js";
+import { IntegrationAuthorizationSecrets } from "../../../shaseo/integrations/authorization-secrets.js";
 import { encryptedVault } from "../../integrations/vault.js";
-import { GOOGLE_CONNECTOR_IDENTITY_SCOPES } from "../../../otto/connectors/google/google-connector-scopes.js";
+import { GOOGLE_CONNECTOR_IDENTITY_SCOPES } from "../../../shaseo/connectors/google/google-connector-scopes.js";
 import {
   connectorChallenge,
   saveGoogleClient,
   seal,
   GOOGLE_CONNECTOR_SERVICES,
-} from "@getpaseo/plugin/otto/connectors";
+} from "@getpaseo/plugin/shaseo/connectors";
 it("keeps three verified Gmail accounts independent with sending disabled", async () => {
   const root = await mkdtemp(join(tmpdir(), "gmail-"));
   const key = join(root, "key");
   await writeFile(key, randomBytes(32));
   vi.stubEnv("SHASEO_PUBLIC_URL", "");
   vi.stubEnv("SHASEO_GOOGLE_OAUTH_CLIENT_FILE", undefined);
-  vi.stubEnv("OTTO_GOOGLE_OAUTH_CLIENT_FILE", undefined);
+  vi.stubEnv("SHASEO_GOOGLE_OAUTH_CLIENT_FILE", undefined);
   let account = 0;
   const gmail = GOOGLE_CONNECTOR_SERVICES.find((s) => s.id === "gmail")!;
   const host = new ConnectorHost({

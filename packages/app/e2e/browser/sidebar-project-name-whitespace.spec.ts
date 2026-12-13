@@ -1,4 +1,4 @@
-// OTTO(identity): match Otto product copy and documentation URLs.
+// SHASEO(identity): match Shaseo product copy and documentation URLs.
 import { randomUUID } from "node:crypto";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";

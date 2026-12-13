@@ -107,7 +107,7 @@ export function createAllowCommand(connect: PermitClientConnector = connectToDae
         const error: CommandError = {
           code: "AGENT_NOT_FOUND",
           message: `Agent not found: ${agentIdOrPrefix}`,
-          // OTTO(identity)
+          // SHASEO(identity)
           details: 'Use "shaseo ls" to list available agents',
         };
         throw error;
@@ -160,7 +160,7 @@ export function createAllowCommand(connect: PermitClientConnector = connectToDae
             const error: CommandError = {
               code: "PERMISSION_RESPONSE_UNCONFIRMED",
               message: `Permission response unconfirmed for request ${permission.id}: ${message}`,
-              // OTTO(identity)
+              // SHASEO(identity)
               details: 'Use "shaseo permit ls" to check whether the request is still pending',
             };
             throw error;

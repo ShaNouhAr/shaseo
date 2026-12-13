@@ -1,5 +1,5 @@
-import { SpeechChatToggle } from "@/otto/speech/chat-toggle"; // OTTO(speech): per-chat auto-read, independent of composer delivery.
-import { useWidgetComposerDraft } from "@/otto/widgets/composer-draft"; // OTTO(widgets)
+import { SpeechChatToggle } from "@/shaseo/speech/chat-toggle"; // SHASEO(speech): per-chat auto-read, independent of composer delivery.
+import { useWidgetComposerDraft } from "@/shaseo/widgets/composer-draft"; // SHASEO(widgets)
 import {
   useComposerEditingSession,
   useComposerFullscreen,
@@ -85,7 +85,7 @@ import {
   type DraftAgentControlsProps,
 } from "@/composer/agent-controls";
 import { ContextWindowMeter } from "@/components/context-window-meter";
-import { ComposerUsageSlotProvider } from "@/otto/ui/composer-usage-slot"; // OTTO(usage-button): one existing meter, immediately before the model picker.
+import { ComposerUsageSlotProvider } from "@/shaseo/ui/composer-usage-slot"; // SHASEO(usage-button): one existing meter, immediately before the model picker.
 import { useImageAttachmentPicker } from "@/hooks/use-image-attachment-picker";
 import {
   selectAgentSentMessages,
@@ -207,8 +207,8 @@ import { useCheckoutPrStatusQuery } from "@/git/use-pr-status-query";
 import { getForgePresentation } from "@/git/forge";
 import { ForgeBrandIcon } from "@/git/forge-icon";
 import { useComposerForgeAutoAttach } from "./forge-auto-attach";
-import { PromptSuggestionAction } from "@/otto/chat/prompt-suggestion-controls"; // OTTO(prompt-suggestions)
-import { takePromptSuggestion, usePromptSuggestions } from "@/otto/chat/prompt-suggestions"; // OTTO(prompt-suggestions)
+import { PromptSuggestionAction } from "@/shaseo/chat/prompt-suggestion-controls"; // SHASEO(prompt-suggestions)
+import { takePromptSuggestion, usePromptSuggestions } from "@/shaseo/chat/prompt-suggestions"; // SHASEO(prompt-suggestions)
 import { readClipboardImage } from "./clipboard-image";
 import { normalizeNativePastedImages, type NativePastedFile } from "./native-pasted-image";
 import { PluginResourceAttachmentPill, usePluginAttachmentPicker } from "@/plugins";
@@ -1412,7 +1412,7 @@ function ComposerContentImpl({
     writable: inputMode === "chat" && isConnected && !readOnly && !isComposerLocked,
     textSource,
     replaceText: replaceUserInput,
-  }); // OTTO(widgets): normal edit and submit ownership.
+  }); // SHASEO(widgets): normal edit and submit ownership.
   const insertUserInput = useCallback(
     (text: string) => {
       const input = messageInputRef.current;
@@ -2134,7 +2134,7 @@ function ComposerContentImpl({
     [attachments, buildOutgoingAttachments, runComposerClientCommand, sendMessageWithContent],
   );
 
-  // OTTO(prompt-suggestions): Paseo 0.18 no longer tracks here whether the draft has text.
+  // SHASEO(prompt-suggestions): Paseo 0.18 no longer tracks here whether the draft has text.
   const hasText = useSyncExternalStore(
     textSource.subscribe,
     () => textSource.getSnapshot().trim().length > 0,
@@ -2142,7 +2142,7 @@ function ComposerContentImpl({
   );
   const hasSendableContent = hasText || selectedAttachments.length > 0;
 
-  // OTTO(prompt-suggestions): predictions become ordinary editable drafts on acceptance.
+  // SHASEO(prompt-suggestions): predictions become ordinary editable drafts on acceptance.
   const prediction = usePromptSuggestions((state) => state.hosts.get(serverId)?.get(agentId));
   const promptSuggestion =
     appSettings.promptSuggestionsEnabled &&
@@ -2175,7 +2175,7 @@ function ComposerContentImpl({
   const handleCommandKeyPress = useCallback(
     (event: ComposerKeyPressEvent) => {
       if (autocompleteRef.current?.onKeyPress(event)) return true;
-      // OTTO(prompt-suggestions): Tab on an empty input accepts the prediction.
+      // SHASEO(prompt-suggestions): Tab on an empty input accepts the prediction.
       if (event.isPlainTab && event.input.text === "" && acceptSuggestion()) {
         event.preventDefault();
         return true;
@@ -2289,7 +2289,7 @@ function ComposerContentImpl({
       agentState.sessionMetrics,
       controlSizing,
     ],
-  ); // OTTO(usage-button)
+  ); // SHASEO(usage-button)
   const beforeVoiceContent = useMemo(
     () =>
       hasAgent ? (
@@ -2301,7 +2301,7 @@ function ComposerContentImpl({
         </>
       ) : null,
     [hasAgent, serverId, agentId, mode.showVoice, promptSuggestion, useSuggestion],
-  ); // OTTO(speech) OTTO(prompt-suggestions)
+  ); // SHASEO(speech) SHASEO(prompt-suggestions)
 
   const hasGithubAttachment = useMemo(
     () => selectedAttachments.some((attachment) => forgeItemKey(attachment) !== null),
@@ -2410,7 +2410,7 @@ function ComposerContentImpl({
     });
     return controls ? (
       <ComposerInputProvider value={composerInput}>
-        {/* OTTO(usage-button) */}
+        {/* SHASEO(usage-button) */}
         <ComposerUsageSlotProvider value={usageMeter}>{controls}</ComposerUsageSlotProvider>
       </ComposerInputProvider>
     ) : null;
@@ -2658,7 +2658,7 @@ function ComposerContentImpl({
         onPasteImages={mode.showAttachments ? handleNativePasteImages : undefined}
         client={client}
         isReadyForDictation={isDictationReady}
-        placeholder={promptSuggestion ?? messagePlaceholder} // OTTO(prompt-suggestions)
+        placeholder={promptSuggestion ?? messagePlaceholder} // SHASEO(prompt-suggestions)
         autoFocus={messageInputAutoFocus}
         autoFocusKey={`${serverId}:${agentId}:${autoFocusKey ?? ""}`}
         disabled={isSubmitLoading}
@@ -2707,7 +2707,7 @@ function ComposerContentImpl({
         focusMessageInputForKeyboardAction={focusMessageInputForKeyboardAction}
       />
       <View
-        testID="otto-composer-drop-target" // OTTO(editor): retain Composer attachment semantics here.
+        testID="shaseo-composer-drop-target" // SHASEO(editor): retain Composer attachment semantics here.
         style={
           isFullscreen ? animatedStaticStyles.fullscreenContainer : animatedStaticStyles.container
         }
@@ -2860,7 +2860,7 @@ const styles = StyleSheet.create((theme: Theme) => ({
     flexShrink: 0,
     alignItems: "center",
     justifyContent: "center",
-    marginLeft: theme.spacing[1], // OTTO(usage-button): match the controls row's gap on both sides.
+    marginLeft: theme.spacing[1], // SHASEO(usage-button): match the controls row's gap on both sides.
   },
   voiceModeDisc: {
     width: TOOLBAR_DISC_SIZE,

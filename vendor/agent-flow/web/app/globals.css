@@ -1,4 +1,4 @@
-/* OTTO PATCH: scan only this pinned renderer, independent of checkout/scratch files. */
+/* SHASEO PATCH: scan only this pinned renderer, independent of checkout/scratch files. */
 @import 'tailwindcss' source(none);
 @source '../';
 @import 'tw-animate-css';

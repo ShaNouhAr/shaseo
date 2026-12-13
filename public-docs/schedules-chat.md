@@ -6,7 +6,7 @@ order: 26
 category: Schedules
 ---
 
-<!-- OTTO(website): retain Shaseo public site and manual content. -->
+<!-- SHASEO(website): retain Shaseo public site and manual content. -->
 
 # Schedules from chat
 

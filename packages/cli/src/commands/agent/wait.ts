@@ -100,7 +100,7 @@ export function buildWaitResult(args: {
   const { state, resolvedAgentId, recentActivity, timeoutLabel } = args;
 
   if (state.status === "timeout") {
-    // OTTO(identity)
+    // SHASEO(identity)
     const timeoutMessage = timeoutLabel
       ? `Agent did not finish within ${timeoutLabel}. Run \`shaseo wait ${resolvedAgentId}\` again to keep waiting.`
       : `Agent wait timed out. Run \`shaseo wait ${resolvedAgentId}\` again to keep waiting.`;
@@ -160,7 +160,7 @@ export async function runWaitCommand(
     throw {
       code: "MISSING_AGENT_ID",
       message: "Agent ID is required",
-      // OTTO(identity)
+      // SHASEO(identity)
       details: "Usage: shaseo agent wait <id>",
     } satisfies CommandError;
   }

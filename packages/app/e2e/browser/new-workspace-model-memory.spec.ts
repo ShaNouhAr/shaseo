@@ -1,4 +1,4 @@
-import { unassignedRoster } from "../support/helpers/otto-provider-roster"; // OTTO(profiles)
+import { unassignedRoster } from "../support/helpers/shaseo-provider-roster"; // SHASEO(profiles)
 import { mkdtemp, rename, rm, symlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -24,7 +24,7 @@ import {
   expectRememberedModel,
 } from "../support/helpers/model-memory";
 
-// OTTO(agent-teams): exercise ordinary provider preferences on a host without a Chatter override.
+// SHASEO(agent-teams): exercise ordinary provider preferences on a host without a Chatter override.
 test.use({ e2eDaemonConfig: { daemon: unassignedRoster } });
 
 const PROVIDER = "model-memory-diagnostic";

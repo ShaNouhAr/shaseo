@@ -1534,7 +1534,7 @@ function WebStreamViewport(props: StreamRenderInput & { isMobileBreakpoint: bool
   useEffect(() => {
     const handle: StreamViewportHandle = {
       focus: () => scrollContainerRef.current?.focus({ preventScroll: true }),
-      // OTTO(action-groups): detail expansion is reader-owned, never a request for the bottom.
+      // SHASEO(action-groups): detail expansion is reader-owned, never a request for the bottom.
       holdReadingPosition: () => {
         stopFollowingOutputFromUserIntent();
         const container = scrollContainerRef.current;
@@ -1580,7 +1580,7 @@ function WebStreamViewport(props: StreamRenderInput & { isMobileBreakpoint: bool
     scheduleStickToBottom,
     scrollToMessage,
     stopFollowingOutputFromUserIntent,
-    readingAnchor, // OTTO(action-groups)
+    readingAnchor, // SHASEO(action-groups)
     viewportRef,
   ]);
 

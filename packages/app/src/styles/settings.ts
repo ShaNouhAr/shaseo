@@ -1,7 +1,7 @@
 import { StyleSheet } from "react-native-unistyles";
 
 export const settingsStyles = StyleSheet.create((theme) => ({
-  // OTTO(settings): shared typography for plugin rows.
+  // SHASEO(settings): shared typography for plugin rows.
   rowTitle: {
     color: theme.colors.foreground,
     fontSize: theme.fontSize.base,

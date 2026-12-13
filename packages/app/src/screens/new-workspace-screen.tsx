@@ -318,7 +318,7 @@ type NewWorkspaceComposerState = NonNullable<
 >;
 
 interface WorkspaceDraftSubmissionConfig {
-  labels?: Record<string, string>; // OTTO(chat-profile): carry explicit identity into background creation.
+  labels?: Record<string, string>; // SHASEO(chat-profile): carry explicit identity into background creation.
   cwd: string;
   provider: AgentProvider;
   modeId: string | null;
@@ -1902,7 +1902,7 @@ const styles = StyleSheet.create((theme) => ({
     color: theme.colors.foreground,
   },
 }));
-import { chatProfileLabels } from "@/otto/chat/identity/profile-binding"; // OTTO(chat-profile): persist only explicitly assigned appearance with agent creation.
+import { chatProfileLabels } from "@/shaseo/chat/identity/profile-binding"; // SHASEO(chat-profile): persist only explicitly assigned appearance with agent creation.
 
 /**
  * The ref picker's branch, change-request, and forge-wording queries. Default branch suggestions

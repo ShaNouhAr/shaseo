@@ -5,12 +5,12 @@ import { createStub } from "../../test-utils/class-mocks.js";
 import { findByType } from "../../test-utils/session-stubs.js";
 import type { SessionOutboundMessage } from "../../messages.js";
 import type { ScheduleService } from "../../schedule/service.js";
-import { OttoStoredSchedule } from "@getpaseo/plugin/otto/schedules";
+import { ShaseoStoredSchedule } from "@getpaseo/plugin/shaseo/schedules";
 import { SessionOutboundMessageSchema } from "@getpaseo/protocol/messages";
 
-// OTTO(schedules): prove extended internal records never widen an old client's wire union.
+// SHASEO(schedules): prove extended internal records never widen an old client's wire union.
 function record() {
-  return OttoStoredSchedule.parse({
+  return ShaseoStoredSchedule.parse({
     id: "schedule",
     name: "Review",
     prompt: "Review",
@@ -25,7 +25,7 @@ function record() {
     expiresAt: null,
     maxRuns: null,
     runs: [],
-    otto: {
+    shaseo: {
       version: 1,
       scope: { hostId: "host", projectId: "project" },
       location: "repository",
@@ -68,7 +68,7 @@ describe("ScheduleSession", () => {
     await session.handleScheduleListRequest({ type: "schedule/list", requestId: "list" });
     const listed = findByType(emitted, "schedule/list/response");
     expect(listed?.payload.schedules.map((row) => row.id)).toEqual(["schedule"]);
-    expect(listed?.payload.schedules[0]).not.toHaveProperty("otto");
+    expect(listed?.payload.schedules[0]).not.toHaveProperty("shaseo");
     expect(SessionOutboundMessageSchema.safeParse(listed).success).toBe(true);
     await session.handleScheduleInspectRequest({
       type: "schedule/inspect",

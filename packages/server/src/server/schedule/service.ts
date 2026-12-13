@@ -1,5 +1,5 @@
-import { presentationLabel } from "@getpaseo/protocol/otto/agent-teams"; // OTTO(schedule-profiles)
-import { scheduleProfile, type ResolveRole } from "../otto/agent-profiles/role-selection.js"; // OTTO(schedule-profiles)
+import { presentationLabel } from "@getpaseo/protocol/shaseo/agent-teams"; // SHASEO(schedule-profiles)
+import { scheduleProfile, type ResolveRole } from "../shaseo/agent-profiles/role-selection.js"; // SHASEO(schedule-profiles)
 import { formatSystemNotificationPrompt } from "../agent/agent-messages/index.js";
 import { randomUUID } from "node:crypto";
 import { stat } from "node:fs/promises";
@@ -27,7 +27,7 @@ import type {
   ScheduleTarget,
   StoredSchedule,
   UpdateScheduleInput,
-} from "../otto/schedules/types.js"; // OTTO(schedules): internal targets; old wire schemas stay unchanged.
+} from "../shaseo/schedules/types.js"; // SHASEO(schedules): internal targets; old wire schemas stay unchanged.
 import type {
   UpdateScheduleNewAgentConfig,
   StoredSchedule as PaseoSchedule,
@@ -40,16 +40,16 @@ import type {
   ScheduleSettlement,
   ScheduleAdmission,
   ScheduleTurnFactory,
-} from "../otto/schedules/types.js";
-import { requirePaseoSchedule } from "../otto/schedules/legacy.js"; // OTTO(schedules): preserve the legacy runner contract.
+} from "../shaseo/schedules/types.js";
+import { requirePaseoSchedule } from "../shaseo/schedules/legacy.js"; // SHASEO(schedules): preserve the legacy runner contract.
 import {
   stampScheduleRun,
   recoverScheduleTarget,
   settleScheduleTarget,
   sameScheduleTarget,
-} from "../otto/schedules/lifecycle.js"; // OTTO(schedules): target audit/recovery logic stays owned.
+} from "../shaseo/schedules/lifecycle.js"; // SHASEO(schedules): target audit/recovery logic stays owned.
 import type { FirstAgentContext } from "@getpaseo/protocol/messages";
-import { scheduleNativeResult } from "../otto/schedules/native-result.js"; // OTTO(schedules): exact-turn result, not a later chat's state.
+import { scheduleNativeResult } from "../shaseo/schedules/native-result.js"; // SHASEO(schedules): exact-turn result, not a later chat's state.
 
 const SCHEDULE_TICK_INTERVAL_MS = 1000;
 
@@ -118,7 +118,7 @@ function applyNewAgentConfig(
 ): Extract<ScheduleTarget, { type: "new-agent" }> {
   const config = { ...target.config };
   if (patch.agentProfile !== undefined) {
-    // OTTO(schedule-profiles)
+    // SHASEO(schedule-profiles)
     delete config.personality;
     if (patch.agentProfile) config.agentProfile = patch.agentProfile;
     else delete config.agentProfile;
@@ -182,9 +182,9 @@ function normalizeMaxRuns(value: number | null | undefined): number | null {
 
 function countCompletedRuns(schedule: StoredSchedule): number {
   return (
-    (schedule.otto?.history?.count ?? 0) +
+    (schedule.shaseo?.history?.count ?? 0) +
     schedule.runs.filter((run) => run.status !== "running").length
-  ); // OTTO(schedules): archived terminal attempts still consume the lifetime run limit.
+  ); // SHASEO(schedules): archived terminal attempts still consume the lifetime run limit.
 }
 
 function shouldArchiveScheduleRunWorkspace(input: {
@@ -302,7 +302,7 @@ interface ScheduleWorkspaceCreateInput {
 }
 
 export interface ScheduleServiceOptions {
-  resolveRole?: ResolveRole; // OTTO(schedule-profiles)
+  resolveRole?: ResolveRole; // SHASEO(schedule-profiles)
   paseoHome: string;
   logger: Logger;
   agentManager: ScheduleAgentManager;
@@ -317,9 +317,9 @@ export interface ScheduleServiceOptions {
   archiveWorkspace: (workspaceId: string) => Promise<void>;
   now?: () => Date;
   runner?: (schedule: PaseoSchedule, runId: string) => Promise<PaseoExecutionResult>;
-  store?: ScheduleStorePort; // OTTO(schedules): trusted internal storage adapter.
-  onRunStarted?: () => void; // OTTO(activity)
-  otto?: ScheduleRuntimeHooks; // OTTO(schedules): target adapters share this scheduler's lifecycle.
+  store?: ScheduleStorePort; // SHASEO(schedules): trusted internal storage adapter.
+  onRunStarted?: () => void; // SHASEO(activity)
+  shaseo?: ScheduleRuntimeHooks; // SHASEO(schedules): target adapters share this scheduler's lifecycle.
 }
 
 function createDispatchReadiness() {
@@ -331,8 +331,8 @@ function createDispatchReadiness() {
 }
 
 export class ScheduleService {
-  private readonly store: ScheduleStorePort; // OTTO(schedules): injected project/legacy registry, same lifecycle.
-  private readonly otto?: ScheduleRuntimeHooks; // OTTO(schedules)
+  private readonly store: ScheduleStorePort; // SHASEO(schedules): injected project/legacy registry, same lifecycle.
+  private readonly shaseo?: ScheduleRuntimeHooks; // SHASEO(schedules)
   private readonly logger: Logger;
   private readonly agentManager: ScheduleAgentManager;
   private readonly agentStorage: AgentStorage;
@@ -357,16 +357,16 @@ export class ScheduleService {
     createDispatchReadiness();
   private tickTimer: ReturnType<typeof setInterval> | null = null;
 
-  private readonly onRunStarted?: () => void; // OTTO(activity)
-  private readonly resolveRole?: ResolveRole; // OTTO(schedule-profiles)
+  private readonly onRunStarted?: () => void; // SHASEO(activity)
+  private readonly resolveRole?: ResolveRole; // SHASEO(schedule-profiles)
   constructor(options: ScheduleServiceOptions) {
     this.logger = options.logger.child({ module: "schedule-service" });
-    this.onRunStarted = options.onRunStarted; // OTTO(activity)
-    this.resolveRole = options.resolveRole; // OTTO(schedule-profiles)
-    this.otto = options.otto; // OTTO(schedules)
+    this.onRunStarted = options.onRunStarted; // SHASEO(activity)
+    this.resolveRole = options.resolveRole; // SHASEO(schedule-profiles)
+    this.shaseo = options.shaseo; // SHASEO(schedules)
     this.agentManager = options.agentManager;
     this.store =
-      options.store ?? // OTTO(schedules)
+      options.store ?? // SHASEO(schedules)
       new ScheduleStore(join(options.paseoHome, "schedules"), this.logger, (schedule, change) =>
         this.syncHeartbeat(schedule, change),
       );
@@ -376,16 +376,16 @@ export class ScheduleService {
     this.createPaseoWorktreeWorkspace = options.createPaseoWorktreeWorkspace;
     this.archiveWorkspace = options.archiveWorkspace;
     this.now = options.now ?? (() => new Date());
-    const legacyRunner = options.runner; // OTTO(schedules): no extended target enters a legacy fixture runner.
+    const legacyRunner = options.runner; // SHASEO(schedules): no extended target enters a legacy fixture runner.
     this.runner = legacyRunner
       ? (schedule, runId) => legacyRunner(requirePaseoSchedule(schedule), runId)
       : (schedule, runId) =>
-          this.otto
-            ? this.otto.execute({
-                // OTTO(schedules): target dispatch reuses this scheduler's durable claim/finish.
+          this.shaseo
+            ? this.shaseo.execute({
+                // SHASEO(schedules): target dispatch reuses this scheduler's durable claim/finish.
                 schedule,
                 runId,
-                legacy: (turnOptions) => this.executeSchedule(schedule, runId, turnOptions), // OTTO(schedules): a private turn capability, never provider configuration.
+                legacy: (turnOptions) => this.executeSchedule(schedule, runId, turnOptions), // SHASEO(schedules): a private turn capability, never provider configuration.
                 stamp: (audit) => stampScheduleRun(this.store, schedule.id, runId, audit, this.now),
               })
             : this.executeSchedule(schedule, runId);
@@ -440,7 +440,7 @@ export class ScheduleService {
       clearInterval(this.tickTimer);
       this.tickTimer = null;
     }
-    await this.otto?.stop(); // OTTO(schedules): revoke owned target work after stopping the single clock.
+    await this.shaseo?.stop(); // SHASEO(schedules): revoke owned target work after stopping the single clock.
   }
 
   async create(input: CreateScheduleInput): Promise<StoredSchedule> {
@@ -481,7 +481,7 @@ export class ScheduleService {
       expiresAt: input.expiresAt ?? null,
       maxRuns: normalizeMaxRuns(input.maxRuns),
       runs: [],
-      ...(input.otto ? { otto: input.otto } : {}), // OTTO(schedules): trusted resolved store context.
+      ...(input.shaseo ? { shaseo: input.shaseo } : {}), // SHASEO(schedules): trusted resolved store context.
     };
   }
 
@@ -538,7 +538,7 @@ export class ScheduleService {
   }
 
   async pause(id: string, mutation?: ScheduleMutation): Promise<StoredSchedule> {
-    // OTTO(schedules)
+    // SHASEO(schedules)
     const paused = await this.store.update(
       id,
       (schedule) => {
@@ -563,7 +563,7 @@ export class ScheduleService {
   }
 
   async resume(id: string, mutation?: ScheduleMutation): Promise<StoredSchedule> {
-    // OTTO(schedules)
+    // SHASEO(schedules)
     const resumed = await this.store.update(
       id,
       (schedule) => {
@@ -623,7 +623,7 @@ export class ScheduleService {
           };
         }
 
-        if (input.target !== undefined) updated = { ...updated, target: input.target }; // OTTO(schedules): explicit target repair, never inferred from prompt.
+        if (input.target !== undefined) updated = { ...updated, target: input.target }; // SHASEO(schedules): explicit target repair, never inferred from prompt.
 
         if (input.maxRuns !== undefined) {
           updated = { ...updated, maxRuns: normalizeMaxRuns(input.maxRuns) };
@@ -641,8 +641,8 @@ export class ScheduleService {
   }
 
   async delete(id: string, mutation?: ScheduleMutation): Promise<void> {
-    // OTTO(schedules)
-    await this.store.delete(id, undefined, mutation); // OTTO(schedules)
+    // SHASEO(schedules)
+    await this.store.delete(id, undefined, mutation); // SHASEO(schedules)
   }
 
   private syncHeartbeat(schedule: StoredSchedule, change: "write" | "delete"): void {
@@ -744,7 +744,7 @@ export class ScheduleService {
     mutation?: ScheduleMutation,
     admitted?: ScheduleAdmission,
   ): Promise<StoredSchedule> {
-    // OTTO(schedules)
+    // SHASEO(schedules)
     const ready = this.dispatchReady;
     await ready?.promise;
     if (!this.tickTimer || this.dispatchReady !== ready) {
@@ -757,7 +757,7 @@ export class ScheduleService {
     if (this.runningScheduleIds.has(id)) {
       throw new ScheduleStateConflictError(`Schedule ${id} is already running`);
     }
-    await this.runSchedule(schedule, this.now(), { manual: true, mutation, admitted }); // OTTO(schedules): owned UI can acknowledge admission while a Workflow waits for approval.
+    await this.runSchedule(schedule, this.now(), { manual: true, mutation, admitted }); // SHASEO(schedules): owned UI can acknowledge admission while a Workflow waits for approval.
     return this.inspect(id);
   }
 
@@ -770,7 +770,7 @@ export class ScheduleService {
       }
       if (
         this.runningScheduleIds.has(schedule.id) ||
-        (this.otto && schedule.runs.some((run) => run.status === "running")) // OTTO(schedules): a retained claim may have an unpersisted outcome; never replay it.
+        (this.shaseo && schedule.runs.some((run) => run.status === "running")) // SHASEO(schedules): a retained claim may have an unpersisted outcome; never replay it.
       ) {
         continue;
       }
@@ -864,8 +864,8 @@ export class ScheduleService {
         dirty = true;
       }
 
-      if (this.otto && runningIndex !== -1)
-        updated = recoverScheduleTarget(updated, runningIndex, this.otto, now.toISOString()); // OTTO(schedules): preserve repair even after expiry/max-run handling.
+      if (this.shaseo && runningIndex !== -1)
+        updated = recoverScheduleTarget(updated, runningIndex, this.shaseo, now.toISOString()); // SHASEO(schedules): preserve repair even after expiry/max-run handling.
       if (dirty) {
         return { ...updated, updatedAt: now.toISOString() };
       }
@@ -916,16 +916,16 @@ export class ScheduleService {
   private async runSchedule(
     schedule: StoredSchedule,
     now: Date,
-    options?: { manual?: boolean; mutation?: ScheduleMutation; admitted?: ScheduleAdmission }, // OTTO(schedules)
+    options?: { manual?: boolean; mutation?: ScheduleMutation; admitted?: ScheduleAdmission }, // SHASEO(schedules)
   ): Promise<void> {
     const manual = options?.manual === true;
     // Reserve before store I/O; persisted history cannot prove a run is still alive.
     this.runningScheduleIds.add(schedule.id);
-    let release: (() => void) | null = null; // OTTO(schedules)
+    let release: (() => void) | null = null; // SHASEO(schedules)
     try {
-      if (this.otto) {
-        // OTTO(schedules): bounded target admission before a durable claim/effect.
-        release = this.otto.acquire(schedule);
+      if (this.shaseo) {
+        // SHASEO(schedules): bounded target admission before a durable claim/effect.
+        release = this.shaseo.acquire(schedule);
         if (!release) {
           if (manual) throw new ScheduleStateConflictError("Schedule execution capacity is full.");
           return;
@@ -950,9 +950,9 @@ export class ScheduleService {
           runningRun,
           schedule.target,
           options?.mutation,
-        ); // OTTO(schedules)
+        ); // SHASEO(schedules)
       } else {
-        const claimed = await this.claimDueRun(schedule.id, now, schedule.target); // OTTO(schedules): bind admission to the target claimed under the store queue.
+        const claimed = await this.claimDueRun(schedule.id, now, schedule.target); // SHASEO(schedules): bind admission to the target claimed under the store queue.
         if (!claimed) {
           return;
         }
@@ -960,8 +960,8 @@ export class ScheduleService {
       }
 
       try {
-        options?.admitted?.(scheduleWithRun, runId); // OTTO(schedules): durable run exists; no target effect has started.
-        this.onRunStarted?.(); // OTTO(activity): both manual and due attempts have a durable claim.
+        options?.admitted?.(scheduleWithRun, runId); // SHASEO(schedules): durable run exists; no target effect has started.
+        this.onRunStarted?.(); // SHASEO(activity): both manual and due attempts have a durable claim.
         const result = await this.runner(scheduleWithRun, runId);
         await this.finishRun({
           scheduleId: schedule.id,
@@ -972,7 +972,7 @@ export class ScheduleService {
           error: null,
           targetGone: false,
           manual,
-          outcome: { result }, // OTTO(schedules)
+          outcome: { result }, // SHASEO(schedules)
         });
       } catch (error) {
         await this.finishRun({
@@ -984,11 +984,11 @@ export class ScheduleService {
           error: error instanceof Error ? error.message : String(error),
           targetGone: error instanceof ScheduleTargetGoneError,
           manual,
-          outcome: { error }, // OTTO(schedules)
+          outcome: { error }, // SHASEO(schedules)
         });
       }
     } finally {
-      release?.(); // OTTO(schedules)
+      release?.(); // SHASEO(schedules)
       this.runningScheduleIds.delete(schedule.id);
     }
   }
@@ -996,13 +996,13 @@ export class ScheduleService {
   private async claimDueRun(
     scheduleId: string,
     now: Date,
-    admittedTarget: ScheduleTarget, // OTTO(schedules)
+    admittedTarget: ScheduleTarget, // SHASEO(schedules)
   ): Promise<{ schedule: StoredSchedule; runId: string } | null> {
     let claimed: { schedule: StoredSchedule; runId: string } | null = null;
     await this.store.update(scheduleId, (schedule) => {
       if (
-        (this.otto && !sameScheduleTarget(schedule.target, admittedTarget)) || // OTTO(schedules): retargeting cannot bypass the appropriate executor's admission.
-        (this.otto && schedule.runs.some((run) => run.status === "running")) || // OTTO(schedules): recheck durable claims inside the store queue.
+        (this.shaseo && !sameScheduleTarget(schedule.target, admittedTarget)) || // SHASEO(schedules): retargeting cannot bypass the appropriate executor's admission.
+        (this.shaseo && schedule.runs.some((run) => run.status === "running")) || // SHASEO(schedules): recheck durable claims inside the store queue.
         schedule.status !== "active" ||
         !schedule.nextRunAt ||
         shouldCompleteSchedule(schedule, now) ||
@@ -1034,7 +1034,7 @@ export class ScheduleService {
         agentId: null,
         output: null,
         error: null,
-        ...(this.otto ? { otto: this.otto.requested(schedule) } : {}), // OTTO(schedules): snapshot before target resolution.
+        ...(this.shaseo ? { shaseo: this.shaseo.requested(schedule) } : {}), // SHASEO(schedules): snapshot before target resolution.
       };
       const updated: StoredSchedule = {
         ...schedule,
@@ -1051,29 +1051,29 @@ export class ScheduleService {
   private async appendRunningRun(
     scheduleId: string,
     runningRun: ScheduleRun,
-    admittedTarget: ScheduleTarget, // OTTO(schedules)
-    mutation?: ScheduleMutation, // OTTO(schedules)
+    admittedTarget: ScheduleTarget, // SHASEO(schedules)
+    mutation?: ScheduleMutation, // SHASEO(schedules)
   ): Promise<StoredSchedule> {
     const updated = await this.store.update(
       scheduleId,
       (schedule) => {
-        // OTTO(schedules): memory ownership can end before a failed settlement
+        // SHASEO(schedules): memory ownership can end before a failed settlement
         // publication is repaired. A new manual run cannot bypass that claim.
-        if (this.otto && schedule.runs.some((run) => run.status === "running"))
+        if (this.shaseo && schedule.runs.some((run) => run.status === "running"))
           throw new ScheduleStateConflictError(
             "Inspect and settle the retained Schedule attempt before starting another run.",
           );
-        if (this.otto && !sameScheduleTarget(schedule.target, admittedTarget))
+        if (this.shaseo && !sameScheduleTarget(schedule.target, admittedTarget))
           throw new ScheduleStateConflictError(
             "Schedule target changed before admission. Refresh and review this run.",
-          ); // OTTO(schedules)
+          ); // SHASEO(schedules)
         return {
           ...schedule,
           updatedAt: runningRun.startedAt,
           runs: [
             ...schedule.runs,
-            { ...runningRun, ...(this.otto ? { otto: this.otto.requested(schedule) } : {}) },
-          ], // OTTO(schedules): capture the current target inside the claim queue.
+            { ...runningRun, ...(this.shaseo ? { shaseo: this.shaseo.requested(schedule) } : {}) },
+          ], // SHASEO(schedules): capture the current target inside the claim queue.
         };
       },
       mutation,
@@ -1090,7 +1090,7 @@ export class ScheduleService {
     error: string | null;
     targetGone: boolean;
     manual: boolean;
-    outcome?: ScheduleSettlement; // OTTO(schedules)
+    outcome?: ScheduleSettlement; // SHASEO(schedules)
   }): Promise<void> {
     // A Stop can delete the schedule while its already launched turn is still running.
     await this.store.update(params.scheduleId, (schedule) => {
@@ -1144,14 +1144,14 @@ export class ScheduleService {
         };
       }
 
-      if (this.otto && params.outcome)
+      if (this.shaseo && params.outcome)
         updated = settleScheduleTarget(
           updated,
           params.runId,
-          this.otto,
+          this.shaseo,
           params.outcome,
           now.toISOString(),
-        ); // OTTO(schedules): target repair decisions follow ordinary cadence bookkeeping.
+        ); // SHASEO(schedules): target repair decisions follow ordinary cadence bookkeeping.
       return updated;
     });
   }
@@ -1181,7 +1181,7 @@ export class ScheduleService {
   private async executeSchedule(
     schedule: StoredSchedule,
     runId: string,
-    turnOptions?: ScheduleTurnFactory, // OTTO(schedules)
+    turnOptions?: ScheduleTurnFactory, // SHASEO(schedules)
   ): Promise<ScheduleExecutionResult> {
     if (schedule.target.type === "agent") {
       const wrappedPrompt = formatSystemNotificationPrompt(buildScheduleFireBody(schedule, runId));
@@ -1202,7 +1202,7 @@ export class ScheduleService {
         throw new Error(`Agent ${agent.id} already has an active run`);
       }
       if (turnOptions) {
-        // OTTO(schedules): streamAgent's atomic idle admission cannot steer/replace a manual turn arriving after the precheck.
+        // SHASEO(schedules): streamAgent's atomic idle admission cannot steer/replace a manual turn arriving after the precheck.
         const result = await this.agentManager.runAgent(
           agent.id,
           wrappedPrompt,
@@ -1233,10 +1233,10 @@ export class ScheduleService {
       };
     }
 
-    return this.executeNewAgentSchedule(schedule, runId, turnOptions); // OTTO(schedules): keep provisioning in Paseo's existing owner.
+    return this.executeNewAgentSchedule(schedule, runId, turnOptions); // SHASEO(schedules): keep provisioning in Paseo's existing owner.
   }
 
-  // OTTO(schedules): extraction preserves the original provision/archive path; only the optional private turn admission differs.
+  // SHASEO(schedules): extraction preserves the original provision/archive path; only the optional private turn admission differs.
   private async executeNewAgentSchedule(
     schedule: StoredSchedule,
     runId: string,
@@ -1246,7 +1246,7 @@ export class ScheduleService {
     if (!stored) {
       throw new Error(`Schedule ${schedule.id} target changed during execution`);
     }
-    const { config, binding } = await scheduleProfile(stored, this.resolveRole); // OTTO(schedule-profiles): capture once before provisioning.
+    const { config, binding } = await scheduleProfile(stored, this.resolveRole); // SHASEO(schedule-profiles): capture once before provisioning.
     await this.assertNewAgentCwdDirectory(config.cwd);
     let workspace: PersistedWorkspaceRecord | null = null;
     let agentId: string | null = null;
@@ -1262,12 +1262,12 @@ export class ScheduleService {
       const created = await this.createAgent({
         kind: "mcp",
         provider: formatScheduleProviderModel(runConfig),
-        config: { ...buildScheduleAgentConfig(runConfig), ottoProfile: binding }, // OTTO(schedule-profiles)
+        config: { ...buildScheduleAgentConfig(runConfig), shaseoProfile: binding }, // SHASEO(schedule-profiles)
         cwd: workspace.cwd,
         workspaceId: workspace.workspaceId,
         title: resolveScheduleAgentTitle(config, schedule.prompt),
         labels: {
-          ...(binding ? { "otto.profile": presentationLabel(binding) } : {}), // OTTO(schedule-profiles)
+          ...(binding ? { "shaseo.profile": presentationLabel(binding) } : {}), // SHASEO(schedule-profiles)
           "paseo.schedule-id": schedule.id,
           "paseo.schedule-run": runId,
         },
@@ -1292,9 +1292,9 @@ export class ScheduleService {
         agent.id,
         schedule.prompt,
         await turnOptions?.(agent.id),
-      ); // OTTO(schedules): revoked late provisioning cannot admit a turn.
+      ); // SHASEO(schedules): revoked late provisioning cannot admit a turn.
       if (turnOptions) {
-        // OTTO(schedules): this result belongs to the captured foreground turn; do not wait on a later manual turn.
+        // SHASEO(schedules): this result belongs to the captured foreground turn; do not wait on a later manual turn.
         return scheduleNativeResult(agent.id, result);
       }
       const waitResult = await this.agentManager.waitForAgentEvent(agent.id, {

@@ -1,4 +1,4 @@
-// OTTO(storage): browser fixtures seed the physical Otto storage keys.
+// SHASEO(storage): browser fixtures seed the physical Shaseo storage keys.
 import { expect, type Page } from "@playwright/test";
 import { buildHostWorkspaceRoute } from "@/utils/host-routes";
 import { createTempGitRepo } from "./workspace";
@@ -493,7 +493,7 @@ export async function queueComposerWithButton(page: Page): Promise<void> {
 }
 export async function configureComposerQueueSend(page: Page): Promise<void> {
   await page.addInitScript(() =>
-    localStorage.setItem("@otto:app-settings", JSON.stringify({ sendBehavior: "queue" })),
+    localStorage.setItem("@shaseo:app-settings", JSON.stringify({ sendBehavior: "queue" })),
   );
 }
 
@@ -544,7 +544,7 @@ export async function recordVisibleComposerGeometry(page: Page): Promise<void> {
         if (input)
           frames.push({
             input: input.getBoundingClientRect().height,
-            // OTTO(composer-size): a short draft uses one line. A multiline draft must retain two.
+            // SHASEO(composer-size): a short draft uses one line. A multiline draft must retain two.
             minimumInput: input.value.includes("\n")
               ? 42
               : Math.ceil(parseFloat(getComputedStyle(input).fontSize) * 1.4),
@@ -565,7 +565,7 @@ export async function expectNoCollapsedVisibleComposer(page: Page): Promise<void
     return Reflect.get(window, "__composerGeometryFrames") as {
       input: number;
       root: number;
-      minimumInput: number; // OTTO(composer-geometry)
+      minimumInput: number; // SHASEO(composer-geometry)
     }[];
   });
   expect(frames.length).toBeGreaterThan(0);

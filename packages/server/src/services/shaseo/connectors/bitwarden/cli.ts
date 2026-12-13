@@ -22,7 +22,7 @@ export function createRunner(home: string): Runner {
     signal.throwIfAborted();
     const executable =
       process.env.SHASEO_BW_CLI ??
-      process.env.OTTO_BW_CLI ??
+      process.env.SHASEO_BW_CLI ??
       "/opt/shaseo/bitwarden/node_modules/.bin/bw";
     if (!executable.startsWith("/")) throw new Error();
     const env: NodeJS.ProcessEnv = {

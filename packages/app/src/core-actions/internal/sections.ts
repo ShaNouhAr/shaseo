@@ -1,7 +1,7 @@
 import { whenMatchesPlatform, type DisplayPlatform, type EffectiveKeybinding } from "@/keyboard";
 import type { ShortcutKey } from "@/utils/format-shortcut";
 import { chordStringToShortcutKeys } from "@/keyboard/shortcut-string";
-import { EDITOR_SHORTCUT_SECTIONS } from "@/otto/editor/shortcuts/registry"; // OTTO(editor)
+import { EDITOR_SHORTCUT_SECTIONS } from "@/shaseo/editor/shortcuts/registry"; // SHASEO(editor)
 
 interface ShortcutRowDefinition {
   actionId: string;
@@ -193,7 +193,7 @@ const SHORTCUT_SECTIONS: readonly ShortcutSectionDefinition[] = [
       },
     ],
   },
-  ...EDITOR_SHORTCUT_SECTIONS, // OTTO(editor)
+  ...EDITOR_SHORTCUT_SECTIONS, // SHASEO(editor)
 ];
 
 export interface ShortcutRow {

@@ -1,4 +1,4 @@
-# OTTO(usage-popup): dismiss the click-open usage popup on native.
+# SHASEO(usage-popup): dismiss the click-open usage popup on native.
 appId: sh.paseo.debug
 ---
 - launchApp

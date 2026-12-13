@@ -45,7 +45,7 @@ export async function createAgentMcpServer(options: AgentMcpServerOptions): Prom
         // runtime, but the two entry points carry distinct type identities, so a
         // single narrowing cast is required at this boundary.
         inputSchema: tool.inputSchema as StandardSchemaWithJSON,
-        annotations: tool.annotations, // OTTO(connectors): preserve read-only availability in native-provider plan mode.
+        annotations: tool.annotations, // SHASEO(connectors): preserve read-only availability in native-provider plan mode.
       },
       async (args: unknown, context?: McpToolContext) =>
         toMcpToolResult(

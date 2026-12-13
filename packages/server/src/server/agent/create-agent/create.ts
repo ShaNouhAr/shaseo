@@ -534,7 +534,7 @@ async function createMcpWorktree(
 ): Promise<CreatePaseoWorktreeWorkflowResult> {
   try {
     if (!options.createPaseoWorktree) {
-      // OTTO(identity)
+      // SHASEO(identity)
       throw new Error("Shaseo worktree service is not configured");
     }
     return await options.createPaseoWorktree(options.input);

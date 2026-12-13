@@ -6,8 +6,8 @@ export interface WorkspaceFileLocation {
   path: string;
   lineStart?: number;
   lineEnd?: number;
-  columnStart?: number; // OTTO(editor): one-based UTF-16 source navigation.
-  columnEnd?: number; // OTTO(editor)
+  columnStart?: number; // SHASEO(editor): one-based UTF-16 source navigation.
+  columnEnd?: number; // SHASEO(editor)
 }
 
 export type WorkspaceFileTabTarget = { kind: "file" } & WorkspaceFileLocation;
@@ -37,10 +37,10 @@ export function normalizeWorkspaceFileLocation(
     ...(lineStart && lineEnd && lineEnd >= lineStart ? { lineEnd } : {}),
     ...(lineStart && normalizeLineNumber(location.columnStart)
       ? { columnStart: normalizeLineNumber(location.columnStart) }
-      : {}), // OTTO(editor)
+      : {}), // SHASEO(editor)
     ...(lineStart && normalizeLineNumber(location.columnEnd)
       ? { columnEnd: normalizeLineNumber(location.columnEnd) }
-      : {}), // OTTO(editor)
+      : {}), // SHASEO(editor)
   };
 }
 
@@ -53,7 +53,7 @@ export function workspaceFileLocationsEqual(
     left.lineStart === right.lineStart &&
     left.lineEnd === right.lineEnd &&
     left.columnStart === right.columnStart &&
-    left.columnEnd === right.columnEnd // OTTO(editor)
+    left.columnEnd === right.columnEnd // SHASEO(editor)
   );
 }
 

@@ -34,9 +34,9 @@ import { selectGitActionsWorkspace } from "@/git/actions-workspace";
 import { type WorktreeArchiveWarningLabels } from "@/git/worktree-archive-warning";
 import { useWorkspaceArchive } from "@/workspace/use-workspace-archive";
 import { readValidatedString } from "@/storage/validated-storage";
-// OTTO(git-fetch): explicit menu contribution only; core primary/secondary policy is unchanged.
-import { useGitFetchAction } from "@/otto/workspace-git/action";
-import { withManualFetch } from "@/otto/workspace-git/action-placement"; // OTTO(git-fetch): use the existing Git options menu.
+// SHASEO(git-fetch): explicit menu contribution only; core primary/secondary policy is unchanged.
+import { useGitFetchAction } from "@/shaseo/workspace-git/action";
+import { withManualFetch } from "@/shaseo/workspace-git/action-placement"; // SHASEO(git-fetch): use the existing Git options menu.
 
 export type { GitActionId, GitAction, GitActions } from "@/git/policy";
 
@@ -199,7 +199,7 @@ function deriveGitActionsState(args: DeriveGitActionsStateArgs): DerivedGitActio
 interface UseGitActionsInput {
   serverId: string;
   /** The workspace these actions belong to; a retained, hidden workspace passes its own. */
-  workspaceId: string | null | undefined; // OTTO(git-fetch): owning workspace for the manual fetch action.
+  workspaceId: string | null | undefined; // SHASEO(git-fetch): owning workspace for the manual fetch action.
   cwd: string;
   icons: {
     commit: ReactElement;
@@ -300,7 +300,7 @@ function useWorkspaceScreenArchiveController({
 
 export function useGitActions({
   serverId,
-  workspaceId, // OTTO(git-fetch)
+  workspaceId, // SHASEO(git-fetch)
   cwd,
   icons,
 }: UseGitActionsInput): UseGitActionsResult {
@@ -312,7 +312,7 @@ export function useGitActions({
   const { status, isLoading: isStatusLoading } = useCheckoutStatusQuery({ serverId, cwd });
   const gitStatus = status && status.isGit ? status : null;
   const isGit = Boolean(gitStatus);
-  const fetchAction = useGitFetchAction(serverId, workspaceId, Boolean(gitStatus?.hasRemote)); // OTTO(git-fetch)
+  const fetchAction = useGitFetchAction(serverId, workspaceId, Boolean(gitStatus?.hasRemote)); // SHASEO(git-fetch)
   const notGit = status !== null && !status.isGit && !status.error;
   const baseRef = gitStatus?.baseRef ?? undefined;
 
@@ -865,7 +865,7 @@ export function useGitActions({
     [gitActionsInput, baseRefLabel, hasPullRequest, forge, t],
   );
 
-  // OTTO(git-fetch): the same menu feeds the toolbar and Command Center.
+  // SHASEO(git-fetch): the same menu feeds the toolbar and Command Center.
   const gitActions = useMemo(
     () => withManualFetch(paseoGitActions, fetchAction),
     [paseoGitActions, fetchAction],
@@ -934,7 +934,7 @@ function getTranslatedGitActionLabels(
   },
 ): Pick<GitAction, "label" | "pendingLabel" | "successLabel"> {
   switch (action.id) {
-    // OTTO(git-fetch): Otto-owned labels already belong to the contribution.
+    // SHASEO(git-fetch): Shaseo-owned labels already belong to the contribution.
     case "fetch":
       return {
         label: action.label,

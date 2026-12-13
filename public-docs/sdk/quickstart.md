@@ -6,7 +6,7 @@ order: 51
 category: TypeScript SDK
 ---
 
-<!-- OTTO(website): retain Shaseo public site and manual content. -->
+<!-- SHASEO(website): retain Shaseo public site and manual content. -->
 
 # SDK quickstart
 
@@ -19,16 +19,16 @@ Requires Node.js 22 or newer.
 ## Connect
 
 ```ts
-import { createOttoClient } from "@shaseo/client";
+import { createShaseoClient } from "@shaseo/client";
 
-const client = createOttoClient({ url: "ws://127.0.0.1:6868/ws" });
+const client = createShaseoClient({ url: "ws://127.0.0.1:6868/ws" });
 await client.connect();
 ```
 
 `connect()` resolves once the daemon has identified itself. If the daemon has a password, pass it:
 
 ```ts
-const client = createOttoClient({
+const client = createShaseoClient({
   url: "wss://devbox.example.com/ws",
   password: "my-secret",
 });

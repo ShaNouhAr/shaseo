@@ -59,7 +59,7 @@ export interface VoiceSessionAdapter {
 }
 
 export interface VoiceRuntimeDeps {
-  canPlayThinkingTone?(): boolean; // OTTO(speech): device preference, never microphone ownership.
+  canPlayThinkingTone?(): boolean; // SHASEO(speech): device preference, never microphone ownership.
   engine: AudioEngine;
   getServerInfo(serverId: string): DaemonServerInfo | null;
   activateKeepAwake(tag: string): Promise<void>;
@@ -430,7 +430,7 @@ export function createVoiceRuntime(deps: VoiceRuntimeDeps): VoiceRuntime {
 
   function canPlayCue(): boolean {
     return (
-      deps.canPlayThinkingTone?.() !== false && // OTTO(speech)
+      deps.canPlayThinkingTone?.() !== false && // SHASEO(speech)
       state.snapshot.isVoiceMode &&
       state.snapshot.phase === "waiting" &&
       !state.telemetry.isSpeaking
@@ -465,7 +465,7 @@ export function createVoiceRuntime(deps: VoiceRuntimeDeps): VoiceRuntime {
 
     const playNext = () => {
       if (controller.signal.aborted || !canPlayCue()) {
-        // OTTO(speech): respect a preference changed while waiting.
+        // SHASEO(speech): respect a preference changed while waiting.
         return;
       }
       let repeatDelayMs = THINKING_TONE_REPEAT_GAP_MS;

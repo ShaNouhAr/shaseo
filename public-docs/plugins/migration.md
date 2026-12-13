@@ -6,7 +6,7 @@ order: 47
 category: Plugins
 ---
 
-<!-- OTTO(plugins): current Paseo 0.12 SDK contract with Shaseo CLI identity. -->
+<!-- SHASEO(plugins): current Paseo 0.12 SDK contract with Shaseo CLI identity. -->
 
 # Migrate a plugin to runtime entries
 
@@ -305,8 +305,8 @@ Run:
 
 ```bash
 npm run typecheck
-otto plugin reload <plugin-id>
-otto plugin ls
+shaseo plugin reload <plugin-id>
+shaseo plugin ls
 ```
 
 Require `running` with no error. Exercise every contribution. For plugins with RPCs, call the client

@@ -92,7 +92,7 @@ function sendMissingCatalogResult(
   runtimeSession.sendHostToolResult(
     toOmpHostToolErrorResult(
       request.id,
-      // OTTO(identity)
+      // SHASEO(identity)
       `Host tool "${request.toolName}" was called before Shaseo tools were registered`,
     ),
   );

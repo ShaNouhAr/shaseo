@@ -109,7 +109,7 @@ interface CheckoutGitActionsStoreState {
     message?: string;
     paths?: string[];
     onOutput?: (output: string) => void;
-  }) => Promise<void>; // OTTO(manual-commit): same in-flight operation and canonical invalidation.
+  }) => Promise<void>; // SHASEO(manual-commit): same in-flight operation and canonical invalidation.
   pull: (params: { serverId: string; cwd: string }) => Promise<void>;
   push: (params: { serverId: string; cwd: string }) => Promise<void>;
   pullAndPush: (params: { serverId: string; cwd: string }) => Promise<void>;
@@ -196,8 +196,8 @@ export const useCheckoutGitActionsStore = create<CheckoutGitActionsStoreState>()
       actionId: "commit",
       run: async () => {
         const client = resolveClient(serverId);
-        const payload = await client.checkoutCommit(cwd, { addAll: true, message, paths }); // OTTO(manual-commit)
-        onOutput?.(payload.consoleOutput ?? payload.error?.message ?? "Commit completed."); // OTTO(manual-commit): operation output is local to the form.
+        const payload = await client.checkoutCommit(cwd, { addAll: true, message, paths }); // SHASEO(manual-commit)
+        onOutput?.(payload.consoleOutput ?? payload.error?.message ?? "Commit completed."); // SHASEO(manual-commit): operation output is local to the form.
         if (payload.error) {
           throw new Error(payload.error.message);
         }

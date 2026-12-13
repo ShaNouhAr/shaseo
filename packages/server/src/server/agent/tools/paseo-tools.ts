@@ -4,7 +4,7 @@ import {
   profileIntentLabel,
   profileRoles,
   hasProfileRole,
-} from "@getpaseo/protocol/otto/agent-teams"; // OTTO(agent-teams)
+} from "@getpaseo/protocol/shaseo/agent-teams"; // SHASEO(agent-teams)
 import type { ChangeRequestWatches } from "../change-request-watches/index.js";
 import { changeRequestStatusSchema } from "../../../services/change-request-source.js";
 import { registerPluginTools } from "./plugin-tools.js";
@@ -23,11 +23,11 @@ import { randomUUID } from "node:crypto";
 import { stat } from "node:fs/promises";
 import { z } from "zod";
 import type { JsonValue } from "@getpaseo/protocol/agent-types";
-import { artifactCatalogTools } from "../../otto/artifacts/tools.js"; // OTTO(artifacts): shared project-bound tool surface.
-import { architecturalViewTools } from "../../otto/architectural-views/tools.js"; // OTTO(architectural-views): all providers share the same scoped tools.
-import type { ArchitecturalViewsService } from "../../otto/architectural-views/service.js"; // OTTO(architectural-views)
-import { registerConnectorTools } from "../../../services/otto/connectors/catalog.js"; // OTTO(connectors)
-import type { ArtifactDaemonService } from "../../otto/artifacts/service.js"; // OTTO(artifacts)
+import { artifactCatalogTools } from "../../shaseo/artifacts/tools.js"; // SHASEO(artifacts): shared project-bound tool surface.
+import { architecturalViewTools } from "../../shaseo/architectural-views/tools.js"; // SHASEO(architectural-views): all providers share the same scoped tools.
+import type { ArchitecturalViewsService } from "../../shaseo/architectural-views/service.js"; // SHASEO(architectural-views)
+import { registerConnectorTools } from "../../../services/shaseo/connectors/catalog.js"; // SHASEO(connectors)
+import type { ArtifactDaemonService } from "../../shaseo/artifacts/service.js"; // SHASEO(artifacts)
 import { ensureValidJson } from "../../json-utils.js";
 import { CompactUsageReportSchema, projectCompactUsageReport } from "./usage-projection.js";
 import type { TargetUsageReport } from "../../plugins/usage-sources/index.js";
@@ -49,7 +49,7 @@ import {
   isBuiltInToolGroup,
   isToolAllowedInScope,
   type BuiltInToolName,
-  type PaseoToolMetadata, // OTTO(tool-metadata)
+  type PaseoToolMetadata, // SHASEO(tool-metadata)
 } from "./tool-metadata.js";
 import { featuresFromControls } from "@getpaseo/protocol/option-controls";
 import {
@@ -163,40 +163,40 @@ import {
 } from "./types.js";
 import type { ProviderPaseoToolsPolicy } from "@getpaseo/protocol/provider-config";
 import { isPaseoToolEnabled } from "../paseo-tool-policy.js";
-import type { KnowledgeDaemonService } from "../../otto/project-knowledge/host.js"; // OTTO(knowledge)
-import { createKnowledgeTools } from "../../otto/project-knowledge/tools.js"; // OTTO(knowledge)
-import type { KanbanDaemonService } from "../../otto/kanban/service.js"; // OTTO(kanban)
-import { createKanbanCatalogTools } from "../../otto/kanban/catalog.js"; // OTTO(kanban)
-import type { KanbanToolPolicy } from "../../otto/kanban/tool-policy.js"; // OTTO(kanban)
-import { registerProfileMemory } from "../../otto/profile-memory/tools.js"; // OTTO(profile-memory)
-import { registerPreviewTools } from "../../otto/preview/catalog.js"; // OTTO(preview)
-import type { PreviewHost } from "../../otto/preview/host.js"; // OTTO(preview)
-import type { RetainedToolPolicy } from "../../otto/retained-tool-policy.js"; // OTTO(preview)
-import { registerWorkflowTools, type WorkflowToolPorts } from "../../otto/workflows/tools.js"; // OTTO(workflows): private execution tools and access ceilings stay feature-owned.
-import { requirePaseoSchedule } from "../../otto/schedules/legacy.js"; // OTTO(schedules): preserve the legacy tool response contract.
-import { registerScheduleTools } from "../../otto/schedules/tools.js"; // OTTO(schedules): progressively discovered, scoped owned operations.
-import { registerWorkspaceMoveTool } from "../../otto/workspace-git/tools.js"; // OTTO(workspace-lifecycle)
-import type { createOttoWorkspaceLifecycle } from "../../otto/workspace-git/lifecycle.js";
-import { registerWidgetsTools } from "../../otto/widgets/register-tools.js"; // OTTO(widgets)
-import { registerSuggestedTaskTools } from "../../otto/suggested-tasks/host.js"; // OTTO(suggested-tasks)
-import type { ScheduleDaemonService } from "../../otto/schedules/service.js"; // OTTO(schedules)
+import type { KnowledgeDaemonService } from "../../shaseo/project-knowledge/host.js"; // SHASEO(knowledge)
+import { createKnowledgeTools } from "../../shaseo/project-knowledge/tools.js"; // SHASEO(knowledge)
+import type { KanbanDaemonService } from "../../shaseo/kanban/service.js"; // SHASEO(kanban)
+import { createKanbanCatalogTools } from "../../shaseo/kanban/catalog.js"; // SHASEO(kanban)
+import type { KanbanToolPolicy } from "../../shaseo/kanban/tool-policy.js"; // SHASEO(kanban)
+import { registerProfileMemory } from "../../shaseo/profile-memory/tools.js"; // SHASEO(profile-memory)
+import { registerPreviewTools } from "../../shaseo/preview/catalog.js"; // SHASEO(preview)
+import type { PreviewHost } from "../../shaseo/preview/host.js"; // SHASEO(preview)
+import type { RetainedToolPolicy } from "../../shaseo/retained-tool-policy.js"; // SHASEO(preview)
+import { registerWorkflowTools, type WorkflowToolPorts } from "../../shaseo/workflows/tools.js"; // SHASEO(workflows): private execution tools and access ceilings stay feature-owned.
+import { requirePaseoSchedule } from "../../shaseo/schedules/legacy.js"; // SHASEO(schedules): preserve the legacy tool response contract.
+import { registerScheduleTools } from "../../shaseo/schedules/tools.js"; // SHASEO(schedules): progressively discovered, scoped owned operations.
+import { registerWorkspaceMoveTool } from "../../shaseo/workspace-git/tools.js"; // SHASEO(workspace-lifecycle)
+import type { createShaseoWorkspaceLifecycle } from "../../shaseo/workspace-git/lifecycle.js";
+import { registerWidgetsTools } from "../../shaseo/widgets/register-tools.js"; // SHASEO(widgets)
+import { registerSuggestedTaskTools } from "../../shaseo/suggested-tasks/host.js"; // SHASEO(suggested-tasks)
+import type { ScheduleDaemonService } from "../../shaseo/schedules/service.js"; // SHASEO(schedules)
 import { createAgentCallerPolicy } from "../agent-caller-policy.js";
 
 export interface PaseoToolHostDependencies {
-  onBackgroundTaskStarted?: () => void; // OTTO(activity)
-  ottoWorkflows?: WorkflowToolPorts; // OTTO(workflows): canonical host binding; absent leaves Paseo catalogs unchanged.
-  ottoConnectorTools?: readonly PaseoToolDefinition[]; // OTTO(connectors): daemon-prepared, bound interactive catalog only.
-  ottoPreview?: PreviewHost; // OTTO(preview): shared app/provider process and browser ownership.
-  previewToolPolicy?: RetainedToolPolicy; // OTTO(preview): preserve existing host/provider ceilings.
-  ottoKnowledge?: KnowledgeDaemonService; // OTTO(knowledge): one provider-neutral canonical host service.
-  ottoArtifacts?: ArtifactDaemonService; // OTTO(artifacts)
-  ottoViews?: ArchitecturalViewsService; // OTTO(architectural-views)
-  viewToolPolicy?: RetainedToolPolicy; // OTTO(architectural-views)
-  artifactToolPolicy?: RetainedToolPolicy; // OTTO(artifacts)
-  ottoMoveChat?: ReturnType<typeof createOttoWorkspaceLifecycle>["move"]; // OTTO(workspace-lifecycle)
+  onBackgroundTaskStarted?: () => void; // SHASEO(activity)
+  shaseoWorkflows?: WorkflowToolPorts; // SHASEO(workflows): canonical host binding; absent leaves Paseo catalogs unchanged.
+  shaseoConnectorTools?: readonly PaseoToolDefinition[]; // SHASEO(connectors): daemon-prepared, bound interactive catalog only.
+  shaseoPreview?: PreviewHost; // SHASEO(preview): shared app/provider process and browser ownership.
+  previewToolPolicy?: RetainedToolPolicy; // SHASEO(preview): preserve existing host/provider ceilings.
+  shaseoKnowledge?: KnowledgeDaemonService; // SHASEO(knowledge): one provider-neutral canonical host service.
+  shaseoArtifacts?: ArtifactDaemonService; // SHASEO(artifacts)
+  shaseoViews?: ArchitecturalViewsService; // SHASEO(architectural-views)
+  viewToolPolicy?: RetainedToolPolicy; // SHASEO(architectural-views)
+  artifactToolPolicy?: RetainedToolPolicy; // SHASEO(artifacts)
+  shaseoMoveChat?: ReturnType<typeof createShaseoWorkspaceLifecycle>["move"]; // SHASEO(workspace-lifecycle)
   workspaceMovePolicy?: RetainedToolPolicy;
-  ottoKanban?: KanbanDaemonService; // OTTO(kanban): UI and every provider share durable board admission.
-  kanbanToolPolicy?: KanbanToolPolicy; // OTTO(kanban): preserve retained group/provider ceilings.
+  shaseoKanban?: KanbanDaemonService; // SHASEO(kanban): UI and every provider share durable board admission.
+  kanbanToolPolicy?: KanbanToolPolicy; // SHASEO(kanban): preserve retained group/provider ceilings.
   resolveTargetUsageReports?: (
     targets: { provider: string; model?: string }[],
   ) => Promise<TargetUsageReport[][]>;
@@ -210,8 +210,8 @@ export interface PaseoToolHostDependencies {
   terminalManager?: TerminalManager | null;
   getDaemonTcpPort?: () => number | null;
   scheduleService?: ScheduleService | null;
-  ottoSchedules?: ScheduleDaemonService; // OTTO(schedules): existing native tools keep their original contracts.
-  scheduleToolPolicy?: RetainedToolPolicy; // OTTO(schedules): current + retained per-provider ceilings.
+  shaseoSchedules?: ScheduleDaemonService; // SHASEO(schedules): existing native tools keep their original contracts.
+  scheduleToolPolicy?: RetainedToolPolicy; // SHASEO(schedules): current + retained per-provider ceilings.
   providerSnapshotManager: ProviderSnapshotManager;
   daemonConfigStore?: Pick<DaemonConfigStore, "get">;
   github?: ForgeService;
@@ -952,7 +952,7 @@ function createToolCatalog(
     enabled: true,
     groups: normalizeDaemonToolGroups(undefined, options.browserToolsEnabled),
   };
-  // OTTO(tool-metadata): the same catalog gates apply to Otto tools registered directly.
+  // SHASEO(tool-metadata): the same catalog gates apply to Shaseo tools registered directly.
   const isAllowedInCatalog = (metadata: PaseoToolMetadata): boolean =>
     isToolAllowedInScope(metadata.scope, scope) &&
     // Voice mode delivers `speak` on its own, whether or not agent tools are enabled.
@@ -1068,7 +1068,7 @@ function createToolCatalog(
     ): Promise<PaseoToolResult> {
       const tool = tools.get(name);
       if (!tool) {
-        // OTTO(identity)
+        // SHASEO(identity)
         throw new PaseoToolInputError(`Shaseo tool not found: ${name}`);
       }
       return tool.handler(await parseToolInput(tool, input), context);
@@ -1655,14 +1655,14 @@ function createToolCatalog(
     });
   }
 
-  // OTTO(profile-memory): resolve identity for every call, including after a live Profile switch.
+  // SHASEO(profile-memory): resolve identity for every call, including after a live Profile switch.
   registerProfileMemory(agentManager, callerAgentId, registerTool);
 
-  // OTTO(preview): after the voice-only return; the owning module retains all policy gates.
+  // SHASEO(preview): after the voice-only return; the owning module retains all policy gates.
   registerPreviewTools({
     tools,
     enabled: options.browserToolsEnabled,
-    host: options.ottoPreview,
+    host: options.shaseoPreview,
     policy: options.previewToolPolicy,
     paseoPolicy: options.paseoToolPolicy,
     caller: () => {
@@ -1694,7 +1694,7 @@ function createToolCatalog(
     {
       title: "Create workspace",
       description:
-        // OTTO(identity)
+        // SHASEO(identity)
         "Create a workspace using an existing local checkout or a new Shaseo-managed worktree.",
       inputSchema: {
         isolation: z.enum(["local", "worktree"]),
@@ -2157,7 +2157,7 @@ function createToolCatalog(
           providerOptions: settings.features,
           labels: {
             ...parsedArgs.labels,
-            // OTTO(agent-teams)
+            // SHASEO(agent-teams)
             ...(parsedArgs.profileId ? { [profileIntentLabel]: parsedArgs.profileId } : {}),
             ...(callerAgentId && !resolvedArgs.detached && options.serverId
               ? { "paseo.parent-server-id": options.serverId }
@@ -2173,7 +2173,7 @@ function createToolCatalog(
         },
       );
 
-      if (callerAgentId && initialPromptStarted) options.onBackgroundTaskStarted?.(); // OTTO(activity)
+      if (callerAgentId && initialPromptStarted) options.onBackgroundTaskStarted?.(); // SHASEO(activity)
       // Return immediately for async creation.
       const currentSnapshot = agentManager.getAgent(snapshot.id) ?? snapshot;
       const guidance =
@@ -2597,7 +2597,7 @@ function createToolCatalog(
           },
         );
       }
-      if (callerAgentId) options.onBackgroundTaskStarted?.(); // OTTO(activity): dispatch was accepted.
+      if (callerAgentId) options.onBackgroundTaskStarted?.(); // SHASEO(activity): dispatch was accepted.
       const currentSnapshot = agentManager.getAgent(agentId);
 
       const responseData = {
@@ -3038,11 +3038,11 @@ function createToolCatalog(
     {
       title: "Start workspace script",
       description:
-        // OTTO(identity)
+        // SHASEO(identity)
         "Start one configured workspace script through Shaseo's managed workspace-script launcher.",
       inputSchema: {
         workspaceId: z.string().describe("Workspace ID containing the configured script."),
-        // OTTO(identity)
+        // SHASEO(identity)
         scriptName: z.string().min(1).describe("Configured shaseo.json script name to start."),
       },
       outputSchema: {
@@ -3069,7 +3069,7 @@ function createToolCatalog(
       description: "Stop a running workspace script through its supervised terminal lifecycle.",
       inputSchema: {
         workspaceId: z.string().describe("Workspace ID containing the running script."),
-        // OTTO(identity)
+        // SHASEO(identity)
         scriptName: z.string().min(1).describe("Configured shaseo.json script name to stop."),
       },
       outputSchema: {
@@ -3357,7 +3357,7 @@ function createToolCatalog(
 
       return {
         content: [],
-        structuredContent: ensureValidJson(toScheduleSummary(requirePaseoSchedule(schedule))), // OTTO(schedules)
+        structuredContent: ensureValidJson(toScheduleSummary(requirePaseoSchedule(schedule))), // SHASEO(schedules)
       };
     },
   );
@@ -3469,7 +3469,7 @@ function createToolCatalog(
 
       return {
         content: [],
-        structuredContent: ensureValidJson(toScheduleSummary(requirePaseoSchedule(schedule))), // OTTO(schedules)
+        structuredContent: ensureValidJson(toScheduleSummary(requirePaseoSchedule(schedule))), // SHASEO(schedules)
       };
     },
   );
@@ -3487,7 +3487,7 @@ function createToolCatalog(
         throw new Error("Schedule service is not configured");
       }
       await requireCallerHeartbeat(id);
-      await scheduleService.delete(id, { legacyOnly: true }); // OTTO(schedules)
+      await scheduleService.delete(id, { legacyOnly: true }); // SHASEO(schedules)
       return {
         content: [],
         structuredContent: ensureValidJson({ success: true }),
@@ -3512,7 +3512,7 @@ function createToolCatalog(
 
       const schedules = (await scheduleService.list())
         .filter((schedule) => schedule.target.type === "new-agent")
-        .map((schedule) => toScheduleSummary(requirePaseoSchedule(schedule))); // OTTO(schedules)
+        .map((schedule) => toScheduleSummary(requirePaseoSchedule(schedule))); // SHASEO(schedules)
       return {
         content: [],
         structuredContent: ensureValidJson({ schedules }),
@@ -3561,7 +3561,7 @@ function createToolCatalog(
       }
 
       await requireScheduleTarget(id, "new-agent");
-      await runScheduleAction(() => scheduleService.pause(id, { legacyOnly: true })); // OTTO(schedules)
+      await runScheduleAction(() => scheduleService.pause(id, { legacyOnly: true })); // SHASEO(schedules)
       return {
         content: [],
         structuredContent: ensureValidJson({ success: true }),
@@ -3587,7 +3587,7 @@ function createToolCatalog(
       }
 
       await requireScheduleTarget(id, "new-agent");
-      await runScheduleAction(() => scheduleService.resume(id, { legacyOnly: true })); // OTTO(schedules)
+      await runScheduleAction(() => scheduleService.resume(id, { legacyOnly: true })); // SHASEO(schedules)
       return {
         content: [],
         structuredContent: ensureValidJson({ success: true }),
@@ -3613,7 +3613,7 @@ function createToolCatalog(
       }
 
       await requireScheduleTarget(id, "new-agent");
-      await scheduleService.delete(id, { legacyOnly: true }); // OTTO(schedules)
+      await scheduleService.delete(id, { legacyOnly: true }); // SHASEO(schedules)
       return {
         content: [],
         structuredContent: ensureValidJson({ success: true }),
@@ -3691,7 +3691,7 @@ function createToolCatalog(
       const schedule = await scheduleService.update({
         ...buildScheduleUpdateInput(input),
         mutation: { legacyOnly: true },
-      }); // OTTO(schedules)
+      }); // SHASEO(schedules)
 
       return {
         content: [],
@@ -3741,7 +3741,7 @@ function createToolCatalog(
       await requireScheduleTarget(id, "new-agent");
       const schedule = await runScheduleAction(() =>
         scheduleService.runOnce(id, { legacyOnly: true }),
-      ); // OTTO(schedules)
+      ); // SHASEO(schedules)
       return {
         content: [],
         structuredContent: ensureValidJson(schedule),
@@ -3816,7 +3816,7 @@ function createToolCatalog(
     },
     async () => {
       const config = daemonConfigStore?.get();
-      // OTTO(agent-teams): omit the spoken lines and prompt from repeated tool results.
+      // SHASEO(agent-teams): omit the spoken lines and prompt from repeated tool results.
       const profiles = teamProfiles(
         activeTeam(config?.agentTeams),
         config?.agentProfiles ?? [],
@@ -4062,9 +4062,9 @@ function createToolCatalog(
     },
   );
 
-  // OTTO(knowledge): register only in the normal catalog, after the voice-only early return.
-  if (options.ottoKnowledge && options.workspaceRegistry) {
-    const host = options.ottoKnowledge;
+  // SHASEO(knowledge): register only in the normal catalog, after the voice-only early return.
+  if (options.shaseoKnowledge && options.workspaceRegistry) {
+    const host = options.shaseoKnowledge;
     const registry = options.workspaceRegistry;
     for (const tool of createKnowledgeTools(host, async (requested) => {
       const caller = callerAgentId ? agentManager.getAgent(callerAgentId) : null;
@@ -4080,7 +4080,7 @@ function createToolCatalog(
     }
   }
   for (const tool of createKanbanCatalogTools({
-    host: options.ottoKanban,
+    host: options.shaseoKanban,
     workspaces: options.workspaceRegistry,
     policy: options.kanbanToolPolicy,
     caller: () => ({
@@ -4092,51 +4092,51 @@ function createToolCatalog(
       provider: callerAgentId ? agentManager.getAgent(callerAgentId)?.provider : undefined,
     }),
   })) {
-    // OTTO(kanban): after the voice-only return; existing per-provider tool policy remains authoritative.
+    // SHASEO(kanban): after the voice-only return; existing per-provider tool policy remains authoritative.
     if (isPaseoToolEnabled(options.paseoToolPolicy, tool.name)) tools.set(tool.name, tool);
   }
   artifactCatalogTools({
-    host: options.ottoArtifacts,
+    host: options.shaseoArtifacts,
     policy: options.artifactToolPolicy,
     manager: agentManager,
     callerAgentId,
   }).forEach((tool) => {
     if (isPaseoToolEnabled(options.paseoToolPolicy, tool.name)) tools.set(tool.name, tool);
   });
-  // OTTO(artifacts): normal catalog only, preserving voice-only early return and upstream permissions.
+  // SHASEO(artifacts): normal catalog only, preserving voice-only early return and upstream permissions.
   architecturalViewTools({
-    host: options.ottoViews,
+    host: options.shaseoViews,
     policy: options.viewToolPolicy,
     manager: agentManager,
     callerAgentId,
   }).forEach((tool) => {
     if (isPaseoToolEnabled(options.paseoToolPolicy, tool.name)) tools.set(tool.name, tool);
-  }); // OTTO(architectural-views): before Workflow narrowing; ordinary queues unchanged.
-  // OTTO(connectors): external integrations keep their own per-tool switches;
+  }); // SHASEO(architectural-views): before Workflow narrowing; ordinary queues unchanged.
+  // SHASEO(connectors): external integrations keep their own per-tool switches;
   // upstream master and direct tool policy remain authoritative.
   registerConnectorTools({
     tools,
-    definitions: options.ottoConnectorTools,
+    definitions: options.shaseoConnectorTools,
     callerAgentId,
     policy: options.paseoToolPolicy,
   });
   registerWorkspaceMoveTool({
     register: registerTool,
-    move: options.ottoMoveChat,
+    move: options.shaseoMoveChat,
     policy: options.workspaceMovePolicy,
     manager: agentManager,
     storage: agentStorage,
     callerId: callerAgentId,
-  }); // OTTO(workspace-lifecycle)
-  registerWidgetsTools({ registerTool }); // OTTO(widgets): common provider tool catalog.
-  registerSuggestedTaskTools(registerTool, agentManager, callerAgentId); // OTTO(suggested-tasks)
-  // OTTO(workflows): normal catalogs only; reserve first, recheck live authority on every invocation.
+  }); // SHASEO(workspace-lifecycle)
+  registerWidgetsTools({ registerTool }); // SHASEO(widgets): common provider tool catalog.
+  registerSuggestedTaskTools(registerTool, agentManager, callerAgentId); // SHASEO(suggested-tasks)
+  // SHASEO(workflows): normal catalogs only; reserve first, recheck live authority on every invocation.
   registerScheduleTools(
     tools,
     {
-      host: options.ottoSchedules,
+      host: options.shaseoSchedules,
       policy: options.scheduleToolPolicy,
-      owner: options.ottoWorkflows,
+      owner: options.shaseoWorkflows,
     },
     (name) => isPaseoToolEnabled(options.paseoToolPolicy, name),
   );
@@ -4150,11 +4150,11 @@ function createToolCatalog(
     builtinNames,
     policy: options.paseoToolPolicy,
   });
-  // OTTO(schedules): Workflow narrowing runs after registration, so reserved members cannot recursively schedule.
-  registerWorkflowTools(tools, options.ottoWorkflows, (name) =>
+  // SHASEO(schedules): Workflow narrowing runs after registration, so reserved members cannot recursively schedule.
+  registerWorkflowTools(tools, options.shaseoWorkflows, (name) =>
     isPaseoToolEnabled(options.paseoToolPolicy, name),
   );
-  // OTTO(tool-metadata): external catalogs can add Otto definitions without registerTool.
+  // SHASEO(tool-metadata): external catalogs can add Shaseo definitions without registerTool.
   for (const [name, tool] of tools) {
     if (!isAllowedInCatalog(tool)) tools.delete(name);
   }

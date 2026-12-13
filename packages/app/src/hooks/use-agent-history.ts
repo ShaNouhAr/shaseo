@@ -68,7 +68,7 @@ export interface AgentHistoryHost {
   client: AgentHistoryClient;
 }
 
-// OTTO(history): scope is sent to the host before it selects a page.
+// SHASEO(history): scope is sent to the host before it selects a page.
 export interface AgentHistoryScope {
   archiveStatus?: FetchAgentHistoryOptions["archiveStatus"];
   projectKeysByHost?: Readonly<Record<string, string[]>>;
@@ -89,13 +89,13 @@ export async function fetchAgentHistoryPage(input: {
   serverId: string;
   cursor: string | null;
   search?: string;
-  scope?: AgentHistoryScope; // OTTO(history)
+  scope?: AgentHistoryScope; // SHASEO(history)
 }): Promise<AgentHistoryPage> {
-  const projectKeys = input.scope?.projectKeysByHost?.[input.serverId]; // OTTO(history)
+  const projectKeys = input.scope?.projectKeysByHost?.[input.serverId]; // SHASEO(history)
   const payload = await input.client.fetchAgentHistory({
     ...(input.search ? { search: input.search } : {}),
-    ...(input.scope?.archiveStatus ? { archiveStatus: input.scope.archiveStatus } : {}), // OTTO(history)
-    ...(projectKeys ? { filter: { projectKeys } } : {}), // OTTO(history)
+    ...(input.scope?.archiveStatus ? { archiveStatus: input.scope.archiveStatus } : {}), // SHASEO(history)
+    ...(projectKeys ? { filter: { projectKeys } } : {}), // SHASEO(history)
     sort: AGENT_HISTORY_SORT,
     page: input.cursor
       ? { limit: AGENT_HISTORY_PAGE_LIMIT, cursor: input.cursor }
@@ -178,7 +178,7 @@ export async function fetchAgentHistoryBatch(input: {
   hosts: readonly AgentHistoryHost[];
   cursorByServerId: AgentHistoryCursorByServerId | null;
   search?: string;
-  scope?: AgentHistoryScope; // OTTO(history)
+  scope?: AgentHistoryScope; // SHASEO(history)
 }): Promise<AgentHistoryBatchPage> {
   const cursorByServerId = input.cursorByServerId ?? {};
   const hasCursorFilter = Object.keys(cursorByServerId).length > 0;
@@ -192,7 +192,7 @@ export async function fetchAgentHistoryBatch(input: {
         client: host.client,
         serverId: host.serverId,
         cursor: cursorByServerId[host.serverId] ?? null,
-        scope: input.scope, // OTTO(history)
+        scope: input.scope, // SHASEO(history)
         ...(input.search ? { search: input.search } : {}),
       });
       return { host, page };
@@ -239,7 +239,7 @@ export function useAgentHistory(options: {
   serverIds?: readonly string[];
   enabled?: boolean;
   search?: string;
-  scope?: AgentHistoryScope; // OTTO(history)
+  scope?: AgentHistoryScope; // SHASEO(history)
   /**
    * Leave out hosts that predate search, instead of searching no host. For a surface that adds
    * history matches to other results, where a missing host is not a claim of "no matches".
@@ -256,7 +256,7 @@ export function useAgentHistory(options: {
     return typeof value === "string" && value.trim().length > 0 ? value.trim() : null;
   }, [options.serverId]);
   const enabled = options.enabled ?? true;
-  const scope = options.scope; // OTTO(history)
+  const scope = options.scope; // SHASEO(history)
   const requestedServerIds = useMemo(
     () => (serverId ? [serverId] : (options.serverIds ?? daemons.map((daemon) => daemon.serverId))),
     [daemons, options.serverIds, serverId],
@@ -280,7 +280,7 @@ export function useAgentHistory(options: {
     const unreachable: AgentHistoryHostError[] = [];
 
     for (const targetServerId of serverIds) {
-      // OTTO(history): a project on one host does not authorize a host-wide fetch on another.
+      // SHASEO(history): a project on one host does not authorize a host-wide fetch on another.
       if (scope?.projectKeysByHost && !scope.projectKeysByHost[targetServerId]?.length) continue;
       const client = runtime.getClient(targetServerId);
       const serverName = serverLabelById.get(targetServerId) ?? targetServerId;
@@ -292,7 +292,7 @@ export function useAgentHistory(options: {
     }
 
     return { targetHosts: hosts, unreachableHosts: unreachable };
-  }, [daemons, runtime, connectionStatuses, serverIds, scope?.projectKeysByHost]); // OTTO(history)
+  }, [daemons, runtime, connectionStatuses, serverIds, scope?.projectKeysByHost]); // SHASEO(history)
   const targetServerIds = useMemo(() => targetHosts.map((host) => host.serverId), [targetHosts]);
   // One gate, checked before the field is offered: a fleet where any host
   // predates search has no search, rather than a list that silently omits that
@@ -315,7 +315,7 @@ export function useAgentHistory(options: {
     () => [
       ...(serverId ? agentHistoryQueryKey(serverId) : allAgentHistoryQueryKey(targetServerIds)),
       search,
-      scope ?? null, // OTTO(history)
+      scope ?? null, // SHASEO(history)
     ],
     [scope, search, serverId, targetServerIds],
   );
@@ -347,7 +347,7 @@ export function useAgentHistory(options: {
       return fetchAgentHistoryBatch({
         hosts: targetHosts,
         cursorByServerId: pageParam,
-        scope, // OTTO(history)
+        scope, // SHASEO(history)
         ...(search ? { search } : {}),
       });
     },

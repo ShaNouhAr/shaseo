@@ -14,7 +14,7 @@ import type { CreatePaseoWorktreeWorkflowResult } from "../worktree-session.js";
 import { buildStoredAgentPayload } from "../agent/agent-projections.js";
 import { serializeAgentSnapshot, serializeAgentStreamEvent } from "../messages.js";
 import { daemonExecutionKey, type DaemonAgentOwner } from "../agent/agent-owner.js";
-import { OTTO_MCP_SERVER_NAME } from "@getpaseo/protocol/otto/identity";
+import { SHASEO_MCP_SERVER_NAME } from "@getpaseo/protocol/shaseo/identity";
 import { preapprovedMcpTools } from "../agent/tool-policy.js";
 
 export interface HubExecutionAgentCreateInput {
@@ -307,7 +307,7 @@ export class DaemonExecutions implements HubExecutionAgents {
     if (!this.isOwned(agent)) {
       return null;
     }
-    if (event.event.type === "prompt_suggestion") return null; // OTTO(prompt-suggestions): composer-only sideband.
+    if (event.event.type === "prompt_suggestion") return null; // SHASEO(prompt-suggestions): composer-only sideband.
     const serialized = serializeAgentStreamEvent(event.event);
     if (!serialized) {
       return null;
@@ -349,10 +349,10 @@ export class DaemonExecutions implements HubExecutionAgents {
 }
 
 function requireHubMcpNamespace(mcpServers: Record<string, McpServerConfig> | undefined): void {
-  // OTTO(identity): reserve the daemon's actual MCP server name.
-  if (mcpServers && Object.hasOwn(mcpServers, OTTO_MCP_SERVER_NAME)) {
+  // SHASEO(identity): reserve the daemon's actual MCP server name.
+  if (mcpServers && Object.hasOwn(mcpServers, SHASEO_MCP_SERVER_NAME)) {
     throw new Error(
-      `Hub execution MCP server name "${OTTO_MCP_SERVER_NAME}" is reserved by the daemon`,
+      `Hub execution MCP server name "${SHASEO_MCP_SERVER_NAME}" is reserved by the daemon`,
     );
   }
 }

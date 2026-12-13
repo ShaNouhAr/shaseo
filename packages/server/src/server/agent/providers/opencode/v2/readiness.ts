@@ -49,7 +49,7 @@ async function waitForPlugins(input: PluginReadinessInput): Promise<void> {
         const bridge = plugins.data.find((plugin) => plugin.id === "paseo");
         if (requireBridge && bridge?.state.status === "active") return;
         if (requireBridge && bridge?.state.status === "failed")
-          // OTTO(identity)
+          // SHASEO(identity)
           throw new Error(`OpenCode Shaseo tool bridge plugin failed: ${bridge.state.error}`);
       } catch (error) {
         lifetime.signal.throwIfAborted();

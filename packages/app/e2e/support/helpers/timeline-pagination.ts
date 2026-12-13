@@ -234,7 +234,7 @@ export async function scrollThroughOlderHistoryPages(
 ): Promise<void> {
   for (let pageNumber = 0; pageNumber < pageCount; pageNumber += 1) {
     await userScrollsTimelineToHistoryStart(page);
-    // OTTO(action-groups): if the oldest loaded row is a group, it owns the history action.
+    // SHASEO(action-groups): if the oldest loaded row is a group, it owns the history action.
     if (history.requestCount() === pageNumber) {
       await page.getByRole("button", { name: "Load older messages", exact: true }).click();
     }

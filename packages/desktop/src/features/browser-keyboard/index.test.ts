@@ -291,7 +291,7 @@ describe("BrowserKeyboard", () => {
     const command = process.platform === "darwin" ? { meta: true } : { control: true };
 
     const reservedWasPrevented = guest.input(electronInput({ ...command, code: "KeyL", key: "l" }));
-    const findWasPrevented = guest.input(electronInput({ ...command, code: "KeyF", key: "f" })); // OTTO(browser-actions)
+    const findWasPrevented = guest.input(electronInput({ ...command, code: "KeyF", key: "f" })); // SHASEO(browser-actions)
     const customizableWasPrevented = guest.input(
       electronInput({ ...command, code: "KeyT", key: "t" }),
     );

@@ -1,4 +1,4 @@
-// OTTO(usage-popup): canonical usage control and popup selectors.
+// SHASEO(usage-popup): canonical usage control and popup selectors.
 import path from "node:path";
 import { expect, type Locator, type Page } from "@playwright/test";
 import type { UsageReportEntry } from "@getpaseo/protocol/messages";

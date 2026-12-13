@@ -16,10 +16,10 @@ if (!sourceRoot || sourceRoot === targetRoot) {
   process.exit(0);
 }
 
-// OTTO(dev-isolation): seed the same checkout-local home every launcher uses.
+// SHASEO(dev-isolation): seed the same checkout-local home every launcher uses.
 seedPaseoHome(
-  process.env.PASEO_DEV_SEED_HOME || join(sourceRoot, "packages/desktop/.dev/otto-home"),
-  join(targetRoot, "packages/desktop/.dev/otto-home"),
+  process.env.PASEO_DEV_SEED_HOME || join(sourceRoot, "packages/desktop/.dev/shaseo-home"),
+  join(targetRoot, "packages/desktop/.dev/shaseo-home"),
 );
 copyServerEnv();
 

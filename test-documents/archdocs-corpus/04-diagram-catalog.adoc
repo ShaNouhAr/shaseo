@@ -2,7 +2,7 @@
 :description: The diagrams this system needs, and why each one earns its place.
 
 A diagram earns its place by answering questions that prose answers badly - flows,
-boundaries, and state. This catalog is the curated set for Otto: each entry states
+boundaries, and state. This catalog is the curated set for Shaseo: each entry states
 *why it exists*, the questions it answers, and its node budget. Anything not on this
 list should default to prose or a table; an unmotivated diagram is decoration.
 

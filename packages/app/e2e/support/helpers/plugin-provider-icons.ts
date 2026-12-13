@@ -43,7 +43,7 @@ export async function expectProviderIcon(surface: Locator, paths: string[]): Pro
     .toContainEqual(paths);
 }
 
-// OTTO(model-picker): the Profiles root and a remembered provider both lead to the same model list.
+// SHASEO(model-picker): the Profiles root and a remembered provider both lead to the same model list.
 async function showPluginModels(page: Page): Promise<void> {
   const row = page.getByTestId("model-row-direct-example-example-1");
   const provider = page.getByTestId("model-provider-direct-example");

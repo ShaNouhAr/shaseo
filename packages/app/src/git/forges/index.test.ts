@@ -1,5 +1,5 @@
 import { readdirSync } from "node:fs";
-import { fileURLToPath } from "node:url"; // OTTO(test-paths): URL pathname doubles drive letters on Windows.
+import { fileURLToPath } from "node:url"; // SHASEO(test-paths): URL pathname doubles drive letters on Windows.
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { CLIENT_FORGE_LOGIC_MODULES } from "./index";
@@ -14,7 +14,7 @@ import { CLIENT_FORGE_VIEW_MODULES } from "./view";
  * builders, merge-capability, native checks, and the Node e2e harness) free of
  * the client rendering stack.
  */
-const forgesDir = path.dirname(fileURLToPath(import.meta.url)); // OTTO(test-paths)
+const forgesDir = path.dirname(fileURLToPath(import.meta.url)); // SHASEO(test-paths)
 const dirEntries = readdirSync(forgesDir);
 
 const logicModuleIds = dirEntries

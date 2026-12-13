@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // FORK(branding): regenerates every shipped app icon from the Shaseo logo
 // (fork/branding/shaseo-logo.png: the cat on a terminal, white disk on black).
-// Replaces scripts/otto/generate-brand-assets.mjs for the fork; never run Otto's one here,
-// it would put Otto's robot face back. The generated files are frozen paths in
+// Replaces scripts/shaseo/generate-brand-assets.mjs for the fork; never run Shaseo's one here,
+// it would put Shaseo's robot face back. The generated files are frozen paths in
 // fork/sync-upstream.mjs, so upstream merges keep them.
 //
 // Usage: node fork/branding/generate.mjs

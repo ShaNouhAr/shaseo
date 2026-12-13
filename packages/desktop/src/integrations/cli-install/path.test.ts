@@ -1,4 +1,4 @@
-// OTTO(identity): assertions follow Otto identity values.
+// SHASEO(identity): assertions follow Shaseo identity values.
 import { describe, expect, it } from "vitest";
 import { createRequire } from "node:module";
 import path from "node:path";
@@ -83,7 +83,7 @@ describe("CLI executable selection", () => {
         executablePath: "/opt/Paseo/paseo",
         resolveWorkspaceCli,
       }),
-    ).toBe(path.join("/opt/Paseo", "resources", "bin", "otto"));
+    ).toBe(path.join("/opt/Paseo", "resources", "bin", "shaseo"));
     expect(
       resolveCliShimPath({
         platform: "darwin",
@@ -91,6 +91,6 @@ describe("CLI executable selection", () => {
         executablePath: "/Applications/Paseo.app/Contents/MacOS/Paseo",
         resolveWorkspaceCli,
       }),
-    ).toBe(path.join("/Applications/Paseo.app", "Contents", "Resources", "bin", "otto"));
+    ).toBe(path.join("/Applications/Paseo.app", "Contents", "Resources", "bin", "shaseo"));
   });
 });

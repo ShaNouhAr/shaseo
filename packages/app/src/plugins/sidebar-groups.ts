@@ -36,7 +36,7 @@ interface PluginSidebarGroupBase {
 export type PluginSidebarGroup =
   | (PluginSidebarGroupBase & {
       kind: "item";
-      icon?: string; // OTTO(sidebar-icons): settings use the contribution's feature icon.
+      icon?: string; // SHASEO(sidebar-icons): settings use the contribution's feature icon.
       targets: PluginSidebarTarget[];
     })
   | (PluginSidebarGroupBase & {

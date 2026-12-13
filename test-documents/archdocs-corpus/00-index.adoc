@@ -1,7 +1,7 @@
-= Otto Architecture Documentation
-:description: Master table of contents for the Otto architecture documentation set.
+= Shaseo Architecture Documentation
+:description: Master table of contents for the Shaseo architecture documentation set.
 
-This site is the professional-grade architecture record for Otto - the systems, their
+This site is the professional-grade architecture record for Shaseo - the systems, their
 boundaries, and the diagrams that explain them. It is *docs-as-code*: every page is
 AsciiDoc, every diagram is an embedded Mermaid text block, so both humans and LLMs can
 review, diff, and regenerate them. Build with `npm run archdocs:build`, browse with
@@ -22,7 +22,7 @@ read is a failed deliverable, no matter how accurate it is.
 |Page |What it answers
 
 |link:01-system-overview.html[1. System Overview]
-|What are the major systems that govern Otto, and how do they relate? The context
+|What are the major systems that govern Shaseo, and how do they relate? The context
 diagram and the eight governing systems.
 
 |link:02-module-map.html[2. Module Map]
@@ -30,14 +30,14 @@ diagram and the eight governing systems.
 mapping, and the honest inventory of oversized modules.
 
 |link:03-configuration.html[3. Configuration Systems]
-|What drives Otto from outside its code boundary? Config layers, environment variables,
+|What drives Shaseo from outside its code boundary? Config layers, environment variables,
 per-workspace files, device-local settings, and the two flag systems.
 
 |link:04-diagram-catalog.html[4. Diagram Catalog]
 |Which diagrams does this system need, and *why* does each one earn its place?
 
 |link:05-audit-architecture.html[5. Audit Architecture]
-|How Otto measures and proves its own cost: the token/cache measurement model, the
+|How Shaseo measures and proves its own cost: the token/cache measurement model, the
 provider-agnostic accounting contract, sub-agent roll-up and de-inflation, the
 ledger, and the transparency invariants.
 
@@ -51,7 +51,7 @@ future document (LLM- or human-authored) has the same reviewable structure.
 
 == Master table of contents
 
-The full breadth of Otto's systems, in hierarchy. Bold entries have dedicated coverage
+The full breadth of Shaseo's systems, in hierarchy. Bold entries have dedicated coverage
 in this set today; the rest are the growth points for future detail pages.
 
 === 1. Product & runtime topology
@@ -74,7 +74,7 @@ in this set today; the rest are the growth points for future detail pages.
   persistence (epoch/seq), provider registry & snapshots, prompt/context composition
 * **3.4 Provider adapters** - two loop-ownership models; Claude, Codex, OpenCode,
   Pi, ACP family, OpenAI-compatible
-* **3.5 Otto tool catalog & MCP** - transport-neutral tools, native injection vs
+* **3.5 Shaseo tool catalog & MCP** - transport-neutral tools, native injection vs
   MCP fallback, permission policy
 * **3.6 Workspace & git domain** - project/workspace/worktree registries,
   checkout/diff projection, provider-neutral git hosting (GitHub, Bitbucket)
@@ -121,10 +121,10 @@ in this set today; the rest are the growth points for future detail pages.
 === 7. Configuration & operations
 * **7.1 Configuration boundary** - env vars → persisted config → mutable config →
   clients (§ Configuration)
-* **7.2 Environment variable reference** - the full `OTTO_*` index (§ Configuration)
-* **7.3 Per-workspace config** - `.claude/launch.json`, custom providers, `otto.json`
+* **7.2 Environment variable reference** - the full `SHASEO_*` index (§ Configuration)
+* **7.3 Per-workspace config** - `.claude/launch.json`, custom providers, `shaseo.json`
 * **7.4 Feature systems** - client feature gates vs daemon capability flags
-* 7.5 Storage at rest - `$OTTO_HOME` layout, atomic JSON stores, no-migrations rule
+* 7.5 Storage at rest - `$SHASEO_HOME` layout, atomic JSON stores, no-migrations rule
 
 === 8. Delivery
 * 8.1 Build graph - workspace build order, generated declarations

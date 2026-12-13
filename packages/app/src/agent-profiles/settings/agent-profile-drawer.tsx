@@ -394,7 +394,7 @@ function AgentProfileDrawerContent({
                 state={state}
                 showInlineIcon={false}
                 collapsibleDefaults={false}
-                ottoIdentity={session.ottoIdentity} // OTTO(agent-teams)
+                shaseoIdentity={session.shaseoIdentity} // SHASEO(agent-teams)
               />
             </View>
           </ScrollView>

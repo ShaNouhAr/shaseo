@@ -56,7 +56,7 @@ afterEach(() => {
   process.env.PATH = originalEnv.PATH;
   process.env.PATHEXT = originalEnv.PATHEXT;
   for (const dir of tempDirs.splice(0)) {
-    // OTTO(ci): Windows can briefly retain the executed fixture image after its
+    // SHASEO(ci): Windows can briefly retain the executed fixture image after its
     // probe exits. Retry only fixture disposal, never executable discovery.
     const relative = path.relative(os.tmpdir(), dir);
     if (!relative || relative.startsWith("..") || path.isAbsolute(relative))

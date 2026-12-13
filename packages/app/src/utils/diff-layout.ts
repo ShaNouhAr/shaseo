@@ -1,6 +1,6 @@
 import type { ParsedDiffFile } from "@getpaseo/protocol/messages";
 import type { DiffLine } from "@/git/use-diff-query";
-import { structuralPatchPlan } from "@/otto/diff/patch"; // OTTO(structural-diff)
+import { structuralPatchPlan } from "@/shaseo/diff/patch"; // SHASEO(structural-diff)
 
 type ReviewSide = "old" | "new";
 type ReviewableLineType = "add" | "remove" | "context";
@@ -249,7 +249,7 @@ export function buildUnifiedDiffLines(file: ParsedDiffFile): UnifiedDiffDisplayL
   );
 }
 
-// OTTO(structural-diff): preserve canonical cell coordinates, including review anchors.
+// SHASEO(structural-diff): preserve canonical cell coordinates, including review anchors.
 const structuralRows = new WeakMap<
   ParsedDiffFile,
   { rows: SplitDiffRow[]; notice: string | null }

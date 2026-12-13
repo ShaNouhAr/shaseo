@@ -1,7 +1,7 @@
 import { z } from "zod";
 import type { PersistStorage, StateStorage, StorageValue } from "zustand/middleware";
-// OTTO(storage): the upstream adapter remains intact inside an Otto preservation boundary.
-import { preserveOttoPersistStorage } from "@/otto/validated-persist-storage";
+// SHASEO(storage): the upstream adapter remains intact inside a Shaseo preservation boundary.
+import { preserveShaseoPersistStorage } from "@/shaseo/validated-persist-storage";
 
 export function createValidatedPersistStorage<State>(
   backingStorage: StateStorage,
@@ -37,7 +37,7 @@ export function createValidatedPersistStorage<State>(
     return result.data;
   }
 
-  return preserveOttoPersistStorage(backingStorage, stateSchema, {
+  return preserveShaseoPersistStorage(backingStorage, stateSchema, {
     getItem: async (name) => {
       accepted.delete(name);
       reading.add(name);

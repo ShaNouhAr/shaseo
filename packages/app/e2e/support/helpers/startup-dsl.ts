@@ -1,4 +1,4 @@
-// OTTO(storage): browser fixtures seed the physical Otto storage keys.
+// SHASEO(storage): browser fixtures seed the physical Shaseo storage keys.
 import type { Route } from "@playwright/test";
 import { expect, type Page } from "../fixtures";
 import { buildCreateAgentPreferences, buildSeededHost } from "./daemon-registry";
@@ -6,10 +6,10 @@ import { wsRoutePatternForPort } from "./daemon-port";
 import { openPhoneHostsPicker, phoneFloatingControls } from "./phone-sidebar";
 import { readEvaluatedModules, recordModuleEvaluation } from "./module-evaluation";
 
-const DISABLE_DEFAULT_SEED_ONCE_KEY = "@otto:e2e-disable-default-seed-once";
-const SEED_NONCE_KEY = "@otto:e2e-seed-nonce";
-const REGISTRY_KEY = "@otto:daemon-registry";
-const E2E_KEY = "@otto:e2e";
+const DISABLE_DEFAULT_SEED_ONCE_KEY = "@shaseo:e2e-disable-default-seed-once";
+const SEED_NONCE_KEY = "@shaseo:e2e-seed-nonce";
+const REGISTRY_KEY = "@shaseo:daemon-registry";
+const E2E_KEY = "@shaseo:e2e";
 const STORAGE_SEED_HTML = "<!doctype html><html><body>storage seed</body></html>";
 
 interface SavedHostInput {
@@ -142,7 +142,7 @@ class StartupScenario {
 
         localStorage.setItem(keys.e2e, "1");
         localStorage.setItem(keys.registry, JSON.stringify(storedRegistry));
-        localStorage.setItem("@otto:create-agent-preferences", JSON.stringify(storedPreferences));
+        localStorage.setItem("@shaseo:create-agent-preferences", JSON.stringify(storedPreferences));
         localStorage.setItem(keys.disableDefaultSeedOnce, nonce);
       },
       {

@@ -1,5 +1,5 @@
 // FORK(sync): paths the fork keeps as they are on `main` at every upstream merge.
-// Shared by fork/sync-upstream.mjs (merge policy) and scripts/otto/seams.mjs (seam check).
+// Shared by fork/sync-upstream.mjs (merge policy) and scripts/shaseo/seams.mjs (seam check).
 // Paths the fork never takes from upstream: product website, store metadata, upstream CI and
 // release plumbing. They stay exactly as they are on `main`. The fork does not ship them.
 export const FROZEN_PATHS = [
@@ -21,8 +21,7 @@ export const FROZEN_PATHS = [
   "scripts/publish-release-packages.test.mjs",
   "scripts/set-release-version.mjs",
   "scripts/ci-workflow.test.mjs",
-  // FORK(identity): Otto's own brand, store and knowledge files, removed from the fork.
-  ".otto",
+  // FORK(identity): Shaseo's own brand, store and knowledge files, removed from the fork.
   "branding",
   "assets",
   "packages/app/fastlane",

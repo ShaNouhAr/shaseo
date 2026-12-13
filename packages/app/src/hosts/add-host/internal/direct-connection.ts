@@ -1,4 +1,4 @@
-import { OTTO_DEFAULT_DAEMON_PORT } from "@getpaseo/protocol/otto/identity";
+import { SHASEO_DEFAULT_DAEMON_PORT } from "@getpaseo/protocol/shaseo/identity";
 import {
   buildDirectConnectionUri,
   defaultPortForDirectScheme,
@@ -43,7 +43,7 @@ export type ResolvedDirectConnection =
   | { kind: "direct"; uri: string; endpoint: string; useTls: boolean; password?: string }
   | { kind: "relay"; link: string; password?: string };
 
-const DEFAULT_PORT = String(OTTO_DEFAULT_DAEMON_PORT); // OTTO(identity)
+const DEFAULT_PORT = String(SHASEO_DEFAULT_DAEMON_PORT); // SHASEO(identity)
 
 export function openDirectConnection(): DirectConnectionForm {
   return { mode: "form", host: "", port: DEFAULT_PORT, useTls: false, password: "" };

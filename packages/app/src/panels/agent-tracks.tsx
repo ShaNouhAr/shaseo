@@ -6,7 +6,7 @@ import { BackgroundWorkTrack, createHostBackgroundWorkModel } from "@/background
 import {
   ContextHealthPill,
   useComposerContextHealth,
-} from "@/otto/context-management/health-track"; // OTTO(context-health): owned observer and pill, existing composer bar.
+} from "@/shaseo/context-management/health-track"; // SHASEO(context-health): owned observer and pill, existing composer bar.
 import { WorkspaceDiffStatPill } from "@/composer/diff-stat-pill";
 import { AgentTaskList } from "@/composer/task-list";
 import { ComposerTrackBar } from "@/composer/tracks";
@@ -50,7 +50,7 @@ export const AgentTracks = memo(function AgentTracks({
   workspaceId: string;
   agentId: string;
   parentAgentId: string | null;
-  onContextHealthVisibility?(visible: boolean): void; // OTTO(context-health)
+  onContextHealthVisibility?(visible: boolean): void; // SHASEO(context-health)
 }): ReactElement {
   const subagentRows = useSubagentsForParent({ serverId, parentAgentId: agentId });
   const tasks = useSessionStore((state): TodoEntry[] | undefined =>
@@ -62,12 +62,12 @@ export const AgentTracks = memo(function AgentTracks({
     rows: subagentRows,
   });
   const { tabId } = usePaneContext();
-  const health = useComposerContextHealth(serverId, workspaceId, agentId); // OTTO(context-health)
+  const health = useComposerContextHealth(serverId, workspaceId, agentId); // SHASEO(context-health)
   const hasHealth = health.warning !== null;
   useEffect(() => {
     onContextHealthVisibility?.(hasHealth);
     return () => onContextHealthVisibility?.(false);
-  }, [hasHealth, onContextHealthVisibility]); // OTTO(context-health)
+  }, [hasHealth, onContextHealthVisibility]); // SHASEO(context-health)
   const backgroundWorkSummary = useSessionStore((state) => {
     const session = state.sessions[serverId];
     const agent = session?.agents.get(agentId) ?? session?.agentDetails.get(agentId);

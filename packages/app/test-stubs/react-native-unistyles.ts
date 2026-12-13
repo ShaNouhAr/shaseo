@@ -1,4 +1,4 @@
-// OTTO(test-stubs): shared createElement import for Otto and Paseo stubs.
+// SHASEO(test-stubs): shared createElement import for Shaseo and Paseo stubs.
 import { createElement, useSyncExternalStore, type ComponentType, type ElementType } from "react";
 import { lightHighlightColors } from "@getpaseo/highlight";
 import { lightTheme, REGISTERED_THEMES } from "../src/styles/theme";

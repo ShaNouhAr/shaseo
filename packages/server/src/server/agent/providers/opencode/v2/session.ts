@@ -185,7 +185,7 @@ export class OpenCodeV2Session implements AgentSession {
       client: () => this.client,
       id: info.id,
       cwd: config.cwd,
-      activitySnapshot: () => this.info, // OTTO(activity): use the latest reconciled provider counters.
+      activitySnapshot: () => this.info, // SHASEO(activity): use the latest reconciled provider counters.
       signal: this.abort.signal,
       logger: this.logger,
       sessionIdleTime: () => this.info.time.idle,

@@ -1,6 +1,9 @@
-import { hasProfileRole } from "@getpaseo/protocol/otto/agent-teams"; // OTTO(agent-teams)
+import { hasProfileRole } from "@getpaseo/protocol/shaseo/agent-teams"; // SHASEO(agent-teams)
 import type { AgentConfigApply, AgentProfile } from "@getpaseo/protocol/messages";
-import { captureChatProfile, type ChatProfileBinding } from "@/otto/chat/identity/profile-binding"; // OTTO(chat-profile): keep the explicitly chosen identity with its configuration.
+import {
+  captureChatProfile,
+  type ChatProfileBinding,
+} from "@/shaseo/chat/identity/profile-binding"; // SHASEO(chat-profile): keep the explicitly chosen identity with its configuration.
 
 /**
  * A profile with its blank fields resolved away. Storage keeps every field

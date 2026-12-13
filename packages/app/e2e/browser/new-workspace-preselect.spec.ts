@@ -14,8 +14,8 @@ import {
   waitForSidebarHydration,
 } from "../support/helpers/workspace-ui";
 
-// OTTO(identity): browser fixtures seed the preserved physical key directly.
-const LAST_WORKSPACE_SELECTION_STORAGE_KEY = "otto:last-workspace-route-selection";
+// SHASEO(identity): browser fixtures seed the preserved physical key directly.
+const LAST_WORKSPACE_SELECTION_STORAGE_KEY = "shaseo:last-workspace-route-selection";
 
 const OFFLINE_SERVER_IDS = [
   "srv_e2e_preselect_offline_1",

@@ -7,7 +7,7 @@ import { createE2ETestContext } from "./helpers/test-daemon.ts";
 console.log("=== Schedule Command Tests ===\n");
 
 const ctx = await createE2ETestContext({ timeout: 30000 });
-// OTTO(schedules): CRUD must never race a due fire or launch a configured provider.
+// SHASEO(schedules): CRUD must never race a due fire or launch a configured provider.
 // Preset compilation is covered by commands/schedule/shared.test.ts.
 const later = new Date(Date.now() + 2 * 60 * 60 * 1000);
 const futureCron = `${later.getUTCMinutes()} ${later.getUTCHours()} * * *`;

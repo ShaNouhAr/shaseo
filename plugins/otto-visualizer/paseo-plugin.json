@@ -1,5 +1,0 @@
-{
-  "id": "otto-visualizer",
-  "name": "Shaseo Visualizer",
-  "requirements": { "paseo": ">=0.12.0" }
-}

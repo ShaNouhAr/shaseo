@@ -3,7 +3,7 @@ import { useCallback, useMemo, useState, type Ref } from "react";
 import { useDroppable } from "@dnd-kit/core";
 import { View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
-import { WorkspaceTabDropLayer } from "@/otto/workspace/tab-drag-layer"; // OTTO(tab-drag): paint the dock preview above guest surfaces.
+import { WorkspaceTabDropLayer } from "@/shaseo/workspace/tab-drag-layer"; // SHASEO(tab-drag): paint the dock preview above guest surfaces.
 
 export type SplitDropZonePosition = "center" | "left" | "right" | "top" | "bottom";
 

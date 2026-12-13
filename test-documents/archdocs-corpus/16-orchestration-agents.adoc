@@ -1,7 +1,7 @@
 = Orchestration - Agent Binding & Provider Coverage
 :description: How a node becomes a running agent - seat resolution, the three authority narrowings, lifecycle, and what each provider actually enforces.
 
-This is the layer no orchestration framework has, and where Otto's advantage lives. Rivet,
+This is the layer no orchestration framework has, and where Shaseo's advantage lives. Rivet,
 LangGraph and every visual builder surveyed treat a node as a function or a model call. Here a
 node is *a named agent, with a personality, a model, an authority and a working directory,
 running as a supervised OS process*.
@@ -37,13 +37,13 @@ withholds; none asks.
 
 |*Tool policy*
 |`autonomous` flag → `deterministic` or `autonomous` label
-|Deterministic strips orchestration, preview and browser tools; autonomous grants the Otto
+|Deterministic strips orchestration, preview and browser tools; autonomous grants the Shaseo
 toolset minus `start_run`. Orchestrations never nest.
 
-|*Otto tool groups*
+|*Shaseo tool groups*
 |`GraphNode.tools` - allowlist over the eight groups
 |**Intersected** with the policy and the daemon-wide allowlist - a node narrows its own
-authority, never widens it. An empty array is meaningful: "no Otto tools at all". Also a cost
+authority, never widens it. An empty array is meaningful: "no Shaseo tools at all". Also a cost
 lever: the catalog is paid in input tokens per request, and a smaller catalog measurably helps
 small models stay on task.
 
@@ -67,12 +67,12 @@ Two consequences worth stating plainly:
   hole, not a corner case.
 * **Provider-native sub-agents are a separate axis, still ungated per node.** Suppressing them
   (Claude's `disallowedTools`) is what would make a deterministic node fully deterministic;
-  today only Otto tools are gated.
+  today only Shaseo tools are gated.
 
 == How declarations travel
 
 Everything a node declares reaches its agent as **labels** (the table is on
-link:12-orchestration-data-model.html[Data Model]); the per-agent Otto tool catalog reads them
+link:12-orchestration-data-model.html[Data Model]); the per-agent Shaseo tool catalog reads them
 back and mints `submit_output`, registers query tools, and applies the group allowlist. No
 provider adapter parses a graph, and no engine code branches on a provider - this indirection
 is the entire provider-neutrality story.

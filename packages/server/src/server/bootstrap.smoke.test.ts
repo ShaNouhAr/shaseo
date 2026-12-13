@@ -430,7 +430,7 @@ describe("paseo daemon bootstrap", () => {
     }
   });
 
-  // OTTO(history): preserve old homes; timelines live in paseo.db, old timeline files stay verbatim.
+  // SHASEO(history): preserve old homes; timelines live in paseo.db, old timeline files stay verbatim.
   test("stores timelines in paseo.db, serves them after a restart and preserves existing timeline files verbatim", async () => {
     const paseoHomeRoot = await mkdtemp(path.join(os.tmpdir(), "paseo-timeline-restart-"));
     const paseoHome = path.join(paseoHomeRoot, ".paseo");
@@ -1713,7 +1713,7 @@ test.each(["reject", "stall"] as const)(
     const claude = new ClaudeAgentClient({
       logger: pino({ level: "silent" }),
       resolveBinary: async () => process.execPath,
-      resolveVersion: async () => "2.1.326", // OTTO(identity): exercise the Claude adapter with its minimum supported version.
+      resolveVersion: async () => "2.1.326", // SHASEO(identity): exercise the Claude adapter with its minimum supported version.
       queryFactory: ({ options }) => {
         child = options.spawnClaudeCodeProcess!({
           command: process.execPath,

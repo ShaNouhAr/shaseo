@@ -1,11 +1,11 @@
 import { addLocalDaemonOptions } from "../utils/command-options.js";
 import {
-  OTTO_APP_BASE_URL,
-  OTTO_DEFAULT_DAEMON_PORT,
-  OTTO_PRODUCT_NAME,
-  OTTO_RELEASES_LATEST_URL,
-  OTTO_DOCS_URL,
-} from "@getpaseo/protocol/otto/identity";
+  SHASEO_APP_BASE_URL,
+  SHASEO_DEFAULT_DAEMON_PORT,
+  SHASEO_PRODUCT_NAME,
+  SHASEO_RELEASES_LATEST_URL,
+  SHASEO_DOCS_URL,
+} from "@getpaseo/protocol/shaseo/identity";
 import { cancel, confirm, intro, isCancel, log, note, outro } from "@clack/prompts";
 import { Command, Option } from "commander";
 import path from "node:path";
@@ -120,18 +120,18 @@ async function resolveVoiceSelection(mode: OnboardOptions["voice"]): Promise<boo
 
 function printNextSteps(pairingUrl: string | null, paseoHome: string, richUi: boolean): void {
   const daemonLogPath = path.join(paseoHome, "daemon.log");
-  // OTTO(identity)
+  // SHASEO(identity)
   const nextStepsLines = [
     pairingUrl
-      ? `1. Open ${OTTO_PRODUCT_NAME} and scan the QR code above, or paste the pairing link.`
-      : `1. Open ${OTTO_PRODUCT_NAME} and connect to your daemon.`,
-    `2. Web app: ${OTTO_APP_BASE_URL}`,
-    `3. Desktop app: ${OTTO_RELEASES_LATEST_URL}`,
-    `4. Docs: ${OTTO_DOCS_URL}/index.md`,
+      ? `1. Open ${SHASEO_PRODUCT_NAME} and scan the QR code above, or paste the pairing link.`
+      : `1. Open ${SHASEO_PRODUCT_NAME} and connect to your daemon.`,
+    `2. Web app: ${SHASEO_APP_BASE_URL}`,
+    `3. Desktop app: ${SHASEO_RELEASES_LATEST_URL}`,
+    `4. Docs: ${SHASEO_DOCS_URL}/index.md`,
     `5. Example: shaseo run --home ${JSON.stringify(paseoHome)} --output-schema schema.json "extract fields"`,
   ];
   const quickReferenceLines = [
-    // OTTO(identity)
+    // SHASEO(identity)
     "1. shaseo --help",
     `2. shaseo ls --home ${JSON.stringify(paseoHome)}`,
     `3. shaseo run --home ${JSON.stringify(paseoHome)} "your prompt"`,
@@ -162,8 +162,8 @@ export function onboardCommand(): Command {
     addLocalDaemonOptions(new Command("onboard"))
       .description("Run first-time setup, start daemon, and print pairing instructions")
       .option("--listen <listen>", "Listen target (host:port, port, or unix socket path)")
-      // OTTO(identity)
-      .option("--port <port>", `Port to listen on (default: ${OTTO_DEFAULT_DAEMON_PORT})`)
+      // SHASEO(identity)
+      .option("--port <port>", `Port to listen on (default: ${SHASEO_DEFAULT_DAEMON_PORT})`)
       .option("--relay", "Enable relay connection without prompting")
       .option("--no-relay", "Disable relay connection")
       .option("--no-mcp", "Disable the Agent MCP HTTP endpoint")
@@ -245,7 +245,7 @@ function persistSetupChoices(paseoHome: string, options: OnboardOptions): void {
 export async function runOnboard(options: OnboardOptions): Promise<void> {
   const richUi = process.stdin.isTTY && process.stdout.isTTY;
   if (richUi) {
-    // OTTO(identity)
+    // SHASEO(identity)
     intro("Welcome to Shaseo");
   }
 
@@ -261,7 +261,7 @@ export async function runOnboard(options: OnboardOptions): Promise<void> {
   const alreadyRunning = await readDaemonInstance(paseoHome);
   persistSetupChoices(paseoHome, options);
   if (richUi) {
-    // OTTO(identity)
+    // SHASEO(identity)
     renderNote(paseoHome, "Shaseo home");
   }
 
@@ -289,7 +289,7 @@ export async function runOnboard(options: OnboardOptions): Promise<void> {
   if (options.relay === false) {
     log.message("Relay pairing skipped because --no-relay was provided.");
     printNextSteps(null, paseoHome, richUi);
-    // OTTO(identity)
+    // SHASEO(identity)
     if (richUi) outro("Shaseo daemon is running.");
     return;
   }
@@ -304,7 +304,7 @@ export async function runOnboard(options: OnboardOptions): Promise<void> {
     if (!shouldEnable) {
       printDirectConnectionGuidance();
       printNextSteps(null, paseoHome, richUi);
-      // OTTO(identity)
+      // SHASEO(identity)
       if (richUi) outro("Shaseo daemon is running.");
       return;
     }
@@ -316,7 +316,7 @@ export async function runOnboard(options: OnboardOptions): Promise<void> {
     log.warn("Relay pairing URL is unavailable for this daemon configuration.");
     printNextSteps(null, paseoHome, richUi);
     if (richUi) {
-      // OTTO(identity)
+      // SHASEO(identity)
       outro("Shaseo daemon is running.");
     }
     return;
@@ -331,7 +331,7 @@ export async function runOnboard(options: OnboardOptions): Promise<void> {
   );
   printNextSteps(pairing.url, paseoHome, richUi);
   if (richUi) {
-    // OTTO(identity)
+    // SHASEO(identity)
     outro("Shaseo is ready!");
   }
 }

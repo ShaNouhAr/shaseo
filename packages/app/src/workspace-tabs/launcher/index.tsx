@@ -34,7 +34,7 @@ import {
   resolveTerminalProfiles,
 } from "@getpaseo/protocol/terminal-profiles";
 import { getBuiltInLaunchOrder, type BuiltInLaunchItemId } from "./internal/catalog";
-import { showWorkspacePluginPanel } from "@/otto/ui/workspace-menu-policy"; // OTTO(workspace-navigation): management surfaces keep their canonical entry points.
+import { showWorkspacePluginPanel } from "@/shaseo/ui/workspace-menu-policy"; // SHASEO(workspace-navigation): management surfaces keep their canonical entry points.
 
 export type WorkspaceTabLaunchPurpose = "primary" | "supporting";
 
@@ -272,7 +272,7 @@ export function buildPluginWorkspaceTabLaunchItems(input: {
   for (const plugin of input.plugins) {
     if (plugin.serverId !== input.serverId) continue;
     for (const panel of plugin.workspacePanels) {
-      if (!showWorkspacePluginPanel(plugin.id, panel.id)) continue; // OTTO(workspace-navigation)
+      if (!showWorkspacePluginPanel(plugin.id, panel.id)) continue; // SHASEO(workspace-navigation)
       if (!pluginPanelSupportsLocation(panel, location)) continue;
       try {
         const target = resolveParameterlessPluginPanelTarget(plugin.id, panel);

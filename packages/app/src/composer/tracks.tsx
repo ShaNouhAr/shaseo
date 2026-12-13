@@ -361,7 +361,7 @@ export function ComposerTrackMark({
     return null;
   }
   if (bucket === "running") {
-    // OTTO(chat-identity): the plasma ring fills its frame, including on compact layouts.
+    // SHASEO(chat-identity): the plasma ring fills its frame, including on compact layouts.
     return <StatusRing />;
   }
   if (bucket === "waiting") {

@@ -232,7 +232,7 @@ function AgentProfileEditModalContent({
         model={model}
         state={state}
         collapsibleDefaults={collapsibleDefaults ?? mode === "create"}
-        ottoIdentity={session.ottoIdentity} // OTTO(agent-teams)
+        shaseoIdentity={session.shaseoIdentity} // SHASEO(agent-teams)
       />
     </AdaptiveModalSheet>
   );

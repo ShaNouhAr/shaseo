@@ -1,4 +1,4 @@
-// OTTO(identity): fixtures use Otto's daemon lock filename.
+// SHASEO(identity): fixtures use Shaseo's daemon lock filename.
 import { spawn } from "node:child_process";
 import { mkdtemp, mkdir, readFile, rm, writeFile, stat } from "node:fs/promises";
 import { existsSync } from "node:fs";
@@ -20,13 +20,13 @@ const cli = path.join(repo, "packages/cli/dist/index.js");
 // listen. A port from this range is never handed out that way.
 const reservedPorts = { first: 20_000, count: 12_000 };
 
-// OTTO(test-allocation): pending homes must not receive the same released port.
+// SHASEO(test-allocation): pending homes must not receive the same released port.
 // An actual contested daemon launch still fails; only fixture allocation is repeated.
 const allocatedPorts = new Set<number>();
 async function port() {
   for (let attempt = 0; attempt < 50; attempt++) {
     const value = reservedPorts.first + Math.floor(Math.random() * reservedPorts.count);
-    if (allocatedPorts.has(value)) continue; // OTTO(test-allocation)
+    if (allocatedPorts.has(value)) continue; // SHASEO(test-allocation)
     if (await isFree(value)) {
       allocatedPorts.add(value);
       return value;

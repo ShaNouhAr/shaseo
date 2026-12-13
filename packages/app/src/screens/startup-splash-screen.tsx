@@ -25,7 +25,7 @@ import { TitlebarDragSurface } from "@/components/desktop/titlebar-drag-surface"
 import { isNative, isWeb } from "@/constants/platform";
 import { useNativeSplashHold } from "@/native-splash";
 import { CODE_SURFACE_DATASET } from "@/styles/code-surface";
-import { OTTO_ISSUES_NEW_URL, OTTO_DOCS_URL } from "@getpaseo/protocol/otto/identity";
+import { SHASEO_ISSUES_NEW_URL, SHASEO_DOCS_URL } from "@getpaseo/protocol/shaseo/identity";
 
 interface StartupSplashScreenProps {
   bootstrapState?: {
@@ -34,8 +34,8 @@ interface StartupSplashScreenProps {
   };
 }
 
-const GITHUB_ISSUE_URL = OTTO_ISSUES_NEW_URL; // OTTO(identity)
-const DOCS_URL = `${OTTO_DOCS_URL}/index.md`; // OTTO(identity)
+const GITHUB_ISSUE_URL = SHASEO_ISSUES_NEW_URL; // SHASEO(identity)
+const DOCS_URL = `${SHASEO_DOCS_URL}/index.md`; // SHASEO(identity)
 
 // On native this screen sits under the launch splash and takes over when it fades, so its logo
 // matches the launch logo: 135dp wide, which the glyph reaches at this SVG size.
@@ -110,7 +110,7 @@ function WebLogoShimmer({ color }: { color: string }) {
     () => ({
       width: LOGO_SIZE,
       height: LOGO_SIZE,
-      // OTTO(identity): mask is Otto's face mark (branding/otto-icon.svg).
+      // SHASEO(identity): mask is Shaseo's face mark (branding/shaseo-icon.svg).
       WebkitMaskImage: `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${LOGO_SIZE}' height='${LOGO_SIZE}' viewBox='0 0 512 512' fill='none'><g stroke='black' stroke-width='28'><circle cx='114.72778' cy='280' r='70'/><circle cx='397.27271' cy='280' r='70'/><line x1='155.08434' y1='162' x2='251.08434' y2='162'/><line x1='216' y1='162' x2='216' y2='364'/><line x1='260.91559' y1='162' x2='356.91559' y2='162'/><line x1='296' y1='162' x2='296' y2='364'/></g><circle cx='114.72778' cy='280' r='22' fill='black'/><circle cx='397.27271' cy='280' r='22' fill='black'/></svg>`)}")`,
       WebkitMaskSize: "contain",
       WebkitMaskRepeat: "no-repeat",

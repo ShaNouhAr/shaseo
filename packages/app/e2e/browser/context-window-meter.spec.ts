@@ -1,4 +1,4 @@
-// OTTO(usage-popup): click/tap popup and first-load positioning acceptance.
+// SHASEO(usage-popup): click/tap popup and first-load positioning acceptance.
 import type { Locator, Page } from "@playwright/test";
 import { expect, test as base } from "../support/fixtures";
 import {

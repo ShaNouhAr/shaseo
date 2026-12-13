@@ -86,7 +86,7 @@ interface BuildWorkspaceTabMenuEntriesInput {
   onCloseTabsBefore: (tabId: string) => Promise<void> | void;
   onCloseTabsAfter: (tabId: string) => Promise<void> | void;
   onCloseOtherTabs: (tabId: string) => Promise<void> | void;
-  onMoveChat?: () => void; // OTTO(workspace-lifecycle)
+  onMoveChat?: () => void; // SHASEO(workspace-lifecycle)
   onShareChat?: () => void; // FORK(chat-share)
   labels?: WorkspaceTabMenuLabels;
 }
@@ -104,7 +104,7 @@ interface BuildWorkspaceDesktopTabActionsInput {
   onCloseTabsToLeft: (tabId: string) => Promise<void> | void;
   onCloseTabsToRight: (tabId: string) => Promise<void> | void;
   onCloseOtherTabs: (tabId: string) => Promise<void> | void;
-  onMoveChat?: () => void; // OTTO(workspace-lifecycle)
+  onMoveChat?: () => void; // SHASEO(workspace-lifecycle)
   onShareChat?: () => void; // FORK(chat-share)
   labels?: WorkspaceTabMenuLabels;
 }
@@ -201,7 +201,7 @@ export function buildWorkspaceTabMenuEntries(
 
   if (tab.target.kind === "agent") {
     const { agentId } = tab.target;
-    // OTTO(workspace-lifecycle)
+    // SHASEO(workspace-lifecycle)
     if (input.onMoveChat)
       entries.push({
         kind: "item",
@@ -363,7 +363,7 @@ export function buildWorkspaceDesktopTabActions(
       onCloseTabsAfter: input.onCloseTabsToRight,
       onCloseOtherTabs: input.onCloseOtherTabs,
       labels: input.labels,
-      onMoveChat: input.onMoveChat, // OTTO(workspace-lifecycle)
+      onMoveChat: input.onMoveChat, // SHASEO(workspace-lifecycle)
       onShareChat: input.onShareChat, // FORK(chat-share)
     }),
     closeButtonTestId: getCloseButtonTestId(input.tab),

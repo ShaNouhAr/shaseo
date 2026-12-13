@@ -1,5 +1,5 @@
 # FORK(desktop-build): builds the Shaseo Windows installer (NSIS, x64) on a Windows machine.
-# Same steps as Otto's desktop-release workflow (publish-windows job), without signing or the smoke
+# Same steps as Shaseo's desktop-release workflow (publish-windows job), without signing or the smoke
 # runner. Needs git, Python 3.12+, the .NET 8 SDK and Visual Studio C++ build tools on the machine;
 # Node 24 is downloaded into the work directory (the system Node is left alone), the Zoom Recorder
 # helper is frozen in its own venv (<Root>\zr-venv).
@@ -98,7 +98,7 @@ try {
     Run npm.cmd @("run", "build:main", "--workspace=@getpaseo/desktop")
   }
   if (Wanted "zoom") {
-    # Otto's after-pack hook refuses an x64 Windows package without this native helper.
+    # Shaseo's after-pack hook refuses an x64 Windows package without this native helper.
     Step "Zoom Recorder helper"
     $venv = Join-Path $Root "zr-venv"
     $requirements = "packages\desktop\resources\zoom-recorder\requirements-build.txt"
@@ -111,7 +111,7 @@ try {
   Step "installer"
   Push-Location "packages\desktop"
   # Targets on the command line: electron-builder merges `extends` arrays element by element, so
-  # the config alone would keep Otto's arm64 build and a combined two-architecture installer.
+  # the config alone would keep Shaseo's arm64 build and a combined two-architecture installer.
   Run npx.cmd @("electron-builder", "--config", "electron-builder.yml", "--win", "nsis:x64", "--publish", "never")
   Pop-Location
 } finally {

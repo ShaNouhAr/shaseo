@@ -5,10 +5,10 @@ import { vscodeBridge, type ConnectionStatus, type AgentEvent, type SessionInfo,
 import { SimulationEvent } from '@/lib/agent-types'
 import { setHostRenderPaused } from '@/lib/render-gate'
 
-// OTTO PATCH (OTTO-PATCHES.md): synthetic picker value from the native toolbar.
+// SHASEO PATCH (SHASEO-PATCHES.md): synthetic picker value from the native toolbar.
 // It is not an event session; selecting it streams every LIVE chat session into
 // one unconnected workspace forest.
-const ALL_ACTIVE_CHATS_SESSION_ID = 'otto:all-active-chats'
+const ALL_ACTIVE_CHATS_SESSION_ID = 'shaseo:all-active-chats'
 
 interface BridgeHookResult {
   isVSCode: boolean
@@ -25,49 +25,49 @@ interface BridgeHookResult {
    *  Updates on every config message that carries panels (not just the first). */
   panelsConfig: PanelsConfig | null
   /** Latest `config.render` seed from the host, or null if none received yet.
-   *  Updates on every config message that carries render (OTTO PATCH). */
+   *  Updates on every config message that carries render (SHASEO PATCH). */
   renderConfig: RenderConfig | null
   /** Latest `config.camera` seed from the host, or null if none received yet.
-   *  Auto-fit framing profile — Otto's PIP sends a tighter one (OTTO PATCH). */
+   *  Auto-fit framing profile — Shaseo's PIP sends a tighter one (SHASEO PATCH). */
   cameraConfig: CameraConfig | null
   /** Latest `config.soundVolume` seed from the host (0..1), or null if none
-   *  received yet. Authoritative master volume — 0 mutes (OTTO PATCH). */
+   *  received yet. Authoritative master volume — 0 mutes (SHASEO PATCH). */
   soundVolume: number | null
   /** Latest `config.hudHidden` seed from the host, or null if none received
    *  yet. Authoritative — when set, hides every HUD panel/bar except the HUD
-   *  toggle button itself (OTTO PATCH). */
+   *  toggle button itself (SHASEO PATCH). */
   hudHidden: boolean | null
   /** Latest `config.hudBottomHidden` seed from the host, or null if none
    *  received yet. Hides ONLY the bottom control bar (play/scrubber), leaving
-   *  the top stats bar up — Otto's PIP shows the top HUD and no controls
-   *  (OTTO PATCH). Independent of `hudHidden`, which hides both. */
+   *  the top stats bar up — Shaseo's PIP shows the top HUD and no controls
+   *  (SHASEO PATCH). Independent of `hudHidden`, which hides both. */
   hudBottomHidden: boolean | null
   /** Latest `config.hudCompact` seed from the host, or null if none received
-   *  yet. Otto's PIP ("mini") surface: the HUD is laid out for a ~240x150 box
+   *  yet. Shaseo's PIP ("mini") surface: the HUD is laid out for a ~240x150 box
    *  instead of a full tab — the stats readout splits across both top corners
-   *  and the FPS meter moves out of the top-left they now occupy (OTTO PATCH). */
+   *  and the FPS meter moves out of the top-left they now occupy (SHASEO PATCH). */
   hudCompact: boolean | null
   /** Background-only host flag for the root node's persistent native reply bubble. */
   showLatestAssistantBubble: LatestAssistantBubbleConfig | null
   /** Open a file in the VS Code editor */
   bridgeOpenFile: (filePath: string, line?: number) => void
-  /** OTTO PATCH: report the in-page mute toggle to the host so it persists the
+  /** SHASEO PATCH: report the in-page mute toggle to the host so it persists the
    *  preference and re-seeds it via `config.soundVolume` on the next open. */
   bridgeSetSoundMuted: (muted: boolean) => void
-  /** OTTO PATCH: ask the host to toggle a panel's visibility (page keyboard
+  /** SHASEO PATCH: ask the host to toggle a panel's visibility (page keyboard
    *  shortcuts). Host settings own panel visibility via `config.panels`, so
    *  the page defers to the host instead of flipping local state. */
   bridgeTogglePanel: (panel: TogglablePanel) => void
-  /** OTTO PATCH: mirror the page's session list/selection/activity to the host
-   *  so the Otto toolbar's chats dropdown can render them. */
+  /** SHASEO PATCH: mirror the page's session list/selection/activity to the host
+   *  so the Shaseo toolbar's chats dropdown can render them. */
   bridgeReportSessionState: (report: SessionStateReport) => void
-  /** OTTO PATCH: subscribe to host -> page session commands (select/close a
-   *  chat) issued by the Otto toolbar. Returns an unsubscribe fn. */
+  /** SHASEO PATCH: subscribe to host -> page session commands (select/close a
+   *  chat) issued by the Shaseo toolbar. Returns an unsubscribe fn. */
   subscribeSessionCommand: (
     callback: (command: 'select' | 'close', sessionId: string) => void,
   ) => () => void
-  /** OTTO PATCH: subscribe to host -> page viewport commands (zoom to fit /
-   *  restart / cold-restart) issued by the Otto toolbar. Returns an
+  /** SHASEO PATCH: subscribe to host -> page viewport commands (zoom to fit /
+   *  restart / cold-restart) issued by the Shaseo toolbar. Returns an
    *  unsubscribe fn. */
   subscribeViewportCommand: (
     callback: (command: ViewportCommand) => void,
@@ -124,7 +124,7 @@ export function useVSCodeBridge(): BridgeHookResult {
   // Keep arrival order across the real per-chat buffers. A workspace-wide
   // view must replay the same independent events in their observed order.
   const allSessionEventsRef = useRef<SimulationEvent[]>([])
-  // Otto's synthetic All active view includes only sessions whose provider is
+  // Shaseo's synthetic All active view includes only sessions whose provider is
   // still live. The host maps a closed root to `ended`; it remains selectable
   // individually, while this status map filters its retained history out of
   // the aggregate without deleting the normal session buffer.
@@ -188,7 +188,7 @@ export function useVSCodeBridge(): BridgeHookResult {
         type: event.type as SimulationEvent['type'],
         payload: event.payload,
         sessionId: event.sessionId,
-        // OTTO PATCH (OTTO-PATCHES.md): carry the hydrate flag through so the
+        // SHASEO PATCH (SHASEO-PATCHES.md): carry the hydrate flag through so the
         // simulation settles backfilled history instead of animating it. Flows
         // through the normal per-session buffer + pending paths — the animate
         // loop keys the settle on the flag, so it works regardless of whether
@@ -258,7 +258,7 @@ export function useVSCodeBridge(): BridgeHookResult {
       if (config.hudBottomHidden !== undefined) { setHudBottomHidden(config.hudBottomHidden) }
       if (config.hudCompact !== undefined) { setHudCompact(config.hudCompact) }
       if (config.showLatestAssistantBubble !== undefined) { setShowLatestAssistantBubble(config.showLatestAssistantBubble) }
-      // OTTO PATCH (OTTO-PATCHES.md): host-reported off-screen state gates every rAF loop.
+      // SHASEO PATCH (SHASEO-PATCHES.md): host-reported off-screen state gates every rAF loop.
       if (config.paused !== undefined) { setHostRenderPaused(config.paused) }
     })
 
@@ -307,7 +307,7 @@ export function useVSCodeBridge(): BridgeHookResult {
           const existing = prev.find(s => s.id === session.id)
           if (existing) {
             // Session resumed after inactivity — mark active again.
-            // OTTO PATCH (OTTO-PATCHES.md): also take the incoming label — a
+            // SHASEO PATCH (SHASEO-PATCHES.md): also take the incoming label — a
             // re-added session (un-archive) may carry a fresher chat title than
             // the entry it left behind.
             return prev.map(s => s.id === session.id
@@ -316,14 +316,14 @@ export function useVSCodeBridge(): BridgeHookResult {
           }
           return [...prev, session]
         })
-        // OTTO PATCH (OTTO-PATCHES.md): a session the host flagged
+        // SHASEO PATCH (SHASEO-PATCHES.md): a session the host flagged
         // `select: false` started in the background — the user did not switch
         // to it, so neither does the canvas. It is still registered above, so
         // it shows in the session list and its events keep buffering. The one
         // exception is an empty canvas (nothing selected yet), where showing
         // the new chat beats showing nothing.
         const mayAutoSelect = autoSelect || selectedSessionIdRef.current === null
-        // OTTO PATCH (OTTO-PATCHES.md): only arm the switch-pending gate when
+        // SHASEO PATCH (SHASEO-PATCHES.md): only arm the switch-pending gate when
         // the selection actually CHANGES. The flag's only clearer is the
         // selection-change useLayoutEffect in index.tsx — arming it for an
         // already-selected session (a host re-post after a lagging
@@ -371,7 +371,7 @@ export function useVSCodeBridge(): BridgeHookResult {
   /** Switch session selection. Does NOT flush events — call flushSessionEvents
    *  from useLayoutEffect after the simulation state has been saved/swapped. */
   const selectSession = useCallback((sessionId: string | null) => {
-    // OTTO PATCH (OTTO-PATCHES.md): a re-select of the ALREADY-selected
+    // SHASEO PATCH (SHASEO-PATCHES.md): a re-select of the ALREADY-selected
     // session must not arm the switch gate — its only clearer is
     // index.tsx's selection-change layout effect, which never runs without
     // a change, so the gate stayed set and every later live event for this
@@ -444,29 +444,29 @@ export function useVSCodeBridge(): BridgeHookResult {
     vscodeBridge?.openFile(filePath, line)
   }, [])
 
-  // OTTO PATCH: forward the in-page mute toggle to the host (see BridgeHookResult).
+  // SHASEO PATCH: forward the in-page mute toggle to the host (see BridgeHookResult).
   const bridgeSetSoundMuted = useCallback((muted: boolean) => {
     vscodeBridge?.setSoundMuted(muted)
   }, [])
 
-  // OTTO PATCH: forward a keyboard panel-toggle to the host (see BridgeHookResult).
+  // SHASEO PATCH: forward a keyboard panel-toggle to the host (see BridgeHookResult).
   const bridgeTogglePanel = useCallback((panel: TogglablePanel) => {
     vscodeBridge?.togglePanel(panel)
   }, [])
 
-  // OTTO PATCH: mirror session state to the host (see BridgeHookResult).
+  // SHASEO PATCH: mirror session state to the host (see BridgeHookResult).
   const bridgeReportSessionState = useCallback((report: SessionStateReport) => {
     vscodeBridge?.reportSessionState(report)
   }, [])
 
-  // OTTO PATCH: subscribe to host -> page session commands (see BridgeHookResult).
+  // SHASEO PATCH: subscribe to host -> page session commands (see BridgeHookResult).
   const subscribeSessionCommand = useCallback(
     (callback: (command: 'select' | 'close', sessionId: string) => void) =>
       vscodeBridge?.onSessionCommand(callback) ?? (() => {}),
     [],
   )
 
-  // OTTO PATCH: subscribe to host -> page viewport commands (see BridgeHookResult).
+  // SHASEO PATCH: subscribe to host -> page viewport commands (see BridgeHookResult).
   const subscribeViewportCommand = useCallback(
     (callback: (command: ViewportCommand) => void) =>
       vscodeBridge?.onViewportCommand(callback) ?? (() => {}),

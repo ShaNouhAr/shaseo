@@ -212,9 +212,9 @@ The smallest meaningful contract wins over package ownership. Tiny structural in
 
 Agent providers handle their own auth. Do not add auth checks, environment variable gates, or conditional skips to tests. If auth fails, report it.
 
-## Otto provider coverage
+## Shaseo provider coverage
 
-Schedules: `e2e/browser/otto-schedules.spec.ts` exercises the real target-aware
+Schedules: `e2e/browser/shaseo-schedules.spec.ts` exercises the real target-aware
 editor on wide and compact screens, explicit target review, cadence preview,
 conflicting saves with retained drafts and confirmed reload, literal and instruction-based Artifact
 data updates with unchanged HTML design (literal updates make no generation request), and exact
@@ -225,7 +225,7 @@ runs remain in Planning until the user acts and retain explicit cancellation.
 The original model-hydration, project-target and relative-time specs explicitly
 exercise the pre-extension capability floor through a test-only server-info projection.
 All native RPCs still reach the real daemon, including secondary hosts; no UI or response
-is substituted. The manual `schedules` journey runs both sets. Full Otto acceptance
+is substituted. The manual `schedules` journey runs both sets. Full Shaseo acceptance
 includes the upgraded-host file, and main CI retains the native compatibility specs.
 These are CI browser journeys, not pure fixture or
 local native-provider proof.
@@ -234,24 +234,24 @@ Schedule CLI CRUD fixtures use an explicit future cadence, so crossing a cron bo
 cannot start a configured provider during inspection or deletion. Preset compilation belongs
 to the focused Schedule command unit tests; execution has its own controlled-provider journeys.
 
-<!-- OTTO(workflows): real daemon and provider tool-loop journeys preserve the ordinary chat boundary. -->
+<!-- SHASEO(workflows): real daemon and provider tool-loop journeys preserve the ordinary chat boundary. -->
 
-Profiles and Teams: `e2e/browser/otto-agent-teams.spec.ts` checks the sidebar Team picker's insets on wide and compact layouts and its desktop popup width with a long Team name. It switches the active Team, checks Chatter membership, verifies the open chat keeps its assigned Profile, and detaches it on an explicit bare-model pick. A second live-chat journey switches between different mock models, checks that the existing message survives and reads back the device preference. The host settings journey restores a missing starter member and saves all four voice cues.
+Profiles and Teams: `e2e/browser/shaseo-agent-teams.spec.ts` checks the sidebar Team picker's insets on wide and compact layouts and its desktop popup width with a long Team name. It switches the active Team, checks Chatter membership, verifies the open chat keeps its assigned Profile, and detaches it on an explicit bare-model pick. A second live-chat journey switches between different mock models, checks that the existing message survives and reads back the device preference. The host settings journey restores a missing starter member and saves all four voice cues.
 
-Workflows: `e2e/browser/otto-workflows.spec.ts` covers wide/compact library creation,
+Workflows: `e2e/browser/shaseo-workflows.spec.ts` covers wide/compact library creation,
 the original graph canvas, saved edits, CAS conflicts and explicit reload. Its
 runtime journeys use the real agent manager and loopback OpenAI-compatible tool
 loop for Graph workers/gates, ordinary chat sending while a gate waits, worker
 composer restrictions, Artifact provenance, AI clarification/Planning, explicit
 plan confirmation and canceled gate rejection. These run only in the existing
-all-Otto CI lane or its `workflows` diagnostic. Focused host, engine, storage,
+all-Shaseo CI lane or its `workflows` diagnostic. Focused host, engine, storage,
 provider-policy, template, draft and transfer fixtures remain separate; synthetic
 HTTP responses do not prove live provider quality, native CLI startup-hook
 isolation or physical mobile interactions.
 
-<!-- OTTO(speech): real playback and chat controls use isolated HTTP audio in the existing acceptance lane. -->
+<!-- SHASEO(speech): real playback and chat controls use isolated HTTP audio in the existing acceptance lane. -->
 
-Speech: `e2e/browser/otto-speech.spec.ts` covers registered host settings on wide
+Speech: `e2e/browser/shaseo-speech.spec.ts` covers registered host settings on wide
 and compact screens, saved model/voice/speed, actual HTTP-to-WAV preview and Stop,
 visible generation failure, explicit retry and revision-conflict recovery without
 key disclosure. It also exercises completed-message Read aloud, per-chat automatic
@@ -265,14 +265,14 @@ lightboxes, tab switches, pagination and late-content selection/scroll behavior.
 Synthetic endpoints and browser audio do not establish native microphone, physical-device background
 playback or live vendor/local-model quality. Focused native-player fixtures check
 media-control cleanup and system pause/resume without launching a recorder.
-Hey Otto lifecycle, permission, handoff and silence fixtures inject detector and
+Hey Shaseo lifecycle, permission, handoff and silence fixtures inject detector and
 capture ports. Browser playback acceptance rejects microphone requests and checks
 the unsupported plain-browser gate. The Android release lane runs native handoff
 JVM tests and verifies the actual APK/AAB model checksums and detector libraries;
 desktop afterPack verifies the copied model. None of those checks substitutes
 for physical-device detection, interruption or false-trigger measurements.
 
-Connectors: `e2e/browser/otto-connectors.spec.ts` covers registered host navigation,
+Connectors: `e2e/browser/shaseo-connectors.spec.ts` covers registered host navigation,
 all 30 catalog entries, search/clear, custom configuration, real MCP discovery,
 per-tool selection, compare-and-swap conflicts, explicit reload, disable and
 removal on wide and compact screens. The acceptance job provides a disposable
@@ -280,22 +280,22 @@ D-Bus keyring and a loopback fixture server. Only synthetic configuration is
 stored; no vendor account or publisher credential is used. Pure service tests
 separately cover native Google, hosted OAuth, legacy grants and provider policy.
 
-Bitbucket settings: `e2e/browser/otto-bitbucket.spec.ts` covers the registered
+Bitbucket settings: `e2e/browser/shaseo-bitbucket.spec.ts` covers the registered
 host-settings entry, empty-form validation, a real daemon metadata conflict,
 retained local fields, declined/accepted reload, secret-draft clearing and
 repository controls on wide and compact screens. It performs no vendor request
 or native credential write. Adapter, RPC and form fixtures cover the additional
 forge and repository behaviors; these do not prove employer-account access.
 
-<!-- OTTO(artifacts): real daemon/browser acceptance complements the pure service and draft contracts. -->
+<!-- SHASEO(artifacts): real daemon/browser acceptance complements the pure service and draft contracts. -->
 
-Artifacts: `e2e/browser/otto-artifacts.spec.ts` covers wide and compact creation through
+Artifacts: `e2e/browser/shaseo-artifacts.spec.ts` covers wide and compact creation through
 the configured deterministic HTTP provider, rendered sandbox interactivity and blocked
 parent/network access (including a real HTTP navigation trap), data-only byte preservation, repair decline/accept and tab
 reopening. Its Schedule journey drives the real scheduler and provider tool loop,
 checks exact source-run inspection and then deletes the source while keeping the
-Artifact available. It belongs to the existing all-Otto-journey CI lane. Focused
-`otto/artifacts/{content,service,generation}.test.ts`, app `model.test.ts` and CLI
+Artifact available. It belongs to the existing all-Shaseo-journey CI lane. Focused
+`shaseo/artifacts/{content,service,generation}.test.ts`, app `model.test.ts` and CLI
 `commands.test.ts` cover persistence, failure/revision authority, cancellation and
 selected-daemon routing. These deterministic checks do not prove native provider or
 device WebView behavior.
@@ -315,10 +315,10 @@ Initial identity reads have a two-second timeout and may be reacquired inside th
 existing observation deadline. Selected-frame evaluations and input retain their
 normal timeout, propagate failures, and are never replayed.
 
-<!-- OTTO(provider-tests): coverage for the independently owned provider plugin. -->
+<!-- SHASEO(provider-tests): coverage for the independently owned provider plugin. -->
 
-`Otto App Acceptance` builds the owning server stack and app dependency, then runs
-every `e2e/browser/otto-*.spec.ts` across two bounded CI shards, each with one browser
+`Shaseo App Acceptance` builds the owning server stack and app dependency, then runs
+every `e2e/browser/shaseo-*.spec.ts` across two bounded CI shards, each with one browser
 worker and no retries. Playwright partitions the complete spec selection; neither shard
 is an optional subset. It runs on
 the restoration branch and relevant pull requests; manual dispatch can pin an exact
@@ -331,9 +331,9 @@ Screenshots and traces are
 retained on both success and failure. The full CI and product build matrix remain
 separate required gates.
 
-`otto-activity.spec.ts` opens host Activity and Log through the real daemon and tests that a provider prediction can fill an empty composer by Tab or click without sending. The prediction is a synthetic frame on a real chat connection. The ActivityStore fixtures also cover legacy file continuity, measured token accounts, pagination, reset and damaged-file handling.
+`shaseo-activity.spec.ts` opens host Activity and Log through the real daemon and tests that a provider prediction can fill an empty composer by Tab or click without sending. The prediction is a synthetic frame on a real chat connection. The ActivityStore fixtures also cover legacy file continuity, measured token accounts, pagination, reset and damaged-file handling.
 
-Repository instruction coverage in `plugins/otto-openai-compatible-provider/server/instructions.test.ts`
+Repository instruction coverage in `plugins/shaseo-openai-compatible-provider/server/instructions.test.ts`
 uses real files and an HTTP endpoint to verify fixed/scoped rules, imports, budgets and
 write deferral when current rules have not reached the model. `server/usage.test.ts` in
 the same plugin checks failed/canceled stream accounting and credential-safe errors.
@@ -343,40 +343,40 @@ daemon homes for persistence and credential checks, and real browser settings in
 These checks do not require a separate Android device run for daemon-only changes; Android
 packaging remains a build gate.
 
-| Surface                         | Behavioral coverage                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Endpoint routing                | `plugins/otto-openai-compatible-provider/server/endpoint-routing.test.ts`: identical model IDs, independent credentials, unavailable endpoint isolation, endpoint-bound chats                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| Private host keys               | `packages/server/src/server/otto/openai-compatible-credentials.e2e.test.ts`: save, conflict, endpoint binding, daemon restart and secret exclusion from settings/history/logs                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| version 0.9 settings               | `packages/server/src/server/otto/openai-compatible-legacy-config.e2e.test.ts`: original files unchanged, provider identity and keys retained, explicit new endpoint never receives the old key, Brain inactive                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| version 0.9 conversations          | `packages/server/src/server/otto/openai-compatible-legacy-history.e2e.test.ts`: existing agent identity and unknown fields, text/images/instructions, display-only reasoning, complete tool groups, no tool replay, private original backup and restart                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| Host conversation archives      | `plugins/otto-openai-compatible-provider/server/session-store.test.ts`: small opaque handle with large retained history, stale-writer rejection, malformed-file preservation, checkpoint failure settles the turn before tool effects                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| Wide settings                   | `packages/app/e2e/browser/otto-provider-settings.spec.ts`: two-field setup from the model sheet, one Save action, discovered models, multiple connections, edit/reload, disabled state, removal confirmation and key privacy                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| Compact settings                | Same spec: two-field setup with collapsed advanced options, settings/key conflicts retain drafts, explicit review/retry and adoption of untouched peer changes                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| Connection removal              | `plugins/otto-openai-compatible-provider/server/provider-removal.test.ts` and `server/credentials.test.ts`: cancel only affected sessions, retain transcript persistence, delete the key and persist retirement across restart                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| Brain app entrypoints           | `packages/app/e2e/browser/otto-brain.spec.ts`: real host settings, independent enable/autostart, persistence, bottom-row animated icon beside Usage without a separate panel or permanent state label, desktop state tooltip, and all five tab controls on wide/compact screens without starting a runtime; this does not prove loaded-model operations                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| Brain model operations          | `packages/app/e2e/browser/otto-brain-operations.spec.ts`: wide/compact profile autosave and rename persistence, typed budget preview, synthetic resident load/unload, real owner log copy, actionable unloaded benchmark error, and durable running benchmark cancellation/reload through the selected daemon's Remote route                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| Brain settings recovery         | `packages/app/e2e/browser/otto-brain-settings.spec.ts`: real daemon revision conflicts preserve local intent, block stale saves, and replace drafts only after confirmed reload on wide/compact screens; saved enable/autostart intent does not launch a host                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| Shared integration settings     | `packages/app/e2e/browser/otto-integrations.spec.ts`: registered host account settings, nonsecret persistence, peer conflict, retained drafts and explicit reload on wide/compact screens. No API token, native keyring write or vendor request is made.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| Profile memory and role pickers | The Profile parity journeys in otto-artifacts.spec.ts and otto-schedules.spec.ts cover Context lesson editing, Artificer generation and Team Scheduler reassignment before execution using an isolated provider.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| Connectors and MCP catalog      | `packages/app/e2e/browser/otto-connectors.spec.ts`: wide/compact registered settings, all 30 catalog rows, real local MCP discovery and disposable OS-vault persistence, per-tool controls, stale-revision draft/reload, disable and removal. Synthetic endpoints only; vendor approval is a separate gate.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| Kanban project settings         | `packages/app/e2e/browser/otto-kanban.spec.ts`: real registered menu and canonical Project Settings on wide/compact layouts, retained drafts across route departure, stale-save recovery, target persistence and clearing; no tracker traffic or configured-board acceptance                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| Kanban configured board         | `packages/app/e2e/browser/otto-kanban-board.spec.ts`: actual UI and daemon through the isolated local-fixture GitHub CLI adapter, paginated cards/fields, compact column selection, external issue edits converging through daemon polling without a Refresh click (even with an unchanged provider board marker), provider links, scope failure and refresh recovery. Synthetic provider responses do not establish live GitHub acceptance.                                                                                                                                                                                                                                                                                                                                                                  |
-| Kanban card actions             | `packages/app/e2e/browser/otto-kanban-actions.spec.ts`: wide/compact create, move, edit, link, detach and uncertain-response reconciliation through the isolated tracker adapter and real daemon. No real provider mutation is performed.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| Project Knowledge               | `packages/app/e2e/browser/otto-knowledge.spec.ts`: wide/compact workspace action menu and native panel, Markdown draft creation, real MCP reads of shared records, external-file refresh, revision-conflict draft retention, explicit repository-to-host copy with source recovery retained, confirmed purge (including decline), clearing an externally deleted hosted article, read-only link health shared with MCP plus Open source navigation and a fresh check after conversion, explicit older Markdown/JSON conversion with preview, declined/accepted confirmation, byte recovery and retained identities/history/review, and host-default settings before project selection with declined/accepted saves and unchanged project storage. Isolated daemon/project fixtures only; no agents or models. |
-| Knowledge storage setup         | `packages/app/e2e/browser/otto-knowledge-setup.spec.ts`: fresh Host allocation, exact retained-store reconnection and Repository selection under a Host default, each wide/compact; declined/accepted confirmation, persisted identity, six-root initialization, retained bytes/history/review and real MCP discovery/reads. Isolated owning-host fixtures only.                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| Surface                         | Behavioral coverage                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Endpoint routing                | `plugins/shaseo-openai-compatible-provider/server/endpoint-routing.test.ts`: identical model IDs, independent credentials, unavailable endpoint isolation, endpoint-bound chats                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| Private host keys               | `packages/server/src/server/shaseo/openai-compatible-credentials.e2e.test.ts`: save, conflict, endpoint binding, daemon restart and secret exclusion from settings/history/logs                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| version 0.9 settings            | `packages/server/src/server/shaseo/openai-compatible-legacy-config.e2e.test.ts`: original files unchanged, provider identity and keys retained, explicit new endpoint never receives the old key, Brain inactive                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| version 0.9 conversations       | `packages/server/src/server/shaseo/openai-compatible-legacy-history.e2e.test.ts`: existing agent identity and unknown fields, text/images/instructions, display-only reasoning, complete tool groups, no tool replay, private original backup and restart                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| Host conversation archives      | `plugins/shaseo-openai-compatible-provider/server/session-store.test.ts`: small opaque handle with large retained history, stale-writer rejection, malformed-file preservation, checkpoint failure settles the turn before tool effects                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| Wide settings                   | `packages/app/e2e/browser/shaseo-provider-settings.spec.ts`: two-field setup from the model sheet, one Save action, discovered models, multiple connections, edit/reload, disabled state, removal confirmation and key privacy                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| Compact settings                | Same spec: two-field setup with collapsed advanced options, settings/key conflicts retain drafts, explicit review/retry and adoption of untouched peer changes                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| Connection removal              | `plugins/shaseo-openai-compatible-provider/server/provider-removal.test.ts` and `server/credentials.test.ts`: cancel only affected sessions, retain transcript persistence, delete the key and persist retirement across restart                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| Brain app entrypoints           | `packages/app/e2e/browser/shaseo-brain.spec.ts`: real host settings, independent enable/autostart, persistence, bottom-row animated icon beside Usage without a separate panel or permanent state label, desktop state tooltip, and all five tab controls on wide/compact screens without starting a runtime; this does not prove loaded-model operations                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| Brain model operations          | `packages/app/e2e/browser/shaseo-brain-operations.spec.ts`: wide/compact profile autosave and rename persistence, typed budget preview, synthetic resident load/unload, real owner log copy, actionable unloaded benchmark error, and durable running benchmark cancellation/reload through the selected daemon's Remote route                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| Brain settings recovery         | `packages/app/e2e/browser/shaseo-brain-settings.spec.ts`: real daemon revision conflicts preserve local intent, block stale saves, and replace drafts only after confirmed reload on wide/compact screens; saved enable/autostart intent does not launch a host                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| Shared integration settings     | `packages/app/e2e/browser/shaseo-integrations.spec.ts`: registered host account settings, nonsecret persistence, peer conflict, retained drafts and explicit reload on wide/compact screens. No API token, native keyring write or vendor request is made.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| Profile memory and role pickers | The Profile parity journeys in shaseo-artifacts.spec.ts and shaseo-schedules.spec.ts cover Context lesson editing, Artificer generation and Team Scheduler reassignment before execution using an isolated provider.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| Connectors and MCP catalog      | `packages/app/e2e/browser/shaseo-connectors.spec.ts`: wide/compact registered settings, all 30 catalog rows, real local MCP discovery and disposable OS-vault persistence, per-tool controls, stale-revision draft/reload, disable and removal. Synthetic endpoints only; vendor approval is a separate gate.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| Kanban project settings         | `packages/app/e2e/browser/shaseo-kanban.spec.ts`: real registered menu and canonical Project Settings on wide/compact layouts, retained drafts across route departure, stale-save recovery, target persistence and clearing; no tracker traffic or configured-board acceptance                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| Kanban configured board         | `packages/app/e2e/browser/shaseo-kanban-board.spec.ts`: actual UI and daemon through the isolated local-fixture GitHub CLI adapter, paginated cards/fields, compact column selection, external issue edits converging through daemon polling without a Refresh click (even with an unchanged provider board marker), provider links, scope failure and refresh recovery. Synthetic provider responses do not establish live GitHub acceptance.                                                                                                                                                                                                                                                                                                                                                                  |
+| Kanban card actions             | `packages/app/e2e/browser/shaseo-kanban-actions.spec.ts`: wide/compact create, move, edit, link, detach and uncertain-response reconciliation through the isolated tracker adapter and real daemon. No real provider mutation is performed.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| Project Knowledge               | `packages/app/e2e/browser/shaseo-knowledge.spec.ts`: wide/compact workspace action menu and native panel, Markdown draft creation, real MCP reads of shared records, external-file refresh, revision-conflict draft retention, explicit repository-to-host copy with source recovery retained, confirmed purge (including decline), clearing an externally deleted hosted article, read-only link health shared with MCP plus Open source navigation and a fresh check after conversion, explicit older Markdown/JSON conversion with preview, declined/accepted confirmation, byte recovery and retained identities/history/review, and host-default settings before project selection with declined/accepted saves and unchanged project storage. Isolated daemon/project fixtures only; no agents or models. |
+| Knowledge storage setup         | `packages/app/e2e/browser/shaseo-knowledge-setup.spec.ts`: fresh Host allocation, exact retained-store reconnection and Repository selection under a Host default, each wide/compact; declined/accepted confirmation, persisted identity, six-root initialization, retained bytes/history/review and real MCP discovery/reads. Isolated owning-host fixtures only.                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 
-| Knowledge article review | `packages/app/e2e/browser/otto-knowledge-review.spec.ts`: wide/compact counted Review signals in the existing article expander, identical/partial tag separation, current-truth and stale-date hints, real MCP parity, unchanged file bytes, and automatic refreshed counts after an external peer edit. No related-article view or persisted diagnostic records. |
+| Knowledge article review | `packages/app/e2e/browser/shaseo-knowledge-review.spec.ts`: wide/compact counted Review signals in the existing article expander, identical/partial tag separation, current-truth and stale-date hints, real MCP parity, unchanged file bytes, and automatic refreshed counts after an external peer edit. No related-article view or persisted diagnostic records. |
 
-| Knowledge write-lock recovery | `packages/app/e2e/browser/otto-knowledge-lock.spec.ts`: wide/compact blocked-draft retention, read-only inspection, explicit no-writer verification and reason, declined/accepted confirmation, unchanged article bytes, retained recovery claim, real MCP unlocked state, and a separate fresh write. No automatic lock expiry or retry. |
+| Knowledge write-lock recovery | `packages/app/e2e/browser/shaseo-knowledge-lock.spec.ts`: wide/compact blocked-draft retention, read-only inspection, explicit no-writer verification and reason, declined/accepted confirmation, unchanged article bytes, retained recovery claim, real MCP unlocked state, and a separate fresh write. No automatic lock expiry or retry. |
 
-| Knowledge scoped edit drafts | `packages/app/e2e/browser/otto-knowledge-drafts.spec.ts`: wide/compact project switching and real route departure/reentry, original revision and reason retained across a peer edit, stale writes refused, explicit declined/accepted discard and reload, fresh saved text after accepted reload, no lock-repair affordance for a revision conflict, and unchanged newer canonical truth. No reload is used to simulate route return. |
-| Kanban agent tools | `packages/app/e2e/browser/otto-kanban-actions.spec.ts`: wide/compact actual MCP -> configured daemon -> synthetic official CLI adapter, one admitted create despite repeated operation ID, card read-back visible in the app, revision-pinned edit/move/detach and exact provider-write counts. No live tracker effects. |
-| Otto workspace lifecycle and diff presentation | `packages/app/e2e/browser/workspace-lifecycle.spec.ts` moves a chat through its tab menu and checks daemon ownership, working directory and transcript. It also reopens an archived Git worktree and checks that the original workspace ID returns to the sidebar. `packages/app/e2e/browser/commit-diff-panel.spec.ts` switches Structural and Line in a loaded commit review. |
-| Structural review | `packages/app/e2e/browser/otto-structural-diff.spec.ts` compares real Git snapshots in Changes, renders captured provider source in a chat edit card, and checks that the Settings preview changes its rendered layout with the saved default and allows temporary comparisons. Commit review and File History switch presentation in their existing browser suites. |
-| Editor Refine entry point | `packages/app/e2e/browser/otto-editor.spec.ts` opens Refine from Document tools, checks pinned prose and linked references through a tool-free test provider, and verifies that approval saves only the kept change. It also opens File History, compares a real Git revision in Structural mode and checks paged line authorship. |
-| Knowledge reviewed refinement | `packages/app/e2e/browser/otto-knowledge-refinement.spec.ts`: wide/compact rendered selection and Replace notes, no-write proposals, per-hunk acceptance, declined/accepted confirmation, canonical daemon/MCP parity, preserved metadata/history, Draft demotion and a refused stale root proposal. No model launch. |
+| Knowledge scoped edit drafts | `packages/app/e2e/browser/shaseo-knowledge-drafts.spec.ts`: wide/compact project switching and real route departure/reentry, original revision and reason retained across a peer edit, stale writes refused, explicit declined/accepted discard and reload, fresh saved text after accepted reload, no lock-repair affordance for a revision conflict, and unchanged newer canonical truth. No reload is used to simulate route return. |
+| Kanban agent tools | `packages/app/e2e/browser/shaseo-kanban-actions.spec.ts`: wide/compact actual MCP -> configured daemon -> synthetic official CLI adapter, one admitted create despite repeated operation ID, card read-back visible in the app, revision-pinned edit/move/detach and exact provider-write counts. No live tracker effects. |
+| Shaseo workspace lifecycle and diff presentation | `packages/app/e2e/browser/workspace-lifecycle.spec.ts` moves a chat through its tab menu and checks daemon ownership, working directory and transcript. It also reopens an archived Git worktree and checks that the original workspace ID returns to the sidebar. `packages/app/e2e/browser/commit-diff-panel.spec.ts` switches Structural and Line in a loaded commit review. |
+| Structural review | `packages/app/e2e/browser/shaseo-structural-diff.spec.ts` compares real Git snapshots in Changes, renders captured provider source in a chat edit card, and checks that the Settings preview changes its rendered layout with the saved default and allows temporary comparisons. Commit review and File History switch presentation in their existing browser suites. |
+| Editor Refine entry point | `packages/app/e2e/browser/shaseo-editor.spec.ts` opens Refine from Document tools, checks pinned prose and linked references through a tool-free test provider, and verifies that approval saves only the kept change. It also opens File History, compares a real Git revision in Structural mode and checks paged line authorship. |
+| Knowledge reviewed refinement | `packages/app/e2e/browser/shaseo-knowledge-refinement.spec.ts`: wide/compact rendered selection and Replace notes, no-write proposals, per-hunk acceptance, declined/accepted confirmation, canonical daemon/MCP parity, preserved metadata/history, Draft demotion and a refused stale root proposal. No model launch. |
 
-The Otto App Acceptance workflow always runs all Otto journeys for pushes and pull
+The Shaseo App Acceptance workflow always runs all Shaseo journeys for pushes and pull
 requests. Manual dispatch accepts an exact `checkout_ref` and a bounded `journey`
 selection: `all` or one named journey from the workflow's choices. A single-journey
 diagnostic uses one job. The cancellation diagnostic
@@ -387,7 +387,7 @@ The Brain cancellation journey captures sanitized live owner state before its
 fixture restores the daemon's connection.
 
 The Knowledge refinement journey in
-`packages/app/e2e/browser/otto-knowledge-refinement.spec.ts` covers actual rendered
+`packages/app/e2e/browser/shaseo-knowledge-refinement.spec.ts` covers actual rendered
 selection, exact replacement notes, no-write generation, per-hunk keep/drop,
 declined and accepted confirmation, real daemon/MCP parity, confirmed-to-Draft
 transition, preserved metadata/history and a stale root proposal, wide and compact.
@@ -395,21 +395,21 @@ It uses direct replacements without launching a model. Scoped model requests and
 response validation have injected provider-boundary fixtures; those do not establish
 live-provider or physical-device acceptance.
 
-<!-- OTTO(context-management): rendered scope and source-edit proof is part of the existing acceptance matrix. -->
+<!-- SHASEO(context-management): rendered scope and source-edit proof is part of the existing acceptance matrix. -->
 
 ## Context Management acceptance
 
-`Otto Native Context Contracts` inspects installed Muse and Antigravity CLIs on
+`Shaseo Native Context Contracts` inspects installed Muse and Antigravity CLIs on
 disposable Linux runners with a fresh home and no account credentials. It captures
 versions/help and uses Muse's local echo provider with owned hook/MCP sentinels
 to distinguish rejected configuration from effective isolation. Antigravity
 agent discovery does not submit a model turn. The artifacts contain the command
 outcomes, not a claim that a generation adapter is implemented or that a live
-model works. This workflow never runs a developer's installed CLI or Otto home.
+model works. This workflow never runs a developer's installed CLI or Shaseo home.
 
-<!-- OTTO(preview): provider-neutral host lifecycle and workspace entry points. -->
+<!-- SHASEO(preview): provider-neutral host lifecycle and workspace entry points. -->
 
-Preview Servers: `e2e/browser/otto-preview.spec.ts` exercises the single gutter play
+Preview Servers: `e2e/browser/shaseo-preview.spec.ts` exercises the single gutter play
 menu with management last and no process on declined quick launch, wide and compact workspace
 entry, declined and stale command confirmations, real isolated host-owned start/stop,
 bounded logs, designated streamed browser opening, trusted pointer/keyboard input
@@ -422,11 +422,11 @@ acceptance verifies shared ARIA refs, native input, uploads, dialogs, screenshot
 source-bound JPEGs and profile cookies across a final-tab close. Pure viewer fixtures
 verify late replies, hidden input, bounded queues and preserved binding data.
 The Docker and Linux Nix workflows additionally run
-`scripts/otto/host-browser-smoke.mjs` against installed server modules and each
+`scripts/shaseo/host-browser-smoke.mjs` against installed server modules and each
 distribution's Chromium. This checks local-page rendering and PNG capture without
 starting an agent, model or installed user daemon.
 
-`e2e/browser/otto-context-health.spec.ts` covers the real composer pill, provider
+`e2e/browser/shaseo-context-health.spec.ts` covers the real composer pill, provider
 catalog window, mute, registered Manage navigation and persisted warning
 settings on wide and compact layouts. It also corrupts only the fixture's
 preference value to verify visible read failure, disabled writes, byte
@@ -434,30 +434,30 @@ preservation and explicit reload recovery. Its chat uses the isolated local HTTP
 provider fixture. Pure policy tests cover unknown windows, severity/band changes,
 eight-hour expiry, workspace isolation, legacy preferences and write failure.
 
-`e2e/browser/otto-context-starter.spec.ts` exercises empty-project setup on wide
+`e2e/browser/shaseo-context-starter.spec.ts` exercises empty-project setup on wide
 and compact layouts through the real daemon and a local HTTP inference fixture.
 It checks tool-free proposal generation, editable draft review, declined create,
 occupied-lock feedback with retained draft, explicit refresh recovery and the
-resulting instruction bytes. It runs in the existing Otto all-journey CI lane;
+resulting instruction bytes. It runs in the existing Shaseo all-journey CI lane;
 focused filesystem/controller tests alone do not prove rendered acceptance.
 
-`e2e/browser/otto-context-management.spec.ts` covers wide and compact workspace
+`e2e/browser/shaseo-context-management.spec.ts` covers wide and compact workspace
 entry, owning-host graph/source inspection, declined and accepted load-mode
 confirmation, actual source-byte changes, referenced-body preview and external
 source refresh through the real isolated daemon. The Issues path covers declined
 fixes, a peer edit during confirmation, occupied-lock per-file feedback, retained
 write blocking across a scheduled report refresh, explicit refresh recovery and
 accepted missing-import removal. It does not launch a model or
-prove provider-native hidden context. The normal Otto all-journey acceptance
+prove provider-native hidden context. The normal Shaseo all-journey acceptance
 includes this file; focused service and action-controller fixtures remain separate.
 
-`e2e/browser/otto-context-source.spec.ts` covers current-source versus prompt
+`e2e/browser/shaseo-context-source.spec.ts` covers current-source versus prompt
 preview, retained drafts across view changes, declined reload/save, peer-conflict
 feedback, explicit reload recovery, actual saved bytes and revision-matched issue
 line selection/focus on wide and compact screens. It uses the same real isolated
 daemon and does not touch installed homes or launch a model.
 
-`e2e/browser/otto-context-compaction.spec.ts` covers wide and compact prose
+`e2e/browser/shaseo-context-compaction.spec.ts` covers wide and compact prose
 proposal generation through the real daemon/provider RPC and a deterministic
 local HTTP completion fixture. It verifies no tools in the inference request,
 read-only reference inclusion, initially dropped hunks, chosen kept text,
@@ -465,7 +465,7 @@ declined apply, occupied-lock feedback with retained review, explicit reload
 recovery and actual saved bytes. This proves the application path, not the quality
 or availability of a live model, native CLI execution or physical-device rendering.
 
-`e2e/browser/otto-context-layout.spec.ts` covers dragging both desktop reading
+`e2e/browser/shaseo-context-layout.spec.ts` covers dragging both desktop reading
 splitters, persisted width/summary height, compact geometry leaving the desktop
 preference untouched and restoration after a fresh app load. Pure persistence
 fixtures cover legacy-width preservation, future/corrupt data and visible save
@@ -473,9 +473,9 @@ failure recovery. Native touch dragging remains a separate device proof.
 
 ## Debugging with tests
 
-### Otto browser actions
+### Shaseo browser actions
 
-`src/otto/browser/actions.browser.test.tsx` covers the actual More/Find controls,
+`src/shaseo/browser/actions.browser.test.tsx` covers the actual More/Find controls,
 DOM search, match navigation, highlight cleanup and rendered external-open
 pending/success/failure recovery. Its opener is an injected desktop port, not an
 operating-system browser launch. `page-find.browser.test.ts` covers the guest's
@@ -523,31 +523,31 @@ Every test in this repo lives in exactly one of these shapes:
 
 Anything in between — component tests in JSDOM, vitest tests that mock the module under test, tests that assert on private state — is slop on its way out.
 
-### Otto terminal restoration
+### Shaseo terminal restoration
 
-`e2e/browser/otto-terminal.spec.ts` covers wide and compact Host → Terminals
+`e2e/browser/shaseo-terminal.spec.ts` covers wide and compact Host → Terminals
 settings, successful persistence, stale-save draft retention, declined/accepted
 reload, real PTY compatibility diagnostics, a stable-title process and the
 bundled symbol font in the rendered terminal. It runs in the existing serial
-Otto acceptance lane. Physical mobile glyph/input and user-configured external
+Shaseo acceptance lane. Physical mobile glyph/input and user-configured external
 editor acceptance are separate from this browser evidence.
 
-### Otto editor restoration
+### Shaseo editor restoration
 
-<!-- OTTO(editor): editor acceptance uses the same isolated daemon/browser lane. -->
+<!-- SHASEO(editor): editor acceptance uses the same isolated daemon/browser lane. -->
 
 | Surface                                                                               | Behavioral coverage                                                                                                                                                         |
 | ------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Workspace content search, semantic navigation, reviewed rename/undo and replacement   | `e2e/browser/otto-editor.spec.ts`, wide and compact; real daemon, TypeScript server and filesystem                                                                          |
+| Workspace content search, semantic navigation, reviewed rename/undo and replacement   | `e2e/browser/shaseo-editor.spec.ts`, wide and compact; real daemon, TypeScript server and filesystem                                                                        |
 | Markdown source/split/preview, retained undo, review notes and host-owned HTML export | The same editor journey, including attachment removal and source/output checks                                                                                              |
-| Actual Vim, Neovim and custom file editors                                            | Three real PTY journeys in the same spec; literal paths with spaces, saved bytes, declined/accepted close and returning to Otto                                             |
-| Offline native editor protocol                                                        | `src/otto/editor/renderer/webview.browser.test.ts`, executing the shipped HTML in Chromium, including older acknowledgments and Vim state                                   |
-| External C# server and evaluated solution membership                                  | `Otto Editor Runtime Acceptance` installs isolated pinned `csharp-ls` with .NET 10; server fixtures use actual LSP and MSBuild                                              |
+| Actual Vim, Neovim and custom file editors                                            | Three real PTY journeys in the same spec; literal paths with spaces, saved bytes, declined/accepted close and returning to Shaseo                                           |
+| Offline native editor protocol                                                        | `src/shaseo/editor/renderer/webview.browser.test.ts`, executing the shipped HTML in Chromium, including older acknowledgments and Vim state                                 |
+| External C# server and evaluated solution membership                                  | `Shaseo Editor Runtime Acceptance` installs isolated pinned `csharp-ls` with .NET 10; server fixtures use actual LSP and MSBuild                                            |
 | Static PDF export                                                                     | The same runtime workflow executes the desktop print module in isolated Electron, checks PDF bytes and rejects script/network activity                                      |
 | Safety and lifecycle                                                                  | Colocated focused fixtures cover leases, pending demand, dirty peer drafts, CAS settings, bounded search, reviewed write/undo conflicts, exclusive exports and image assets |
 
 These are defined acceptance checks, not claims that a particular commit passed.
-The manual `editor` diagnostic runs the Otto editor spec together with Paseo's
+The manual `editor` diagnostic runs the Shaseo editor spec together with Paseo's
 `pane-find.spec.ts` and `file-editing.spec.ts`. Both this lane and the full
 browser matrix install Vim and Neovim on their disposable CI runners; a missing
 editor is a fixture setup failure, not a reason to skip the real PTY checks.
@@ -563,32 +563,32 @@ Scope file actions by the editor's accessible filename and its containing file
 pane, rather than treating every CSS-visible editor as the active file.
 
 Physical mobile IME/keyboard behavior and user-specific editor plugins require
-their own device/environment review. No editor check starts the installed Otto
+their own device/environment review. No editor check starts the installed Shaseo
 daemon or reads its settings.
 
-## Otto Architectural Views restoration
+## Shaseo Architectural Views restoration
 
-<!-- OTTO(architectural-views): acceptance is part of the existing isolated app lane. -->
+<!-- SHASEO(architectural-views): acceptance is part of the existing isolated app lane. -->
 
-| Surface                                                                                                                                                                          | Behavioral coverage                                                                  |
-| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| Storage, legacy sources, CAS, publication recovery and retained revisions                                                                                                        | `src/server/otto/architectural-views/storage.test.ts`                                |
-| Five pinned diagram validators/renderers, budgets and child shutdown                                                                                                             | `src/server/otto/architectural-views/renderer.test.ts`                               |
-| Scoped workspace display, lease expiry, disconnect and shutdown                                                                                                                  | `src/server/otto/architectural-views/open-intents.test.ts`                           |
-| Local editing authority, late replies, confirmations and retained intent                                                                                                         | `src/otto/architectural-views/draft-model.test.ts`                                   |
-| Model source paging and portable input preflight                                                                                                                                 | `src/server/otto/architectural-views/model-results.test.ts` and `tool-input.test.ts` |
-| Guest channels, bounded controls, export envelopes and frame teardown                                                                                                            | `src/otto/architectural-views/view-controller.test.ts`                               |
-| Selected-daemon CLI capability, contract and uncertain-operation identity                                                                                                        | `src/otto/architectural-views/connection.test.ts` in CLI                             |
-| Real daemon, renderer, normal provider authoring tools, wide/compact native chat integration, validation repair, publication, retained 0.9 base review, revisions and SVG export | `e2e/browser/otto-architectural-views.spec.ts`                                       |
+| Surface                                                                                                                                                                          | Behavioral coverage                                                                    |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Storage, legacy sources, CAS, publication recovery and retained revisions                                                                                                        | `src/server/shaseo/architectural-views/storage.test.ts`                                |
+| Five pinned diagram validators/renderers, budgets and child shutdown                                                                                                             | `src/server/shaseo/architectural-views/renderer.test.ts`                               |
+| Scoped workspace display, lease expiry, disconnect and shutdown                                                                                                                  | `src/server/shaseo/architectural-views/open-intents.test.ts`                           |
+| Local editing authority, late replies, confirmations and retained intent                                                                                                         | `src/shaseo/architectural-views/draft-model.test.ts`                                   |
+| Model source paging and portable input preflight                                                                                                                                 | `src/server/shaseo/architectural-views/model-results.test.ts` and `tool-input.test.ts` |
+| Guest channels, bounded controls, export envelopes and frame teardown                                                                                                            | `src/shaseo/architectural-views/view-controller.test.ts`                               |
+| Selected-daemon CLI capability, contract and uncertain-operation identity                                                                                                        | `src/shaseo/architectural-views/connection.test.ts` in CLI                             |
+| Real daemon, renderer, normal provider authoring tools, wide/compact native chat integration, validation repair, publication, retained 0.9 base review, revisions and SVG export | `e2e/browser/shaseo-architectural-views.spec.ts`                                       |
 
-The browser journey runs in Otto App Acceptance with isolated fixture credentials
+The browser journey runs in Shaseo App Acceptance with isolated fixture credentials
 and homes. A manual `architectural-views` diagnostic preserves the full push/PR
 gate. Unit fixtures do not launch the app, a provider CLI or the installed daemon.
 These entries define checks; they do not assert that an untested revision passed.
 Physical-device input and user-specific fonts require their corresponding device
 or environment review.
 
-<!-- OTTO(composer-size): geometry is verified against the rendered font, not a fixed pixel height. -->
+<!-- SHASEO(composer-size): geometry is verified against the rendered font, not a fixed pixel height. -->
 
 ## Composer geometry
 
@@ -596,65 +596,65 @@ or environment review.
 | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
 | One-line empty and short input, multiline/wrapped growth, clearing back to one line, and retained blank lines | `e2e/browser/composer-whitespace.spec.ts`: wide and compact web, including a larger content font |
 
-## Otto History restoration
+## Shaseo History restoration
 
-| Surface                                                                                                               | Behavioral coverage                                                                                                                                                                               |
-| --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Exact archive review, same-connection single-use approval, restored or edited records, retained transcripts           | `server/src/server/otto/history/archive-review.test.ts`, `archive-storage.test.ts`                                                                                                                |
-| Frozen source compatibility, real SQLite worker search, project/archive scoping, rewrites and deletion                | `server/src/server/otto/history/search/service.test.ts`, `messages.test.ts`                                                                                                                       |
-| Search result opens the chat, History host sizes, archive filters, cancellation and explicit clear                    | `app/e2e/browser/otto-history.spec.ts` in Otto App Acceptance, with cleanup on a separate test host                                                                                               |
-| Completed action summaries, inline keyboard expansion/collapse, detached streaming and reload on wide/compact clients | `app/e2e/browser/otto-action-groups.spec.ts`, isolated daemon and mock provider; `app/src/otto/chat/action-group.test.tsx` checks admission of 2,000 members at the lazy badge boundary           |
-| Released chat artwork, Profile color capture and draft persistence, independent workspace status and activity         | `app/src/otto/chat/identity/identity.test.ts`, `app/src/utils/workspace-agent-activity.test.ts`                                                                                                   |
-| Real Profile selection, tab/working-indicator colors, blue workspace ring with a centered dot and reload persistence  | `app/e2e/browser/otto-chat-identity.spec.ts`, wide and compact, real app/daemon with isolated mock provider in Otto App Acceptance; native and hidden-animation performance remain separate gates |
+| Surface                                                                                                               | Behavioral coverage                                                                                                                                                                                   |
+| --------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Exact archive review, same-connection single-use approval, restored or edited records, retained transcripts           | `server/src/server/shaseo/history/archive-review.test.ts`, `archive-storage.test.ts`                                                                                                                  |
+| Frozen source compatibility, real SQLite worker search, project/archive scoping, rewrites and deletion                | `server/src/server/shaseo/history/search/service.test.ts`, `messages.test.ts`                                                                                                                         |
+| Search result opens the chat, History host sizes, archive filters, cancellation and explicit clear                    | `app/e2e/browser/shaseo-history.spec.ts` in Shaseo App Acceptance, with cleanup on a separate test host                                                                                               |
+| Completed action summaries, inline keyboard expansion/collapse, detached streaming and reload on wide/compact clients | `app/e2e/browser/shaseo-action-groups.spec.ts`, isolated daemon and mock provider; `app/src/shaseo/chat/action-group.test.tsx` checks admission of 2,000 members at the lazy badge boundary           |
+| Released chat artwork, Profile color capture and draft persistence, independent workspace status and activity         | `app/src/shaseo/chat/identity/identity.test.ts`, `app/src/utils/workspace-agent-activity.test.ts`                                                                                                     |
+| Real Profile selection, tab/working-indicator colors, blue workspace ring with a centered dot and reload persistence  | `app/e2e/browser/shaseo-chat-identity.spec.ts`, wide and compact, real app/daemon with isolated mock provider in Shaseo App Acceptance; native and hidden-animation performance remain separate gates |
 
-<!-- OTTO(action-groups): canonical-row preservation, stable history keys, cached streaming and retained device settings. -->
+<!-- SHASEO(action-groups): canonical-row preservation, stable history keys, cached streaming and retained device settings. -->
 
-`app/src/otto/chat/action-groups.test.ts` covers action/content/turn boundaries,
+`app/src/shaseo/chat/action-groups.test.ts` covers action/content/turn boundaries,
 parallel completion, failures, older-history extension, unchanged history hosts,
 the Overview boundary and zero history-payload reads during 200 text deltas over
 2,000 loaded rows. `app/src/hooks/use-settings/storage.test.ts` verifies the old
 grouping preference, its default and its explicit opt-out. These tests do not
 establish native-device scroll or performance acceptance.
 
-<!-- OTTO(git-fetch): focused fixture and real-browser proof uses existing CI ownership. -->
+<!-- SHASEO(git-fetch): focused fixture and real-browser proof uses existing CI ownership. -->
 
-## Otto workspace Git fetch
+## Shaseo workspace Git fetch
 
-`server/src/server/otto/workspace-git/capabilities.test.ts` verifies the reserved
+`server/src/server/shaseo/workspace-git/capabilities.test.ts` verifies the reserved
 RPC identity without adding a plugin worker to startup. Actual socket routing is
 covered by the wide/compact app acceptance journey below.
 
-| Surface                                                                                 | Behavioral coverage                                                                         |
-| --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| Preserved opt-out, unknown fields, revision conflicts and malformed/future files        | `server/src/server/otto/workspace-git/settings.test.ts`, `host.test.ts`                     |
-| Active ownership, queued callbacks after disablement and shared repository operations   | `server/src/server/otto/workspace-git/control.test.ts`                                      |
-| Real file-origin Fetch, linked worktrees and canonical Git snapshot refresh             | `server/src/server/otto/workspace-git/service.test.ts`                                      |
-| Explicit-save draft lifetime, conflicts, late replies and manual action recovery        | `app/src/otto/workspace-git/form.test.ts`, `manual.test.ts`                                 |
-| Wide/compact settings, visible conflict recovery and Fetch success/failure              | `app/e2e/browser/otto-workspace-git.spec.ts`, automatically included by Otto App Acceptance |
-| Stacked diff/commit exclusion, per-branch persistence, linked worktrees and exact refs  | `server/src/server/otto/workspace-git/comparison-base.test.ts`, `host.test.ts`              |
-| Parent picker, updated file list, reload persistence, deleted-branch error and recovery | `app/e2e/browser/otto-comparison-base.spec.ts`, wide/compact in Otto App Acceptance         |
+| Surface                                                                                 | Behavioral coverage                                                                             |
+| --------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Preserved opt-out, unknown fields, revision conflicts and malformed/future files        | `server/src/server/shaseo/workspace-git/settings.test.ts`, `host.test.ts`                       |
+| Active ownership, queued callbacks after disablement and shared repository operations   | `server/src/server/shaseo/workspace-git/control.test.ts`                                        |
+| Real file-origin Fetch, linked worktrees and canonical Git snapshot refresh             | `server/src/server/shaseo/workspace-git/service.test.ts`                                        |
+| Explicit-save draft lifetime, conflicts, late replies and manual action recovery        | `app/src/shaseo/workspace-git/form.test.ts`, `manual.test.ts`                                   |
+| Wide/compact settings, visible conflict recovery and Fetch success/failure              | `app/e2e/browser/shaseo-workspace-git.spec.ts`, automatically included by Shaseo App Acceptance |
+| Stacked diff/commit exclusion, per-branch persistence, linked worktrees and exact refs  | `server/src/server/shaseo/workspace-git/comparison-base.test.ts`, `host.test.ts`                |
+| Parent picker, updated file list, reload persistence, deleted-branch error and recovery | `app/e2e/browser/shaseo-comparison-base.spec.ts`, wide/compact in Shaseo App Acceptance         |
 
-## Otto Visualizer restoration
+## Shaseo Visualizer restoration
 
-<!-- OTTO(visualizer): the existing app and Electron lanes own real render proof. -->
+<!-- SHASEO(visualizer): the existing app and Electron lanes own real render proof. -->
 
 | Surface                                                                                                                  | Behavioral coverage                                                                                                                                |
 | ------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Canonical roots/children, streaming revisions, reported usage, failures/cancellation, file overlaps and bounded excerpts | `src/otto/visualizer/projection.test.ts`, `discoveries.test.ts`, `tool-data.test.ts`                                                               |
-| Selected/aggregate timeline demand, independent Speech leases, disconnect/replay and teardown                            | `src/otto/visualizer/feed-owner.test.ts`                                                                                                           |
-| Singleton handoff, private-frame bounds, nearest-edge resize, offline bundle and legacy preferences                      | `src/otto/visualizer/ownership.test.ts`, `bundle.test.ts`, `preferences.test.ts`                                                                   |
-| Real provider tool loop, real graph, wide/compact panel, retained workspace handoff, PIP, background and Composer        | `e2e/browser/otto-visualizer.spec.ts`, regular Otto App Acceptance and manual `visualizer` diagnostic                                              |
-| Workspace tab split and move over interactive Visualizer and Browser guests, with Escape cleanup                         | `e2e/browser/otto-visualizer-toolbar.spec.ts` and `packages/desktop/e2e/otto-visualizer.electron.mjs`                                              |
-| Selector and icon centering in wide/compact tabs and PIP, including switching to all active chats                        | `e2e/browser/otto-visualizer-toolbar.spec.ts`                                                                                                      |
-| Electron private guest, offline policy, browser plane, hidden-window disposal and tab/PIP handoff                        | `packages/desktop/e2e/otto-visualizer.electron.mjs`, called by the existing desktop browser journey                                                |
+| Canonical roots/children, streaming revisions, reported usage, failures/cancellation, file overlaps and bounded excerpts | `src/shaseo/visualizer/projection.test.ts`, `discoveries.test.ts`, `tool-data.test.ts`                                                             |
+| Selected/aggregate timeline demand, independent Speech leases, disconnect/replay and teardown                            | `src/shaseo/visualizer/feed-owner.test.ts`                                                                                                         |
+| Singleton handoff, private-frame bounds, nearest-edge resize, offline bundle and legacy preferences                      | `src/shaseo/visualizer/ownership.test.ts`, `bundle.test.ts`, `preferences.test.ts`                                                                 |
+| Real provider tool loop, real graph, wide/compact panel, retained workspace handoff, PIP, background and Composer        | `e2e/browser/shaseo-visualizer.spec.ts`, regular Shaseo App Acceptance and manual `visualizer` diagnostic                                          |
+| Workspace tab split and move over interactive Visualizer and Browser guests, with Escape cleanup                         | `e2e/browser/shaseo-visualizer-toolbar.spec.ts` and `packages/desktop/e2e/shaseo-visualizer.electron.mjs`                                          |
+| Selector and icon centering in wide/compact tabs and PIP, including switching to all active chats                        | `e2e/browser/shaseo-visualizer-toolbar.spec.ts`                                                                                                    |
+| Electron private guest, offline policy, browser plane, hidden-window disposal and tab/PIP handoff                        | `packages/desktop/e2e/shaseo-visualizer.electron.mjs`, called by the existing desktop browser journey                                              |
 | Paseo compact sheet dismissal, sidebar menu backdrops and schedule-sheet lifetime after overlay promotion                | `sidebar-mobile-menu-sheets.spec.ts`, `sidebar-title-width.spec.ts`, `schedules-project-target.spec.ts`; included before the Visualizer diagnostic |
 
 Reported cost zero/unknown/subtotal semantics use the pure production renderer
-helper through `src/otto/visualizer/reported-cost.test.ts`.
+helper through `src/shaseo/visualizer/reported-cost.test.ts`.
 
-`src/otto/visualizer/background-state.test.ts` covers draft/agent tab visibility,
+`src/shaseo/visualizer/background-state.test.ts` covers draft/agent tab visibility,
 retained eviction and explicit/tab close.
 
 These define acceptance checks, not the outcome of an untested commit. No test
-launches the installed Otto daemon. Native phone gestures, system audio and
+launches the installed Shaseo daemon. Native phone gestures, system audio and
 user-specific providers still need device/environment review.

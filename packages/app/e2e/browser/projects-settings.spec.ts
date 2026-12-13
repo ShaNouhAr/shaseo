@@ -1,4 +1,4 @@
-// OTTO(identity): fixture paths and labels follow Otto's persisted identity.
+// SHASEO(identity): fixture paths and labels follow Shaseo's persisted identity.
 import { chmod, readFile } from "node:fs/promises";
 import path from "node:path";
 import { expect, test as base, type Page } from "../support/fixtures";
@@ -233,7 +233,7 @@ test.describe("Projects settings", () => {
     await openProjectSettings(page, editableProject.name);
     await expectNoUncommittedSetupWarning(page);
     await editWorktreeSetup(page, updatedSetup);
-    // OTTO(settings): preference edits persist without a Save control.
+    // SHASEO(settings): preference edits persist without a Save control.
     await expect(page.getByTestId("save-button")).toHaveCount(0);
     await expectProjectConfigSaved(editableProject);
     await expectUncommittedSetupWarning(page);

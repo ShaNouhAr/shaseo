@@ -2,13 +2,13 @@ import { Agent, ToolCallNode, NODE } from '@/lib/agent-types'
 import { COLORS } from '@/lib/colors'
 import { COST_DRAW, STATS_OVERLAY, MIN_VISIBLE_OPACITY } from '@/lib/canvas-constants'
 import { reportedCost } from '@/lib/reported-cost'
-// OTTO PATCH (OTTO-PATCHES.md): the top-right cost SUMMARY panel moved to the
+// SHASEO PATCH (SHASEO-PATCHES.md): the top-right cost SUMMARY panel moved to the
 // DOM (../cost-panel.tsx). Only the on-node cost pills (drawCostLabels) remain
 // on the canvas, so drawCostSummaryPanel and its formatTokens/truncateText/
 // COST_PANEL imports were removed here. toolTypeColor is still exported and is
 // reused by the DOM cost panel.
 
-// OTTO PATCH (OTTO-PATCHES.md): cost is REPORTED, never estimated.
+// SHASEO PATCH (SHASEO-PATCHES.md): cost is REPORTED, never estimated.
 //
 // This used to be `tokens × a hardcoded blended $/M rate` (modelCostRate over
 // MODEL_FAMILY_COST, falling back to a Sonnet-class 6). That figure was wrong
@@ -16,7 +16,7 @@ import { reportedCost } from '@/lib/reported-cost'
 // list pricing, a cache read (~10% of input price) was charged as fresh input,
 // and a model served by a gateway at its own prices was charged Anthropic's.
 //
-// Otto's daemon already computes the real thing — the provider's own reported
+// Shaseo's daemon already computes the real thing — the provider's own reported
 // cost, cache-aware and de-inflated so a parent never carries what its
 // sub-agents reported — and ships it on `context_update`. So: use it, or show
 // nothing. See docs/subagent-accounting.md.
@@ -58,7 +58,7 @@ export function drawCostLabels(
   ctx: CanvasRenderingContext2D,
   agents: Map<string, Agent>,
   toolCalls: Map<string, ToolCallNode>,
-  // OTTO PATCH (OTTO-PATCHES.md): whether the stats overlay is also on, so the
+  // SHASEO PATCH (SHASEO-PATCHES.md): whether the stats overlay is also on, so the
   // cost pill can lift above the stats box instead of overlapping it.
   showStats = false,
 ) {
@@ -66,7 +66,7 @@ export function drawCostLabels(
 
   for (const [, agent] of agents) {
     if (agent.opacity < MIN_VISIBLE_OPACITY) continue
-    // OTTO PATCH (OTTO-PATCHES.md): the pill draws only when the host reported a
+    // SHASEO PATCH (SHASEO-PATCHES.md): the pill draws only when the host reported a
     // real cost. An unpriceable agent (local model) gets no pill at all rather
     // than a made-up one.
     const cost = agentCost(agent)
@@ -77,7 +77,7 @@ export function drawCostLabels(
     // with token cost (groupToolsByAgent already filters out zero-cost tools).
     const agentTools = toolsByAgent.get(agent.id)
     const hasMiniBar = !!agentTools && agentTools.length > 0
-    // OTTO PATCH (OTTO-PATCHES.md): stats box sits just above the node radius
+    // SHASEO PATCH (SHASEO-PATCHES.md): stats box sits just above the node radius
     // (drawStatsOverlay); when it's showing for this node, lift the cost pill —
     // and the mini tool-type bar that hangs below it — clear above the stats
     // box, leaving STATS_OVERLAY.stackGap of clearance between them. Reserve the

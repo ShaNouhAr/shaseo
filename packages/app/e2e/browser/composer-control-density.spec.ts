@@ -1,4 +1,4 @@
-// OTTO(storage): browser fixtures seed the physical Otto storage keys.
+// SHASEO(storage): browser fixtures seed the physical Shaseo storage keys.
 import { test, expect, type Page } from "../support/fixtures";
 import { openWorkspaceWithAgents } from "../support/helpers/archive-tab";
 import {
@@ -129,7 +129,7 @@ test.describe("Composer control density across tab switches", () => {
     try {
       await page.addInitScript(() => {
         localStorage.setItem(
-          "@otto:create-agent-preferences",
+          "@shaseo:create-agent-preferences",
           JSON.stringify({
             provider: "mock",
             providerPreferences: { mock: { mode: "load-test" } },

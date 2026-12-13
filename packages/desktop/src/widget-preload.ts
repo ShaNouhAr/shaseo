@@ -17,12 +17,12 @@ import { contextBridge, ipcRenderer } from "electron";
  * only moves bytes.
  */
 
-const WIDGET_IPC_CHANNEL = "otto-widget";
+const WIDGET_IPC_CHANNEL = "shaseo-widget";
 
 /** A hard ceiling so a runaway guest cannot flood the host renderer. */
 const MAX_FRAME_CHARS = 8_000;
 
-contextBridge.exposeInMainWorld("__ottoWidgetHost", {
+contextBridge.exposeInMainWorld("__shaseoWidgetHost", {
   post(text: unknown): void {
     if (typeof text !== "string" || text.length === 0 || text.length > MAX_FRAME_CHARS) {
       return;

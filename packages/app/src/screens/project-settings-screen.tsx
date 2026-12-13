@@ -41,14 +41,14 @@ import { createProjectIconTarget } from "@/projects/icon-target";
 import { useRemoveProject } from "@/projects/use-remove-project";
 import { useHostRuntimeClient, useHostRuntimeSnapshot } from "@/runtime/host-runtime";
 import { useHostFeature } from "@/runtime/host-features";
-// OTTO(kanban): feature-owned section inside canonical Project Settings.
-import { OttoKanbanProjectSettings } from "@/otto/kanban/project-settings";
-import { OttoBitbucketProjectSettings } from "@/otto/bitbucket/project-settings"; // OTTO(bitbucket)
-import { OttoArtifactProjectSettings } from "@/otto/artifacts/project-settings"; // OTTO(artifacts): canonical settings placement.
-import { ScheduleProjectSettings } from "@/otto/schedules/settings-entry"; // OTTO(schedules): independent category override at canonical Project Settings.
-import { ProjectConfigSettingsForm } from "@/otto/settings/project-config-form"; // OTTO(settings): serialized preference autosave.
-import { useAppVisible } from "@/hooks/use-app-visible"; // OTTO(settings): hidden forms release save authority.
-import { useRetainedPanelActive } from "@/components/retained-panel"; // OTTO(settings)
+// SHASEO(kanban): feature-owned section inside canonical Project Settings.
+import { ShaseoKanbanProjectSettings } from "@/shaseo/kanban/project-settings";
+import { ShaseoBitbucketProjectSettings } from "@/shaseo/bitbucket/project-settings"; // SHASEO(bitbucket)
+import { ShaseoArtifactProjectSettings } from "@/shaseo/artifacts/project-settings"; // SHASEO(artifacts): canonical settings placement.
+import { ScheduleProjectSettings } from "@/shaseo/schedules/settings-entry"; // SHASEO(schedules): independent category override at canonical Project Settings.
+import { ProjectConfigSettingsForm } from "@/shaseo/settings/project-config-form"; // SHASEO(settings): serialized preference autosave.
+import { useAppVisible } from "@/hooks/use-app-visible"; // SHASEO(settings): hidden forms release save authority.
+import { useRetainedPanelActive } from "@/components/retained-panel"; // SHASEO(settings)
 import { confirmDialog } from "@/utils/confirm-dialog";
 import {
   METADATA_PROMPT_KEYS,
@@ -63,7 +63,7 @@ import {
   type ProjectHostEntry,
   type ProjectSummary,
 } from "@/utils/projects";
-import { OTTO_DOCS_URL } from "@getpaseo/protocol/otto/identity";
+import { SHASEO_DOCS_URL } from "@getpaseo/protocol/shaseo/identity";
 
 const SCRIPT_SERVICE_TYPE = "service";
 
@@ -97,7 +97,7 @@ const METADATA_PROMPT_FIELDS: Record<MetadataPromptKey, MetadataPromptField> = {
   },
 };
 
-const WORKTREE_DOCS_URL = `${OTTO_DOCS_URL}/worktrees.md`; // OTTO(identity)
+const WORKTREE_DOCS_URL = `${SHASEO_DOCS_URL}/worktrees.md`; // SHASEO(identity)
 
 type ReadProjectConfigData = Awaited<ReturnType<DaemonClient["readProjectConfig"]>>;
 
@@ -392,21 +392,21 @@ function ProjectSettingsBody({
         onBackToProjects,
       })}
       {/* FORK(no-crew): no project default Team. */}
-      <OttoKanbanProjectSettings
+      <ShaseoKanbanProjectSettings
         serverId={selectedHost.serverId}
         projectId={selectedHost.projectId}
       />
-      {/* OTTO(bitbucket): canonical Project Settings placement; forms and account ownership remain in Shaseo modules. */}
-      <OttoBitbucketProjectSettings
+      {/* SHASEO(bitbucket): canonical Project Settings placement; forms and account ownership remain in Shaseo modules. */}
+      <ShaseoBitbucketProjectSettings
         serverId={selectedHost.serverId}
         projectId={selectedHost.projectId}
       />
-      {/* OTTO(artifacts): feature-owned controls in canonical Project Settings. */}
-      <OttoArtifactProjectSettings
+      {/* SHASEO(artifacts): feature-owned controls in canonical Project Settings. */}
+      <ShaseoArtifactProjectSettings
         serverId={selectedHost.serverId}
         projectId={selectedHost.projectId}
       />
-      {/* OTTO(schedules): does not inherit or change any other category's settings. */}
+      {/* SHASEO(schedules): does not inherit or change any other category's settings. */}
       <ScheduleProjectSettings
         serverId={selectedHost.serverId}
         projectId={selectedHost.projectId}
@@ -504,7 +504,7 @@ function renderContent({
     );
   }
 
-  // OTTO(settings): keep the open draft mounted across our own accepted revisions.
+  // SHASEO(settings): keep the open draft mounted across our own accepted revisions.
   const formKey = `${selectedHost.serverId}::${selectedHost.repoRoot}`;
   return (
     <ProjectConfigForm
@@ -605,7 +605,7 @@ function ProjectConfigForm({
 }: ProjectConfigFormProps) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
-  // OTTO(settings): React renders a plain form owner; it does not sequence writes.
+  // SHASEO(settings): React renders a plain form owner; it does not sequence writes.
   const [model] = useState(
     () =>
       new ProjectConfigSettingsForm(baseConfig, revision, {
@@ -787,7 +787,7 @@ function ProjectConfigForm({
   const isStale = writeError?.code === "stale_project_config";
   const isWriteFailed = writeError?.code === "write_failed";
 
-  // OTTO(settings): confirmed reload owns the form until the saved snapshot arrives.
+  // SHASEO(settings): confirmed reload owns the form until the saved snapshot arrives.
   if (reading)
     return (
       <View style={styles.centered}>
@@ -913,7 +913,7 @@ function ProjectConfigForm({
             title={t("settings.project.writeFailures.failedTitle")}
             description={t("settings.project.writeFailures.failedDescription")}
           >
-            {/* OTTO(settings): edits autosave, so a failed write offers Reload only. */}
+            {/* SHASEO(settings): edits autosave, so a failed write offers Reload only. */}
             <Button testID="write-failed-callout-action-1" onPress={handleReload} variant="outline">
               {t("settings.project.actions.reload")}
             </Button>

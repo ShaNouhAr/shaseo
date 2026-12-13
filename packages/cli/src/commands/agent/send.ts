@@ -132,7 +132,7 @@ async function resolvePromptInput(options: {
       code: "MISSING_PROMPT",
       message: "A prompt is required",
       details:
-        // OTTO(identity)
+        // SHASEO(identity)
         "Usage: shaseo agent send [options] <id> [prompt] | --prompt <text> | --prompt-file <path>",
     };
     throw error;
@@ -201,7 +201,7 @@ export async function runSendCommand(
     const error: CommandError = {
       code: "MISSING_AGENT_ID",
       message: "Agent ID is required",
-      // OTTO(identity)
+      // SHASEO(identity)
       details: "Usage: shaseo agent send [options] <id> [prompt]",
     };
     throw error;

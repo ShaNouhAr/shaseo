@@ -14,10 +14,10 @@ interface AgentDetailCardProps {
     state: AgentState
     model?: string
     tokensUsed: number
-    // OTTO PATCH: honest lifetime token total (context_update), distinct from
+    // SHASEO PATCH: honest lifetime token total (context_update), distinct from
     // tokensUsed context occupancy — drives the cost estimate and a lifetime row.
     cumulativeTokens?: number
-    // OTTO PATCH: the provider's own reported cost; absent ⇒ unpriceable.
+    // SHASEO PATCH: the provider's own reported cost; absent ⇒ unpriceable.
     costUsd?: number
     tokensMax: number
     contextKnown?: boolean
@@ -30,7 +30,7 @@ interface AgentDetailCardProps {
   onClose: () => void
 }
 
-// OTTO PATCH (OTTO-PATCHES.md): segment labels come from the DATA now, not a
+// SHASEO PATCH (SHASEO-PATCHES.md): segment labels come from the DATA now, not a
 // fixed index-aligned list — the host forwards the provider's own context
 // categories, whose names vary per provider. The node's context ring shows these
 // as proportions only; the card spells them out with token counts.
@@ -42,7 +42,7 @@ export function AgentDetailCard({
   const contextPercent = Math.round((agent.tokensUsed / agent.tokensMax) * 100)
   const stateColor = getStateColor(agent.state)
 
-  // OTTO PATCH: enriched fields the node graph doesn't spell out — the real
+  // SHASEO PATCH: enriched fields the node graph doesn't spell out — the real
   // reported cost, the lifetime token count itself, and the labeled context
   // composition. `cost` is null when the provider reports none (a local model),
   // in which case the stat is omitted rather than estimated from a rate table.
@@ -52,7 +52,7 @@ export function AgentDetailCard({
   const segments = contextSegments(agent.contextBreakdown)
   const compositionTotal = segments.reduce((sum, s) => sum + (s.value || 0), 0)
 
-  // OTTO PATCH (OTTO-PATCHES.md): pinned to the middle-RIGHT of the stage (was
+  // SHASEO PATCH (SHASEO-PATCHES.md): pinned to the middle-RIGHT of the stage (was
   // middle-left). The per-node chat panel that used to sit bottom-right is
   // gone, so the right edge is free, and the user wants the node's details on
   // that side.

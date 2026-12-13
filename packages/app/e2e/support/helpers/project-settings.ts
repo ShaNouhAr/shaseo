@@ -1,4 +1,4 @@
-// OTTO(identity): fixture paths and labels follow Otto's persisted identity.
+// SHASEO(identity): fixture paths and labels follow Shaseo's persisted identity.
 import { chmod, readFile, writeFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
@@ -72,7 +72,7 @@ export async function editWorktreeSetup(page: Page, setupCommands: string[]): Pr
 }
 
 export async function clickReloadProjectSettings(page: Page): Promise<void> {
-  // OTTO(settings): only an open preference draft needs discard confirmation.
+  // SHASEO(settings): only an open preference draft needs discard confirmation.
   if (
     await page
       .locator('[data-testid="stale-callout"], [data-testid="write-failed-callout"]')
@@ -265,7 +265,7 @@ export async function unblockPaseoConfigWrites(repoPath: string): Promise<void> 
 
 // --- WebSocket helpers ---
 
-// Proxies all daemon WS traffic transparently, but rejects otto.json reads
+// Proxies all daemon WS traffic transparently, but rejects shaseo.json reads
 // until the test explicitly allows recovery. Closing the transport leaves the
 // client-side RPC pending across reconnects, so this injects the same correlated
 // rpc_error shape the daemon emits for failed async session requests.

@@ -1,4 +1,4 @@
-import { unassignedRoster } from "../support/helpers/otto-provider-roster"; // OTTO(profiles)
+import { unassignedRoster } from "../support/helpers/shaseo-provider-roster"; // SHASEO(profiles)
 import {
   test,
   verifyProviderSettings,

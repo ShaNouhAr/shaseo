@@ -6,7 +6,7 @@ order: 42
 category: Configuration
 ---
 
-<!-- OTTO(website): retain Shaseo public site and manual content. -->
+<!-- SHASEO(website): retain Shaseo public site and manual content. -->
 
 # Metadata generation
 

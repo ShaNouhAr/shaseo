@@ -1,8 +1,8 @@
-import { OTTO_URL_SCHEME } from "./otto/identity.js";
+import { SHASEO_URL_SCHEME } from "./shaseo/identity.js";
 
-// OTTO(identity): in-app links are built with the Otto URL scheme, the one the OS routes to the
+// SHASEO(identity): in-app links are built with the Shaseo URL scheme, the one the OS routes to the
 // app. Links written with Paseo's `paseo:` scheme (agents, plugins, Paseo docs) still parse.
-export const PASEO_LINK_SCHEME = `${OTTO_URL_SCHEME}:`;
+export const PASEO_LINK_SCHEME = `${SHASEO_URL_SCHEME}:`;
 const INTERNAL_LINK_SCHEMES: ReadonlySet<string> = new Set([PASEO_LINK_SCHEME, "paseo:"]);
 
 export function isInternalLinkScheme(protocol: string): boolean {
@@ -75,7 +75,7 @@ export function buildInternalLinkRoute(target: PaseoInternalLinkTarget): string 
 }
 
 export function buildInternalLink(target: PaseoInternalLinkTarget): string {
-  return `${PASEO_LINK_SCHEME}/${buildInternalLinkRoute(target)}`; // OTTO(identity)
+  return `${PASEO_LINK_SCHEME}/${buildInternalLinkRoute(target)}`; // SHASEO(identity)
 }
 
 function parseHostTarget(segments: readonly string[]): PaseoInternalLinkTarget | null {
@@ -116,7 +116,7 @@ function parseSettingsTarget(segments: readonly string[]): PaseoInternalLinkTarg
 
 function isPlainInternalUrl(url: URL): boolean {
   return (
-    isInternalLinkScheme(url.protocol) && // OTTO(identity)
+    isInternalLinkScheme(url.protocol) && // SHASEO(identity)
     !url.username &&
     !url.password &&
     !url.port &&

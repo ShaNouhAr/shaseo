@@ -1,4 +1,4 @@
-// OTTO(storage): browser fixtures seed the physical Otto storage keys.
+// SHASEO(storage): browser fixtures seed the physical Shaseo storage keys.
 import { expect, type Page } from "@playwright/test";
 import type { IsolatedHostDaemon } from "./isolated-host-daemon";
 import type { OutdatedDaemon } from "./daemon-update";
@@ -55,7 +55,7 @@ export async function prepareLocalPairingHost(
       events: { on: async () => () => undefined },
       opener: {
         openUrl: async (url: string) => {
-          localStorage.setItem("@otto:e2e-opened-url", url);
+          localStorage.setItem("@shaseo:e2e-opened-url", url);
         },
       },
     };
@@ -570,9 +570,9 @@ export async function closePairDeviceModal(page: Page): Promise<void> {
 
 export async function reloadAndOpenPairDevice(page: Page): Promise<void> {
   await page.evaluate(() => {
-    const nonce = localStorage.getItem("@otto:e2e-seed-nonce");
+    const nonce = localStorage.getItem("@shaseo:e2e-seed-nonce");
     if (!nonce) throw new Error("Expected e2e seed nonce");
-    localStorage.setItem("@otto:e2e-disable-default-seed-once", nonce);
+    localStorage.setItem("@shaseo:e2e-disable-default-seed-once", nonce);
   });
   await page.reload();
   await openPairDeviceModal(page);
@@ -641,7 +641,7 @@ export async function switchPairDeviceToHost(page: Page, serverId: string): Prom
 export async function openRelaySecurityDocs(page: Page): Promise<void> {
   await page.getByRole("link", { name: "Read how Shaseo relay works" }).click();
   await expect
-    .poll(() => page.evaluate(() => localStorage.getItem("@otto:e2e-opened-url")))
+    .poll(() => page.evaluate(() => localStorage.getItem("@shaseo:e2e-opened-url")))
     .toBe("https://github.com/ShaNouhAr/shaseo/blob/main/public-docs/security.md");
 }
 

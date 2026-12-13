@@ -6,7 +6,7 @@ order: 32
 category: Orchestration
 ---
 
-<!-- OTTO(website): retain Shaseo public site and manual content. -->
+<!-- SHASEO(website): retain Shaseo public site and manual content. -->
 
 # Agent profiles
 

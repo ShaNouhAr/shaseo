@@ -2,7 +2,7 @@ import { z } from "zod";
 
 /**
  * Inline widgets - an agent emits a tool call carrying a fragment of HTML or
- * SVG, and Otto renders it inline in the transcript at that call's position.
+ * SVG, and Shaseo renders it inline in the transcript at that call's position.
  *
  * Widgets are NOT artifacts. An artifact is a file-backed document the user
  * keeps (see `../artifacts/types.ts`); a widget is a thought the model had in
@@ -13,7 +13,7 @@ import { z } from "zod";
  * See `docs/widgets.md`.
  */
 
-/** Otto tool that carries a widget fragment. */
+/** Shaseo tool that carries a widget fragment. */
 export const WIDGET_TOOL_NAME = "show_widget";
 
 /** Companion tool returning the host contract the model codes against. */
@@ -30,7 +30,7 @@ export const WIDGET_CONTRACT_TOOL_NAME = "widget_contract";
  * `plain_text` detail as an ordinary row. That is the protocol contract doing
  * its job.
  */
-export const WIDGET_METADATA_KEY = "ottoWidget";
+export const WIDGET_METADATA_KEY = "shaseoWidget";
 
 /**
  * Payload shape version. Bumped only on a breaking change to the fields below;

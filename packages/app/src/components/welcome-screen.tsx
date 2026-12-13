@@ -21,7 +21,7 @@ import { openExternalUrl } from "@/utils/open-external-url";
 import { isFdroidBuild } from "@/constants/build-profile";
 import { isWeb, isNative } from "@/constants/platform";
 import { isElectronRuntime } from "@/desktop/host";
-import { OTTO_WEBSITE_URL } from "@getpaseo/protocol/otto/identity";
+import { SHASEO_WEBSITE_URL } from "@getpaseo/protocol/shaseo/identity";
 
 interface WelcomeAction {
   key: "scan-qr" | "direct-connection" | "remote-ssh" | "paste-pairing-link";
@@ -181,7 +181,7 @@ export function WelcomeScreen() {
   );
 
   const handleOpenPaseoSite = useCallback(() => {
-    void openExternalUrl(OTTO_WEBSITE_URL /* OTTO(identity) */);
+    void openExternalUrl(SHASEO_WEBSITE_URL /* SHASEO(identity) */);
   }, []);
 
   const handleOpenSettings = useCallback(() => {

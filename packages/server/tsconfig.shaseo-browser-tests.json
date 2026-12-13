@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.server.typecheck.json",
+  "compilerOptions": { "noEmit": true, "types": ["node"] },
+  "include": [
+    "src/server/shaseo/browser/admission.test.ts",
+    "src/server/shaseo/browser/owned-paint.test.ts",
+    "src/server/shaseo/browser/paint-pump.test.ts",
+    "src/server/shaseo/browser/host/*.test.ts"
+  ],
+  "exclude": ["node_modules", "dist"]
+}

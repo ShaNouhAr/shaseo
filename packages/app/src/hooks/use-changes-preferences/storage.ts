@@ -7,7 +7,7 @@ export const LEGACY_WRAP_LINES_STORAGE_KEY = "diff-wrap-lines";
 export const CHANGES_PREFERENCES_QUERY_KEY = ["changes-preferences"];
 
 const changesPreferencesSchema = z.strictObject({
-  // OTTO(structural-diff): accept the version 0.9 presentation in its original settings record.
+  // SHASEO(structural-diff): accept the version 0.9 presentation in its original settings record.
   presentation: z.enum(["line", "structural"]).optional(),
   // Preserve these legacy controls while the current UI owns their presentation separately.
   pinnedToolbarItems: z.unknown().optional(),
@@ -23,7 +23,7 @@ const changesPreferencesSchema = z.strictObject({
 });
 
 export interface ChangesPreferences {
-  presentation: "line" | "structural"; // OTTO(structural-diff)
+  presentation: "line" | "structural"; // SHASEO(structural-diff)
   layout: "unified" | "split";
   desktopTreeVisible: boolean;
   wrapLines: boolean;
@@ -33,7 +33,7 @@ export interface ChangesPreferences {
 }
 
 export const DEFAULT_CHANGES_PREFERENCES: ChangesPreferences = {
-  presentation: "line", // OTTO(structural-diff)
+  presentation: "line", // SHASEO(structural-diff)
   layout: "unified",
   desktopTreeVisible: false,
   wrapLines: false,

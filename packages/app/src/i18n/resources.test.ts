@@ -1,4 +1,4 @@
-// OTTO(identity): test the installed Otto identity.
+// SHASEO(identity): test the installed Shaseo identity.
 import { readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { createInstance } from "i18next";

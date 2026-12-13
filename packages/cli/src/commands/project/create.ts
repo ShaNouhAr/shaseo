@@ -14,7 +14,7 @@ export function resolveProjectPath(input: {
       throw {
         code: "MISSING_PATH",
         message: "Project path is required when targeting a daemon explicitly",
-        // OTTO(identity)
+        // SHASEO(identity)
         details: "Usage: shaseo project create <path> --host <host>",
       } satisfies CommandError;
     }

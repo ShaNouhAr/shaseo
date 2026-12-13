@@ -1,4 +1,4 @@
-// OTTO(identity): fixtures use Otto's daemon lock filename.
+// SHASEO(identity): fixtures use Shaseo's daemon lock filename.
 import { mkdtemp, open, readFile, rm, stat, utimes, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";

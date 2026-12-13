@@ -1,7 +1,7 @@
 import type { AgentSessionConfig, McpServerConfig } from "./agent-sdk-types.js";
-import { OTTO_MCP_SERVER_NAME } from "@getpaseo/protocol/otto/identity";
+import { SHASEO_MCP_SERVER_NAME } from "@getpaseo/protocol/shaseo/identity";
 
-export const PASEO_MCP_SERVER_NAME = OTTO_MCP_SERVER_NAME; // OTTO(identity)
+export const PASEO_MCP_SERVER_NAME = SHASEO_MCP_SERVER_NAME; // SHASEO(identity)
 const PASEO_MCP_PATHNAME = "/mcp/agents";
 
 export function hasInternalPaseoMcpServer(config: AgentSessionConfig): boolean {
@@ -15,8 +15,7 @@ export function stripInternalPaseoMcpServer(config: AgentSessionConfig): AgentSe
     return config;
   }
 
-  // FORK(identity): chats recorded before the rename stored the daemon's own server as "otto".
-  const internalNames = [PASEO_MCP_SERVER_NAME, "otto"].filter((name) => {
+  const internalNames = [PASEO_MCP_SERVER_NAME].filter((name) => {
     const server = mcpServers[name];
     return server !== undefined && isInternalPaseoMcpServer(server);
   });

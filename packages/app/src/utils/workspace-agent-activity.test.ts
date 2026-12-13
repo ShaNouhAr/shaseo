@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-// OTTO(chat-identity): retain concurrent activity without obscuring actionable status.
+// SHASEO(chat-identity): retain concurrent activity without obscuring actionable status.
 import type { Agent } from "@/stores/session-store";
 import { buildWorkspaceAgentActivityIndex } from "./workspace-agent-activity";
 
@@ -406,7 +406,7 @@ describe("workspace agent activity index", () => {
       agentId: "first",
       status: "running",
       enteredAt: new Date("2026-06-01T10:01:00.000Z"),
-      hasActiveChat: true, // OTTO(chat-identity): a running root chat also marks the workspace active.
+      hasActiveChat: true, // SHASEO(chat-identity): a running root chat also marks the workspace active.
     });
   });
 

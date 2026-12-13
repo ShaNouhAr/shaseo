@@ -43,8 +43,8 @@ import {
 } from "./frame";
 import { LegacyPluginSidebarRow } from "./legacy";
 import { resolvePluginPlatform } from "../platform";
-// OTTO(kanban): reuse active/last workspace context without a second navigation store.
-import { withKanbanProjectContext } from "@/otto/kanban/navigation-owner";
+// SHASEO(kanban): reuse active/last workspace context without a second navigation store.
+import { withKanbanProjectContext } from "@/shaseo/kanban/navigation-owner";
 
 export { SidebarRow, SidebarSeparator } from "./kit";
 
@@ -189,7 +189,7 @@ function SidebarItemContent({
     (screen: PluginOpenScreenInput) => {
       openPluginScreen({
         plugin,
-        // OTTO(kanban): the sidebar opens the board for the workspace on screen.
+        // SHASEO(kanban): the sidebar opens the board for the workspace on screen.
         screen: withKanbanProjectContext(
           plugin,
           parsePluginOpenScreenInput(plugin, screen),

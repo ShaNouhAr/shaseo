@@ -90,9 +90,9 @@ import { DraggableList, type DraggableRenderItemInfo } from "@/components/dragga
 import { WaitingRingIcon } from "@/components/status-ring/waiting";
 import type { DraggableListDragHandleProps } from "@/components/draggable-list.types";
 import { useLongPressDragInteraction } from "@/components/sidebar/use-long-press-drag-interaction";
-import { ChatStatusIcon } from "@/otto/chat/identity/status-icon"; // OTTO(chat-identity): released semantic glyphs.
-import { ChatSpinner } from "@/otto/chat/identity/spinner";
-import { workspaceActivityBlue } from "@/otto/chat/identity/palette";
+import { ChatStatusIcon } from "@/shaseo/chat/identity/status-icon"; // SHASEO(chat-identity): released semantic glyphs.
+import { ChatSpinner } from "@/shaseo/chat/identity/spinner";
+import { workspaceActivityBlue } from "@/shaseo/chat/identity/palette";
 
 // Themed icon wrappers
 const mutedGroupIconProps = densityIconProps("sm", (theme) => ({

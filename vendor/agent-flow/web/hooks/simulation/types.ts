@@ -30,11 +30,11 @@ export interface SimulationState {
   eventLog: SimulationEvent[]
   /** Highest currentTime ever reached (for scrubber range in live mode) */
   maxTimeReached: number
-  /** OTTO PATCH (OTTO-PATCHES.md): token totals of completed agents whose
+  /** SHASEO PATCH (SHASEO-PATCHES.md): token totals of completed agents whose
    * nodes were already cleaned up — keeps the top-bar token/cost sum honest
    * after child nodes fade out and are deleted. */
   retiredTokens: number
-  /** OTTO PATCH (OTTO-PATCHES.md): the same banking for the REAL reported cost
+  /** SHASEO PATCH (SHASEO-PATCHES.md): the same banking for the REAL reported cost
    * of cleaned-up agents, so the top-bar dollar figure doesn't shrink as child
    * nodes fade. Only ever sums provider-reported costs — an unpriced agent adds
    * nothing here and is instead counted as making the total a floor. */
@@ -144,7 +144,7 @@ export interface UseAgentSimulationOptions {
   sessionFilterRef?: React.RefObject<string | null>
   /** If true, CLAUDE_CODE_DISABLE_1M_CONTEXT is set — cap context window to 200k */
   disable1MContext?: boolean
-  /** OTTO PATCH (OTTO-PATCHES.md): the animate loop sets this true on any frame
+  /** SHASEO PATCH (SHASEO-PATCHES.md): the animate loop sets this true on any frame
    *  that settled hydrate-flagged (backfilled) events, so the audio layer can
    *  skip the spawn/tool sounds those would otherwise fire. Consumed (reset to
    *  false) by useAudioEffects. */

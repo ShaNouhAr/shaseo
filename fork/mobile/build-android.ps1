@@ -1,6 +1,6 @@
 # FORK(mobile-build): builds the Shaseo Android APK (APP_VARIANT=production, package fr.shanouhar.shaseo)
 # on a Windows machine, after fork/desktop/build-windows.ps1 (it reuses that checkout, its Node 24
-# and its node_modules). Same Gradle steps as Otto's android-apk-release workflow: the JS bundle and
+# and its node_modules). Same Gradle steps as Shaseo's android-apk-release workflow: the JS bundle and
 # Hermes pass in their own Gradle run, then assembleRelease, signed with the fork's own key.
 # Needs JDK 17 and the Android SDK (Gradle downloads the NDK and platforms it is missing).
 #

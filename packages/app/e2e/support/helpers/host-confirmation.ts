@@ -1,4 +1,4 @@
-// OTTO(storage): browser fixtures seed the physical Otto storage keys.
+// SHASEO(storage): browser fixtures seed the physical Shaseo storage keys.
 import { expect, type Locator, type Page } from "@playwright/test";
 
 export interface LinkedHost {

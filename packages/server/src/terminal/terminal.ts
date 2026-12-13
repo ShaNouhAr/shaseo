@@ -1,4 +1,4 @@
-import { ottoTerminalEnvironment } from "../server/otto/terminal/environment.js"; // OTTO(terminal-environment)
+import { shaseoTerminalEnvironment } from "../server/shaseo/terminal/environment.js"; // SHASEO(terminal-environment)
 import * as pty from "node-pty";
 import type { Terminal as TerminalType } from "@xterm/headless";
 import { randomUUID } from "crypto";
@@ -18,7 +18,7 @@ import {
   terminalTitleMode,
   terminalInitialTitle,
   terminalNextTitle,
-} from "../server/otto/terminal/launch.js"; // OTTO(terminal)
+} from "../server/shaseo/terminal/launch.js"; // SHASEO(terminal)
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import {
@@ -160,7 +160,7 @@ function parseCommandFinishedOsc(data: string): TerminalCommandFinishedInfo | nu
 }
 
 export interface CreateTerminalOptions {
-  ottoPreferences?: import("@getpaseo/plugin/otto/terminal").TerminalPreferences; // OTTO(terminal)
+  shaseoPreferences?: import("@getpaseo/plugin/shaseo/terminal").TerminalPreferences; // SHASEO(terminal)
   id?: string;
   cwd: string;
   workspaceId: string;
@@ -419,15 +419,15 @@ export function buildTerminalEnvironment(
   );
 
   if (basename(input.shell) !== "zsh") {
-    return ottoTerminalEnvironment(envWithHookCli); // OTTO(terminal-environment)
+    return shaseoTerminalEnvironment(envWithHookCli); // SHASEO(terminal-environment)
   }
 
   const originalZdotdir = envWithHookCli.ZDOTDIR ?? "";
-  return ottoTerminalEnvironment({
+  return shaseoTerminalEnvironment({
     ...envWithHookCli,
     PASEO_ZSH_ZDOTDIR: originalZdotdir,
     ZDOTDIR: prepareZshShellIntegrationRuntimeDir(input.zshShellIntegrationDir),
-  }); // OTTO(terminal-environment)
+  }); // SHASEO(terminal-environment)
 }
 
 function injectPaseoHookCli(
@@ -718,7 +718,7 @@ export async function createTerminal(
     paseoCliPath,
   } = options;
   const resolvedShell =
-    (await terminalShellOverride(options)) ?? resolveDefaultTerminalShell({ env: baseEnv }); // OTTO(terminal): explicit commands/shells retain precedence.
+    (await terminalShellOverride(options)) ?? resolveDefaultTerminalShell({ env: baseEnv }); // SHASEO(terminal): explicit commands/shells retain precedence.
 
   const id = options.id ?? randomUUID();
   let activeDefaultColors: TerminalDefaultColors | undefined = defaultColors;
@@ -741,8 +741,8 @@ export async function createTerminal(
   const recentOutputChunks: string[] = [];
   let recentOutputLength = 0;
   let title: string | undefined;
-  const titlePolicy = options.ottoPreferences; // OTTO(terminal): captured for this session, not changed by later settings edits.
-  let titleMode = terminalTitleMode(resolveInitialTitleMode(presetTitle), titlePolicy); // OTTO(terminal)
+  const titlePolicy = options.shaseoPreferences; // SHASEO(terminal): captured for this session, not changed by later settings edits.
+  let titleMode = terminalTitleMode(resolveInitialTitleMode(presetTitle), titlePolicy); // SHASEO(terminal)
   let pendingTitle: string | undefined;
   let titleDebounceTimer: ReturnType<typeof setTimeout> | null = null;
   let pendingInput = "";
@@ -842,7 +842,7 @@ export async function createTerminal(
     process: processTitle,
     name,
     preferences: titlePolicy,
-  }); // OTTO(terminal)
+  }); // SHASEO(terminal)
   emitTitleChange(initialTitle);
 
   // Respond to DA1 queries (CSI c or CSI 0 c) — apps like nvim query terminal capabilities
@@ -925,7 +925,7 @@ export async function createTerminal(
       if (disposed || killed) {
         return;
       }
-      pendingTitle = terminalNextTitle(nextTitle, titlePolicy); // OTTO(terminal)
+      pendingTitle = terminalNextTitle(nextTitle, titlePolicy); // SHASEO(terminal)
       if (titleDebounceTimer) {
         clearTimeout(titleDebounceTimer);
       }

@@ -129,8 +129,8 @@ export class OpenCodeV2AgentClient implements AgentClient {
     launch?: AgentLaunchContext,
     options?: AgentCreateSessionOptions,
   ): Promise<AgentSession> {
-    // OTTO(context-generation): native permission denial is session-owned and applied before the first prompt.
-    if (launch?.ottoReadOnlyGeneration)
+    // SHASEO(context-generation): native permission denial is session-owned and applied before the first prompt.
+    if (launch?.shaseoReadOnlyGeneration)
       config = {
         ...config,
         modeId: "plan",

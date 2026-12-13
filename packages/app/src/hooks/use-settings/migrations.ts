@@ -2,8 +2,8 @@ import { z } from "zod";
 import { readValidatedJson } from "@/storage/validated-storage";
 import { APP_SETTINGS_KEY, SETTINGS_MIGRATIONS_KEY } from "./keys";
 import type { AppSettings, KeyValueStorage, PersistedAppSettings } from "./storage";
-// OTTO(storage): a user's explicit 0.9 choices are not fresh-install defaults.
-import { readOttoSettingsRecovery } from "@/otto/storage-continuity";
+// SHASEO(storage): a user's explicit 0.9 choices are not fresh-install defaults.
+import { readShaseoSettingsRecovery } from "@/shaseo/storage-continuity";
 
 const AppliedMigrationsSchema = z.strictObject({ applied: z.array(z.string()) });
 
@@ -38,7 +38,7 @@ export async function migrateAppSettings(
   const applied = new Set(migrationMarker?.applied ?? []);
   let addedMigration = false;
 
-  const previous = await readOttoSettingsRecovery(storage);
+  const previous = await readShaseoSettingsRecovery(storage);
   if (
     !applied.has(STEER_DEFAULT_MIGRATION) &&
     ["interrupt", "steer", "queue"].includes(String(previous?.sendBehavior))

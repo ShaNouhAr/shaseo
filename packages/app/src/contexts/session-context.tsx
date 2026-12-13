@@ -12,7 +12,10 @@ import {
   createSetAgentInitializing,
   refreshAgentInitializationTimeout,
 } from "@/hooks/use-agent-initialization";
-import { clearHostPromptSuggestions, storePromptSuggestion } from "@/otto/chat/prompt-suggestions"; // OTTO(prompt-suggestions)
+import {
+  clearHostPromptSuggestions,
+  storePromptSuggestion,
+} from "@/shaseo/chat/prompt-suggestions"; // SHASEO(prompt-suggestions)
 import { planTimelineTailFetch } from "@/timeline/timeline-sync-plan";
 import { requestTimelineReplacement } from "@/timeline/timeline-replacement";
 import { type ViewedTimelineOwner } from "@/timeline/viewed-timeline-sync";
@@ -258,7 +261,7 @@ function SessionProviderInternal({ children, serverId, client }: SessionProvider
   // If the client drops mid-initialization, clear pending flags
   useEffect(() => {
     if (!isConnected) {
-      clearHostPromptSuggestions(serverId); // OTTO(prompt-suggestions)
+      clearHostPromptSuggestions(serverId); // SHASEO(prompt-suggestions)
       flushAgentLastActivity();
       setInitializingAgents(serverId, new Map());
     }
@@ -270,7 +273,7 @@ function SessionProviderInternal({ children, serverId, client }: SessionProvider
       if (message.type !== "agent_stream") return;
       const { agentId, event, timestamp, seq, epoch } = message.payload;
       if (event.type === "prompt_suggestion") {
-        // OTTO(prompt-suggestions): predictions never enter timeline sync.
+        // SHASEO(prompt-suggestions): predictions never enter timeline sync.
         storePromptSuggestion(serverId, agentId, event.suggestion);
         return;
       }
@@ -291,7 +294,7 @@ function SessionProviderInternal({ children, serverId, client }: SessionProvider
     };
     const onReplacement = (message: SessionOutboundMessage) => {
       if (message.type !== "agent.timeline.replacement") return;
-      storePromptSuggestion(serverId, message.payload.agentId, null); // OTTO(prompt-suggestions)
+      storePromptSuggestion(serverId, message.payload.agentId, null); // SHASEO(prompt-suggestions)
       void requestTimelineReplacement(
         {
           fetchAgentTimeline: (agentId, request) =>

@@ -259,7 +259,7 @@ export interface SteerActiveTurnOptions extends AgentSteerOptions {
 export interface AgentUsage {
   inputTokens?: number;
   cachedInputTokens?: number;
-  cacheCreationInputTokens?: number; // OTTO(activity): providers may report cache writes separately.
+  cacheCreationInputTokens?: number; // SHASEO(activity): providers may report cache writes separately.
   outputTokens?: number;
   totalCostUsd?: number;
   contextWindowMaxTokens?: number;
@@ -462,7 +462,7 @@ export type AgentStreamEvent =
       type: "turn_completed";
       provider: AgentProvider;
       usage?: AgentUsage;
-      activityUsage?: AgentUsage; // OTTO(activity): an interval measurement when usage is cumulative.
+      activityUsage?: AgentUsage; // SHASEO(activity): an interval measurement when usage is cumulative.
       turnId?: string;
       /** Shown on the completed turn's footer. */
       metrics?: AgentMetric[];
@@ -477,7 +477,7 @@ export type AgentStreamEvent =
       /** FORK(turn-tokens): the running turn's output tokens, copied into the agent's usage. */
       turnOutputTokens?: number;
     }
-  | { type: "prompt_suggestion"; provider: AgentProvider; suggestion: string } // OTTO(prompt-suggestions)
+  | { type: "prompt_suggestion"; provider: AgentProvider; suggestion: string } // SHASEO(prompt-suggestions)
   /** Full replacement of the metrics shown for the session. An empty list clears them. */
   | { type: "session_metrics_updated"; provider: AgentProvider; metrics: AgentMetric[] }
   | {
@@ -760,8 +760,8 @@ export class RewindAppliedError extends Error {
 }
 
 export interface AgentSessionConfig {
-  ottoActivityGeneration?: string; // OTTO(activity): only set by hidden structured generation.
-  ottoProfile?: import("@getpaseo/protocol/otto/agent-teams").ProfileBinding; // OTTO(agent-teams): daemon-resolved snapshot, absent from inbound config.
+  shaseoActivityGeneration?: string; // SHASEO(activity): only set by hidden structured generation.
+  shaseoProfile?: import("@getpaseo/protocol/shaseo/agent-teams").ProfileBinding; // SHASEO(agent-teams): daemon-resolved snapshot, absent from inbound config.
   provider: AgentProvider;
   cwd: string;
   /**
@@ -791,10 +791,10 @@ export interface AgentSessionConfig {
 }
 
 export interface AgentLaunchContext {
-  /** OTTO(workflows): runtime-only ceiling for an explicitly owned Workflow session. */
-  ottoWorkflowPolicy?: { access: "write" | "read" | "none" };
-  /** OTTO(context-generation): runtime-only restriction for fresh reviewed-prose utility sessions. */
-  ottoReadOnlyGeneration?: true;
+  /** SHASEO(workflows): runtime-only ceiling for an explicitly owned Workflow session. */
+  shaseoWorkflowPolicy?: { access: "write" | "read" | "none" };
+  /** SHASEO(context-generation): runtime-only restriction for fresh reviewed-prose utility sessions. */
+  shaseoReadOnlyGeneration?: true;
   /** Launch-only instructions contributed by plugins. */
   appendSystemPrompt?: string[];
   /** Launch-only plugin MCP servers and their owners; never persisted. */
@@ -871,15 +871,15 @@ export interface ProviderUsageEnvironment {
 }
 
 export interface AgentSession {
-  /** OTTO(observed-subagents): optional, exact live-provider task control. */
-  ottoStopObservedSubagent?(subagentId: string): Promise<void>;
+  /** SHASEO(observed-subagents): optional, exact live-provider task control. */
+  shaseoStopObservedSubagent?(subagentId: string): Promise<void>;
   /** Persist the session's current handle immediately after an interactive resume. */
   readonly persistenceUpdatedOnResume?: boolean;
   usageSession?(): AgentUsageSession | null;
   readonly provider: AgentProvider;
   readonly id: string | null;
-  /** OTTO(context-management): active connection identity, independent of opaque persistence. */
-  readonly ottoContextSessionId?: string;
+  /** SHASEO(context-management): active connection identity, independent of opaque persistence. */
+  readonly shaseoContextSessionId?: string;
   readonly capabilities: AgentCapabilityFlags;
   /** Composer controls over top-level option keys. Values come from the agent's effective options. */
   readonly controls?: AgentOptionControl[];
@@ -1054,8 +1054,8 @@ export interface AgentClient {
   >;
   readonly provider: AgentProvider;
   readonly capabilities: AgentCapabilityFlags;
-  /** OTTO(context-generation): provider-owned text utility, with no chat registration or tool authority. */
-  ottoGenerateContextText?(input: {
+  /** SHASEO(context-generation): provider-owned text utility, with no chat registration or tool authority. */
+  shaseoGenerateContextText?(input: {
     cwd: string;
     model?: string;
     prompt: string;

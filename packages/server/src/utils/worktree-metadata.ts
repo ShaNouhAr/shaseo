@@ -4,8 +4,8 @@ import { constants } from "node:fs";
 import pLimit from "p-limit";
 import { dirname, isAbsolute, join, resolve } from "path";
 import { z } from "zod";
-// OTTO(identity): preserve existing Otto worktree metadata without renaming Paseo APIs.
-import { OTTO_WORKTREE_METADATA_DIRECTORY } from "@getpaseo/protocol/otto/identity";
+// SHASEO(identity): preserve existing Shaseo worktree metadata without renaming Paseo APIs.
+import { SHASEO_WORKTREE_METADATA_DIRECTORY } from "@getpaseo/protocol/shaseo/identity";
 
 const MAX_WORKTREE_METADATA_BYTES = 64 * 1024;
 
@@ -197,7 +197,7 @@ export async function getGitCommonDirForWorktreeRoot(worktreeRoot: string): Prom
 
 export async function getPaseoWorktreeMetadataPath(worktreeRoot: string): Promise<string> {
   const gitDir = await getGitDirForWorktreeRoot(worktreeRoot);
-  return join(gitDir, OTTO_WORKTREE_METADATA_DIRECTORY, "worktree.json"); // OTTO(identity)
+  return join(gitDir, SHASEO_WORKTREE_METADATA_DIRECTORY, "worktree.json"); // SHASEO(identity)
 }
 
 export function isQualifiedRef(ref: string): boolean {
@@ -487,7 +487,7 @@ export async function requirePaseoWorktreeBaseRefName(worktreeRoot: string): Pro
   const metadataPath = await getPaseoWorktreeMetadataPath(worktreeRoot);
   const metadata = await readPaseoWorktreeMetadata(worktreeRoot);
   if (!metadata) {
-    // OTTO(identity)
+    // SHASEO(identity)
     throw new Error(`Missing Shaseo worktree base metadata: ${metadataPath}`);
   }
   return metadata.baseRefName;
@@ -515,7 +515,7 @@ async function writePaseoWorktreeMetadataFile(
   }
   // Never recreate an archived Git directory while a queued mutation is pending.
   try {
-    await mkdir(dirname(metadataPath)); // OTTO(identity): create the directory we write.
+    await mkdir(dirname(metadataPath)); // SHASEO(identity): create the directory we write.
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error;
   }

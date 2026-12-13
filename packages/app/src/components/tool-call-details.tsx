@@ -201,7 +201,7 @@ function ShellDetailSection({ command, output, ds }: ShellDetailProps) {
 }
 
 interface EditDetailProps {
-  detail: Extract<ToolCallDetail, { type: "edit" }>; // OTTO(structural-diff)
+  detail: Extract<ToolCallDetail, { type: "edit" }>; // SHASEO(structural-diff)
   diffLines: DiffLine[] | undefined;
   ds: DetailStyles;
 }
@@ -223,7 +223,7 @@ function EditDetailSection({ detail, diffLines, ds }: EditDetailProps) {
         <View style={ds.codeBlockFillStyle}>
           <DiffViewer
             diffLines={diffLines}
-            structuralSource={structuralSource} // OTTO(structural-diff)
+            structuralSource={structuralSource} // SHASEO(structural-diff)
             fillAvailableHeight={ds.shouldFill}
           />
         </View>

@@ -5,7 +5,7 @@ import { useMemo } from "react";
 import { navigateToWorkspace } from "@/stores/navigation-active-workspace-store";
 import { navigateToAgent } from "@/utils/navigate-to-agent";
 import { getHostRuntimeStore } from "@/runtime/host-runtime";
-// OTTO(kanban): reuse the app's Project Settings navigation.
+// SHASEO(kanban): reuse the app's Project Settings navigation.
 import { openProjectSettings } from "@/navigation/settings-navigation";
 
 import { getIsElectron } from "@/constants/platform";

@@ -6,7 +6,7 @@ order: 3
 category: Getting started
 ---
 
-<!-- OTTO(website): retain Shaseo public site and manual content. -->
+<!-- SHASEO(website): retain Shaseo public site and manual content. -->
 
 # CLI reference
 

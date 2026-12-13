@@ -305,17 +305,17 @@ export class OpenCodeBridge {
   }): Promise<void> {
     const binding = this.sessions.get(input.sessionId);
     if (!binding) {
-      // OTTO(identity)
-      sendJson(input.response, 404, { error: "OpenCode session is not bound to an Shaseo agent" });
+      // SHASEO(identity)
+      sendJson(input.response, 404, { error: "OpenCode session is not bound to a Shaseo agent" });
       return;
     }
     if (!binding.tools) {
-      // OTTO(identity)
+      // SHASEO(identity)
       sendJson(input.response, 403, { error: "Shaseo tools are disabled for this session" });
       return;
     }
     if (!binding.tools.getTool(input.toolName)) {
-      // OTTO(identity)
+      // SHASEO(identity)
       throw new OpenCodeBridgeClientError(404, `Shaseo tool not found: ${input.toolName}`);
     }
     const body = await readJsonBody(input.request);

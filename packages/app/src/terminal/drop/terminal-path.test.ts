@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { prepareDroppedPathsForTerminal, prepareTerminalPath } from "./terminal-path";
 
 describe("terminal path quoting", () => {
-  // OTTO(terminal-paths): shell syntax remains literal filename content.
+  // SHASEO(terminal-paths): shell syntax remains literal filename content.
   it("prepares POSIX paths without changing filenames", () => {
     expect(prepareTerminalPath("/tmp/my image.png")).toBe("'/tmp/my image.png'");
     expect(prepareTerminalPath("/tmp/a$(touch bad).png")).toBe("'/tmp/a$(touch bad).png'");

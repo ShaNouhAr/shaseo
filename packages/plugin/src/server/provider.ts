@@ -52,8 +52,8 @@ export const ProviderClientInfoSchema = z
 export type ProviderClientInfo = z.infer<typeof ProviderClientInfoSchema>;
 
 export interface ProviderRegistration {
-  /** OTTO(workflows): trusted harness contract. Plan offers reads only; providerOptions.ottoWorkflowWorkspaceAccess="none" withholds native tools. Neither may delegate native children. The daemon separately filters its MCP catalog. */
-  ottoWorkflowReadMode?: "plan";
+  /** SHASEO(workflows): trusted harness contract. Plan offers reads only; providerOptions.shaseoWorkflowWorkspaceAccess="none" withholds native tools. Neither may delegate native children. The daemon separately filters its MCP catalog. */
+  shaseoWorkflowReadMode?: "plan";
   /** Activate only while agents.providers contains this provider ID, independently of enabled. */
   requiresConfiguration?: boolean;
   /**

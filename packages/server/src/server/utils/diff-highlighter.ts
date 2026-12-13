@@ -35,7 +35,7 @@ export interface ParsedDiffFile {
   deletions: number;
   hunks: DiffHunk[];
   status?: "ok" | "too_large" | "binary";
-  // OTTO(structural-diff)
+  // SHASEO(structural-diff)
   structuralSource?: { before: string; after: string };
 }
 
@@ -43,14 +43,14 @@ interface HighlightDiffWithFileContentOptions {
   signal?: AbortSignal;
   oldFileContent?: string | null;
   newFileContent?: string | null;
-  includeStructuralSource?: boolean; // OTTO(structural-diff)
+  includeStructuralSource?: boolean; // SHASEO(structural-diff)
 }
 
 interface ParseAndHighlightDiffOptions {
   signal?: AbortSignal;
   getOldFileContent?: (file: ParsedDiffFile) => Promise<string | null>;
   getNewFileContent?: (file: ParsedDiffFile) => Promise<string | null>;
-  includeStructuralSource?: boolean; // OTTO(structural-diff)
+  includeStructuralSource?: boolean; // SHASEO(structural-diff)
 }
 
 /**
@@ -434,7 +434,7 @@ function withStructuralSource(
   oldContent: string | null | undefined,
   newContent: string | null | undefined,
 ) {
-  // OTTO(structural-diff): empty source is only authoritative for a new or deleted file.
+  // SHASEO(structural-diff): empty source is only authoritative for a new or deleted file.
   // A subsequent working-tree read can race a new save. Verify all original
   // hunk coordinates before attaching its snapshots as syntax evidence.
   const before = file.isNew ? "" : oldContent;
@@ -568,7 +568,7 @@ export async function parseAndHighlightDiff(
       await highlightDiffWithFileContent(file, cwd, {
         oldFileContent: oldFileContent ?? undefined,
         newFileContent: options.getNewFileContent ? (newFileContent ?? null) : undefined,
-        includeStructuralSource: options.includeStructuralSource, // OTTO(structural-diff)
+        includeStructuralSource: options.includeStructuralSource, // SHASEO(structural-diff)
         signal: options.signal,
       }),
     );

@@ -67,7 +67,7 @@ fi
 if wanted server; then step "server, CLI and .NET probe"; npm run build:server:clean; fi
 if wanted main; then step "desktop main process"; npm run build:main --workspace=@getpaseo/desktop; fi
 if wanted zoom; then
-  # Otto's after-pack hook refuses an x64 Linux package without this native helper.
+  # Shaseo's after-pack hook refuses an x64 Linux package without this native helper.
   step "Zoom Recorder helper"
   venv="$root/zr-venv"
   [ -x "$venv/bin/python" ] || python3 -m venv "$venv"
@@ -76,7 +76,7 @@ if wanted zoom; then
   PATH="$venv/bin:$PATH" npm run build:zoom-recorder --workspace=@getpaseo/desktop
 fi
 step "packages"
-# Targets on the command line: the config alone would add tar.gz and Otto's arm64 build.
+# Targets on the command line: the config alone would add tar.gz and Shaseo's arm64 build.
 (cd packages/desktop && npx electron-builder --config electron-builder.yml --linux AppImage:x64 deb:x64 rpm:x64 --publish never)
 
 # 3. Collect the release files.

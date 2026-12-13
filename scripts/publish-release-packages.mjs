@@ -1,10 +1,10 @@
-// Publishes Otto's npm packages. Run by .github/workflows/npm-publish.yml on a
+// Publishes Shaseo's npm packages. Run by .github/workflows/npm-publish.yml on a
 // release tag, through npm trusted publishing; never a local release step.
 //
 // Each workspace is packed as Paseo's source names it (`@getpaseo/*`), unpacked,
-// renamed to Otto's npm name (`@otto-code/*`) by scripts/otto/npm-rename.mjs,
+// renamed to Shaseo's npm name (`@shaseo/*`) by scripts/shaseo/npm-rename.mjs,
 // repacked, and the renamed tarball is what gets published. See
-// docs/otto-release.md.
+// docs/shaseo-release.md.
 //
 //   node scripts/publish-release-packages.mjs              publish (CI)
 //   node scripts/publish-release-packages.mjs --dry-run    pack, rename, npm publish --dry-run
@@ -17,27 +17,27 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { isMainModule } from "./is-main-module.mjs";
-import { rewritePackedTree, toOttoPackageName } from "./otto/npm-rename.mjs";
-import { npmCommand } from "./otto/npm-command.mjs";
+import { rewritePackedTree, toShaseoPackageName } from "./shaseo/npm-rename.mjs";
+import { npmCommand } from "./shaseo/npm-command.mjs";
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 // Dependency order: each package publishes after everything it imports.
-// expo-two-way-audio is not here: nothing published depends on it, Otto has
+// expo-two-way-audio is not here: nothing published depends on it, Shaseo has
 // never published it, and npm trusted publishing cannot create a new package.
 export const RELEASE_WORKSPACES = [
   { workspace: "@getpaseo/highlight", directory: "packages/highlight" },
   { workspace: "@getpaseo/relay", directory: "packages/relay" },
   { workspace: "@getpaseo/protocol", directory: "packages/protocol" },
   { workspace: "@getpaseo/client", directory: "packages/client" },
-  { workspace: "@getpaseo/brain", directory: "packages/otto-brain" },
+  { workspace: "@getpaseo/brain", directory: "packages/shaseo-brain" },
   { workspace: "@getpaseo/plugin", directory: "packages/plugin" },
   { workspace: "@getpaseo/server", directory: "packages/server" },
   { workspace: "@getpaseo/cli", directory: "packages/cli" },
 ];
 
 export const RELEASE_PACKAGES = RELEASE_WORKSPACES.map(({ workspace }) =>
-  toOttoPackageName(workspace),
+  toShaseoPackageName(workspace),
 );
 
 export function distTagFor(version) {
@@ -48,7 +48,7 @@ export function distTagFor(version) {
 export function planPublish({ version, isPublished }) {
   const tag = distTagFor(version);
   return RELEASE_WORKSPACES.map(({ workspace, directory }) => {
-    const name = toOttoPackageName(workspace);
+    const name = toShaseoPackageName(workspace);
     return { name, workspace, directory, tag, skip: isPublished(name, version) };
   });
 }
@@ -106,7 +106,7 @@ export function packRenamed({ workspace, directory }, { workDir, outDir, ignoreS
   const packageDir = path.join(stage, "package");
   const result = rewritePackedTree(packageDir, { directory, license });
   console.log(
-    `${toOttoPackageName(workspace)}: renamed ${result.renamed} reference(s) in ` +
+    `${toShaseoPackageName(workspace)}: renamed ${result.renamed} reference(s) in ` +
       `${result.changedFiles.length} file(s), kept ${result.preserved} plugin SDK literal(s)`,
   );
 
@@ -114,7 +114,7 @@ export function packRenamed({ workspace, directory }, { workDir, outDir, ignoreS
   const repacked = packedFilename(
     check(
       npm(["pack", packageDir, "--pack-destination", outDir, "--ignore-scripts", "--json"]),
-      `npm pack ${toOttoPackageName(workspace)}`,
+      `npm pack ${toShaseoPackageName(workspace)}`,
     ).stdout,
   );
   return path.join(outDir, repacked);
@@ -144,7 +144,7 @@ function main() {
     throw new Error(`Tag ${expectedTag} does not match package version ${version}.`);
   }
 
-  const workDir = mkdtempSync(path.join(tmpdir(), "otto-npm-publish-"));
+  const workDir = mkdtempSync(path.join(tmpdir(), "shaseo-npm-publish-"));
   const outDir = args.out ? path.resolve(args.out) : path.join(workDir, "renamed");
   try {
     const isPublished = args.packOnly ? () => false : isPublishedOnRegistry;

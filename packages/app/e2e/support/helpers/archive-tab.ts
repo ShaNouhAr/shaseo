@@ -1,4 +1,4 @@
-// OTTO(storage): browser fixtures seed the physical Otto storage keys.
+// SHASEO(storage): browser fixtures seed the physical Shaseo storage keys.
 import { randomUUID } from "node:crypto";
 import { expect, type Page } from "@playwright/test";
 import { buildCreateAgentPreferences, buildSeededHost } from "./daemon-registry";
@@ -135,7 +135,7 @@ export async function primeAdditionalPage(page: Page): Promise<void> {
   });
   await page.addInitScript(
     ({ daemon: seededDaemon, preferences: seededPreferences, seedNonce: nonce }) => {
-      const disableOnceKey = "@otto:e2e-disable-default-seed-once";
+      const disableOnceKey = "@shaseo:e2e-disable-default-seed-once";
       const disableValue = localStorage.getItem(disableOnceKey);
       if (disableValue) {
         localStorage.removeItem(disableOnceKey);
@@ -144,11 +144,11 @@ export async function primeAdditionalPage(page: Page): Promise<void> {
         }
       }
 
-      localStorage.setItem("@otto:e2e", "1");
-      localStorage.setItem("@otto:e2e-seed-nonce", nonce);
-      localStorage.setItem("@otto:daemon-registry", JSON.stringify([seededDaemon]));
-      localStorage.removeItem("@otto:settings");
-      localStorage.setItem("@otto:create-agent-preferences", JSON.stringify(seededPreferences));
+      localStorage.setItem("@shaseo:e2e", "1");
+      localStorage.setItem("@shaseo:e2e-seed-nonce", nonce);
+      localStorage.setItem("@shaseo:daemon-registry", JSON.stringify([seededDaemon]));
+      localStorage.removeItem("@shaseo:settings");
+      localStorage.setItem("@shaseo:create-agent-preferences", JSON.stringify(seededPreferences));
     },
     { daemon, preferences, seedNonce },
   );
@@ -161,10 +161,10 @@ export async function resetSeededPageState(page: Page): Promise<void> {
   await page.evaluate(
     ({ daemon: seededDaemon, preferences: seededPreferences }) => {
       localStorage.clear();
-      localStorage.setItem("@otto:e2e", "1");
-      localStorage.setItem("@otto:daemon-registry", JSON.stringify([seededDaemon]));
-      localStorage.setItem("@otto:create-agent-preferences", JSON.stringify(seededPreferences));
-      localStorage.removeItem("@otto:settings");
+      localStorage.setItem("@shaseo:e2e", "1");
+      localStorage.setItem("@shaseo:daemon-registry", JSON.stringify([seededDaemon]));
+      localStorage.setItem("@shaseo:create-agent-preferences", JSON.stringify(seededPreferences));
+      localStorage.removeItem("@shaseo:settings");
     },
     { daemon, preferences },
   );
@@ -270,7 +270,7 @@ export async function openArchivedAgent(
   await expectArchivedAgentFocused(page, input.agentId);
 }
 
-// OTTO(history)
+// SHASEO(history)
 export async function openSessions(page: Page): Promise<void> {
   const sessionsButton = page.getByTestId("sidebar-sessions");
   await expect(sessionsButton).toBeVisible({ timeout: 30_000 });

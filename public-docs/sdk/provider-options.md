@@ -6,7 +6,7 @@ order: 55
 category: TypeScript SDK
 ---
 
-<!-- OTTO(website): retain Shaseo public site and manual content. -->
+<!-- SHASEO(website): retain Shaseo public site and manual content. -->
 
 # Provider options
 
@@ -21,9 +21,9 @@ Provider options are not a host boundary. They constrain the agent CLI, which ru
 Confine writes to one directory, cut off network access, and stop approval prompts so the run is unattended:
 
 ```ts
-import { createOttoClient } from "@shaseo/client";
+import { createShaseoClient } from "@shaseo/client";
 
-const client = createOttoClient({ url: "ws://127.0.0.1:6868/ws" });
+const client = createShaseoClient({ url: "ws://127.0.0.1:6868/ws" });
 await client.connect();
 
 const agent = await client.agents.create({
@@ -65,9 +65,9 @@ await client.close();
 Turn on Claude's own sandbox, restrict writes to the project, deny reads of credential directories, and allow only two domains:
 
 ```ts
-import { createOttoClient } from "@shaseo/client";
+import { createShaseoClient } from "@shaseo/client";
 
-const client = createOttoClient({ url: "ws://127.0.0.1:6868/ws" });
+const client = createShaseoClient({ url: "ws://127.0.0.1:6868/ws" });
 await client.connect();
 
 const agent = await client.agents.create({
@@ -117,9 +117,9 @@ await client.close();
 Allow reads and edits, deny anything that reaches outside the project, and gate shell commands by pattern:
 
 ```ts
-import { createOttoClient } from "@shaseo/client";
+import { createShaseoClient } from "@shaseo/client";
 
-const client = createOttoClient({ url: "ws://127.0.0.1:6868/ws" });
+const client = createShaseoClient({ url: "ws://127.0.0.1:6868/ws" });
 await client.connect();
 
 const agent = await client.agents.create({

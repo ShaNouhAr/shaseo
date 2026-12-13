@@ -15,7 +15,7 @@ const DEFAULT_TIMEOUT_MS = 14 * 24 * 60 * 60 * 1000;
 const APP_SERVER_GRACEFUL_SHUTDOWN_TIMEOUT_MS = 2_000;
 const APP_SERVER_FORCE_SHUTDOWN_TIMEOUT_MS = 1_000;
 const STDERR_BUFFER_LIMIT = 8192;
-// OTTO(codex-history): log long stdout lines by length and preview; Paseo's ProviderLineReader
+// SHASEO(codex-history): log long stdout lines by length and preview; Paseo's ProviderLineReader
 // bounds the line size itself.
 const LOGGED_LINE_PREVIEW_LENGTH = 500;
 

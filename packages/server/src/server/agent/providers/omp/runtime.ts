@@ -14,7 +14,7 @@ import type {
   OmpThinkingLevel,
 } from "./rpc-types.js";
 import type { ProviderRuntimeSettings } from "../../provider-launch-config.js";
-import { readOnlyPiArgs } from "../../../otto/context-management/native-generation-policy.js"; // OTTO(context-generation)
+import { readOnlyPiArgs } from "../../../shaseo/context-management/native-generation-policy.js"; // SHASEO(context-generation)
 
 export interface OmpRuntimeLaunch {
   cwd: string;
@@ -32,7 +32,7 @@ export interface OmpRuntimeLaunch {
 }
 
 export interface OmpStartSessionInput {
-  ottoReadOnlyGeneration?: true; // OTTO(context-generation): no saved provider/profile field.
+  shaseoReadOnlyGeneration?: true; // SHASEO(context-generation): no saved provider/profile field.
   cwd: string;
   signal?: AbortSignal;
   env?: Record<string, string>;
@@ -105,8 +105,8 @@ export function buildOmpLaunch(input: {
 
   const protocolMode = input.session.protocolMode ?? "rpc";
   appendOmpLaunchArgs(argv, input.session, protocolMode);
-  if (input.session.ottoReadOnlyGeneration) {
-    // OTTO(context-generation): native tool names/extensions cannot be restored by a profile.
+  if (input.session.shaseoReadOnlyGeneration) {
+    // SHASEO(context-generation): native tool names/extensions cannot be restored by a profile.
     argv.splice(1, argv.length - 1, ...readOnlyPiArgs(argv.slice(1)), "--no-rules", "--no-title");
   }
 

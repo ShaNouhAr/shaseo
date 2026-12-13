@@ -82,7 +82,7 @@ test.each(["existing", "new"])(
   },
 );
 
-// OTTO(observer-delete): classification and audit must consume one shared deletion identity.
+// SHASEO(observer-delete): classification and audit must consume one shared deletion identity.
 test("a missing classification consumes inventory before a later shallow deletion scan", async () => {
   const root = await mkdtemp(join(tmpdir(), "native-delete-once-"));
   const file = join(root, "tracked.txt");

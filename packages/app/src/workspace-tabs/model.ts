@@ -3,7 +3,7 @@ import type { JsonValue } from "@getpaseo/protocol/agent-types";
 import type { WorkspaceFileTabTarget } from "@/workspace/file-open";
 
 export interface WorkspaceDraftTabSetup {
-  labels?: Record<string, string>; // OTTO(chat-profile): preserve captured identity through a draft handoff.
+  labels?: Record<string, string>; // SHASEO(chat-profile): preserve captured identity through a draft handoff.
   provider: AgentProvider;
   cwd: string;
   modeId: string | null;
@@ -53,7 +53,7 @@ export type WorkspaceTabTarget =
   | PluginWorkspaceTabTarget
   | { kind: "setup"; workspaceId: string }
   | { kind: "commit_diff"; sha: string }
-  | { kind: "file_history"; path: string; range?: { startLine: number; endLine: number } }; // OTTO(file-history)
+  | { kind: "file_history"; path: string; range?: { startLine: number; endLine: number } }; // SHASEO(file-history)
 
 export interface WorkspaceTab {
   tabId: string;

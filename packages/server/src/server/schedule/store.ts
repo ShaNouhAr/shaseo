@@ -2,12 +2,19 @@ import { randomBytes } from "node:crypto";
 import { mkdir, readFile, readdir, rm } from "node:fs/promises";
 import { basename, dirname, join, resolve } from "node:path";
 import type { Logger } from "pino";
-// OTTO(schedules): internal extended records never change the legacy wire target union.
-import { OttoStoredSchedule as StoredScheduleSchema } from "@getpaseo/plugin/otto/schedules";
-import type { ScheduleTarget, StoredSchedule, ScheduleMutation } from "../otto/schedules/types.js";
-import { assertScheduleMutation } from "../otto/schedules/legacy.js";
-// OTTO(store-continuity): preserve dormant schedule fields and skip unsupported saved targets.
-import { parseOttoStoredSchedule, writeOttoStoredSchedule } from "../otto/schedule-continuity.js";
+// SHASEO(schedules): internal extended records never change the legacy wire target union.
+import { ShaseoStoredSchedule as StoredScheduleSchema } from "@getpaseo/plugin/shaseo/schedules";
+import type {
+  ScheduleTarget,
+  StoredSchedule,
+  ScheduleMutation,
+} from "../shaseo/schedules/types.js";
+import { assertScheduleMutation } from "../shaseo/schedules/legacy.js";
+// SHASEO(store-continuity): preserve dormant schedule fields and skip unsupported saved targets.
+import {
+  parseShaseoStoredSchedule,
+  writeShaseoStoredSchedule,
+} from "../shaseo/schedule-continuity.js";
 import { isPathInsideRoot } from "../../utils/path.js";
 
 const SCHEDULE_ID_PATTERN = /^[a-zA-Z0-9_-]+$/;
@@ -73,7 +80,7 @@ function targetIdentity(target: ScheduleTarget): unknown {
     };
   }
 
-  // OTTO(schedules): keep each explicit non-agent target's complete identity.
+  // SHASEO(schedules): keep each explicit non-agent target's complete identity.
   if (target.type !== "new-agent") return target;
 
   // Archive on finish decides what happens after a run, not what runs, so a
@@ -86,7 +93,7 @@ function targetIdentity(target: ScheduleTarget): unknown {
 }
 
 export function nameTargetIdentityKey(name: string, target: ScheduleTarget): string {
-  // OTTO(schedules): share Paseo's existing upsert identity with the project registry.
+  // SHASEO(schedules): share Paseo's existing upsert identity with the project registry.
   return JSON.stringify(
     canonicalize({
       name: normalizeScheduleName(name),
@@ -119,7 +126,7 @@ function parseStoredSchedule(
   let json: unknown;
   try {
     json = JSON.parse(content);
-    const data = parseOttoStoredSchedule(json);
+    const data = parseShaseoStoredSchedule(json);
     if (!isValidScheduleId(data.id)) {
       return { success: false, error: new InvalidScheduleIdError(data.id) };
     }
@@ -214,7 +221,7 @@ export class ScheduleStore {
     if (content === null) {
       return null;
     }
-    const schedule = parseOttoStoredSchedule(JSON.parse(content)); // OTTO(store-continuity)
+    const schedule = parseShaseoStoredSchedule(JSON.parse(content)); // SHASEO(store-continuity)
     if (!isValidScheduleId(schedule.id)) {
       throw new InvalidScheduleIdError(schedule.id);
     }
@@ -234,14 +241,14 @@ export class ScheduleStore {
     updater: ScheduleUpdater,
     mutation?: ScheduleMutation,
   ): Promise<StoredSchedule | null> {
-    // OTTO(schedules): optional revision/legacy-bound mutation.
+    // SHASEO(schedules): optional revision/legacy-bound mutation.
     this.filePath(id);
     return this.serializeScheduleMutation(id, async () => {
       const current = await this.get(id);
       if (!current) {
         return null;
       }
-      assertScheduleMutation(current, mutation); // OTTO(schedules)
+      assertScheduleMutation(current, mutation); // SHASEO(schedules)
       const next = await updater(current);
       if (next === current) {
         return current;
@@ -293,19 +300,19 @@ export class ScheduleStore {
   private async write(schedule: StoredSchedule): Promise<void> {
     const filePath = this.filePath(schedule.id);
     await this.ensureDir();
-    await writeOttoStoredSchedule(filePath, schedule); // OTTO(store-continuity)
+    await writeShaseoStoredSchedule(filePath, schedule); // SHASEO(store-continuity)
     this.onChange?.(schedule, "write");
   }
 
   async delete(
     id: string,
     assertDeletable?: (schedule: StoredSchedule | null) => void,
-    mutation?: ScheduleMutation, // OTTO(schedules)
+    mutation?: ScheduleMutation, // SHASEO(schedules)
   ): Promise<void> {
     const filePath = this.filePath(id);
     await this.serializeScheduleMutation(id, async () => {
       if (mutation) {
-        // OTTO(schedules): guard before deleting; no extra read on the original path.
+        // SHASEO(schedules): guard before deleting; no extra read on the original path.
         const current = await this.get(id);
         if (!current) throw new Error("Schedule no longer exists.");
         assertScheduleMutation(current, mutation);

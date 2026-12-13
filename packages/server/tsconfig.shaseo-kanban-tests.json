@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.server.typecheck.json",
+  "compilerOptions": { "noEmit": true, "types": ["node"] },
+  "include": [
+    "src/server/shaseo/kanban/**/*.test.ts",
+    "src/services/shaseo/github-projects.test.ts",
+    "src/services/shaseo/github-project-commands.test.ts",
+    "src/services/shaseo/atlassian/**/*.test.ts",
+    "src/services/shaseo/integrations/**/*.test.ts",
+    "src/server/shaseo/project-metadata.test.ts"
+  ],
+  "exclude": ["node_modules", "dist"]
+}

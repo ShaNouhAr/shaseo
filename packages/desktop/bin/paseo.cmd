@@ -3,10 +3,10 @@ setlocal
 
 set "SCRIPT_DIR=%~dp0"
 set "RESOURCES_DIR=%SCRIPT_DIR%.."
-rem OTTO(identity): the bundled app executable is named Otto.
-set "APP_EXECUTABLE=%RESOURCES_DIR%\..\Otto.exe"
+rem SHASEO(identity): the bundled app executable is named Shaseo.
+set "APP_EXECUTABLE=%RESOURCES_DIR%\..\Shaseo.exe"
 if not exist "%APP_EXECUTABLE%" (
-  echo Bundled Otto executable not found at %APP_EXECUTABLE% 1>&2
+  echo Bundled Shaseo executable not found at %APP_EXECUTABLE% 1>&2
   exit /b 1
 )
 

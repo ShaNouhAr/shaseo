@@ -1,5 +1,5 @@
-import { defaultChatter } from "@/otto/agent-profiles/chat-choices";
-import { activeTeam } from "@getpaseo/protocol/otto/agent-teams"; // OTTO(agent-teams)
+import { defaultChatter } from "@/shaseo/agent-profiles/chat-choices";
+import { activeTeam } from "@getpaseo/protocol/shaseo/agent-teams"; // SHASEO(agent-teams)
 import { materializeAgentProfile } from "@/agent-profiles/internal/materialize-profile";
 import { useDaemonConfig } from "./use-daemon-config";
 import { useHostFeature } from "@/runtime/host-features";
@@ -43,8 +43,8 @@ import {
 import { openAgentForm, type AgentFormCatalog } from "@/provider-selection/agent-form-store";
 import { useHostRuntimeIsConnected } from "@/runtime/host-runtime";
 import type { MaterializedAgentProfile } from "@/agent-profiles";
-import { useDraftChatProfile } from "@/otto/chat/identity/draft-profile"; // OTTO(chat-profile): identity follows explicit selection, never a provider/model guess.
-import type { ChatProfileBinding } from "@/otto/chat/identity/profile-binding";
+import { useDraftChatProfile } from "@/shaseo/chat/identity/draft-profile"; // SHASEO(chat-profile): identity follows explicit selection, never a provider/model guess.
+import type { ChatProfileBinding } from "@/shaseo/chat/identity/profile-binding";
 
 export type { FormInitialValues } from "@/provider-selection/resolve-agent-form";
 
@@ -52,7 +52,7 @@ export interface UseAgentFormStateOptions {
   serverId: string | null;
   workingDir: string;
   initialValues?: FormInitialValues;
-  initialChatProfile?: { provider: string; binding: ChatProfileBinding } | null; // OTTO(chat-profile): restored draft selection.
+  initialChatProfile?: { provider: string; binding: ChatProfileBinding } | null; // SHASEO(chat-profile): restored draft selection.
   isVisible?: boolean;
   isCreateFlow?: boolean;
 }
@@ -167,7 +167,7 @@ async function persistProviderPreferences(input: {
 export function useAgentFormState(options: UseAgentFormStateOptions): UseAgentFormStateResult {
   const { serverId, initialValues, workingDir, isVisible = true, isCreateFlow = true } = options;
 
-  const supportsTeams = useHostFeature(serverId, "ottoAgentTeams");
+  const supportsTeams = useHostFeature(serverId, "shaseoAgentTeams");
   const { config: roster } = useDaemonConfig(supportsTeams ? serverId : null);
   const explicit = useRef<string | null>(null);
   const automatic = useRef<string | null>(null);
@@ -335,7 +335,7 @@ export function useAgentFormState(options: UseAgentFormStateOptions): UseAgentFo
       const nextModelId =
         normalizeSelectedModelId(modelId) || resolveDefaultModelId(providerModels);
       explicit.current = serverId;
-      clearChatProfile(); // OTTO(chat-profile): choosing a raw model explicitly leaves the Profile.
+      clearChatProfile(); // SHASEO(chat-profile): choosing a raw model explicitly leaves the Profile.
       void updateCurrentPreferences((current) =>
         mergeSelectedComposerPreferences({
           preferences: current,
@@ -347,14 +347,14 @@ export function useAgentFormState(options: UseAgentFormStateOptions): UseAgentFo
       );
       return true;
     },
-    [allProviderModels, clearChatProfile, formStore, serverId, updateCurrentPreferences], // OTTO(chat-profile)
+    [allProviderModels, clearChatProfile, formStore, serverId, updateCurrentPreferences], // SHASEO(chat-profile)
   );
 
   const clearProviderSelectionFromUser = useCallback(() => {
     explicit.current = serverId;
     clearChatProfile();
     dispatch({ type: "CLEAR_PROVIDER_SELECTION_FROM_USER" });
-  }, [clearChatProfile, dispatch, serverId]); // OTTO(chat-profile)
+  }, [clearChatProfile, dispatch, serverId]); // SHASEO(chat-profile)
 
   const applyProfileFromUser = useCallback(
     (profile: MaterializedAgentProfile, fromTeam = false) => {
@@ -388,7 +388,7 @@ export function useAgentFormState(options: UseAgentFormStateOptions): UseAgentFo
       selectChatProfile(provider, profile.chatProfile);
       if (fromTeam) return;
       explicit.current = serverId;
-      // OTTO(agent-teams): roleless Paseo presets still apply their provider preferences.
+      // SHASEO(agent-teams): roleless Paseo presets still apply their provider preferences.
       if (serverId && profile.rememberAsChatter && profile.chatProfile?.hostBinding) {
         const id = profile.chatProfile.id;
         void updateCurrentPreferences((current) => ({
@@ -426,7 +426,7 @@ export function useAgentFormState(options: UseAgentFormStateOptions): UseAgentFo
   );
 
   const presetDraft = Boolean(options.initialChatProfile || initialValues?.provider);
-  // OTTO(agent-teams): resolve only fresh, unconfigured drafts. Remembered preferences never select a Profile.
+  // SHASEO(agent-teams): resolve only fresh, unconfigured drafts. Remembered preferences never select a Profile.
   useEffect(() => {
     if (
       !serverId ||
@@ -517,7 +517,7 @@ export function useAgentFormState(options: UseAgentFormStateOptions): UseAgentFo
         );
       }
     },
-    [allProviderModels, clearChatProfile, formStore, serverId, updateCurrentPreferences], // OTTO(chat-profile)
+    [allProviderModels, clearChatProfile, formStore, serverId, updateCurrentPreferences], // SHASEO(chat-profile)
   );
 
   const setThinkingOptionFromUser = useCallback(

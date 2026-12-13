@@ -17,14 +17,14 @@ export function FileMarkdownPreview({
   workspaceRoot,
   client,
   serverId,
-  contextMenuItems, // OTTO(editor): source-backed native selection commands, absent elsewhere.
+  contextMenuItems, // SHASEO(editor): source-backed native selection commands, absent elsewhere.
 }: {
   source: string;
   filePath: string;
   workspaceRoot?: string;
   client?: DaemonClient | null;
   serverId?: string;
-  contextMenuItems?: ComponentProps<typeof MarkdownRenderer>["contextMenuItems"]; // OTTO(editor)
+  contextMenuItems?: ComponentProps<typeof MarkdownRenderer>["contextMenuItems"]; // SHASEO(editor)
 }) {
   const isCompact = useIsCompactFormFactor();
   const document = useMemo(() => parseMarkdownPreviewDocument(source), [source]);
@@ -67,7 +67,7 @@ export function FileMarkdownPreview({
             workspaceRoot={workspaceRoot}
             client={client}
             serverId={serverId}
-            contextMenuItems={contextMenuItems} // OTTO(editor)
+            contextMenuItems={contextMenuItems} // SHASEO(editor)
           />
         </AssistantFileLinkResolverProvider>
       </View>

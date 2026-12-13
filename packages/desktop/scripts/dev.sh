@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# OTTO(identity): user-visible launcher title.
+# SHASEO(identity): user-visible launcher title.
 set -e
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -32,12 +32,12 @@ export PASEO_DAEMON_ENDPOINT="$DAEMON_ENDPOINT"
 
 export PASEO_CORS_ORIGINS="${PASEO_CORS_ORIGINS:-*}"
 
-# OTTO(dev-runtime): source-matched daemon, serialized builds before Electron launch.
+# SHASEO(dev-runtime): source-matched daemon, serialized builds before Electron launch.
 npm --prefix "$ROOT_DIR" run build:dev-runtime
 npm --prefix "$DESKTOP_DIR" run build:main
 
 echo "══════════════════════════════════════════════════════"
-echo "  Otto Desktop Dev"
+echo "  Shaseo Desktop Dev"
 echo "══════════════════════════════════════════════════════"
 echo "  Metro:      ${EXPO_DEV_URL}"
 echo "  Daemon:     ${PASEO_LISTEN}"

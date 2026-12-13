@@ -8,11 +8,11 @@ import {
   resolveGitHubChangeRequest,
 } from "./github-change-requests.js";
 import { z } from "zod";
-import { createGitHubProjectReads, type GitHubProjectReads } from "./otto/github-projects.js"; // OTTO(kanban): reuse host/account policy.
+import { createGitHubProjectReads, type GitHubProjectReads } from "./shaseo/github-projects.js"; // SHASEO(kanban): reuse host/account policy.
 import {
   createGitHubProjectWrites,
   type GitHubProjectWrites,
-} from "./otto/github-project-commands.js"; // OTTO(kanban): explicit host-owned commands.
+} from "./shaseo/github-project-commands.js"; // SHASEO(kanban): explicit host-owned commands.
 import {
   isGitHubHost,
   parseGitHubRemoteIdentity,
@@ -1035,8 +1035,8 @@ export interface SearchGitHubRepositoriesOptions {
 }
 
 export interface GitHubService extends ForgeService {
-  readonly projectBoards: GitHubProjectReads; // OTTO(kanban): read-only typed host bridge.
-  readonly projectBoardWrites: GitHubProjectWrites; // OTTO(kanban): no alternate CLI/auth path.
+  readonly projectBoards: GitHubProjectReads; // SHASEO(kanban): read-only typed host bridge.
+  readonly projectBoardWrites: GitHubProjectWrites; // SHASEO(kanban): no alternate CLI/auth path.
   changeRequests: ChangeRequestSource;
   searchRepositories(options: SearchGitHubRepositoriesOptions): Promise<GitHubRepositorySummary[]>;
 }
@@ -2479,8 +2479,8 @@ export function createGitHubService(options: CreateGitHubServiceOptions = {}): G
 
   api = {
     authProbeCanThrow: true,
-    projectBoards: createGitHubProjectReads({ run, resolveRepository: resolveRepoSlugCached }), // OTTO(kanban)
-    projectBoardWrites: createGitHubProjectWrites({ run }), // OTTO(kanban)
+    projectBoards: createGitHubProjectReads({ run, resolveRepository: resolveRepoSlugCached }), // SHASEO(kanban)
+    projectBoardWrites: createGitHubProjectWrites({ run }), // SHASEO(kanban)
 
     listPullRequests(input) {
       return cached({

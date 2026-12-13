@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-// OTTO(chat-identity): question/error priority is independent of root-chat activity.
+// SHASEO(chat-identity): question/error priority is independent of root-chat activity.
 import type { Agent, WorkspaceDescriptor } from "@/stores/session-store";
 import type { WorkspaceStructureProject } from "@/projects/workspace-structure";
 import { buildWorkspaceAgentActivityIndex } from "@/utils/workspace-agent-activity";

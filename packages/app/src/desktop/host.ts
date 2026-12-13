@@ -1,9 +1,9 @@
 import { Platform } from "react-native";
 import { getElectronHost } from "@/desktop/electron/host";
 import type { BrowserKeyboardPolicy } from "@/keyboard";
-import type { BrowserFaviconLookup } from "@/otto/browser/favicon-cache"; // OTTO(browser-favicon)
-import type { WakeWordBridge } from "@/otto/speech/wake/bridge"; // OTTO(wake-word)
-import type { ZoomRecorderBridge } from "@/otto/zoom-recorder/bridge"; // OTTO(zoom-recorder)
+import type { BrowserFaviconLookup } from "@/shaseo/browser/favicon-cache"; // SHASEO(browser-favicon)
+import type { WakeWordBridge } from "@/shaseo/speech/wake/bridge"; // SHASEO(wake-word)
+import type { ZoomRecorderBridge } from "@/shaseo/zoom-recorder/bridge"; // SHASEO(zoom-recorder)
 import type { IdentityColorName } from "@/styles/identity-colors";
 import type { HostTransportSpec } from "@getpaseo/protocol/host-target";
 import type { PaseoInternalLinkTarget } from "@getpaseo/protocol/internal-link";
@@ -141,7 +141,7 @@ export interface DesktopAgentNavigationBridge {
 
 export type DesktopBrowserShortcutEvent =
   | { browserId?: string; action: "focus-url" }
-  | { browserId: string; action: "find-in-page" } // OTTO(browser-actions): routed to the matching interactive guest.
+  | { browserId: string; action: "find-in-page" } // SHASEO(browser-actions): routed to the matching interactive guest.
   | { browserId: string; action: "new-tab" };
 
 export interface DesktopBrowserNewTabRequestEvent {
@@ -203,7 +203,7 @@ export interface DesktopBrowserProxyTicketRequestEvent {
 }
 
 export interface DesktopBrowserBridge {
-  resolveFavicon?: (input: BrowserFaviconLookup) => Promise<string | null>; // OTTO(browser-favicon): bounded main-owned image resolution.
+  resolveFavicon?: (input: BrowserFaviconLookup) => Promise<string | null>; // SHASEO(browser-favicon): bounded main-owned image resolution.
   readonly profilePartition?: string;
   listProfiles?: () => Promise<BrowserProfileCatalogEntry[]>;
   createProfile?: (input: {
@@ -264,10 +264,10 @@ export interface DesktopInvokeBridge {
 }
 
 export interface DesktopHostBridge {
-  documentExport?: { print(html: string): Promise<string> }; // OTTO(editor): optional only until the desktop shell is updated.
-  wakeWord?: WakeWordBridge; // OTTO(wake-word): private device IPC, never relay identity.
-  zoomRecorder?: ZoomRecorderBridge; // OTTO(zoom-recorder): host-local capture and transcript library.
-  // OTTO(visualizer): the native owner can hide while Chromium still considers the page visible.
+  documentExport?: { print(html: string): Promise<string> }; // SHASEO(editor): optional only until the desktop shell is updated.
+  wakeWord?: WakeWordBridge; // SHASEO(wake-word): private device IPC, never relay identity.
+  zoomRecorder?: ZoomRecorderBridge; // SHASEO(zoom-recorder): host-local capture and transcript library.
+  // SHASEO(visualizer): the native owner can hide while Chromium still considers the page visible.
   visualizerWindow?: { getSnapshot(): boolean; subscribe(listener: () => void): () => void };
   platform?: string;
   deviceName?: string;

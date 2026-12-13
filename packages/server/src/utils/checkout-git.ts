@@ -52,7 +52,7 @@ import type { CheckoutReadSession } from "./checkout-read-session.js";
 import { areEquivalentPaths, normalizePathForComparison } from "./path.js";
 import { parseGitRevParsePath, resolveGitRevParsePath } from "./git-rev-parse-path.js";
 import { runGitCommand, type RunGitCommand } from "./run-git-command.js";
-import { readComparisonBase } from "../server/otto/workspace-git/comparison-base-store.js"; // OTTO(diff-base)
+import { readComparisonBase } from "../server/shaseo/workspace-git/comparison-base-store.js"; // SHASEO(diff-base)
 import { readGitFileContents, readGitFileContentAtRef } from "./git-file-contents.js";
 import {
   isPaseoOwnedWorktreeCwd,
@@ -950,7 +950,7 @@ export interface CheckoutDiffCompare {
   baseRef?: string;
   ignoreWhitespace?: boolean;
   includeStructured?: boolean;
-  includeStructuralSource?: boolean; // OTTO(structural-diff)
+  includeStructuralSource?: boolean; // SHASEO(structural-diff)
 }
 
 export interface MergeToBaseOptions {
@@ -989,7 +989,7 @@ export type CheckoutSnapshotFacts =
       gitCommonDir: string | null;
       paseoWorktree: PaseoWorktreeForCwd;
       storedBaseRef: string | null;
-      ottoComparisonBaseRef?: string | null; // OTTO(diff-base): preserve an explicit local/remote choice on the status wire.
+      shaseoComparisonBaseRef?: string | null; // SHASEO(diff-base): preserve an explicit local/remote choice on the status wire.
       resolvedBaseRef: string | null;
       defaultBaseRef: string | null;
       baseRefBranch: CheckoutBaseBranch | null;
@@ -1367,8 +1367,8 @@ async function getStoredBaseRefForCwd(
   const selectedBase = readComparisonBase(
     ownership.isPaseoOwnedWorktree ? ownership.worktreeRoot : await requireGitWorktreeRoot(cwd),
     await getCurrentBranch(cwd, context),
-  ); // OTTO(diff-base): one selection for status, diffs, commits and Git actions.
-  if (selectedBase) return selectedBase; // OTTO(diff-base)
+  ); // SHASEO(diff-base): one selection for status, diffs, commits and Git actions.
+  if (selectedBase) return selectedBase; // SHASEO(diff-base)
   return ownership.isPaseoOwnedWorktree ? readPaseoWorktreeBaseRef(ownership.worktreeRoot) : null;
 }
 
@@ -2342,8 +2342,11 @@ async function collectCheckoutSnapshotFacts(
   const paseoWorktreeMetadata = inspected.paseoWorktree.isPaseoOwnedWorktree
     ? await readPaseoWorktreeMetadata(inspected.paseoWorktree.worktreeRoot)
     : null;
-  const ottoComparisonBaseRef = readComparisonBase(inspected.worktreeRoot, inspected.currentBranch); // OTTO(diff-base): snapshot inspection already owns branch/root discovery.
-  const storedBaseRef = ottoComparisonBaseRef ?? storedBaseRefFromMetadata(paseoWorktreeMetadata); // OTTO(diff-base)
+  const shaseoComparisonBaseRef = readComparisonBase(
+    inspected.worktreeRoot,
+    inspected.currentBranch,
+  ); // SHASEO(diff-base): snapshot inspection already owns branch/root discovery.
+  const storedBaseRef = shaseoComparisonBaseRef ?? storedBaseRefFromMetadata(paseoWorktreeMetadata); // SHASEO(diff-base)
   const {
     defaultBaseRef,
     baseRef: resolvedBaseRef,
@@ -2421,7 +2424,7 @@ async function collectCheckoutSnapshotFacts(
     gitCommonDir: inspected.gitCommonDir,
     paseoWorktree: inspected.paseoWorktree,
     storedBaseRef,
-    ottoComparisonBaseRef, // OTTO(diff-base)
+    shaseoComparisonBaseRef, // SHASEO(diff-base)
     resolvedBaseRef,
     defaultBaseRef,
     baseRefBranch,
@@ -2448,7 +2451,7 @@ export const CHECKOUT_DIFF_MAX_STRUCTURED_BYTES =
 interface StructuredDiffAccumulator {
   files: ParsedDiffFile[];
   serializedBytes: number;
-  structuralBytes: number; // OTTO(structural-diff)
+  structuralBytes: number; // SHASEO(structural-diff)
 }
 
 function createStructuredDiffAccumulator(): StructuredDiffAccumulator {
@@ -2460,7 +2463,7 @@ function appendStructuredFile(
   file: ParsedDiffFile,
 ): boolean {
   const separatorBytes = structured.files.length > 0 ? 1 : 0;
-  // OTTO(structural-diff): optional evidence must never turn a valid Line diff into too-large.
+  // SHASEO(structural-diff): optional evidence must never turn a valid Line diff into too-large.
   const { structuralSource, ...lineFile } = file;
   const fileBytes = Buffer.byteLength(JSON.stringify(lineFile), "utf8");
   const nextBytes = structured.serializedBytes + separatorBytes + fileBytes;
@@ -2672,7 +2675,7 @@ export async function getCheckoutStatus(
   // request diffs and merges. The exact ref stays in worktree.json and in facts, where the
   // comparisons and actions read it.
   const displayBaseRef =
-    facts.ottoComparisonBaseRef ?? (baseRef ? branchNameFromRef(baseRef) : null); // OTTO(diff-base): selected refs retain their identity; existing metadata labels keep their display names.
+    facts.shaseoComparisonBaseRef ?? (baseRef ? branchNameFromRef(baseRef) : null); // SHASEO(diff-base): selected refs retain their identity; existing metadata labels keep their display names.
   const upstream = projectUpstreamStatus(facts.upstreamStatus);
   const pushRemote = facts.pushTarget?.remoteName ?? null;
   const remotes = {
@@ -3031,7 +3034,7 @@ export async function getCommitFileDiff({
   cwd,
   sha,
   path,
-  includeStructuralSource, // OTTO(structural-diff)
+  includeStructuralSource, // SHASEO(structural-diff)
   signal,
 }: {
   cwd: string;
@@ -3067,9 +3070,9 @@ export async function getCommitFileDiff({
 
   const parsedFiles = await parseAndHighlightDiff(stdout, worktreeRoot, {
     signal,
-    includeStructuralSource, // OTTO(structural-diff)
+    includeStructuralSource, // SHASEO(structural-diff)
     getOldFileContent: (file) =>
-      readGitFileContentAtRef(worktreeRoot, `${sha}^`, oldPath ?? file.path), // OTTO(structural-diff): compare the correct source on rename.
+      readGitFileContentAtRef(worktreeRoot, `${sha}^`, oldPath ?? file.path), // SHASEO(structural-diff): compare the correct source on rename.
     getNewFileContent: (file) => readGitFileContentAtRef(worktreeRoot, sha, file.path),
   });
 
@@ -3464,7 +3467,7 @@ export function warmCheckoutShortstatInBackground(
 }
 
 interface AppendStructuredTrackedDiffsInput {
-  includeStructuralSource?: boolean; // OTTO(structural-diff)
+  includeStructuralSource?: boolean; // SHASEO(structural-diff)
   signal?: AbortSignal;
   cwd: string;
   trackedChanges: CheckoutFileChange[];
@@ -3508,7 +3511,7 @@ async function buildHighlightedTrackedDiffFile(input: {
     signal: input.signal,
     oldFileContent,
     newFileContent: refsForDiff.targetRef ? (newFileContent ?? null) : undefined,
-    includeStructuralSource: input.includeStructuralSource, // OTTO(structural-diff)
+    includeStructuralSource: input.includeStructuralSource, // SHASEO(structural-diff)
   });
   return {
     ...highlightedFile,
@@ -3598,7 +3601,7 @@ async function appendStructuredTrackedDiffs(
           parsedFile,
           refsForDiff,
           contents: contents ?? undefined,
-          includeStructuralSource: input.includeStructuralSource, // OTTO(structural-diff)
+          includeStructuralSource: input.includeStructuralSource, // SHASEO(structural-diff)
         });
         if (!appendStructuredFile(structured, file)) {
           return false;
@@ -3640,7 +3643,7 @@ interface ProcessUntrackedChangeInput {
   change: CheckoutFileChange;
   ignoreWhitespace: boolean;
   includeStructured: boolean;
-  includeStructuralSource?: boolean; // OTTO(structural-diff)
+  includeStructuralSource?: boolean; // SHASEO(structural-diff)
   structured: StructuredDiffAccumulator;
   appendDiff: (text: string) => void;
 }
@@ -3689,7 +3692,7 @@ async function processUntrackedChange(input: ProcessUntrackedChangeInput): Promi
   appendDiff(text);
   const parsed = await parseAndHighlightDiff(text, cwd, {
     signal: input.signal,
-    includeStructuralSource: input.includeStructuralSource, // OTTO(structural-diff)
+    includeStructuralSource: input.includeStructuralSource, // SHASEO(structural-diff)
   });
   const parsedFile =
     parsed[0] ??
@@ -4021,7 +4024,7 @@ async function readCheckoutDiff(
       trackedNumstatByPath: trackedDiff.trackedNumstatByPath,
       trackedPlaceholderByPath: trackedDiff.trackedPlaceholderByPath,
       trackedDiffText: trackedDiff.trackedDiffText,
-      includeStructuralSource: compare.includeStructuralSource, // OTTO(structural-diff)
+      includeStructuralSource: compare.includeStructuralSource, // SHASEO(structural-diff)
       refsForDiff: effectiveRefsForDiff,
       ignoreWhitespace,
       structured,
@@ -4049,7 +4052,7 @@ async function readCheckoutDiff(
       change,
       ignoreWhitespace,
       includeStructured: compare.includeStructured === true,
-      includeStructuralSource: compare.includeStructuralSource, // OTTO(structural-diff)
+      includeStructuralSource: compare.includeStructuralSource, // SHASEO(structural-diff)
       structured,
       appendDiff,
     });
@@ -4064,7 +4067,7 @@ async function readCheckoutDiff(
       structured.serializedBytes + structured.structuralBytes >
       CHECKOUT_DIFF_MAX_STRUCTURED_BYTES
     ) {
-      for (const file of files) delete file.structuralSource; // OTTO(structural-diff)
+      for (const file of files) delete file.structuralSource; // SHASEO(structural-diff)
     }
     return { diff: diffText, structured: files };
   }

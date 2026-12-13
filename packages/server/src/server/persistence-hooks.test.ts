@@ -1,4 +1,4 @@
-// OTTO(identity): assertions follow Otto identity values.
+// SHASEO(identity): assertions follow Shaseo identity values.
 import { describe, expect, test } from "vitest";
 import type { StoredAgentRecord } from "./agent/agent-storage.js";
 import {
@@ -59,11 +59,11 @@ describe("persistence hooks", () => {
           sandbox_workspace_write: { writable_roots: ["/tmp/shared"] },
         },
         toolPolicy: {
-          preapproved: [{ kind: "mcp", server: "otto", tool: "report_status" }],
+          preapproved: [{ kind: "mcp", server: "shaseo", tool: "report_status" }],
         },
         systemPrompt: "Use speak first.",
         mcpServers: {
-          otto: {
+          shaseo: {
             type: "stdio",
             command: "node",
             args: ["/tmp/bridge.mjs", "--socket", "/tmp/agent.sock"],
@@ -82,11 +82,11 @@ describe("persistence hooks", () => {
         sandbox_workspace_write: { writable_roots: ["/tmp/shared"] },
       },
       toolPolicy: {
-        preapproved: [{ kind: "mcp", server: "otto", tool: "report_status" }],
+        preapproved: [{ kind: "mcp", server: "shaseo", tool: "report_status" }],
       },
       systemPrompt: "Use speak first.",
       mcpServers: {
-        otto: {
+        shaseo: {
           type: "stdio",
           command: "node",
           args: ["/tmp/bridge.mjs", "--socket", "/tmp/agent.sock"],
@@ -104,7 +104,7 @@ describe("persistence hooks", () => {
         model: "gpt-5.4-mini",
         systemPrompt: "Confirm and speak first.",
         mcpServers: {
-          otto: {
+          shaseo: {
             type: "stdio",
             command: "node",
             args: ["/tmp/bridge.mjs", "--socket", "/tmp/agent.sock"],
@@ -120,7 +120,7 @@ describe("persistence hooks", () => {
       model: "gpt-5.4-mini",
       systemPrompt: "Confirm and speak first.",
       mcpServers: {
-        otto: {
+        shaseo: {
           type: "stdio",
           command: "node",
           args: ["/tmp/bridge.mjs", "--socket", "/tmp/agent.sock"],
@@ -135,7 +135,7 @@ describe("persistence hooks", () => {
         modeId: "default",
         model: "gpt-5.4-mini",
         mcpServers: {
-          otto: {
+          shaseo: {
             type: "http",
             url: "http://127.0.0.1:6767/mcp/agents?callerAgentId=stale-agent",
           },
@@ -161,7 +161,7 @@ describe("persistence hooks", () => {
         modeId: "default",
         model: "gpt-5.4-mini",
         mcpServers: {
-          otto: {
+          shaseo: {
             type: "http",
             url: "https://example.com/custom-paseo",
           },
@@ -170,7 +170,7 @@ describe("persistence hooks", () => {
     });
 
     expect(buildConfigOverrides(record).mcpServers).toEqual({
-      otto: {
+      shaseo: {
         type: "http",
         url: "https://example.com/custom-paseo",
       },

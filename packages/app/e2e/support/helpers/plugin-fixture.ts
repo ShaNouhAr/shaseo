@@ -2,10 +2,10 @@ import { cp, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { z } from "zod";
-// OTTO(paseo-version): plugin manifests describe the API, not Otto's release number.
-import { OTTO_PASEO_BASE_VERSION } from "@getpaseo/protocol/otto/identity";
+// SHASEO(paseo-version): plugin manifests describe the API, not Shaseo's release number.
+import { SHASEO_PASEO_BASE_VERSION } from "@getpaseo/protocol/shaseo/identity";
 
-export const pluginRequirements = { paseo: `>=${OTTO_PASEO_BASE_VERSION}` };
+export const pluginRequirements = { paseo: `>=${SHASEO_PASEO_BASE_VERSION}` };
 
 export async function copyPluginExample(name: string) {
   const directory = await mkdtemp(path.join(tmpdir(), "paseo-plugin-example-"));

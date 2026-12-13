@@ -1,4 +1,4 @@
-import { OTTO_MCP_SERVER_NAME } from "./otto/identity.js";
+import { SHASEO_MCP_SERVER_NAME } from "./shaseo/identity.js";
 import type { McpToolIdentity } from "./agent-types.js";
 
 const TOOL_TOKEN_REGEX = /[a-z0-9]+/g;
@@ -42,17 +42,16 @@ export function isLikelyNamespacedToolName(name: string): boolean {
   return false;
 }
 
-// OTTO(identity): the agent MCP server is named otto; Paseo-named tool calls stay recognized.
-function isOttoMcpServerSegment(segment: string): boolean {
-  // FORK(identity): "otto" stays recognized for chats recorded before the rename.
-  return [OTTO_MCP_SERVER_NAME, "otto", "paseo"].some(
+// SHASEO(identity): the agent MCP server is named shaseo; Paseo-named tool calls stay recognized.
+function isShaseoMcpServerSegment(segment: string): boolean {
+  return [SHASEO_MCP_SERVER_NAME, "paseo"].some(
     (name) => segment === name || segment.startsWith(`${name}_`),
   );
 }
 
 function isPaseoServerName(server: string): boolean {
   const normalized = normalizeToolName(server);
-  return isOttoMcpServerSegment(normalized); // OTTO(identity)
+  return isShaseoMcpServerSegment(normalized); // SHASEO(identity)
 }
 
 /** `mcp` decides when the call carries it; the name is read for calls recorded without it. */

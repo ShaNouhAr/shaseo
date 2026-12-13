@@ -8,8 +8,8 @@ import { useKeyboardShortcuts } from "@/hooks/use-keyboard-shortcuts"
 import { AgentCanvas } from "./canvas"
 import { ControlBar } from "./control-bar"
 import { AgentDetailCard } from "./agent-detail-card"
-// OTTO PATCH (OTTO-PATCHES.md): GlassContextMenu removed — the right-click menu's
-// actions moved to the native Otto toolbar, so the menu is no longer rendered.
+// SHASEO PATCH (SHASEO-PATCHES.md): GlassContextMenu removed — the right-click menu's
+// actions moved to the native Shaseo toolbar, so the menu is no longer rendered.
 import { ToolDetailPopup } from "./tool-detail-popup"
 import { DiscoveryDetailPopup } from "./discovery-detail-popup"
 import { FileAttentionPanel } from "./file-attention-panel"
@@ -28,13 +28,13 @@ import { TopBar } from "./top-bar"
 import { FpsMeter } from "./fps-meter"
 import { useAudioEffects } from "@/hooks/use-audio-effects"
 
-// OTTO PATCH (OTTO-PATCHES.md): native toolbar synthetic session value.
-const ALL_ACTIVE_CHATS_SESSION_ID = "otto:all-active-chats"
+// SHASEO PATCH (SHASEO-PATCHES.md): native toolbar synthetic session value.
+const ALL_ACTIVE_CHATS_SESSION_ID = "shaseo:all-active-chats"
 
 export function AgentVisualizer() {
   const bridge = useVSCodeBridge()
 
-  // OTTO PATCH (OTTO-PATCHES.md): set by the simulation on a frame that settled
+  // SHASEO PATCH (SHASEO-PATCHES.md): set by the simulation on a frame that settled
   // hydrate-flagged (backfilled) events; read-and-cleared by useAudioEffects to
   // mute the spawn/tool sounds a bring-into-view replay would otherwise fire.
   const suppressAudioRef = useRef(false)
@@ -75,14 +75,14 @@ export function AgentVisualizer() {
     // so the animation frame never uses a stale filter value.
     sessionFilterRef: bridge.selectedSessionIdRef,
     disable1MContext: bridge.disable1MContext,
-    // OTTO PATCH: the animate loop raises this when it settles a hydrate batch
+    // SHASEO PATCH: the animate loop raises this when it settles a hydrate batch
     // so useAudioEffects can mute that frame's spawn/tool sounds.
     suppressAudioRef,
   })
 
   const selection = useSelectionState({ agents, toolCalls, discoveries })
 
-  // OTTO PATCH (OTTO-PATCHES.md): only the fully focused chat background asks
+  // SHASEO PATCH (SHASEO-PATCHES.md): only the fully focused chat background asks
   // for a reply bubble. Keep it inside the Visualizer's native bubble pipeline
   // and derive it again after each conversation update, so it persists through
   // tools/user prompts and is replaced only by the next assistant reply.
@@ -96,13 +96,13 @@ export function AgentVisualizer() {
   const [showFileAttention, setShowFileAttention] = useState(false)
   const [showFailures, setShowFailures] = useState(false)
 
-  // Otto patch (OTTO-PATCHES.md): whole-HUD visibility. When true, every HUD
+  // Shaseo patch (SHASEO-PATCHES.md): whole-HUD visibility. When true, every HUD
   // panel/bar/popup is hidden and only the canvas graph plus the HUD toggle
   // button (bottom-left) remain. Seeded/overridden by the host's authoritative
   // `config.hudHidden` on every config that carries it (mirrors the panels
   // seed), and reported back on the in-page toggle so it persists across every
   // Visualizer tab.
-  // OTTO PATCH: the show/hide-HUD "eye" now lives in the native Otto toolbar
+  // SHASEO PATCH: the show/hide-HUD "eye" now lives in the native Shaseo toolbar
   // (it drives the device-local visualizerHudHidden setting → config.hudHidden),
   // so this state is purely config-driven — no in-page toggle button anymore.
   const [hudHidden, setHudHidden] = useState(false)
@@ -110,8 +110,8 @@ export function AgentVisualizer() {
     if (bridge.hudHidden != null) setHudHidden(bridge.hudHidden)
   }, [bridge.hudHidden])
 
-  // OTTO PATCH (OTTO-PATCHES.md): hide ONLY the bottom control bar, keeping the
-  // top stats bar. `hudHidden` is all-or-nothing, but Otto's PIP mode wants the
+  // SHASEO PATCH (SHASEO-PATCHES.md): hide ONLY the bottom control bar, keeping the
+  // top stats bar. `hudHidden` is all-or-nothing, but Shaseo's PIP mode wants the
   // top HUD and no controls at all (it is a glanceable viewport, not an
   // interactive surface), so the two halves need independent gates. Purely
   // config-driven, same shape as hudHidden; `hudHidden` still wins over both.
@@ -120,7 +120,7 @@ export function AgentVisualizer() {
     if (bridge.hudBottomHidden != null) setHudBottomHidden(bridge.hudBottomHidden)
   }, [bridge.hudBottomHidden])
 
-  // OTTO PATCH (OTTO-PATCHES.md): compact ("mini") HUD layout — Otto's PIP.
+  // SHASEO PATCH (SHASEO-PATCHES.md): compact ("mini") HUD layout — Shaseo's PIP.
   // Not a third visibility gate: the same HUD pieces render, they just get
   // arranged for a ~240x150 viewport (stats split across both top corners, FPS
   // meter down to the bottom-left).
@@ -130,15 +130,15 @@ export function AgentVisualizer() {
   }, [bridge.hudCompact])
 
   // Mutually exclusive panel toggling — opening one closes the others.
-  // OTTO PATCH (OTTO-PATCHES.md): the transcript ("Chat") panel was removed
-  // from Otto's embed, so the exclusive group is just files/cost now.
+  // SHASEO PATCH (SHASEO-PATCHES.md): the transcript ("Chat") panel was removed
+  // from Shaseo's embed, so the exclusive group is just files/cost now.
   const toggleExclusivePanel = useCallback((panel: 'files' | 'cost' | 'failures') => {
     setShowFileAttention(prev => panel === 'files' ? !prev : false)
     setShowCostOverlay(prev => panel === 'cost' ? !prev : false)
     setShowFailures(prev => panel === 'failures' ? !prev : false)
   }, [])
 
-  // Otto patch (OTTO-PATCHES.md): apply a host-seeded initial panel config
+  // Shaseo patch (SHASEO-PATCHES.md): apply a host-seeded initial panel config
   // (bridge `config.panels`) on every message that carries one — not just the
   // first, matching how showMockData/disable1MContext behave. The mutually
   // exclusive trio (files/transcript/cost) is resolved by priority — a config
@@ -147,13 +147,13 @@ export function AgentVisualizer() {
   useEffect(() => {
     const panels = bridge.panelsConfig
     if (!panels) return
-    // OTTO PATCH (OTTO-PATCHES.md): the "Toggle Stats" toolbar button is a
+    // SHASEO PATCH (SHASEO-PATCHES.md): the "Toggle Stats" toolbar button is a
     // config-driven follower like the other panels — seeded from the host's
     // visualizerPanelStats setting on every config that carries it.
     if (panels.stats !== undefined) setShowStats(panels.stats)
     if (panels.timeline !== undefined) setShowTimeline(panels.timeline)
-    // OTTO PATCH (OTTO-PATCHES.md): the transcript ("Chat") and message-feed
-    // panels were removed from Otto's embed, so only the files/cost exclusive
+    // SHASEO PATCH (SHASEO-PATCHES.md): the transcript ("Chat") and message-feed
+    // panels were removed from Shaseo's embed, so only the files/cost exclusive
     // pair is seeded here.
     if (panels.fileAttention || panels.costOverlay || panels.failures) {
       setShowFileAttention(Boolean(panels.fileAttention))
@@ -174,7 +174,7 @@ export function AgentVisualizer() {
 
   const [isReviewing, setIsReviewing] = useState(false)
   // `isMuted` (the mute display state) is intentionally not read here anymore —
-  // the mute toggle moved to the native Otto toolbar; the page's audio stays
+  // the mute toggle moved to the native Shaseo toolbar; the page's audio stays
   // config-driven (config.soundVolume). handleToggleMute is still wired to the
   // keyboard shortcut.
   const { seekingRef, handleToggleMute } = useAudioEffects(agents, toolCalls, isReviewing, bridge.soundVolume, bridge.bridgeSetSoundMuted, suppressAudioRef)
@@ -193,7 +193,7 @@ export function AgentVisualizer() {
   const prevSelectedRef = useRef<string | null>(null)
   useLayoutEffect(() => {
     if (bridge.selectedSessionId && bridge.selectedSessionId !== prevSelectedRef.current) {
-      // OTTO PATCH (OTTO-PATCHES.md): review belongs to the outgoing view.
+      // SHASEO PATCH (SHASEO-PATCHES.md): review belongs to the outgoing view.
       // Restored sessions resume at their live end, never under stale review UI.
       setIsReviewing(false)
       // Save outgoing session state (if any)
@@ -223,7 +223,7 @@ export function AgentVisualizer() {
 
       prevSelectedRef.current = bridge.selectedSessionId
     } else if (bridge.selectedSessionId === null && prevSelectedRef.current !== null) {
-      // OTTO PATCH (OTTO-PATCHES.md): the last session was closed (e.g. the
+      // SHASEO PATCH (SHASEO-PATCHES.md): the last session was closed (e.g. the
       // visualized chat was archived, so the host sent close-session and no
       // session remains to auto-select). Cold-restart the simulation so the
       // canvas empties and the "Waiting for chat activity" empty state shows,
@@ -273,7 +273,7 @@ export function AgentVisualizer() {
       pause()
       setIsReviewing(true)
     } else {
-      // OTTO PATCH (OTTO-PATCHES.md): "replay from the start when play is hit at
+      // SHASEO PATCH (SHASEO-PATCHES.md): "replay from the start when play is hit at
       // the end." After the host's attach/hydrate the sim clock rests at
       // maxTimeReached (the settled present), so a bare play() resumes past the
       // last event and nothing visibly replays — the button just toggles. Match
@@ -308,7 +308,7 @@ export function AgentVisualizer() {
     restart(true)
   }, [restart])
 
-  // OTTO PATCH (OTTO-PATCHES.md): the unconditional restart — empty state, clock
+  // SHASEO PATCH (SHASEO-PATCHES.md): the unconditional restart — empty state, clock
   // back to 0, every node dropped. `handleRestart` keeps still-running agents
   // (`restart(true)`), which is right for the HUD/toolbar button but is exactly
   // what a demo-scenario transition must NOT do: entering needs the clock at 0
@@ -320,7 +320,7 @@ export function AgentVisualizer() {
   }, [restart])
 
   // Keyboard shortcuts
-  // OTTO PATCH (OTTO-PATCHES.md): when a bridge host is attached, panel
+  // SHASEO PATCH (SHASEO-PATCHES.md): when a bridge host is attached, panel
   // visibility is host-owned — the host's settings seed `config.panels`, and
   // this component follows them (the seed effect above). A keyboard toggle
   // that flipped page-LOCAL state desynced the host's toolbar buttons and got
@@ -357,7 +357,7 @@ export function AgentVisualizer() {
 
   useKeyboardShortcuts(keyboardActions)
 
-  // OTTO PATCH (OTTO-PATCHES.md): honest total — prefer each agent's lifetime
+  // SHASEO PATCH (SHASEO-PATCHES.md): honest total — prefer each agent's lifetime
   // cumulativeTokens over context occupancy, and keep counting agents whose
   // completed nodes were already cleaned up (retiredTokens).
   const totalTokens = useMemo(() => {
@@ -375,7 +375,7 @@ export function AgentVisualizer() {
     return { known, partial }
   }, [agents, retiredTokens])
 
-  // OTTO PATCH (OTTO-PATCHES.md): the graph's REAL cost — Σ of the per-agent
+  // SHASEO PATCH (SHASEO-PATCHES.md): the graph's REAL cost — Σ of the per-agent
   // figures the host's provider reported, plus the banked cost of nodes already
   // cleaned up. Agents the provider could not price contribute nothing and mark
   // the sum PARTIAL, so it renders as a floor instead of a total. Never derived
@@ -387,9 +387,9 @@ export function AgentVisualizer() {
 
   const selectedAgent = selection.selectedAgentId ? agents.get(selection.selectedAgentId) : null
 
-  // OTTO PATCH (OTTO-PATCHES.md): the in-canvas right-click context menu was
+  // SHASEO PATCH (SHASEO-PATCHES.md): the in-canvas right-click context menu was
   // removed — every one of its actions (Zoom to Fit / Toggle Stats / Restart)
-  // now lives in the native Otto toolbar above the tab, so the menu had
+  // now lives in the native Shaseo toolbar above the tab, so the menu had
   // nothing left to offer. Right-click is a no-op that still swallows the
   // browser's native menu (use-canvas-interaction's preventDefault); the
   // canvas's onContextMenu prop is simply not passed anymore.
@@ -415,7 +415,7 @@ export function AgentVisualizer() {
       if (remaining.length > 0) {
         bridge.selectSession(remaining[remaining.length - 1].id)
       } else {
-        // OTTO PATCH (OTTO-PATCHES.md): no session left — clear selection so the
+        // SHASEO PATCH (SHASEO-PATCHES.md): no session left — clear selection so the
         // useLayoutEffect above cold-restarts the simulation and the canvas
         // returns to the "Waiting for chat activity" empty state. Without this
         // the last agent stayed frozen in the center after archiving the chat.
@@ -424,8 +424,8 @@ export function AgentVisualizer() {
     }
   }, [bridge, restart])
 
-  // OTTO PATCH (OTTO-PATCHES.md): mirror the live session list/selection/activity
-  // to the host so the Otto toolbar's chats dropdown can render + drive them.
+  // SHASEO PATCH (SHASEO-PATCHES.md): mirror the live session list/selection/activity
+  // to the host so the Shaseo toolbar's chats dropdown can render + drive them.
   // The session TABS themselves were removed from the HUD — the toolbar owns the
   // switcher now. No loop: a host select command changes selection → one report
   // → the host mirror updates; the host doesn't re-emit on that.
@@ -438,7 +438,7 @@ export function AgentVisualizer() {
     })
   }, [bridgeReportSessionState, bridge.sessions, bridge.selectedSessionId, bridge.sessionsWithActivity])
 
-  // OTTO PATCH: run the Otto toolbar's chats-dropdown commands through the same
+  // SHASEO PATCH: run the Shaseo toolbar's chats-dropdown commands through the same
   // paths a HUD tab click used — select flows through selectSession (+ the
   // useLayoutEffect save/restore/flush above); close reuses handleCloseSession.
   useEffect(() => {
@@ -448,7 +448,7 @@ export function AgentVisualizer() {
     })
   }, [subscribeSessionCommand, bridge, handleCloseSession])
 
-  // OTTO PATCH (OTTO-PATCHES.md): run the Otto toolbar's viewport commands
+  // SHASEO PATCH (SHASEO-PATCHES.md): run the Shaseo toolbar's viewport commands
   // (Zoom to Fit / Restart) — the imperative counterparts of the panel toggles.
   // These used to live in the in-canvas right-click context menu, which was
   // removed once every one of its actions had a home in the toolbar.
@@ -499,13 +499,13 @@ export function AgentVisualizer() {
         cameraFraming={bridge.cameraConfig ?? undefined}
       />
 
-      {/* Otto patch (OTTO-PATCHES.md): the HUD chrome — top bar + control bar —
+      {/* Shaseo patch (SHASEO-PATCHES.md): the HUD chrome — top bar + control bar —
           collapses behind a single visibility toggle. Informational surfaces
           (node/tool/discovery popups, chat panel, slide-in panels) stay
           visible: hiding the HUD means clearing the chrome, not blinding the
           user. */}
-      {/* OTTO PATCH (OTTO-PATCHES.md): the top-left message-feed panel was
-          removed from Otto's embed — it duplicated the real chat transcript
+      {/* SHASEO PATCH (SHASEO-PATCHES.md): the top-left message-feed panel was
+          removed from Shaseo's embed — it duplicated the real chat transcript
           the user already has. */}
 
       {/* Agent detail card (floating, tethered to node) */}
@@ -540,13 +540,13 @@ export function AgentVisualizer() {
         </div>
       )}
 
-      {/* OTTO PATCH (OTTO-PATCHES.md): the per-node chat panel (bottom-right,
+      {/* SHASEO PATCH (SHASEO-PATCHES.md): the per-node chat panel (bottom-right,
           click a node → that agent's messages) was removed — it duplicated the
           real chat transcript the user already has open, same rationale as the
           Chat/message-feed panels. Only the node detail card remains on click. */}
 
-      {/* OTTO PATCH (OTTO-PATCHES.md): the right-click GlassContextMenu was
-          removed — its actions moved to the native Otto toolbar. */}
+      {/* SHASEO PATCH (SHASEO-PATCHES.md): the right-click GlassContextMenu was
+          removed — its actions moved to the native Shaseo toolbar. */}
 
       {/* Floating control strip */}
       {!hudHidden && !hudBottomHidden && (
@@ -577,7 +577,7 @@ export function AgentVisualizer() {
       />
       )}
 
-      {/* File attention panel (slide-in from right). OTTO PATCH: closed by the
+      {/* File attention panel (slide-in from right). SHASEO PATCH: closed by the
           Files toolbar toggle, so no onClose ✕. */}
       <FileAttentionPanel
         visible={showFileAttention}
@@ -586,7 +586,7 @@ export function AgentVisualizer() {
       />
 
       {/* Cost panel (slide-in from right, same top-right anchor as Files —
-          they're mutually exclusive). OTTO PATCH (OTTO-PATCHES.md): a DOM
+          they're mutually exclusive). SHASEO PATCH (SHASEO-PATCHES.md): a DOM
           re-implementation of the former canvas cost summary panel. */}
       <CostPanel
         visible={showCostOverlay}
@@ -604,11 +604,11 @@ export function AgentVisualizer() {
 
       <FailuresPanel visible={showFailures} failures={failedToolCalls} />
 
-      {/* OTTO PATCH (OTTO-PATCHES.md): the session transcript ("Chat") panel
-          was removed from Otto's embed — it duplicated the real chat the user
+      {/* SHASEO PATCH (SHASEO-PATCHES.md): the session transcript ("Chat") panel
+          was removed from Shaseo's embed — it duplicated the real chat the user
           already has open. */}
 
-      {/* Timeline panel (slide-in from bottom). OTTO PATCH: closed by the
+      {/* Timeline panel (slide-in from bottom). SHASEO PATCH: closed by the
           Timeline toolbar toggle, so no onClose ✕. */}
       <TimelinePanel
         visible={showTimeline}
@@ -616,9 +616,9 @@ export function AgentVisualizer() {
         currentTime={currentTime}
       />
 
-      {/* Top bar: stats readout only. OTTO PATCH (OTTO-PATCHES.md): the
+      {/* Top bar: stats readout only. SHASEO PATCH (SHASEO-PATCHES.md): the
           session-tab column and every control button (Files/Cost/Audio/eye and
-          the Timeline toggle) were pulled OUT into the native Otto toolbar above
+          the Timeline toggle) were pulled OUT into the native Shaseo toolbar above
           the tab; only the stats readout remains in the HUD. */}
       {!hudHidden && (
         <TopBar
@@ -632,7 +632,7 @@ export function AgentVisualizer() {
         />
       )}
 
-      {/* OTTO PATCH (OTTO-PATCHES.md): host-toggleable FPS meter
+      {/* SHASEO PATCH (SHASEO-PATCHES.md): host-toggleable FPS meter
           (config.render.showFps), pinned bottom-right. Independent of the HUD
           visibility toggle — it's a perf diagnostic, useful even in clean view. */}
       {bridge.renderConfig?.showFps && <FpsMeter compact={hudCompact} />}

@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.server.typecheck.json",
+  "compilerOptions": { "rootDir": ".", "noEmit": true, "types": ["node"] },
+  "include": [
+    "src/server/shaseo/workflows/**/*.test.ts",
+    "src/server/shaseo/project-metadata.test.ts"
+  ],
+  "exclude": ["node_modules", "dist"]
+}

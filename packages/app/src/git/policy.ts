@@ -9,8 +9,8 @@ import type {
 } from "@getpaseo/protocol/messages";
 
 import type { MergeCapability } from "./merge-capability";
-// OTTO(git-fetch): extend menu contributions without changing Paseo's action policy/catalog.
-import type { OttoGitActionId } from "@/otto/workspace-git/action";
+// SHASEO(git-fetch): extend menu contributions without changing Paseo's action policy/catalog.
+import type { ShaseoGitActionId } from "@/shaseo/workspace-git/action";
 
 export type GitActionId =
   | "commit"
@@ -30,7 +30,7 @@ export type GitActionId =
   | "archive-workspace";
 
 export interface GitAction {
-  id: GitActionId | OttoGitActionId;
+  id: GitActionId | ShaseoGitActionId;
   label: string;
   pendingLabel: string;
   successLabel: string;

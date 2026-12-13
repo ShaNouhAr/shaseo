@@ -9,7 +9,7 @@ export function getLocalBinDir(): string {
 }
 
 export function getCliTargetPath(): string {
-  const filename = process.platform === "win32" ? "shaseo.cmd" : "shaseo"; // OTTO(identity)
+  const filename = process.platform === "win32" ? "shaseo.cmd" : "shaseo"; // SHASEO(identity)
   return path.join(getLocalBinDir(), filename);
 }
 

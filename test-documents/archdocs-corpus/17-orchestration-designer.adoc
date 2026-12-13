@@ -18,13 +18,13 @@ work. The whole surface is dev-only until the designer matures.
 
 == Architecture
 
-A vendored, frozen Drawflow bundle (MIT) plus an Otto-owned TypeScript wrapper. None of
-the vendor's own UI comes along; Otto owns the toolbar, the node cards, the palette and
+A vendored, frozen Drawflow bundle (MIT) plus a Shaseo-owned TypeScript wrapper. None of
+the vendor's own UI comes along; Shaseo owns the toolbar, the node cards, the palette and
 the theme. The bundle is never formatted, linted or edited - `**/vendor/**` is
 ignore-listed, and the MIT notice lives beside it because the upstream build strips its
 own banner.
 
-The split that matters - *canvas here, executor in the daemon* - is not an Otto
+The split that matters - *canvas here, executor in the daemon* - is not a Shaseo
 invention; Rivet arrived at the same shape independently, with an isomorphic executor
 decoupled from any database and a WebSocket debugger that lets its IDE attach to a
 processor running elsewhere. That is a strong signal we have the boundary in the right

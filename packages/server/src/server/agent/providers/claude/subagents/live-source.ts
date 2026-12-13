@@ -244,7 +244,7 @@ export class ClaudeTaskProtocolSource {
     );
   }
 
-  // OTTO(observed-subagents): use only a live task id announced by this query.
+  // SHASEO(observed-subagents): use only a live task id announced by this query.
   runningTaskId(subagentId: string): string | null {
     if (this.lastStatusById.get(subagentId) !== "running") return null;
     let match: string | null = null;

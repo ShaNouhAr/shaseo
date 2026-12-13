@@ -19,9 +19,9 @@ import { getForgePresentation, normalizeForge } from "@/git/forge";
 import type { SidebarWorkspaceEntry } from "@/hooks/use-sidebar-workspaces-list";
 import { useAppSettings } from "@/hooks/use-settings";
 import { densityIconProps } from "@/styles/density";
-import { KnowledgeWorkspaceMenuItem } from "@/otto/knowledge/workspace-menu-item"; // OTTO(knowledge): native workspace panel, clicked-row identity.
-import { ArtifactWorkspaceMenuItem } from "@/otto/artifacts/workspace-menu-item"; // OTTO(artifacts): explicit clicked-workspace reachability.
-import { PreviewWorkspaceMenuItem } from "@/otto/preview/workspace-menu-item"; // OTTO(preview): clicked workspace owns server actions.
+import { KnowledgeWorkspaceMenuItem } from "@/shaseo/knowledge/workspace-menu-item"; // SHASEO(knowledge): native workspace panel, clicked-row identity.
+import { ArtifactWorkspaceMenuItem } from "@/shaseo/artifacts/workspace-menu-item"; // SHASEO(artifacts): explicit clicked-workspace reachability.
+import { PreviewWorkspaceMenuItem } from "@/shaseo/preview/workspace-menu-item"; // SHASEO(preview): clicked workspace owns server actions.
 import type { Theme } from "@/styles/theme";
 import type { ShortcutKey } from "@/utils/format-shortcut";
 import {
@@ -280,7 +280,7 @@ function SidebarWorkspaceMenuItems({
         path={openInFileManagerPath}
         testID={`sidebar-workspace-menu-open-folder-${workspaceKey}`}
       />
-      {/* OTTO(knowledge): shared by right-click and compact workspace action menus. */}
+      {/* SHASEO(knowledge): shared by right-click and compact workspace action menus. */}
       <KnowledgeWorkspaceMenuItem surface={surface} serverId={serverId} workspaceId={workspaceId} />
       <ArtifactWorkspaceMenuItem surface={surface} serverId={serverId} workspaceId={workspaceId} />
       <PreviewWorkspaceMenuItem
@@ -288,8 +288,8 @@ function SidebarWorkspaceMenuItems({
         serverId={serverId}
         workspaceId={workspaceId}
       />{" "}
-      {/* OTTO(preview) */}
-      {/* OTTO(context-management): bind the clicked workspace, never the active chat. */}
+      {/* SHASEO(preview) */}
+      {/* SHASEO(context-management): bind the clicked workspace, never the active chat. */}
       <KnowledgeWorkspaceMenuItem
         context
         surface={surface}

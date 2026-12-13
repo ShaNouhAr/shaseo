@@ -16,7 +16,7 @@
   ],
   "sampleRate": 16000,
   "channels": 1,
-  "keyword": "Hey Otto",
+  "keyword": "Hey Shaseo",
   "keywordFileFormat": "sherpa-onnx-text2token",
   "provider": "cpu",
   "numThreads": 1,

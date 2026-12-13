@@ -48,4 +48,4 @@ dependencies {
   androidTestImplementation 'androidx.test.ext:junit:1.2.1'
 }
 
-apply from: 'otto-wake-word.gradle' // OTTO(wake-word): keep native distribution and verification owned.
+apply from: 'shaseo-wake-word.gradle' // SHASEO(wake-word): keep native distribution and verification owned.

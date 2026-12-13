@@ -1,9 +1,9 @@
 import { readFile } from "node:fs/promises";
 import {
-  OTTO_APP_BASE_URL,
-  OTTO_APP_ORIGIN,
-  OTTO_DEFAULT_LISTEN,
-} from "@getpaseo/protocol/otto/identity";
+  SHASEO_APP_BASE_URL,
+  SHASEO_APP_ORIGIN,
+  SHASEO_DEFAULT_LISTEN,
+} from "@getpaseo/protocol/shaseo/identity";
 import { PluginRegistriesSchema } from "@getpaseo/protocol/plugin-registry";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
@@ -21,9 +21,9 @@ import {
   writePrivateFileAtomic,
   writePrivateFileAtomicSync,
 } from "./private-files.js";
-import { migrateOttoConfig } from "./otto/config-migration.js";
-import { ensureOttoHomeSnapshot } from "./otto/home-snapshot.js";
-import { AgentTeams } from "@getpaseo/protocol/otto/agent-teams"; // OTTO(agent-teams)
+import { migrateShaseoConfig } from "./shaseo/config-migration.js";
+import { ensureShaseoHomeSnapshot } from "./shaseo/home-snapshot.js";
+import { AgentTeams } from "@getpaseo/protocol/shaseo/agent-teams"; // SHASEO(agent-teams)
 import { AgentProfileSchema, AgentSkillSelectionSchema } from "@getpaseo/protocol/agent-profile";
 import { DirectoryPluginSourceSchema, PluginIdSchema } from "@getpaseo/protocol/plugin-config";
 import { TerminalProfileSchema } from "@getpaseo/protocol/terminal-profile";
@@ -198,7 +198,7 @@ const StructuredGenerationProviderConfigSchema = z
 
 const AgentMetadataGenerationSchema = z
   .object({
-    preferWriterProfiles: z.boolean().optional(), // OTTO(agent-teams)
+    preferWriterProfiles: z.boolean().optional(), // SHASEO(agent-teams)
     providers: z.array(StructuredGenerationProviderConfigSchema).optional(),
     instructions: z.string().optional(),
   })
@@ -336,8 +336,8 @@ export const PersistedConfigSchema = z
         enableTerminalAgentHooks: z.boolean().optional(),
         appendSystemPrompt: z.string().optional(),
         terminalProfiles: z.array(TerminalProfileSchema).optional(),
-        ottoProfilesImported: z.boolean().optional(), // OTTO(agent-teams): one-time legacy roster import.
-        agentTeams: AgentTeams.optional(), // OTTO(agent-teams)
+        shaseoProfilesImported: z.boolean().optional(), // SHASEO(agent-teams): one-time legacy roster import.
+        agentTeams: AgentTeams.optional(), // SHASEO(agent-teams)
         agentProfiles: z.array(AgentProfileSchema).optional(),
         cors: z
           .object({
@@ -444,16 +444,16 @@ const CONFIG_FILENAME = "config.json";
 const DEFAULT_PERSISTED_CONFIG = PersistedConfigSchema.parse({
   version: 1,
   daemon: {
-    listen: OTTO_DEFAULT_LISTEN, // OTTO(identity)
+    listen: SHASEO_DEFAULT_LISTEN, // SHASEO(identity)
     cors: {
-      allowedOrigins: [OTTO_APP_ORIGIN], // FORK(identity): the hosted app is served from a path
+      allowedOrigins: [SHASEO_APP_ORIGIN], // FORK(identity): the hosted app is served from a path
     },
     relay: {
       enabled: false,
     },
   },
   app: {
-    baseUrl: OTTO_APP_BASE_URL, // OTTO(identity)
+    baseUrl: SHASEO_APP_BASE_URL, // SHASEO(identity)
   },
 }) as PersistedConfig;
 
@@ -563,8 +563,8 @@ function warnDiscardedSpeechKeys(
 
 export function loadPersistedConfig(paseoHome: string, logger?: LoggerLike): PersistedConfig {
   const log = getLogger(logger);
-  // OTTO(config-migration): keep an untouched copy of an earlier Otto home first.
-  ensureOttoHomeSnapshot(paseoHome);
+  // SHASEO(config-migration): keep an untouched copy of an earlier Shaseo home first.
+  ensureShaseoHomeSnapshot(paseoHome);
   const configPath = getConfigPath(paseoHome);
 
   if (!existsSync(configPath)) {
@@ -591,7 +591,7 @@ export function loadPersistedConfig(paseoHome: string, logger?: LoggerLike): Per
     });
   }
 
-  const config = parseConfigFile(configPath, raw, log, true); // OTTO(config-migration): startup may persist the migration.
+  const config = parseConfigFile(configPath, raw, log, true); // SHASEO(config-migration): startup may persist the migration.
   log?.info(`Loaded from ${configPath}`);
   return config;
 }
@@ -651,9 +651,9 @@ function parseConfigFile(
   configPath: string,
   raw: string,
   logger?: LoggerLike,
-  persistOttoMigration = false,
+  persistShaseoMigration = false,
 ): PersistedConfig {
-  // OTTO(config-migration)
+  // SHASEO(config-migration)
   let parsed: unknown;
   try {
     parsed = parseConfigText(raw);
@@ -664,14 +664,14 @@ function parseConfigFile(
     });
   }
 
-  // OTTO(config-migration): move version 0.9 settings out of config.json before Paseo's
-  // strict schema sees them; they are kept in otto-config.json.
+  // SHASEO(config-migration): move version 0.9 settings out of config.json before Paseo's
+  // strict schema sees them; they are kept in shaseo-config.json.
   const result = PersistedConfigSchema.safeParse(
-    migrateOttoConfig(
+    migrateShaseoConfig(
       configPath,
       normalizeSpeechProviderConfig(parsed, logger),
       PersistedConfigSchema,
-      persistOttoMigration,
+      persistShaseoMigration,
     ),
   );
   if (!result.success) {
@@ -767,7 +767,7 @@ export function savePersistedConfig(
   const data = serializePersistedConfig(config);
 
   try {
-    // OTTO(config-migration): keep old settings before a CLI/editor save can replace them.
+    // SHASEO(config-migration): keep old settings before a CLI/editor save can replace them.
     if (existsSync(configPath)) loadPersistedConfig(paseoHome);
     writePrivateFileAtomicSync(configPath, data);
     log?.info(`Saved to ${configPath}`);

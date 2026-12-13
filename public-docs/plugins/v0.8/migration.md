@@ -19,7 +19,7 @@ Start from the old shape:
 
 ```text
 my-plugin/
-  otto-plugin.json
+  shaseo-plugin.json
   package.json
   tsconfig.json
   index.ts
@@ -32,7 +32,7 @@ The finished shape is:
 
 ```text
 my-plugin/
-  otto-plugin.json
+  shaseo-plugin.json
   package.json
   tsconfig.json
   index.client.tsx
@@ -55,7 +55,7 @@ Apply these rules exactly:
 4. Move every `name.shared.ts` or `name.shared.tsx` to `shared/name.ts` or `shared/name.tsx`.
 5. Preserve nested feature directories under the matching runtime directory.
 6. Update relative imports after every move.
-7. Keep `otto-plugin.json`, `package.json`, and `tsconfig.json` at the root.
+7. Keep `shaseo-plugin.json`, `package.json`, and `tsconfig.json` at the root.
 8. Delete the old root entry. Shaseo does not load it.
 
 The directories are the compiler boundaries. A file beneath `client/` compiles only into the app
@@ -126,7 +126,7 @@ show chevrons. See [buttons](./reference.md#button-descriptor) for menus, popove
 
 ## 4. Separate imports
 
-Move hooks (`useOtto`, `useRpc`, `useSettings`, `useAgent`, `useWorkspace`) and client contribution
+Move hooks (`useShaseo`, `useRpc`, `useSettings`, `useAgent`, `useWorkspace`) and client contribution
 types from `@getpaseo/plugin` to `@getpaseo/plugin/client`. Move `Icon` to
 `@getpaseo/plugin/client/react-native`. Import server contexts and lifecycle contracts from
 `@getpaseo/plugin/server`. Shared helpers (`defineRpc`, `defineSettings`, `defineAttachmentSource`),
@@ -276,7 +276,7 @@ pills or subscriptions keeps that code; only the wrapper goes away.
 
 ## 7. Declare the Paseo API requirement
 
-After migrating the entries and imports, add the minimum runtime version to `otto-plugin.json`:
+After migrating the entries and imports, add the minimum runtime version to `shaseo-plugin.json`:
 
 ```json
 {
@@ -285,7 +285,7 @@ After migrating the entries and imports, add the minimum runtime version to `ott
 }
 ```
 
-Keep your existing ID and build commands. Shaseo accepts either `otto-plugin.json`
+Keep your existing ID and build commands. Shaseo accepts either `shaseo-plugin.json`
 or an upstream `paseo-plugin.json`, never both in the same directory.
 Missing `requirements.paseo` means `<0.8.0` and is rejected by the current runtime.
 Adding the field alone does not migrate the entrypoints or imports.
@@ -302,8 +302,8 @@ Run:
 
 ```bash
 npm run typecheck
-otto plugin reload <plugin-id>
-otto plugin ls
+shaseo plugin reload <plugin-id>
+shaseo plugin ls
 ```
 
 Require `running` with no error. Exercise every contribution. For plugins with RPCs, call the client

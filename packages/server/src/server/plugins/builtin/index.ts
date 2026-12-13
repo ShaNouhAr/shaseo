@@ -1,13 +1,13 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-// OTTO(providers): keep the fork's bundled provider list outside upstream's registry.
-import { ottoBuiltinPlugins } from "../../otto/builtin-plugins.js";
+// SHASEO(providers): keep the fork's bundled provider list outside upstream's registry.
+import { shaseoBuiltinPlugins } from "../../shaseo/builtin-plugins.js";
 // FORK(builtin-plugins): the fork's own bundled plugins.
 import { forkBuiltinPlugins } from "../../fork/builtin-plugins.js";
 
 export const builtinPlugins = [
-  ...ottoBuiltinPlugins,
+  ...shaseoBuiltinPlugins,
   ...forkBuiltinPlugins, // FORK(builtin-plugins)
   "antigravity-provider",
   "claude-usage-source",

@@ -3,7 +3,7 @@ import { Buffer } from "buffer";
 import { useState } from "react";
 
 import { createAudioEngine } from "@/audio";
-import type { WakeDictationStart } from "@/otto/speech/wake/dictation-session"; // OTTO(wake-word)
+import type { WakeDictationStart } from "@/shaseo/speech/wake/dictation-session"; // SHASEO(wake-word)
 
 import type {
   DictationAudioSource,

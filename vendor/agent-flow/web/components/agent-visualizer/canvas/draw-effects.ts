@@ -14,7 +14,7 @@ export interface VisualEffect {
   particles?: Array<{ angle: number; speed: number; size: number }>
 }
 
-// OTTO PATCH (OTTO-PATCHES.md): the transient spawn/complete burst ring follows
+// SHASEO PATCH (SHASEO-PATCHES.md): the transient spawn/complete burst ring follows
 // the host-selected node silhouette so it matches the shape it emits from,
 // instead of always being a hexagon. `nodeShape` defaults to the historical
 // hexagon when a caller omits it.

@@ -1,8 +1,8 @@
-import { unassignedRoster } from "../support/helpers/otto-provider-roster"; // OTTO(profiles)
+import { unassignedRoster } from "../support/helpers/shaseo-provider-roster"; // SHASEO(profiles)
 import { test } from "../support/fixtures";
 import { verifyDelayedWorkspaceCreation } from "../support/helpers/new-workspace-navigation";
 
-// OTTO(profiles): this fixture verifies retention of the explicitly seeded provider defaults.
+// SHASEO(profiles): this fixture verifies retention of the explicitly seeded provider defaults.
 test.use({ e2eDaemonConfig: { daemon: unassignedRoster } });
 
 test.describe("Delayed workspace creation", () => {

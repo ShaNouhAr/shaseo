@@ -34,7 +34,7 @@ import { type ParsedDiffFile } from "@/git/use-diff-query";
 import type { ChangesState } from "@/panels/changes/state";
 import { defaultChangesState } from "@/panels/changes/state";
 import { ReviewCommentSheet, ReviewFeedbackAction } from "@/review";
-import { DiffPresentationControl, useHostDiffReview } from "@/otto/diff/preferences"; // OTTO(structural-diff)
+import { DiffPresentationControl, useHostDiffReview } from "@/shaseo/diff/preferences"; // SHASEO(structural-diff)
 import { DiffDocument, useDiffScrollStateRef, type WorkingDiffMode } from "@/git/diff-document";
 import { ChangedFilesTree } from "@/git/changed-files-tree";
 import { JUMP_TO_FILE_CLEARANCE, JumpToFile } from "@/git/jump-to-file";
@@ -44,9 +44,9 @@ import {
   useCheckoutPrStatusQuery,
 } from "@/git/use-pr-status-query";
 import { CommitsSection } from "@/git/commits-section/commits-section";
-import { ManualCommitSection } from "@/otto/workspace-git/commit-section"; // OTTO(manual-commit): typed manual message above commit history, same Git owner.
-import { ManualCommitScope } from "@/otto/workspace-git/commit-context"; // OTTO(manual-commit): local selection shared only by this Changes tree and form.
-import { ComparisonBasePicker } from "@/otto/workspace-git/comparison-base-picker"; // OTTO(diff-base)
+import { ManualCommitSection } from "@/shaseo/workspace-git/commit-section"; // SHASEO(manual-commit): typed manual message above commit history, same Git owner.
+import { ManualCommitScope } from "@/shaseo/workspace-git/commit-context"; // SHASEO(manual-commit): local selection shared only by this Changes tree and form.
+import { ComparisonBasePicker } from "@/shaseo/workspace-git/comparison-base-picker"; // SHASEO(diff-base)
 import { useAppSettings } from "@/hooks/use-settings";
 import { useChangesPreferences } from "@/hooks/use-changes-preferences";
 import {
@@ -485,7 +485,7 @@ interface ChangesRepositoryToolbarModel {
 }
 
 interface ChangesComparisonToolbarModel {
-  basePicker?: ReactNode; // OTTO(diff-base): owned comparison control, alongside the existing mode menu.
+  basePicker?: ReactNode; // SHASEO(diff-base): owned comparison control, alongside the existing mode menu.
   committedDescription?: string;
   diffMode: "uncommitted" | "base" | "all";
   mode: ChangesToolbarMode;
@@ -496,7 +496,7 @@ interface ChangesComparisonToolbarModel {
 }
 
 interface ChangesHeaderProps {
-  reviewControl?: ReactNode; // OTTO(structural-diff)
+  reviewControl?: ReactNode; // SHASEO(structural-diff)
   compact: boolean;
   repository: ChangesRepositoryToolbarModel;
   comparison: ChangesComparisonToolbarModel;
@@ -504,7 +504,7 @@ interface ChangesHeaderProps {
 }
 
 interface BuildChangesHeaderModelInput {
-  basePicker?: ReactNode; // OTTO(diff-base)
+  basePicker?: ReactNode; // SHASEO(diff-base)
   baseRef: string | null;
   hasRemote: boolean;
   isWorktree: boolean;
@@ -544,7 +544,7 @@ function buildChangesHeaderModel(input: BuildChangesHeaderModelInput): {
       workspaceId: input.workspaceId,
     },
     comparison: {
-      basePicker: input.basePicker, // OTTO(diff-base)
+      basePicker: input.basePicker, // SHASEO(diff-base)
       committedDescription: input.committedDescription,
       diffMode: input.diffMode,
       mode: input.mode,
@@ -563,14 +563,14 @@ function ChangesHeader({
   repository,
   comparison,
   sidebarSurface,
-  reviewControl, // OTTO(structural-diff)
+  reviewControl, // SHASEO(structural-diff)
 }: ChangesHeaderProps) {
   if (comparison.mode.kind === "diff") {
     return (
       <ChangesDiffOnlyToolbar
         compact={compact}
         mode={comparison.mode}
-        reviewControl={reviewControl} // OTTO(structural-diff)
+        reviewControl={reviewControl} // SHASEO(structural-diff)
         sidebarSurface={sidebarSurface}
       />
     );
@@ -585,7 +585,7 @@ function ChangesHeader({
       <ChangesComparisonToolbar
         compact={compact}
         model={comparison}
-        reviewControl={reviewControl} // OTTO(structural-diff)
+        reviewControl={reviewControl} // SHASEO(structural-diff)
         sidebarSurface={sidebarSurface}
       />
     </View>
@@ -596,12 +596,12 @@ function ChangesDiffOnlyToolbar({
   compact,
   mode,
   sidebarSurface,
-  reviewControl, // OTTO(structural-diff)
+  reviewControl, // SHASEO(structural-diff)
 }: {
   compact: boolean;
   mode: Extract<ChangesToolbarMode, { kind: "diff" }>;
   sidebarSurface: boolean;
-  reviewControl?: ReactNode; // OTTO(structural-diff)
+  reviewControl?: ReactNode; // SHASEO(structural-diff)
 }) {
   return (
     <ChangesToolbarRow
@@ -612,7 +612,7 @@ function ChangesDiffOnlyToolbar({
     >
       <ChangesToolbarLeading />
       <ChangesToolbarTrailing>
-        {reviewControl /* OTTO(structural-diff) */}
+        {reviewControl /* SHASEO(structural-diff) */}
         <ChangesToolbarActions mode={mode} compact={compact} />
       </ChangesToolbarTrailing>
     </ChangesToolbarRow>
@@ -775,12 +775,12 @@ function ChangesComparisonToolbar({
   compact,
   model,
   sidebarSurface,
-  reviewControl, // OTTO(structural-diff)
+  reviewControl, // SHASEO(structural-diff)
 }: {
   compact: boolean;
   model: ChangesComparisonToolbarModel;
   sidebarSurface: boolean;
-  reviewControl?: ReactNode; // OTTO(structural-diff)
+  reviewControl?: ReactNode; // SHASEO(structural-diff)
 }) {
   return (
     <ChangesToolbarRow
@@ -797,7 +797,7 @@ function ChangesComparisonToolbar({
           onSelectBase={model.onSelectBase}
           onSelectAll={model.onSelectAll}
         />
-        {model.basePicker /* OTTO(diff-base) */}
+        {model.basePicker /* SHASEO(diff-base) */}
         {model.selectedDiffStat ? (
           <DiffStat
             additions={model.selectedDiffStat.additions}
@@ -807,7 +807,7 @@ function ChangesComparisonToolbar({
         ) : null}
       </ChangesToolbarLeading>
       <ChangesToolbarTrailing>
-        {reviewControl /* OTTO(structural-diff) */}
+        {reviewControl /* SHASEO(structural-diff) */}
         <ChangesToolbarActions mode={model.mode} compact={compact} />
       </ChangesToolbarTrailing>
     </ChangesToolbarRow>
@@ -1684,7 +1684,7 @@ export function ChangesSurface({
     workspaceId: workspaceId ?? undefined,
     cwd,
     ignoreWhitespace: preferences.hideWhitespace,
-    includeStructuralSource, // OTTO(structural-diff): the Line path requests no full source.
+    includeStructuralSource, // SHASEO(structural-diff): the Line path requests no full source.
     enabled: isActive,
   });
   usePublishWorkingDiffAttachment({
@@ -1836,7 +1836,7 @@ export function ChangesSurface({
   );
   const { gitActions, branchLabel } = useGitActions({
     serverId,
-    workspaceId, // OTTO(git-fetch): owning workspace, not a guessed path identity.
+    workspaceId, // SHASEO(git-fetch): owning workspace, not a guessed path identity.
     cwd,
     icons: GIT_ACTION_ICONS,
   });
@@ -1973,9 +1973,9 @@ export function ChangesSurface({
             cwd={cwd}
             branchName={currentBranchName}
             baseRef={baseRef}
-            visible={diffMode !== "uncommitted"} // OTTO(diff-base): "all" also compares from the base.
+            visible={diffMode !== "uncommitted"} // SHASEO(diff-base): "all" also compares from the base.
           />
-        ), // OTTO(diff-base)
+        ), // SHASEO(diff-base)
         baseRef: baseRef ?? null,
         hasRemote: status?.isGit === true && status.hasRemote,
         isWorktree: isManagedWorktree(status),
@@ -2017,7 +2017,7 @@ export function ChangesSurface({
     ],
   );
 
-  // OTTO(structural-diff): use the existing toolbar without taking space from the diff.
+  // SHASEO(structural-diff): use the existing toolbar without taking space from the diff.
   const reviewControl = useMemo(
     () =>
       presentation !== "tree" && files.length > 0 ? (
@@ -2047,7 +2047,7 @@ export function ChangesSurface({
             compact={isMobile}
             repository={changesHeaderModel.repository}
             comparison={changesHeaderModel.comparison}
-            reviewControl={reviewControl} // OTTO(structural-diff)
+            reviewControl={reviewControl} // SHASEO(structural-diff)
             sidebarSurface={presentation === "tree"}
           />
         ) : null}

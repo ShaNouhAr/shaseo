@@ -3,7 +3,7 @@ import log from "electron-log/main";
 import type { NodeEntrypointInvocation } from "../node-entrypoint-launcher.js";
 import { createNodeEntrypointInvocation } from "../runtime-paths.js";
 import { resolveExternalCliEntrypoint } from "./entrypoints.js";
-import { runBoundedDesktopCli } from "../../otto/bounded-cli.js"; // OTTO(dev-shutdown): bound only operations which opt into a deadline.
+import { runBoundedDesktopCli } from "../../shaseo/bounded-cli.js"; // SHASEO(dev-shutdown): bound only operations which opt into a deadline.
 
 /** A CLI command that exited non-zero, with the `--json` error it printed when there was one. */
 export class ExternalCliCommandError extends Error {
@@ -47,7 +47,7 @@ function spawnExternalCli(
   args: string[],
   timeoutMs = DEFAULT_EXTERNAL_CLI_TIMEOUT_MS,
 ): Promise<{ stdout: string; stderr: string; exitCode: number | null }> {
-  if (timeoutMs !== undefined) return runBoundedDesktopCli(invocation, timeoutMs); // OTTO(dev-shutdown)
+  if (timeoutMs !== undefined) return runBoundedDesktopCli(invocation, timeoutMs); // SHASEO(dev-shutdown)
   return new Promise((resolve, reject) => {
     const child = spawnProcess(invocation.command, invocation.args, {
       envMode: "internal",
@@ -158,9 +158,9 @@ export async function runExternalCliJsonCommand(
   args: string[],
   options?: { timeoutMs: number },
 ): Promise<unknown> {
-  // OTTO(dev-shutdown)
+  // SHASEO(dev-shutdown)
   const invocation = createExternalCliInvocation(args);
-  const result = await spawnExternalCli(invocation, args, options?.timeoutMs); // OTTO(dev-shutdown)
+  const result = await spawnExternalCli(invocation, args, options?.timeoutMs); // SHASEO(dev-shutdown)
 
   if (result.exitCode !== 0) {
     const stderr = result.stderr.trim();

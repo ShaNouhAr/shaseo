@@ -1,2 +1,2 @@
-// OTTO(bitbucket): one registration entry, with implementation in Otto-owned files.
-export { bitbucketCloudForgeLogic } from "@/otto/bitbucket/forge";
+// SHASEO(bitbucket): one registration entry, with implementation in Shaseo-owned files.
+export { bitbucketCloudForgeLogic } from "@/shaseo/bitbucket/forge";

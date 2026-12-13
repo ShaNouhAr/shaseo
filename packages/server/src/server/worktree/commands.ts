@@ -68,7 +68,7 @@ export async function createPaseoWorktreeCommand<Result extends CreatePaseoWorkt
 ): Promise<CreatePaseoWorktreeCommandResult<Result>> {
   try {
     if (!dependencies.createPaseoWorktreeWorkflow) {
-      // OTTO(identity)
+      // SHASEO(identity)
       throw new Error("Shaseo worktree service is not configured");
     }
 
@@ -137,8 +137,8 @@ export async function archiveCommand(
       return {
         ok: false,
         code: "NOT_ALLOWED",
-        // OTTO(identity)
-        message: "Worktree is not an Shaseo-owned worktree",
+        // SHASEO(identity)
+        message: "Worktree is not a Shaseo-owned worktree",
         removedAgents: [],
       };
     }
@@ -206,7 +206,7 @@ async function resolveArchiveTarget(
     const worktrees = await dependencies.workspaceGitService.listWorktrees(repoRoot);
     const match = worktrees.find((entry) => entry.branchName === input.branchName);
     if (!match) {
-      // OTTO(identity)
+      // SHASEO(identity)
       throw new Error(`Shaseo worktree not found for branch ${input.branchName}`);
     }
     return match.path;

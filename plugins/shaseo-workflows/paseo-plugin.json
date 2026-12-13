@@ -1,0 +1,1 @@
+{ "id": "shaseo-workflows", "name": "Shaseo Workflows", "requirements": { "paseo": ">=0.12.0" } }

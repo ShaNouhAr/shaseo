@@ -2,8 +2,8 @@ import type { QueryClient } from "@tanstack/react-query";
 import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
 import { getOpenAgentTabLabel } from "@getpaseo/protocol/agent-labels";
 import { createStore } from "zustand/vanilla";
-import { closeBrowserResources } from "@/otto/browser/host/close"; // OTTO(browser-host): close the owning resource, never a same-named guest.
-import { prepareEditorBulkClose } from "@/otto/editor/bulk-close"; // OTTO(editor)
+import { closeBrowserResources } from "@/shaseo/browser/host/close"; // SHASEO(browser-host): close the owning resource, never a same-named guest.
+import { prepareEditorBulkClose } from "@/shaseo/editor/bulk-close"; // SHASEO(editor)
 import { archiveAgent } from "@/hooks/use-archive-agent";
 import { i18n } from "@/i18n/i18next";
 import { getWorkspacePanelAttributes } from "@/panels/panel-instance-attributes";
@@ -134,7 +134,7 @@ function removeTab(
     const { browserId } = target;
     void closeBrowserResources(browserId).catch(() =>
       reportError("The browser could not be closed on its host. Reopen the tab to inspect it."),
-    ); // OTTO(browser-host)
+    ); // SHASEO(browser-host)
   }
   layout.closeTab(workspaceKey, tabId);
   if (target.kind === "draft") {
@@ -181,7 +181,7 @@ export function createWorkspaceTabClose(ports: WorkspaceTabClosePorts) {
     draftModified = false,
   ): Promise<boolean> {
     const attributes = getWorkspacePanelAttributes(workspaceKey, tabId);
-    if (attributes.beforeClose) return attributes.beforeClose(); // OTTO(editor): scoped owner handles stop confirmation before the file tab closes.
+    if (attributes.beforeClose) return attributes.beforeClose(); // SHASEO(editor): scoped owner handles stop confirmation before the file tab closes.
     if (!attributes.modified && !draftModified) return true;
     const resumePendingSave = attributes.suspendPendingSave?.();
     const confirmed = await ports.confirm({
@@ -378,7 +378,7 @@ export function createWorkspaceTabClose(ports: WorkspaceTabClosePorts) {
     if (!confirmed) {
       return false;
     }
-    // OTTO(editor): external file buffers have a real stop/unknown-outcome gate.
+    // SHASEO(editor): external file buffers have a real stop/unknown-outcome gate.
     if (!(await prepareEditorBulkClose(identity, tabsToClose))) {
       return false;
     }

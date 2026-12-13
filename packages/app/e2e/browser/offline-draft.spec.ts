@@ -1,4 +1,4 @@
-import { unassignedRoster } from "../support/helpers/otto-provider-roster"; // OTTO(profiles)
+import { unassignedRoster } from "../support/helpers/shaseo-provider-roster"; // SHASEO(profiles)
 import { expect, test } from "../support/fixtures";
 import { expectComposerModel } from "../support/helpers/agent-profiles";
 import { installDaemonWebSocketGate } from "../support/helpers/daemon-websocket-gate";

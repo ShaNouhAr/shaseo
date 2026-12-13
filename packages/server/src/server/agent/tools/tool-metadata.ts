@@ -4,7 +4,7 @@ import {
   type DaemonPermission,
 } from "@getpaseo/protocol/messages";
 import type { PaseoToolGroup, PaseoToolScope } from "./types.js";
-import { OTTO_REGISTERED_TOOL_METADATA } from "../../otto/tool-metadata.js"; // OTTO(tool-metadata)
+import { SHASEO_REGISTERED_TOOL_METADATA } from "../../shaseo/tool-metadata.js"; // SHASEO(tool-metadata)
 
 export interface PaseoToolMetadata {
   readonly group: PaseoToolGroup;
@@ -111,7 +111,7 @@ export const BUILTIN_TOOL_METADATA = {
     scope: "agent",
     permission: "workspace.read",
   },
-  ...OTTO_REGISTERED_TOOL_METADATA, // OTTO(tool-metadata)
+  ...SHASEO_REGISTERED_TOOL_METADATA, // SHASEO(tool-metadata)
 } as const satisfies Record<string, PaseoToolMetadata>;
 
 export type BuiltInToolName = keyof typeof BUILTIN_TOOL_METADATA;

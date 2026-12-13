@@ -4,7 +4,7 @@ import log from "electron-log/main";
 import { resolveCliInstallSourcePath } from "./path.js";
 import { getBundledCliShimPath, getCliTargetPath, getLocalBinDir } from "./paths.js";
 import { ensurePathInShellRc } from "./shell-rc.js";
-import { OTTO_PRODUCT_NAME } from "@getpaseo/protocol/otto/identity";
+import { SHASEO_PRODUCT_NAME } from "@getpaseo/protocol/shaseo/identity";
 
 interface InstallStatus {
   installed: boolean;
@@ -37,8 +37,8 @@ function buildCmdTrampoline(shimPath: string): string {
     "@echo off",
     `set "BUNDLED_CLI=${shimPath}"`,
     `if not exist "%BUNDLED_CLI%" (`,
-    // OTTO(identity)
-    `  echo ${OTTO_PRODUCT_NAME} CLI not found at %BUNDLED_CLI%. Is ${OTTO_PRODUCT_NAME} installed? 1>&2`,
+    // SHASEO(identity)
+    `  echo ${SHASEO_PRODUCT_NAME} CLI not found at %BUNDLED_CLI%. Is ${SHASEO_PRODUCT_NAME} installed? 1>&2`,
     `  exit /b 1`,
     `)`,
     `call "%BUNDLED_CLI%" %*`,

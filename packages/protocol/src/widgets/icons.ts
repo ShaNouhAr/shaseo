@@ -2,7 +2,7 @@
  * A curated icon set for widgets, used as `<i class="ti ti-check"></i>`.
  *
  * Claude's widget host describes a 5800-glyph Tabler outline webfont as
- * "already loaded". Otto does not load it: the widget CSP is `default-src
+ * "already loaded". Shaseo does not load it: the widget CSP is `default-src
  * 'none'` with no network at all (see `document.ts`), and a webfont large
  * enough to cover 5800 glyphs would have to be either inlined into every guest
  * document or served from an origin that does not survive relay/remote access.

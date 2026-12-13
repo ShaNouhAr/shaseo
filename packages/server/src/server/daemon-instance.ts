@@ -288,7 +288,7 @@ export async function startDaemonInstance(input: {
         if (acquired) throw await notReady(input.home, acquired);
         throw new DaemonInstanceError(
           "DAEMON_NOT_READY",
-          // OTTO(identity)
+          // SHASEO(identity)
           `Supervisor PID ${child.pid} remains running but has not published its lock for ${input.home}. Logs: ${daemonLogPath(input.home)}. Check shaseo daemon status --home ${JSON.stringify(input.home)}. Stop with shaseo daemon stop --home ${JSON.stringify(input.home)} once its lock is published, or signal this PID.`,
         );
       }

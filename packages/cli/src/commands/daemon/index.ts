@@ -11,7 +11,7 @@ import { withOutput } from "../../output/index.js";
 import { addJsonOption, addLocalDaemonOptions } from "../../utils/command-options.js";
 
 export function createDaemonCommand(): Command {
-  // OTTO(identity)
+  // SHASEO(identity)
   const daemon = new Command("daemon").description("Manage the Shaseo daemon");
   for (const command of [
     startCommand(),

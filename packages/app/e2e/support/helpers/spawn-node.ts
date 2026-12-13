@@ -54,7 +54,7 @@ export async function killProcessTree(child: ChildProcess | null): Promise<void>
       await waitForExitOrTimeout(exited, 5_000);
       throw new Error(`Failed to terminate process tree for PID ${pid}`, { cause: taskkillError });
     }
-    // OTTO(test-fixture): Windows can finish taskkill before Metro's process
+    // SHASEO(test-fixture): Windows can finish taskkill before Metro's process
     // handle signals exit. Verify the PID if Node's exit event is delayed.
     if (!hasExited(child) && !(await waitForExitOrTimeout(exited, 30_000)) && isProcessAlive(pid)) {
       throw new Error(`Process tree for PID ${pid} did not exit after taskkill`);

@@ -1,18 +1,18 @@
-import { ProfileBinding } from "@getpaseo/protocol/otto/agent-teams"; // OTTO(agent-teams)
+import { ProfileBinding } from "@getpaseo/protocol/shaseo/agent-teams"; // SHASEO(agent-teams)
 import { promises as fs, type Dirent } from "node:fs";
 import path from "node:path";
 import { z } from "zod";
 import type { Logger } from "pino";
 import type { JsonValue } from "@getpaseo/protocol/agent-types";
 
-// OTTO(store-continuity): keep Otto-only fields when Paseo rewrites an agent record.
-import { writeOttoAgentRecord } from "../otto/store-continuity.js";
-// OTTO(history): review and remove only the exact Otto archive record owned by this index.
-import { inspectArchiveRecordFile } from "../otto/history/archive-record-file.js";
+// SHASEO(store-continuity): keep Shaseo-only fields when Paseo rewrites an agent record.
+import { writeShaseoAgentRecord } from "../shaseo/store-continuity.js";
+// SHASEO(history): review and remove only the exact Shaseo archive record owned by this index.
+import { inspectArchiveRecordFile } from "../shaseo/history/archive-record-file.js";
 import type {
   ArchiveRecordRemoval,
   ReviewedArchiveRecord,
-} from "../otto/history/archive-review.js";
+} from "../shaseo/history/archive-review.js";
 import {
   AgentFeatureSchema,
   AgentMetricSchema,
@@ -48,7 +48,7 @@ const SERIALIZABLE_CONFIG_SCHEMA = z
       .strict()
       .nullable()
       .optional(),
-    ottoProfile: ProfileBinding.optional(), // OTTO(agent-teams)
+    shaseoProfile: ProfileBinding.optional(), // SHASEO(agent-teams)
     systemPrompt: z.string().nullable().optional(),
     mcpServers: z.record(z.string(), z.any()).nullable().optional(),
   })
@@ -114,7 +114,7 @@ export type SerializableAgentConfig = Pick<
   | "thinkingOptionId"
   | "providerOptions"
   | "toolPolicy"
-  | "ottoProfile" // OTTO(agent-teams)
+  | "shaseoProfile" // SHASEO(agent-teams)
   | "systemPrompt"
   | "mcpServers"
 >;
@@ -435,7 +435,7 @@ export class AgentStorage {
     const nextPath = this.buildRecordPath(record);
     const previousPath = this.pathById.get(agentId);
 
-    await writeOttoAgentRecord(nextPath, record, previousPath, parseStoredAgentRecord); // OTTO(store-continuity)
+    await writeShaseoAgentRecord(nextPath, record, previousPath, parseStoredAgentRecord); // SHASEO(store-continuity)
     this.addIndexedPath(agentId, nextPath);
 
     if (previousPath && previousPath !== nextPath) {
@@ -464,7 +464,7 @@ export class AgentStorage {
     this.deleting.add(agentId);
   }
 
-  // OTTO(history): reviewed bulk removal uses the same write fence and index as ordinary deletion.
+  // SHASEO(history): reviewed bulk removal uses the same write fence and index as ordinary deletion.
   async inspectReviewedArchive(agentId: string): Promise<ReviewedArchiveRecord | null> {
     await this.load();
     await this.waitForPendingWrite(agentId);

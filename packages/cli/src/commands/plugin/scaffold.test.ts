@@ -7,8 +7,8 @@ import { promisify } from "node:util";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createPluginCommand } from "./index.js";
 import { scaffoldPluginDirectory } from "./scaffold.js";
-// OTTO(paseo-version): the manifest range and the npm release identify different things.
-import { OTTO_PASEO_BASE_VERSION } from "@getpaseo/protocol/otto/identity";
+// SHASEO(paseo-version): the manifest range and the npm release identify different things.
+import { SHASEO_PASEO_BASE_VERSION } from "@getpaseo/protocol/shaseo/identity";
 
 const directories: string[] = [];
 const execFileAsync = promisify(execFile);
@@ -118,7 +118,7 @@ export async function hashFile(filePath: string) {
         id: "hello-plugin",
         $comment: expect.stringContaining('"icon": "assets/icon.png"'),
         media: [],
-        requirements: { paseo: `>=${OTTO_PASEO_BASE_VERSION}` },
+        requirements: { paseo: `>=${SHASEO_PASEO_BASE_VERSION}` },
       });
       expect(manifest.$comment).toContain("Settings -> Language -> English");
       expect(manifest.$comment).toContain("translations.<locale>.media");
@@ -140,7 +140,7 @@ export async function hashFile(filePath: string) {
         ],
         scripts: { typecheck: "tsc --noEmit" },
         devDependencies: {
-          "@getpaseo/plugin": `^${OTTO_PASEO_BASE_VERSION}`,
+          "@getpaseo/plugin": `^${SHASEO_PASEO_BASE_VERSION}`,
           "@tanstack/react-query": "^5.90.11",
           "@types/node": "^20.9.0",
           "@types/react": "~19.2.0",
@@ -427,7 +427,7 @@ export default function contribute(client: PluginClientContext) {
         ],
         scripts: { typecheck: "tsc --noEmit" },
         devDependencies: {
-          "@getpaseo/plugin": `^${OTTO_PASEO_BASE_VERSION}`, // OTTO(paseo-version)
+          "@getpaseo/plugin": `^${SHASEO_PASEO_BASE_VERSION}`, // SHASEO(paseo-version)
           "@types/node": "^20.9.0",
           typescript: "^5.9.3",
           zod: "^4.4.3",

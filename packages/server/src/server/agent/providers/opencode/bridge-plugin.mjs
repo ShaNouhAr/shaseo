@@ -14,7 +14,7 @@ export default async function paseoPlugin(input, options) {
     const payload = await response.json().catch(() => ({}));
     if (!response.ok) {
       const detail = formatErrorDetail(payload.issues ?? payload.details);
-      // OTTO(identity)
+      // SHASEO(identity)
       const message = payload.error ?? `Shaseo OpenCode bridge failed: ${response.status}`;
       const error = new Error(detail ? `${message}: ${detail}` : message);
       error.status = response.status;

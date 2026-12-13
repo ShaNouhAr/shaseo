@@ -1,4 +1,4 @@
-// OTTO(speech): background reading retains canonical timelines without opening tabs.
+// SHASEO(speech): background reading retains canonical timelines without opening tabs.
 import { expect, test, vi } from "vitest";
 import { DaemonClient, type DaemonTransport } from "@getpaseo/client/internal/daemon-client";
 import type { SessionInboundMessage, SessionOutboundMessage } from "@getpaseo/protocol/messages";

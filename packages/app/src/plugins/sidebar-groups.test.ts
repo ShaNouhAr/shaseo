@@ -1,5 +1,5 @@
 import { PluginTranslationRuntime } from "@getpaseo/plugin/client/host";
-// OTTO(sidebar-icons): preserve per-contribution settings artwork across host grouping.
+// SHASEO(sidebar-icons): preserve per-contribution settings artwork across host grouping.
 import { QueryClient } from "@tanstack/react-query";
 import { describe, expect, it } from "vitest";
 import type { InstalledPlugin } from "./types";

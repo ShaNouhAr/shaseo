@@ -6,7 +6,7 @@ order: 32
 category: Workspaces
 ---
 
-<!-- OTTO(visualizer): restored canonical session graph. -->
+<!-- SHASEO(visualizer): restored canonical session graph. -->
 
 # Visualizer
 

@@ -110,7 +110,7 @@ export function getWorkspaceAttachmentPillContent(
   attachment: WorkspaceComposerAttachment,
   t: TFunction,
 ): AttachmentPillContent {
-  // OTTO(editor): the existing workspace-context pill owns removal and submit.
+  // SHASEO(editor): the existing workspace-context pill owns removal and submit.
   if (attachment.kind === "editor_context")
     return {
       icon: attachmentFileIcon,

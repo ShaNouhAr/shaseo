@@ -1,6 +1,6 @@
-import { DiffPresentationSettings } from "@/otto/diff/preferences"; // OTTO(structural-diff)
-import { DiffPreviewSettings } from "@/otto/diff/preview"; // OTTO(structural-diff)
-import { OttoEditorPreferences } from "@/otto/editor/settings/device";
+import { DiffPresentationSettings } from "@/shaseo/diff/preferences"; // SHASEO(structural-diff)
+import { DiffPreviewSettings } from "@/shaseo/diff/preview"; // SHASEO(structural-diff)
+import { ShaseoEditorPreferences } from "@/shaseo/editor/settings/device";
 import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { SettingsCard, SettingsRow, SettingsSection } from "@/components/settings";
@@ -14,7 +14,7 @@ export function EditorSection() {
     (vimKeybindings: boolean) => void updateSettings({ vimKeybindings }),
     [updateSettings],
   );
-  // OTTO(editor): preserve Paseo's immediate Vim switch; owned explicit-save
+  // SHASEO(editor): preserve Paseo's immediate Vim switch; owned explicit-save
   // preferences never resubmit a stale value for this independent control.
   return (
     <>
@@ -33,10 +33,10 @@ export function EditorSection() {
           </SettingsRow>
         </SettingsCard>
       </SettingsSection>
-      <OttoEditorPreferences />
+      <ShaseoEditorPreferences />
       <DiffPresentationSettings />
       <DiffPreviewSettings />
-      {/* OTTO(structural-diff) */}
+      {/* SHASEO(structural-diff) */}
     </>
   );
 }

@@ -1,7 +1,7 @@
-import { unassignedRoster } from "../support/helpers/otto-provider-roster"; // OTTO(profiles)
-// OTTO(storage): browser fixtures seed the physical Otto storage keys.
+import { unassignedRoster } from "../support/helpers/shaseo-provider-roster"; // SHASEO(profiles)
+// SHASEO(storage): browser fixtures seed the physical Shaseo storage keys.
 import type { Page } from "@playwright/test";
-import { expect, test as baseTest } from "../support/helpers/otto-individual-actions"; // OTTO(chat-actions)
+import { expect, test as baseTest } from "../support/helpers/shaseo-individual-actions"; // SHASEO(chat-actions)
 import { expectAgentIdle } from "../support/helpers/agent-stream";
 import {
   attachImageFromMenu,
@@ -198,7 +198,7 @@ async function recordTurnFrames(page: Page, prompt: string): Promise<void> {
       footer: Element | null | undefined,
       clip: Element | null,
     ): ElementFrame => {
-      // OTTO(chat-identity): sample the painted SVG circles, using the stable frame for layout.
+      // SHASEO(chat-identity): sample the painted SVG circles, using the stable frame for layout.
       const spinner = footer?.querySelector('[data-testid="turn-working-spinner"]');
       if (!spinner) return emptyElement();
       const painted = Array.from(spinner.querySelectorAll("circle")).some((circle) =>
@@ -810,7 +810,7 @@ test("keeps the first prompt of a new agent in place through authoritative hydra
   try {
     await page.addInitScript(() => {
       localStorage.setItem(
-        "@otto:create-agent-preferences",
+        "@shaseo:create-agent-preferences",
         JSON.stringify({
           provider: "mock",
           providerPreferences: {

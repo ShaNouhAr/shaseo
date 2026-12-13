@@ -430,9 +430,9 @@ export function wrapSessionProvider(provider: AgentProvider, inner: AgentSession
     get id() {
       return inner.id;
     },
-    get ottoContextSessionId() {
-      return inner.ottoContextSessionId;
-    }, // OTTO(context-management): configured providers preserve the active inspection identity.
+    get shaseoContextSessionId() {
+      return inner.shaseoContextSessionId;
+    }, // SHASEO(context-management): configured providers preserve the active inspection identity.
     get capabilities() {
       return inner.capabilities;
     },
@@ -454,7 +454,7 @@ export function wrapSessionProvider(provider: AgentProvider, inner: AgentSession
     get steerActiveTurn() {
       return inner.steerActiveTurn?.bind(inner);
     },
-    ottoStopObservedSubagent: inner.ottoStopObservedSubagent?.bind(inner), // OTTO(observed-subagents)
+    shaseoStopObservedSubagent: inner.shaseoStopObservedSubagent?.bind(inner), // SHASEO(observed-subagents)
     subscribe: (callback) => inner.subscribe((event) => callback(mapStreamEvent(provider, event))),
     async *streamHistory() {
       for await (const event of inner.streamHistory()) {
@@ -535,7 +535,7 @@ function wrapClientProvider(
     },
     catalogRefresh: inner.catalogRefresh,
     supportsLaunchWrap,
-    ottoGenerateContextText: inner.ottoGenerateContextText?.bind(inner), // OTTO(context-generation): retain configured aliases and their owning client.
+    shaseoGenerateContextText: inner.shaseoGenerateContextText?.bind(inner), // SHASEO(context-generation): retain configured aliases and their owning client.
     createSession: async (config, launchContext, options) =>
       wrapSessionProvider(
         provider,

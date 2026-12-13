@@ -530,7 +530,7 @@ function buildInitialState(snapshot: AgentProfileFormSnapshot): AgentProfileForm
   const profile = snapshot.profile ?? BLANK_PROFILE;
   const thinking =
     profile.thinkingOptionId ??
-    (typeof snapshot.profile?.effortLevel === "string" ? snapshot.profile.effortLevel : undefined); // OTTO(agent-teams): old rosters stored portable effort alone.
+    (typeof snapshot.profile?.effortLevel === "string" ? snapshot.profile.effortLevel : undefined); // SHASEO(agent-teams): old rosters stored portable effort alone.
   const seed = snapshot.mode === "create" ? snapshot.seed : undefined;
   const name = seed?.name ?? profile.name;
   const provider = seed?.provider ?? profile.provider;

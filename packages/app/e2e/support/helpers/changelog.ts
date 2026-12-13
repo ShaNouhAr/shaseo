@@ -1,4 +1,4 @@
-// OTTO(identity): match Otto product copy and documentation URLs.
+// SHASEO(identity): match Shaseo product copy and documentation URLs.
 import { expect, type Locator, type Page } from "@playwright/test";
 
 const CHANGELOG_SOURCE_URL = "https://raw.githubusercontent.com/ShaNouhAr/shaseo/main/CHANGELOG.md";

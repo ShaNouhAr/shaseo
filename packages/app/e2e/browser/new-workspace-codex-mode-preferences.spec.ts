@@ -1,5 +1,5 @@
-import { unassignedRoster } from "../support/helpers/otto-provider-roster"; // OTTO(profiles)
-// OTTO(storage): browser fixtures seed the physical Otto storage keys.
+import { unassignedRoster } from "../support/helpers/shaseo-provider-roster"; // SHASEO(profiles)
+// SHASEO(storage): browser fixtures seed the physical Shaseo storage keys.
 import { expect, type Page } from "../support/fixtures";
 import { test } from "../support/creation-fixtures";
 import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
@@ -18,10 +18,10 @@ import { escapeRegex } from "../support/helpers/regex";
 import { seedWorkspace } from "../support/helpers/seed-client";
 import { waitForSidebarHydration } from "../support/helpers/workspace-ui";
 
-// OTTO(agent-teams): exercise ordinary provider preferences on a host without a Chatter override.
+// SHASEO(agent-teams): exercise ordinary provider preferences on a host without a Chatter override.
 test.use({ e2eDaemonConfig: { daemon: unassignedRoster } });
 
-const CREATE_AGENT_PREFERENCES_KEY = "@otto:create-agent-preferences";
+const CREATE_AGENT_PREFERENCES_KEY = "@shaseo:create-agent-preferences";
 
 async function seedCodexDefaultPermissionPreferences(page: Page, cwd: string): Promise<string> {
   const client = await connectDaemonClient<DaemonClient>({
@@ -199,7 +199,7 @@ test.describe("New workspace Codex mode preferences", () => {
         projectDisplayName: seeded.projectDisplayName,
       });
 
-      // OTTO(agent-teams): active chat controls do not overwrite future draft preferences.
+      // SHASEO(agent-teams): active chat controls do not overwrite future draft preferences.
       await expect(
         page.getByRole("button", { name: "Select agent mode (Default permissions)" }),
       ).toBeVisible({ timeout: 30_000 });

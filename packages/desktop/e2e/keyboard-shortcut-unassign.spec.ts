@@ -247,7 +247,7 @@ async function openTwoDraftTabs(page: Page, workspaceId: string) {
 
 async function expectTabNumberNavigation(page: Page) {
   const tabs = page.locator('[data-testid^="workspace-tab-draft_"]').filter({ visible: true });
-  // OTTO(test): Back and reload return before workspace restoration finishes.
+  // SHASEO(test): Back and reload return before workspace restoration finishes.
   // Establish the previous selection before sending a one-shot navigation key.
   await expect(page.getByTestId("settings-sidebar")).toHaveCount(0);
   await expect(tabs).toHaveCount(2);

@@ -23,7 +23,7 @@ import { useKeyboardShortcutOverrides } from "@/hooks/use-keyboard-shortcut-over
 import { CORE_ACTIONS } from "./actions";
 import { APP_SHELL_ACTION_IDS, type AppShellActionId, type AppShellRuns } from "./app-shell-runs";
 import { CORE_BINDINGS } from "./bindings";
-import { EDITOR_ACTIONS, EDITOR_KEYBINDINGS } from "@/otto/editor/shortcuts/registry"; // OTTO(editor)
+import { EDITOR_ACTIONS, EDITOR_KEYBINDINGS } from "@/shaseo/editor/shortcuts/registry"; // SHASEO(editor)
 
 /** The app shell's runs; empty until the shell mounts. */
 interface RunsSlot {
@@ -67,7 +67,7 @@ function registerCore(runs: RunsSlot, orderOwners?: OrderOwners): CoreRegistries
       },
     });
   }
-  // OTTO(editor): the focused editor's commands, ahead of general shortcuts on the same keys.
+  // SHASEO(editor): the focused editor's commands, ahead of general shortcuts on the same keys.
   for (const definition of EDITOR_ACTIONS) actions.registerAction(definition);
   keybindings.registerBindings(EDITOR_KEYBINDINGS);
   keybindings.registerBindings(CORE_BINDINGS);

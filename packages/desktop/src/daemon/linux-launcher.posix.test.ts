@@ -1,4 +1,4 @@
-// OTTO(identity): test the installed Otto identity.
+// SHASEO(identity): test the installed Shaseo identity.
 import { spawnSync } from "node:child_process";
 import {
   chmodSync,
@@ -55,17 +55,17 @@ async function launch(
     }
     writeFileSync(join(app, "chrome-sandbox"), "helper");
     chmodSync(join(app, "chrome-sandbox"), 0o755);
-    // OTTO(wake-word): afterPack checks the complete packaged distribution.
+    // SHASEO(wake-word): afterPack checks the complete packaged distribution.
     // Supply the real offline assets without weakening the installer guard.
     cpSync(
       fileURLToPath(new URL("../../../expo-two-way-audio/models/wake-word", import.meta.url)),
       join(app, "resources", "wake-word"),
       { recursive: true },
     );
-    // OTTO(zoom-recorder): the launcher fixture represents a complete x64 payload.
+    // SHASEO(zoom-recorder): the launcher fixture represents a complete x64 payload.
     const recorder = join(app, "resources", "zoom-recorder");
     mkdirSync(recorder, { recursive: true });
-    writeFileSync(join(recorder, "otto-zoom-recorder"), "#!/bin/sh\nexit 0\n", { mode: 0o755 });
+    writeFileSync(join(recorder, "shaseo-zoom-recorder"), "#!/bin/sh\nexit 0\n", { mode: 0o755 });
     await afterPack({ appOutDir: app, electronPlatformName: "linux", arch: 1 });
     if (options.rerun) await afterPack({ appOutDir: app, electronPlatformName: "linux", arch: 1 });
     const executablePath = options.symlink ? join(root, "paseo") : join(app, "Shaseo");

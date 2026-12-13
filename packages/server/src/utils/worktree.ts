@@ -11,7 +11,7 @@ import {
   createStringCommandShellEnv,
   type StringCommandShellInvocation,
 } from "./string-command-shell.js";
-import { readPaseoConfig, resolvePaseoConfigFileName } from "./paseo-config-file.js"; // OTTO(identity)
+import { readPaseoConfig, resolvePaseoConfigFileName } from "./paseo-config-file.js"; // SHASEO(identity)
 export {
   PaseoConfigRawSchema,
   PaseoLifecycleCommandRawSchema,
@@ -367,7 +367,7 @@ export { readPaseoConfig, type ReadPaseoConfigResult } from "./paseo-config-file
 export function paseoConfigParseError(failure: { configPath: string; error: unknown }): Error {
   const detail = failure.error instanceof Error ? failure.error.message : String(failure.error);
   return new Error(
-    `Failed to parse ${basename(failure.configPath)} at ${failure.configPath}: ${detail}` /* OTTO(identity) */,
+    `Failed to parse ${basename(failure.configPath)} at ${failure.configPath}: ${detail}` /* SHASEO(identity) */,
     {
       cause: failure.error,
     },
@@ -918,7 +918,7 @@ export async function seedPaseoConfigFile(options: {
   sourceCwd: string;
   targetCwd: string;
 }): Promise<void> {
-  // OTTO(identity): seed whichever project config file the source uses.
+  // SHASEO(identity): seed whichever project config file the source uses.
   const configFileName = resolvePaseoConfigFileName(options.sourceCwd);
   const sourceConfigPath = join(options.sourceCwd, configFileName);
   const targetConfigPath = join(options.targetCwd, configFileName);
@@ -1547,8 +1547,8 @@ async function deletePaseoWorktreeAtRepositoryRoot({
   } else if (cwd) {
     resolvedWorktreesRoot = await getPaseoWorktreesRoot(cwd, paseoHome, worktreesBaseRoot);
   } else {
-    // OTTO(identity)
-    throw new Error("cwd or worktreesRoot is required to delete an Shaseo worktree");
+    // SHASEO(identity)
+    throw new Error("cwd or worktreesRoot is required to delete a Shaseo worktree");
   }
 
   const requestedPath = worktreePath ?? join(resolvedWorktreesRoot, worktreeSlug!);
@@ -1566,7 +1566,7 @@ async function deletePaseoWorktreeAtRepositoryRoot({
   } else if (ownership.allowed && ownership.worktreePath) {
     resolvedWorktree = ownership.worktreePath;
   } else {
-    // OTTO(identity)
+    // SHASEO(identity)
     throw new Error("Refusing to delete non-Shaseo worktree");
   }
 
@@ -3016,12 +3016,12 @@ async function validateGitBranchName(cwd: string, branchName: string): Promise<v
 function normalizeRequiredBaseBranch(baseBranch: string): string {
   const normalizedBaseBranch = normalizeBaseRefName(baseBranch);
   if (!normalizedBaseBranch) {
-    // OTTO(identity)
-    throw new Error("Base branch is required when creating an Shaseo worktree");
+    // SHASEO(identity)
+    throw new Error("Base branch is required when creating a Shaseo worktree");
   }
   if (normalizedBaseBranch === "HEAD") {
-    // OTTO(identity)
-    throw new Error("Base branch cannot be HEAD when creating an Shaseo worktree");
+    // SHASEO(identity)
+    throw new Error("Base branch cannot be HEAD when creating a Shaseo worktree");
   }
   return normalizedBaseBranch;
 }

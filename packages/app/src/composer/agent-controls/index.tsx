@@ -1,5 +1,5 @@
-import { readChatProfile } from "@/otto/chat/identity/profile-binding"; // OTTO(agent-teams)
-import { ComposerUsageSlot } from "@/otto/ui/composer-usage-slot"; // OTTO(usage-button): the composer injects its meter without another usage subscription.
+import { readChatProfile } from "@/shaseo/chat/identity/profile-binding"; // SHASEO(agent-teams)
+import { ComposerUsageSlot } from "@/shaseo/ui/composer-usage-slot"; // SHASEO(usage-button): the composer injects its meter without another usage subscription.
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { router } from "expo-router";
@@ -39,7 +39,7 @@ import {
   setLiveAgentThinkingOption,
 } from "@/composer/agent-mutations";
 import { resolveProviderDefinition } from "@/utils/provider-definitions";
-import { useLiveChatPreferences } from "@/otto/agent-profiles/live-preferences"; // OTTO(agent-teams)
+import { useLiveChatPreferences } from "@/shaseo/agent-profiles/live-preferences"; // SHASEO(agent-teams)
 import { mergeProviderPreferences, useFormPreferences } from "@/hooks/use-form-preferences";
 import {
   AgentModeControl,
@@ -162,7 +162,7 @@ interface ControlledAgentControlsProps {
 }
 
 export interface DraftAgentControlsProps {
-  selectedProfileName?: string; // OTTO(agent-teams)
+  selectedProfileName?: string; // SHASEO(agent-teams)
   providerDefinitions: AgentProviderDefinition[];
   selectedProvider: AgentProvider | null;
   modeOptions: AgentMode[];
@@ -379,7 +379,7 @@ function pickDesktopModel({
 }
 
 type AgentControlsSlice = {
-  labels: Record<string, string>; // OTTO(agent-teams): resolve the assigned Profile after sync.
+  labels: Record<string, string>; // SHASEO(agent-teams): resolve the assigned Profile after sync.
   provider: string;
   cwd: string | null;
   runtimeModelId: string | null;
@@ -400,7 +400,7 @@ function selectAgentControlsSlice(
     return null;
   }
   return {
-    labels: currentAgent.labels, // OTTO(agent-teams)
+    labels: currentAgent.labels, // SHASEO(agent-teams)
     provider: currentAgent.provider,
     cwd: currentAgent.cwd,
     runtimeModelId: currentAgent.runtimeInfo?.model ?? null,
@@ -873,7 +873,7 @@ function DesktopAgentControlsContent(props: DesktopAgentControlsContentProps) {
   return (
     <>
       {canSelectModel ? <ComposerUsageSlot /> : null}
-      {/* OTTO(usage-button) */}
+      {/* SHASEO(usage-button) */}
       {canSelectModel ? (
         <View style={styles.modelControl}>
           <CombinedModelSelector
@@ -1011,7 +1011,7 @@ function SheetAgentControlsContent(props: SheetAgentControlsContentProps) {
   return canSelectModel ? (
     <>
       <ComposerUsageSlot />
-      {/* OTTO(usage-button) */}
+      {/* SHASEO(usage-button) */}
       <CompactModelSheet
         providers={modelSelectorProviders}
         selectedProvider={provider}
@@ -1057,8 +1057,8 @@ function useAgentOptionControls(
 }
 
 function boundProfileName(agent: { labels?: Record<string, string> } | null | undefined) {
-  return readChatProfile(agent?.labels?.["otto.profile"])?.name;
-} // OTTO(agent-teams)
+  return readChatProfile(agent?.labels?.["shaseo.profile"])?.name;
+} // SHASEO(agent-teams)
 
 function resolveActiveStagedSwitch(
   supportsProviderSwitching: boolean,
@@ -1210,7 +1210,7 @@ export const AgentControls = memo(function AgentControls({
   isCompactLayout,
 }: AgentControlsProps) {
   const { preferences } = useFormPreferences();
-  const updatePreferences = useLiveChatPreferences(serverId); // OTTO(agent-teams)
+  const updatePreferences = useLiveChatPreferences(serverId); // SHASEO(agent-teams)
   const agent = useSessionStore(
     useShallow((state) => selectAgentControlsSlice(state, serverId, agentId)),
   );

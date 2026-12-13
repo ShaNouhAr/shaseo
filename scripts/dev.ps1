@@ -4,9 +4,9 @@ $ErrorActionPreference = "Stop"
 $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $env:PATH = "$ScriptDir\..\node_modules\.bin;$env:PATH"
 
-# OTTO(dev-isolation): one managed home and port for every Windows launcher.
+# SHASEO(dev-isolation): one managed home and port for every Windows launcher.
 . "$PSScriptRoot/dev-home.ps1"
-$DevEnvironment = Initialize-OttoDevEnvironment
+$DevEnvironment = Initialize-ShaseoDevEnvironment
 
 Write-Host @"
 ======================================================

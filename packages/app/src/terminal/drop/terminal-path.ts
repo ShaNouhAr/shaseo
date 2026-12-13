@@ -1,5 +1,5 @@
 // Bundled into the terminal WebView as well as the app: keep this module dependency-free.
-// OTTO(terminal-paths): keep filenames verbatim; shell syntax stays literal inside POSIX single quotes.
+// SHASEO(terminal-paths): keep filenames verbatim; shell syntax stays literal inside POSIX single quotes.
 function escapeNonWindowsPath(path: string): string {
   return `'${path.replace(/'/g, "'\"'\"'")}'`;
 }

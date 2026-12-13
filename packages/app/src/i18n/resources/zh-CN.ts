@@ -1,4 +1,4 @@
-// OTTO(identity): product name values are Otto.
+// SHASEO(identity): product name values are Shaseo.
 import { en, type TranslationResources } from "./en";
 import { pluginSettings } from "./plugin-settings";
 
@@ -348,7 +348,7 @@ export const zhCN: TranslationResources = {
     loading: "加载中...",
     loadFailed: "无法加载已归档的智能体：{{message}}",
   },
-  // OTTO(history): the fork keeps the History screen Paseo 0.21 removed, with its strings.
+  // SHASEO(history): the fork keeps the History screen Paseo 0.21 removed, with its strings.
   agentList: {
     fallbackTitle: "新会话",
     dateSections: {
@@ -377,7 +377,7 @@ export const zhCN: TranslationResources = {
       archive: "归档",
     },
   },
-  // OTTO(history)
+  // SHASEO(history)
   sessions: {
     title: "历史",
     empty: "还没有会话",
@@ -1796,7 +1796,7 @@ export const zhCN: TranslationResources = {
         statusFailed: "无法检查 CLI 安装状态。",
         installFailed: "无法安装 Shaseo CLI。",
         uninstallFailed: "无法卸载 Shaseo CLI。",
-        keptForeign: "已保留一个不是由 Shaseo 安装的 otto 命令。如需卸载，请手动删除。",
+        keptForeign: "已保留一个不是由 Shaseo 安装的 shaseo 命令。如需卸载，请手动删除。",
       },
     },
   },
@@ -2809,7 +2809,7 @@ export const zhCN: TranslationResources = {
       providers: "Providers",
       usage: "使用情况",
       terminals: "Terminals",
-      code: "代码", // OTTO(editor)
+      code: "代码", // SHASEO(editor)
       plugins: "插件",
       host: "概览",
       daemon: "守护进程",

@@ -204,7 +204,7 @@ export async function runInspectCommand(
     const error: CommandError = {
       code: "MISSING_AGENT_ID",
       message: "Agent ID is required",
-      // OTTO(identity)
+      // SHASEO(identity)
       details: "Usage: shaseo agent inspect <id>",
     };
     throw error;
@@ -218,7 +218,7 @@ export async function runInspectCommand(
       const error: CommandError = {
         code: "AGENT_NOT_FOUND",
         message: `Agent not found: ${agentIdArg}`,
-        // OTTO(identity)
+        // SHASEO(identity)
         details: 'Use "shaseo ls" to list available agents',
       };
       throw error;

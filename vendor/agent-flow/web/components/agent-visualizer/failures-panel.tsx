@@ -11,7 +11,7 @@ interface FailuresPanelProps {
   failures: Map<string, FailedToolCall>
 }
 
-/** OTTO PATCH (OTTO-PATCHES.md): persistent inspection for failed tool calls.
+/** SHASEO PATCH (SHASEO-PATCHES.md): persistent inspection for failed tool calls.
  * The canvas intentionally retires finished tool cards, so this panel reads
  * the simulation's bounded failure record rather than the live tool map. */
 export function FailuresPanel({ visible, failures }: FailuresPanelProps) {
@@ -55,13 +55,13 @@ export function FailuresPanel({ visible, failures }: FailuresPanelProps) {
                 {failure.agentId}
               </div>
               {failure.args && (
-                <div className="otto-code text-[9px] truncate" style={{ color: COLORS.textPrimary }} title={failure.args}>
+                <div className="shaseo-code text-[9px] truncate" style={{ color: COLORS.textPrimary }} title={failure.args}>
                   {failure.args}
                 </div>
               )}
               <details className="text-[9px] leading-snug mt-1 break-words" style={{ color: COLORS.error }}>
                 <summary className="cursor-pointer">{failure.errorMessage.split('\n')[0]}</summary>
-                <div className="otto-code mt-1 whitespace-pre-wrap" style={{ color: COLORS.textPrimary }}>
+                <div className="shaseo-code mt-1 whitespace-pre-wrap" style={{ color: COLORS.textPrimary }}>
                   {failure.errorMessage}
                 </div>
               </details>

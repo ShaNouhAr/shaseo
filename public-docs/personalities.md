@@ -103,7 +103,7 @@ Personalities are first-class in Shaseo's agent-management tooling, so an orches
 - `list_agent_profiles` enumerates the roster with roles and availability, available to any agent, so every personality can see the others and spawn them by name.
 - Schedules can be bound to a personality and re-resolve it on every run, so edits land between runs. The binding is stored by id, so renaming a personality never breaks a schedule.
 
-The bundled [orchestration skills](/docs/skills) already use this: `/otto-committee` prefers contrasting Advisor and Judger personalities, `/otto-advisor` prefers an Advisor, `/otto-handoff` prefers a Coder, and `/otto-loop` maps its worker and verifier to Coder and Judger roles.
+The bundled [orchestration skills](/docs/skills) already use this: `/shaseo-committee` prefers contrasting Advisor and Judger personalities, `/shaseo-advisor` prefers an Advisor, `/shaseo-handoff` prefers a Coder, and `/shaseo-loop` maps its worker and verifier to Coder and Judger roles.
 
 ## Where next
 

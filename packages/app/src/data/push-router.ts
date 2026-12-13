@@ -38,7 +38,7 @@ interface CheckoutDiffCompare {
   mode: "uncommitted" | "base" | "all";
   baseRef?: string;
   ignoreWhitespace?: boolean;
-  includeStructuralSource?: true; // OTTO(structural-diff)
+  includeStructuralSource?: true; // SHASEO(structural-diff)
 }
 
 interface CheckoutDiffRoute {
@@ -673,7 +673,7 @@ function readCheckoutDiffCompare(value: unknown): CheckoutDiffCompare | null {
   const mode = value.mode;
   const baseRef = value.baseRef;
   const ignoreWhitespace = value.ignoreWhitespace;
-  const includeStructuralSource = value.includeStructuralSource; // OTTO(structural-diff)
+  const includeStructuralSource = value.includeStructuralSource; // SHASEO(structural-diff)
   if (mode !== "uncommitted" && mode !== "base" && mode !== "all") {
     return null;
   }
@@ -702,7 +702,7 @@ function areCheckoutDiffRoutesEqual(
     left.compare.mode === right.compare.mode &&
     left.compare.baseRef === right.compare.baseRef &&
     left.compare.ignoreWhitespace === right.compare.ignoreWhitespace &&
-    left.compare.includeStructuralSource === right.compare.includeStructuralSource // OTTO(structural-diff)
+    left.compare.includeStructuralSource === right.compare.includeStructuralSource // SHASEO(structural-diff)
   );
 }
 
@@ -717,7 +717,7 @@ function isCheckoutDiffQueryKeyForRoute(queryKey: QueryKey, route: CheckoutDiffR
     queryKey[3] === route.compare.mode &&
     queryKey[4] === (route.compare.baseRef ?? "") &&
     queryKey[5] === (route.compare.ignoreWhitespace === true) &&
-    (queryKey[6] === "structural-source") === (route.compare.includeStructuralSource === true) // OTTO(structural-diff)
+    (queryKey[6] === "structural-source") === (route.compare.includeStructuralSource === true) // SHASEO(structural-diff)
   );
 }
 

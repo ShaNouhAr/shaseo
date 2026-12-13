@@ -1,0 +1,1 @@
+{ "id": "shaseo-terminal", "name": "Shaseo Terminal", "requirements": { "paseo": ">=0.12.0" } }

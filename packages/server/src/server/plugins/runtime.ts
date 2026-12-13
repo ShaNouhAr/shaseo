@@ -524,7 +524,7 @@ export class PluginRuntime {
     return this.plugins.get(pluginId)?.providers ?? [];
   }
 
-  // OTTO(context-management): discovery reads registered methods; it never invokes or launches a provider.
+  // SHASEO(context-management): discovery reads registered methods; it never invokes or launches a provider.
   hasMethod(pluginId: string, method: string): boolean {
     return this.plugins.get(pluginId)?.methods.has(method) === true;
   }

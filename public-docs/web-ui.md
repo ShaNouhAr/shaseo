@@ -6,7 +6,7 @@ order: 6
 category: Getting started
 ---
 
-<!-- OTTO(website): retain Shaseo public site and manual content. -->
+<!-- SHASEO(website): retain Shaseo public site and manual content. -->
 
 # Self-hosting the web UI
 
@@ -122,10 +122,10 @@ map $http_upgrade $connection_upgrade {
 
 server {
   listen 443 ssl;
-  server_name otto.example.com;
+  server_name shaseo.example.com;
 
-  ssl_certificate     /etc/letsencrypt/live/otto.example.com/fullchain.pem;
-  ssl_certificate_key /etc/letsencrypt/live/otto.example.com/privkey.pem;
+  ssl_certificate     /etc/letsencrypt/live/shaseo.example.com/fullchain.pem;
+  ssl_certificate_key /etc/letsencrypt/live/shaseo.example.com/privkey.pem;
 
   client_max_body_size 100m;
 
@@ -155,7 +155,7 @@ server {
 Caddy handles TLS, the WebSocket upgrade, header forwarding, and streaming for you:
 
 ```caddy
-otto.example.com {
+shaseo.example.com {
   reverse_proxy 127.0.0.1:6868
 }
 ```

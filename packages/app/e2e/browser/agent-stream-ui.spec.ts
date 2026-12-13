@@ -1,5 +1,5 @@
-import { unassignedRoster } from "../support/helpers/otto-provider-roster"; // OTTO(profiles)
-import { test, expect } from "../support/helpers/otto-individual-actions"; // OTTO(chat-actions)
+import { unassignedRoster } from "../support/helpers/shaseo-provider-roster"; // SHASEO(profiles)
+import { test, expect } from "../support/helpers/shaseo-individual-actions"; // SHASEO(chat-actions)
 import {
   awaitAssistantMessage,
   expectAgentIdle,

@@ -50,11 +50,11 @@ import {
   creationChatProfileLabels,
   restoreDraftChatProfile,
   type ChatProfileBinding,
-} from "@/otto/chat/identity/profile-binding"; // OTTO(chat-profile): use the same creation request and canonical agent labels.
+} from "@/shaseo/chat/identity/profile-binding"; // SHASEO(chat-profile): use the same creation request and canonical agent labels.
 import { draftCreationKey } from "@/composer/draft/creation-key";
 
 interface AutoSubmitConfig {
-  labels?: Record<string, string>; // OTTO(chat-profile)
+  labels?: Record<string, string>; // SHASEO(chat-profile)
   provider: string;
   modeId: string | null;
   model: string | null;
@@ -65,7 +65,7 @@ interface AutoSubmitConfig {
 
 function resolveAutoSubmitConfig(
   pending: {
-    labels?: Record<string, string>; // OTTO(chat-profile)
+    labels?: Record<string, string>; // SHASEO(chat-profile)
     provider: string;
     modeId?: string | null;
     model?: string | null;
@@ -77,7 +77,7 @@ function resolveAutoSubmitConfig(
   if (!pending) return null;
   return {
     provider: pending.provider,
-    labels: pending.labels, // OTTO(chat-profile)
+    labels: pending.labels, // SHASEO(chat-profile)
     modeId: pending.modeId ?? null,
     model: pending.model ?? null,
     thinkingOptionId: pending.thinkingOptionId ?? null,
@@ -156,7 +156,7 @@ async function submitDraftCreateRequest(input: {
   workspaceId: string | null;
   autoSubmitConfig: AutoSubmitConfig | null;
   composerState: {
-    chatProfile?: ChatProfileBinding; // OTTO(chat-profile)
+    chatProfile?: ChatProfileBinding; // SHASEO(chat-profile)
     selectedProvider: string | null;
     effectiveModeId: string;
     effectiveModelId: string | null;
@@ -202,7 +202,7 @@ async function submitDraftCreateRequest(input: {
   const imagePayload = await prepareImageAttachmentsForSend({ client, images });
   const mergedAttachments = [...attachmentsArray, ...(imagePayload.attachments ?? [])];
   const request = {
-    labels: creationChatProfileLabels(autoSubmitConfig, composerState.chatProfile), // OTTO(chat-profile)
+    labels: creationChatProfileLabels(autoSubmitConfig, composerState.chatProfile), // SHASEO(chat-profile)
     config,
     workspaceId,
     initialPrompt: text,
@@ -358,7 +358,7 @@ export function WorkspaceDraftComposer({
     composer: {
       initialServerId: serverId,
       initialValues: draftInitialValues,
-      initialChatProfile: restoreDraftChatProfile(draftSetup), // OTTO(chat-profile)
+      initialChatProfile: restoreDraftChatProfile(draftSetup), // SHASEO(chat-profile)
       initialProviderOptions: draftSetup?.providerOptions,
       isVisible: true,
       lockedWorkingDir: draftWorkingDirectory ?? undefined,

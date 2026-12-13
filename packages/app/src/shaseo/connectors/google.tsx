@@ -1,6 +1,6 @@
 import { useRef, useState, useCallback } from "react";
 import { useRpc } from "@getpaseo/plugin/client";
-import { saveGoogleClient, seal, connectorChallenge } from "@getpaseo/plugin/otto/connectors";
+import { saveGoogleClient, seal, connectorChallenge } from "@getpaseo/plugin/shaseo/connectors";
 import { SettingsCard, SettingsInput, SettingsRow } from "@/components/settings";
 import { Button } from "@/components/ui/button";
 export function GoogleRegistration({ hostId }: { hostId: string }) {

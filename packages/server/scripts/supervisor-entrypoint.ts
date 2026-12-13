@@ -1,5 +1,5 @@
-// oxlint-disable-next-line import/no-unassigned-import -- OTTO(environment): map OTTO_* onto PASEO_* first.
-import "@getpaseo/protocol/otto/apply-environment";
+// oxlint-disable-next-line import/no-unassigned-import -- SHASEO(environment): map SHASEO_* onto PASEO_* first.
+import "@getpaseo/protocol/shaseo/apply-environment";
 import { fileURLToPath } from "url";
 import { appendFileSync, existsSync, mkdirSync } from "node:fs";
 import path from "node:path";
@@ -18,7 +18,7 @@ import { reapTerminalWorkers } from "../src/terminal/terminal-worker-reaper.js";
 import { runSupervisor } from "./supervisor.js";
 import { resolveSupervisorLogFile } from "./supervisor-log-config.js";
 
-process.title = "Shaseo Supervisor"; // OTTO(identity)
+process.title = "Shaseo Supervisor"; // SHASEO(identity)
 
 interface DaemonRunnerConfig {
   devMode: boolean;

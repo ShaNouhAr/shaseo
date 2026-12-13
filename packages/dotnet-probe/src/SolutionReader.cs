@@ -2,7 +2,7 @@ using Microsoft.VisualStudio.SolutionPersistence;
 using Microsoft.VisualStudio.SolutionPersistence.Model;
 using Microsoft.VisualStudio.SolutionPersistence.Serializer;
 
-namespace Otto.DotnetProbe;
+namespace Shaseo.DotnetProbe;
 
 /// <summary>
 /// Reads a solution through the same serializer MSBuild, the .NET CLI and Visual Studio use, so

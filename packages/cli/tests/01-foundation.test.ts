@@ -1,12 +1,12 @@
 #!/usr/bin/env npx zx
-// OTTO(identity): invoke Otto locally without downloading a CLI.
+// SHASEO(identity): invoke Shaseo locally without downloading a CLI.
 
 /**
  * Phase 1: Foundation Tests
  *
  * Tests basic CLI functionality that doesn't require a daemon:
- * - otto --version outputs version
- * - otto --help shows commands
+ * - shaseo --version outputs version
+ * - shaseo --help shows commands
  */
 
 import { $ } from "zx";

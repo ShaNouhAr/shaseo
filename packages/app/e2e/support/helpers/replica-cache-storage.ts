@@ -1,7 +1,7 @@
-// OTTO(identity): fixture paths and labels follow Otto's persisted identity.
+// SHASEO(identity): fixture paths and labels follow Shaseo's persisted identity.
 import { expect, type Page } from "@playwright/test";
 
-const DATABASE_NAME = "otto-replica-row-store";
+const DATABASE_NAME = "shaseo-replica-row-store";
 const STORE_NAME = "rows";
 const SINGLETON_ID = "singleton";
 

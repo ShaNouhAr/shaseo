@@ -46,8 +46,8 @@ import {
   type PluginSurfacePlaceholderStatus,
 } from "./surface-contribution";
 import { resolvePluginPlatform } from "./platform";
-import { useRetainedPanelActive } from "@/components/retained-panel"; // OTTO(plugin-activity)
-import { useAppVisible } from "@/hooks/use-app-visible"; // OTTO(plugin-activity)
+import { useRetainedPanelActive } from "@/components/retained-panel"; // SHASEO(plugin-activity)
+import { useAppVisible } from "@/hooks/use-app-visible"; // SHASEO(plugin-activity)
 
 const EMPTY_SHORTCUT_KEYS: ShortcutKey[] = [];
 const mutedColorMapping = (theme: Theme) => ({ color: theme.colors.foregroundMuted });
@@ -127,8 +127,8 @@ function SurfaceRenderer({
   theme: PluginTheme;
 }) {
   const navigation = usePluginHostNavigation(host.id);
-  const retained = useRetainedPanelActive(); // OTTO(plugin-activity)
-  const visible = useAppVisible(); // OTTO(plugin-activity)
+  const retained = useRetainedPanelActive(); // SHASEO(plugin-activity)
+  const visible = useAppVisible(); // SHASEO(plugin-activity)
   const openScreen = usePluginOpenScreen(plugin);
   return (
     <PluginInstallationProvider plugin={plugin}>
@@ -140,7 +140,7 @@ function SurfaceRenderer({
           navigation={navigation}
           params={params}
           openScreen={openScreen}
-          active={retained && visible} // OTTO(plugin-activity)
+          active={retained && visible} // SHASEO(plugin-activity)
         />
       </PluginSurfaceScope>
     </PluginInstallationProvider>

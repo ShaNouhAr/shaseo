@@ -1,6 +1,6 @@
 import type { AttachedAgentTool, PluginSessionsRuntime } from "../plugins/agent-tools.js";
 import { createIdleRuntimeCleanup } from "./idle-runtime-cleanup/index.js";
-// OTTO(identity): assertions follow Shaseo identity values.
+// SHASEO(identity): assertions follow Shaseo identity values.
 import {
   prepareAgentMessage,
   formatAgentMessage,
@@ -23,7 +23,7 @@ import {
   type ManagedAgent,
 } from "./agent-manager.js";
 import { AgentStorage, parseStoredAgentRecord } from "./agent-storage.js";
-import { PASEO_MCP_SERVER_NAME } from "./runtime-mcp-config.js"; // OTTO(identity)
+import { PASEO_MCP_SERVER_NAME } from "./runtime-mcp-config.js"; // SHASEO(identity)
 import { AgentTimeline, createStoredAgentTimeline } from "./timeline/index.js";
 import { DeferredTimelineBackend, openTestTimelineDatabase } from "./timeline/testing.js";
 import { AgentTurnStartCanceledError } from "./agent-sdk-types.js";
@@ -5103,7 +5103,7 @@ test("uses each provider's current policy for new sessions and snapshots it by a
       paseoToolPolicy: { disabledTools: ["list_agents"] },
       callerCwd: workdir,
       callerPurpose: "interactive",
-    }, // OTTO(connectors): native launch scope exists before agent registration.
+    }, // SHASEO(connectors): native launch scope exists before agent registration.
   ]);
   expect(codex.launchContexts[0]?.paseoTools).toBe(paseoTools);
   expect(claude.launchContexts[0]?.paseoTools).toBeUndefined();
@@ -5534,7 +5534,7 @@ test("resumeAgentFromPersistence replaces stored internal paseo MCP with current
   const snapshot = await manager.resumeAgentFromPersistence(handle, {
     cwd: workdir,
     mcpServers: {
-      otto: {
+      shaseo: {
         type: "http",
         url: "http://127.0.0.1:6767/mcp/agents?callerAgentId=stale-agent",
       },
@@ -5587,7 +5587,7 @@ test("resumeAgentFromPersistence drops stored internal paseo MCP when runtime in
   const snapshot = await manager.resumeAgentFromPersistence(handle, {
     cwd: workdir,
     mcpServers: {
-      otto: {
+      shaseo: {
         type: "http",
         url: "http://127.0.0.1:6767/mcp/agents?callerAgentId=stale-agent",
       },
@@ -6388,7 +6388,7 @@ test("resumeAgentFromPersistence keeps metadata config, applies overrides, and p
     cwd: workdir,
     systemPrompt: "new prompt",
     mcpServers: {
-      otto: {
+      shaseo: {
         type: "stdio",
         command: "node",
         args: ["/tmp/mcp-bridge.mjs", "--socket", "/tmp/paseo.sock"],
@@ -6398,7 +6398,7 @@ test("resumeAgentFromPersistence keeps metadata config, applies overrides, and p
 
   expect(resumed.config.systemPrompt).toBe("new prompt");
   expect(resumed.config.mcpServers).toEqual({
-    otto: {
+    shaseo: {
       type: "stdio",
       command: "node",
       args: ["/tmp/mcp-bridge.mjs", "--socket", "/tmp/paseo.sock"],
@@ -6408,7 +6408,7 @@ test("resumeAgentFromPersistence keeps metadata config, applies overrides, and p
     model: "gpt-5.4",
     systemPrompt: "new prompt",
     mcpServers: {
-      otto: {
+      shaseo: {
         type: "stdio",
         command: "node",
         args: ["/tmp/mcp-bridge.mjs", "--socket", "/tmp/paseo.sock"],
@@ -6820,12 +6820,12 @@ test("reloadAgentSession preserves timeline and does not force history replay", 
   expect(await manager.getTimeline(snapshot.id)).toEqual(beforeReload);
 });
 
-// OTTO(observed-subagents): only a matching, live child from this workspace can stop.
+// SHASEO(observed-subagents): only a matching, live child from this workspace can stop.
 test("observed child stop cannot target another parent, workspace, or completed child", async () => {
   const cwd = process.cwd();
   const stop = vi.fn(async (_childId: string) => {});
   const session = Object.assign(new TestAgentSession({ provider: "codex", cwd }), {
-    ottoStopObservedSubagent: stop,
+    shaseoStopObservedSubagent: stop,
   });
   const interrupt = vi.spyOn(session, "interrupt");
   const client = new TestAgentClient();
@@ -19211,7 +19211,7 @@ describe("tool policy", () => {
         logger,
       });
       const toolPolicy = {
-        // OTTO(identity): the daemon's own MCP server carries the installed product name.
+        // SHASEO(identity): the daemon's own MCP server carries the installed product name.
         preapproved: [{ kind: "mcp" as const, server: PASEO_MCP_SERVER_NAME, tool: "speak" }, bash],
         unmatched: "deny" as const,
       };

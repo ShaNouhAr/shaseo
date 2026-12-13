@@ -153,8 +153,8 @@ def cmd_setup(args):
     return bootstrap.run(force=args.force)
 
 
-def cmd_otto_download_models(args):
-    """Download the frozen Otto helper's model cache with live status output."""
+def cmd_shaseo_download_models(args):
+    """Download the frozen Shaseo helper's model cache with live status output."""
     paths.ensure_dirs()
     status.publish(status.SETUP, "downloading speech recognition model")
     try:
@@ -208,13 +208,13 @@ def build_parser():
     s.add_argument("--force", action="store_true")
     s.set_defaults(func=cmd_setup)
 
-    # Otto ships this helper with its Python runtime and dependencies frozen into
+    # Shaseo ships this helper with its Python runtime and dependencies frozen into
     # the desktop installer. This command deliberately skips the standalone
     # project's venv bootstrap and only provisions the user-owned model cache.
     sub.add_parser(
-        "otto-download-models",
-        help="download models for the Otto-packaged recorder helper",
-    ).set_defaults(func=cmd_otto_download_models)
+        "shaseo-download-models",
+        help="download models for the Shaseo-packaged recorder helper",
+    ).set_defaults(func=cmd_shaseo_download_models)
 
     pd = sub.add_parser("purge-data", help=f"delete {paths.ROOT}")
     pd.add_argument("--yes", action="store_true")

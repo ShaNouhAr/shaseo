@@ -1,7 +1,7 @@
 import { mkdir, mkdtemp, rm, stat, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-// OTTO(storage): existing users keep their browser cookies and sessions.
+// SHASEO(storage): existing users keep their browser cookies and sessions.
 import { describe, expect, it, vi } from "vitest";
 import { getBrowserPartition, PASEO_BROWSER_PROFILE_PARTITION } from "./browser-partition.js";
 import {
@@ -136,7 +136,7 @@ describe("getPaseoBrowserProfileSessions", () => {
   const hostWork = getHostBrowserProxyPartition("remote-host-1", "work");
   const otherHostWork = getHostBrowserProxyPartition("remote-host-2", "work");
   const hostCustomer = getHostBrowserProxyPartition("remote-host-1", "customer");
-  const legacy = "otto-browser-11111111-1111-4111-8111-111111111111";
+  const legacy = "shaseo-browser-11111111-1111-4111-8111-111111111111";
   const directories = [
     "paseo-profile-work",
     "paseo-profile-customer",
@@ -224,7 +224,7 @@ describe("getPaseoBrowserProfileSessions", () => {
     const fromPartition = vi.fn(() => createFakeSession());
     expect(getLegacyPaseoBrowserProfileSession({ fromPartition }, id, [])).toBeNull();
     expect(
-      getLegacyPaseoBrowserProfileSession({ fromPartition }, id, [`otto-browser-${id}`]),
+      getLegacyPaseoBrowserProfileSession({ fromPartition }, id, [`shaseo-browser-${id}`]),
     ).not.toBeNull();
   });
 });

@@ -131,7 +131,7 @@ describe("createWebStreamStrategy", () => {
     vi.restoreAllMocks();
   });
 
-  // OTTO(action-groups): explicit detail reading stops follow without an offset write.
+  // SHASEO(action-groups): explicit detail reading stops follow without an offset write.
   it("holds the reader on detail expansion and resumes only on an explicit bottom request", () => {
     const strategy = createWebStreamStrategy({ isMobileBreakpoint: false });
     const viewportRef = React.createRef<StreamViewportHandle>();

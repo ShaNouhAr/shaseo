@@ -1,11 +1,11 @@
-// OTTO(storage): browser fixtures seed the physical Otto storage keys.
+// SHASEO(storage): browser fixtures seed the physical Shaseo storage keys.
 import type { Locator, Page } from "@playwright/test";
 import { expect, test } from "../support/fixtures";
 import { gotoAppShell } from "../support/helpers/app";
 import { closeCommandCenter, openCommandCenter } from "../support/helpers/command-center";
 
 // Where Settings → Keyboard shortcuts persists a rebound shortcut.
-const OVERRIDE_STORAGE_KEY = "@otto:keyboard-shortcut-overrides";
+const OVERRIDE_STORAGE_KEY = "@shaseo:keyboard-shortcut-overrides";
 const COMMAND_CENTER_BINDINGS = [
   "command-center-toggle-cmd-k-mac",
   "command-center-toggle-ctrl-k-non-mac",

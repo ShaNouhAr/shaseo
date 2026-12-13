@@ -1281,7 +1281,7 @@ function ProfileSearchResultsHeader({
   );
 }
 
-// OTTO(agent-teams): the all-providers page and single-provider page share this identity header.
+// SHASEO(agent-teams): the all-providers page and single-provider page share this identity header.
 function AgentProfilesIdentityHeader({ profiles }: { profiles: AgentProfilePicker | null }) {
   if (!profiles) return null;
   return (
@@ -1305,13 +1305,13 @@ function ModelBrowserProfileSectionView({
 }: {
   section: ModelBrowserProfileSection<AgentProfilePickerRowModel>;
   serverId: string | null;
-  profiles: AgentProfilePicker | null; // OTTO(agent-teams): current profile and team identity.
+  profiles: AgentProfilePicker | null; // SHASEO(agent-teams): current profile and team identity.
   onApplyProfile?: (profileId: string) => void;
   onEditProfiles?: () => void;
 }) {
   if (section.kind === "none") return null;
   if (section.kind === "createProfile") {
-    // OTTO(agent-teams): the identity header sits above the create row too.
+    // SHASEO(agent-teams): the identity header sits above the create row too.
     return onEditProfiles ? (
       <View>
         <AgentProfilesIdentityHeader profiles={profiles} />
@@ -1330,7 +1330,7 @@ function ModelBrowserProfileSectionView({
       />
     );
   }
-  // OTTO(agent-teams): the identity header sits above the profile list.
+  // SHASEO(agent-teams): the identity header sits above the profile list.
   return (
     <View>
       <AgentProfilesIdentityHeader profiles={profiles} />
@@ -1810,7 +1810,7 @@ function ModelBrowserBrowseView({
 }: {
   serverId: string | null;
   projection: Extract<ModelBrowserProjection<AgentProfilePickerRowModel>, { kind: "browse" }>;
-  profiles: AgentProfilePicker | null; // OTTO(agent-teams): current profile and team identity.
+  profiles: AgentProfilePicker | null; // SHASEO(agent-teams): current profile and team identity.
   activeNavIndex: number;
   listKey: string;
   onApplyProfile?: (profileId: string) => void;
@@ -1842,7 +1842,7 @@ function ModelBrowserBrowseView({
         <ModelBrowserProfileSectionView
           section={projection.profileSection}
           serverId={serverId}
-          profiles={profiles} // OTTO(agent-teams)
+          profiles={profiles} // SHASEO(agent-teams)
           onApplyProfile={onApplyProfile}
           onEditProfiles={onEditProfiles}
         />
@@ -1987,7 +1987,7 @@ function ModelBrowserContent({
         <ModelBrowserProfileSectionView
           section={projection.profileSection}
           serverId={serverId}
-          profiles={profiles} // OTTO(agent-teams)
+          profiles={profiles} // SHASEO(agent-teams)
           onApplyProfile={onApplyProfile}
           onEditProfiles={onEditProfiles}
         />
@@ -2035,7 +2035,7 @@ function ModelBrowserContent({
       <ModelBrowserBrowseView
         serverId={serverId}
         projection={projection}
-        profiles={profiles} // OTTO(agent-teams)
+        profiles={profiles} // SHASEO(agent-teams)
         activeNavIndex={activeNavIndex}
         listKey={browseListKey}
         onApplyProfile={onApplyProfile}

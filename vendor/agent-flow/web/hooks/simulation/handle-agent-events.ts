@@ -10,7 +10,7 @@ import { edgeId, asString, asBoolean } from './types'
 
 const KNOWN_RUNTIMES = ['claude', 'codex', 'copilot', 'opencode', 'pi', 'openai-compat'] as const
 
-// OTTO PATCH (see OTTO-PATCHES.md): independent workspace chats are all root
+// SHASEO PATCH (see SHASEO-PATCHES.md): independent workspace chats are all root
 // nodes in the synthetic All session. The upstream default put every root at
 // the origin, so force ticks began with coincident nodes and rendered their
 // trees on top of each other. Keep the first root centered (the normal
@@ -47,7 +47,7 @@ export function handleAgentSpawn(
   const runtime = KNOWN_RUNTIMES.includes(payload.runtime as typeof KNOWN_RUNTIMES[number])
     ? (payload.runtime as typeof KNOWN_RUNTIMES[number])
     : undefined
-  // OTTO PATCH (OTTO-PATCHES.md): the personality's two identity colors, when
+  // SHASEO PATCH (SHASEO-PATCHES.md): the personality's two identity colors, when
   // this agent was spawned from an Agent Personality. Both must be present to
   // count (a personality always carries a glow pair); otherwise the node stays
   // a normal state-driven one.
@@ -158,7 +158,7 @@ export function handleAgentSpawn(
   }
 }
 
-// OTTO PATCH (see OTTO-PATCHES.md): relabel a node's DISPLAY name in place.
+// SHASEO PATCH (see SHASEO-PATCHES.md): relabel a node's DISPLAY name in place.
 // The agents map is keyed by the node's spawn name (`agent.id`), and every
 // event/edge/timeline reference uses that same key — so a title change (the
 // chat auto-title writer rewriting the root chat title after spawn) must NOT
@@ -202,8 +202,8 @@ export function handleAgentComplete(
       entry.endTime = currentTime
     }
 
-    // OTTO PATCH (see OTTO-PATCHES.md): upstream cascaded completion to all
-    // child agents here. Otto's host emits a real per-agent lifecycle for
+    // SHASEO PATCH (see SHASEO-PATCHES.md): upstream cascaded completion to all
+    // child agents here. Shaseo's host emits a real per-agent lifecycle for
     // every node, and a parent can legitimately finish while its spawned
     // children keep running (background Task handoff) — the cascade killed
     // those live child nodes. Each child now completes only on its own
@@ -246,7 +246,7 @@ export function handleAgentIdle(
   if (!idleAgent || idleAgent.state === 'complete') {
     return
   }
-  // OTTO PATCH: explicit canonical turn state, without fabricating a message.
+  // SHASEO PATCH: explicit canonical turn state, without fabricating a message.
   if (payload.error === true) {
     state.agents.set(idleName, { ...idleAgent, state: 'error', currentTool: undefined })
     return
@@ -255,7 +255,7 @@ export function handleAgentIdle(
     state.agents.set(idleName, { ...idleAgent, state: 'thinking', currentTool: undefined })
     return
   }
-  // OTTO PATCH (see OTTO-PATCHES.md): `resting: true` marks a real turn end —
+  // SHASEO PATCH (see SHASEO-PATCHES.md): `resting: true` marks a real turn end —
   // the agent is done and waiting for input, so it rests at the dimmer 'idle'
   // state instead of pulsing 'thinking' forever. Without the flag this event
   // keeps its upstream meaning ("tool finished, back to reasoning").

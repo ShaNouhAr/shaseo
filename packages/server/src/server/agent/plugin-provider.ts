@@ -1,11 +1,11 @@
 import { randomUUID } from "node:crypto";
-// OTTO(provider-history): authoritative snapshot replay for Otto-owned provider history.
-import { ottoProviderHistory } from "../otto/plugin-provider-history.js";
+// SHASEO(provider-history): authoritative snapshot replay for Shaseo-owned provider history.
+import { shaseoProviderHistory } from "../shaseo/plugin-provider-history.js";
 import {
-  ottoLegacyPersistence,
-  ottoProviderContext,
-  type OttoProviderContext,
-} from "../otto/plugin-provider-compat.js"; // OTTO(provider-history)
+  shaseoLegacyPersistence,
+  shaseoProviderContext,
+  type ShaseoProviderContext,
+} from "../shaseo/plugin-provider-compat.js"; // SHASEO(provider-history)
 import { stat } from "node:fs/promises";
 import { isDeepStrictEqual } from "node:util";
 import { PluginSessionHistory } from "./plugin-session-history.js";
@@ -101,16 +101,16 @@ import type { RegisteredProviderDefinition } from "./provider-registry.js";
 import { runProviderTurn } from "./providers/provider-runner.js";
 import { StaleProviderSessionError } from "./stale-provider-session-error.js";
 import { resolveDaemonVersion } from "../daemon-version.js";
-import { OTTO_PRODUCT_NAME } from "@getpaseo/protocol/otto/identity"; // OTTO(identity)
+import { SHASEO_PRODUCT_NAME } from "@getpaseo/protocol/shaseo/identity"; // SHASEO(identity)
 
 let cachedPluginClientInfo: ProviderClientInfo | null = null;
 
 function resolvePluginClientInfo(): ProviderClientInfo {
   if (!cachedPluginClientInfo) {
     cachedPluginClientInfo = {
-      // OTTO(identity): ACP agents behind plugin providers see Otto, like direct ACP clients.
-      name: OTTO_PRODUCT_NAME.toLowerCase(),
-      title: OTTO_PRODUCT_NAME,
+      // SHASEO(identity): ACP agents behind plugin providers see Shaseo, like direct ACP clients.
+      name: SHASEO_PRODUCT_NAME.toLowerCase(),
+      title: SHASEO_PRODUCT_NAME,
       version: resolveDaemonVersion(import.meta.url),
     };
   }
@@ -1206,9 +1206,9 @@ interface PendingChild {
 }
 
 class PluginAgentClient implements AgentClient {
-  private readonly ottoWorkflowReadMode?: "plan"; // OTTO(workflows): provider-advertised contract, never ID/name inference.
+  private readonly shaseoWorkflowReadMode?: "plan"; // SHASEO(workflows): provider-advertised contract, never ID/name inference.
   readonly provider: string;
-  private readonly ottoContext?: OttoProviderContext; // OTTO(provider-history)
+  private readonly shaseoContext?: ShaseoProviderContext; // SHASEO(provider-history)
   private readonly label: string;
   private readonly runtime: ProviderRuntime;
   private readonly rootsBySession = new Map<string, PluginAgentSession>();
@@ -1220,9 +1220,9 @@ class PluginAgentClient implements AgentClient {
   readonly supportsLaunchWrap: boolean;
 
   constructor(registration: ProviderRegistration, runtimeSettings?: ProviderRuntimeSettings) {
-    this.ottoWorkflowReadMode = registration.ottoWorkflowReadMode; // OTTO(workflows)
+    this.shaseoWorkflowReadMode = registration.shaseoWorkflowReadMode; // SHASEO(workflows)
     this.provider = registration.id;
-    this.ottoContext = ottoProviderContext(registration); // OTTO(provider-history)
+    this.shaseoContext = shaseoProviderContext(registration); // SHASEO(provider-history)
     this.label = registration.label;
     this.catalogRefresh = registration.catalogRefresh;
     this.supportsLaunchWrap = registration.launchWrap === true;
@@ -1252,8 +1252,8 @@ class PluginAgentClient implements AgentClient {
   get capabilities(): AgentCapabilityFlags {
     return {
       ...agentCapabilities(this.runtime.negotiatedCapabilities),
-      supportsOttoWorkflowReadMode: this.ottoWorkflowReadMode === "plan",
-    }; // OTTO(workflows): exact trusted harness capability.
+      supportsShaseoWorkflowReadMode: this.shaseoWorkflowReadMode === "plan",
+    }; // SHASEO(workflows): exact trusted harness capability.
   }
 
   async requireLaunchWrap(): Promise<void> {
@@ -1289,7 +1289,7 @@ class PluginAgentClient implements AgentClient {
     return await this.openSession({
       config: { ...overrides, provider: this.provider, cwd: overrides.cwd },
       launchContext,
-      persistence: this.persistenceFor(handle), // OTTO(provider-history)
+      persistence: this.persistenceFor(handle), // SHASEO(provider-history)
       history: "replay",
       persist: true,
     });
@@ -1388,17 +1388,17 @@ class PluginAgentClient implements AgentClient {
   }
 
   async archiveNativeSession(handle: AgentPersistenceHandle): Promise<void> {
-    await this.runtime.archive(this.persistenceFor(handle)); // OTTO(provider-history)
+    await this.runtime.archive(this.persistenceFor(handle)); // SHASEO(provider-history)
   }
 
   async unarchiveNativeSession(handle: AgentPersistenceHandle): Promise<void> {
-    await this.runtime.unarchive(this.persistenceFor(handle)); // OTTO(provider-history)
+    await this.runtime.unarchive(this.persistenceFor(handle)); // SHASEO(provider-history)
   }
 
-  // OTTO(provider-history): only a trusted Otto registration can accept 0.9 handles.
+  // SHASEO(provider-history): only a trusted Shaseo registration can accept 0.9 handles.
   private persistenceFor(handle: AgentPersistenceHandle): ProviderPersistence {
     return (
-      ottoLegacyPersistence({ context: this.ottoContext, handle }) ?? decodePersistence(handle)
+      shaseoLegacyPersistence({ context: this.shaseoContext, handle }) ?? decodePersistence(handle)
     );
   }
 
@@ -1458,7 +1458,7 @@ class PluginAgentClient implements AgentClient {
             env: { ...this.runtime.connectedLaunch.env, ...config.env },
           }
         : undefined,
-      this.ottoContext, // OTTO(provider-history)
+      this.shaseoContext, // SHASEO(provider-history)
     );
     bind(bridge);
     return session;
@@ -1565,7 +1565,7 @@ class PluginAgentSession implements AgentSession {
     private readonly onBind: (bridge: ProviderRuntimeSession) => void,
     givenOptions: Readonly<Record<string, JsonValue>>,
     private readonly usageLaunch: ProviderLaunch | undefined,
-    private readonly ottoContext?: OttoProviderContext, // OTTO(provider-history)
+    private readonly shaseoContext?: ShaseoProviderContext, // SHASEO(provider-history)
   ) {
     this.subagentIdsBySession.set(bridge.id, null);
     // Every setting the session opened with that was not given, including ones nobody set.
@@ -1596,9 +1596,9 @@ class PluginAgentSession implements AgentSession {
     return this.describePersistence()?.sessionId ?? this.bridge.id;
   }
 
-  // OTTO(context-management): inspection addresses the active provider connection,
+  // SHASEO(context-management): inspection addresses the active provider connection,
   // independently of the durable opaque handle used to restore conversation history.
-  get ottoContextSessionId(): string {
+  get shaseoContextSessionId(): string {
     return this.bridge.providerId;
   }
 
@@ -1683,12 +1683,12 @@ class PluginAgentSession implements AgentSession {
 
   async *streamHistory(): AsyncGenerator<AgentStreamEvent> {
     await this.ensureReplay();
-    // OTTO(provider-history): keep rewound rows out of core timeline hydration.
-    const own = ottoProviderHistory({
+    // SHASEO(provider-history): keep rewound rows out of core timeline hydration.
+    const own = shaseoProviderHistory({
       provider: this.provider,
       persistence: this.bridge.persistence,
       mapItem: mapTimelineItem,
-      home: this.ottoContext?.home,
+      home: this.shaseoContext?.home,
     });
     if (own) {
       yield* own;

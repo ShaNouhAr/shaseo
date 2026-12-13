@@ -1,4 +1,4 @@
-import { UsageDetailsButton } from "@/otto/ui/usage-details-button"; // OTTO(usage-button): tooltip on hover, details on explicit press for every platform.
+import { UsageDetailsButton } from "@/shaseo/ui/usage-details-button"; // SHASEO(usage-button): tooltip on hover, details on explicit press for every platform.
 import { useCallback, useMemo } from "react";
 import { Text } from "react-native";
 import Svg, { Circle } from "react-native-svg";

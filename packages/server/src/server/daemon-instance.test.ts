@@ -1,4 +1,4 @@
-// OTTO(identity): fixtures use Otto's daemon lock filename.
+// SHASEO(identity): fixtures use Shaseo's daemon lock filename.
 import { spawn, type ChildProcess } from "node:child_process";
 import { existsSync } from "node:fs";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";

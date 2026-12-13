@@ -1,4 +1,4 @@
-import { OTTO_DEFAULT_HOME } from "@getpaseo/protocol/otto/identity";
+import { SHASEO_DEFAULT_HOME } from "@getpaseo/protocol/shaseo/identity";
 import { randomUUID } from "node:crypto";
 import { chmodSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
@@ -138,7 +138,7 @@ export class PrivateHubCredentialStore implements HubCredentialStore {
 }
 
 function resolvePaseoHome(env: Readonly<Record<string, string | undefined>>): string {
-  const configured = env.PASEO_HOME ?? OTTO_DEFAULT_HOME; // OTTO(identity)
+  const configured = env.PASEO_HOME ?? SHASEO_DEFAULT_HOME; // SHASEO(identity)
   const expanded = configured === "~" ? homedir() : configured.replace(/^~\//u, `${homedir()}/`);
   return path.resolve(expanded);
 }
@@ -159,7 +159,7 @@ function isMissingFile(error: unknown): boolean {
 function invalidCredentialFile(): HubCommandError {
   return new HubCommandError(
     "HUB_CREDENTIALS_INVALID",
-    // OTTO(identity)
+    // SHASEO(identity)
     "Stored Hub login is invalid. Run `shaseo hub login <origin>` to replace it.",
   );
 }

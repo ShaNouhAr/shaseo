@@ -302,7 +302,7 @@ const manifests = {
     public: null,
   },
   file_history: {
-    // OTTO(file-history)
+    // SHASEO(file-history)
     kind: "file_history",
     supportedHosts: ["main", "explorer"],
     showCloseButton: true,

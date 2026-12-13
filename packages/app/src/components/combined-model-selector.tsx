@@ -45,7 +45,7 @@ interface CombinedModelSelectorProps {
   onSelect: (provider: AgentProvider, modelId: string) => void;
   isLoading: boolean;
   profiles?: AgentProfilePicker | null;
-  roleSelectionLabel?: string; // OTTO(role-pickers): identify the bound role alongside its concrete model.
+  roleSelectionLabel?: string; // SHASEO(role-pickers): identify the bound role alongside its concrete model.
   onApplyProfile?: (profileId: string) => void;
   onEditProfiles?: () => void;
   onCreateProfile?: (seed: AgentProfileSeed) => Promise<AgentProfile | null> | void;
@@ -82,7 +82,7 @@ interface CombinedModelSelectorProps {
   };
 }
 
-// OTTO(role-pickers): preserve the full accessible model name for ordinary selections.
+// SHASEO(role-pickers): preserve the full accessible model name for ordinary selections.
 function modelLabels(
   role: string | undefined,
   browser: { triggerLabel: string; selectedModelLabel: string },
@@ -128,7 +128,7 @@ function DesktopCombinedModelSelector({
 }: CombinedModelSelectorProps) {
   const anchorRef = useRef<View>(null);
   const [isOpen, setIsOpen] = useState(false);
-  // OTTO(role-pickers): trigger and accessible labels carry the bound role name.
+  // SHASEO(role-pickers): trigger and accessible labels carry the bound role name.
   const labels = modelLabels(
     roleSelectionLabel,
     useSelectedModelLabels({ providers, selectedProvider, selectedModel, isLoading }),
@@ -226,7 +226,7 @@ function CompactCombinedModelSelector({
   const { t } = useTranslation();
   const anchorRef = useRef<View>(null);
   const [isOpen, setIsOpen] = useState(false);
-  // OTTO(role-pickers): trigger and accessible labels carry the bound role name.
+  // SHASEO(role-pickers): trigger and accessible labels carry the bound role name.
   const labels = modelLabels(
     roleSelectionLabel,
     useSelectedModelLabels({ providers, selectedProvider, selectedModel, isLoading }),

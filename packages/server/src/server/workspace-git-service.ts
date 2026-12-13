@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
-import { forgeStatusErrorMessage } from "./otto/forge-error.js"; // OTTO(forge-errors): actionable PR lookup failures.
+import { forgeStatusErrorMessage } from "./shaseo/forge-error.js"; // SHASEO(forge-errors): actionable PR lookup failures.
 import { readFile, stat } from "node:fs/promises";
-import type { GitFetchPreferences } from "@getpaseo/plugin/otto/workspace-git"; // OTTO(git-fetch)
+import type { GitFetchPreferences } from "@getpaseo/plugin/shaseo/workspace-git"; // SHASEO(git-fetch)
 import { basename, dirname, join, resolve } from "node:path";
 import { LRUCache } from "lru-cache";
 import { CheckoutDiffCache } from "./checkout-diff-cache.js";
@@ -372,7 +372,7 @@ export type WorkspaceGitBranchSuggestion = BranchSuggestion;
 export type WorkspaceGitWorktreeInfo = PaseoWorktreeInfo;
 
 export type WorkspaceGitSnapshotOptions = {
-  queueIfBusy?: boolean; // OTTO(diff-base): explicit metadata writes must outlive an in-flight read.
+  queueIfBusy?: boolean; // SHASEO(diff-base): explicit metadata writes must outlive an in-flight read.
 } & (
   | {
       force?: false;
@@ -626,7 +626,7 @@ interface WorkspaceGitServiceOptions {
   worktreesRoot?: string;
   fileObserver?: FileObserver;
   deps?: Partial<WorkspaceGitServiceDependencies>;
-  ottoFetchPolicy?: GitFetchPreferences; // OTTO(git-fetch): resolved from the owning host before observations start.
+  shaseoFetchPolicy?: GitFetchPreferences; // SHASEO(git-fetch): resolved from the owning host before observations start.
   /** How long a workspace target outlives its last listener; 0 releases it immediately. */
   releaseGraceMs?: number;
 }
@@ -897,8 +897,8 @@ function resolveWorkspaceGitServiceDeps(
 }
 
 export class WorkspaceGitServiceImpl implements WorkspaceGitService {
-  // OTTO(git-fetch): manual fetches of unobserved checkouts share one run per common Git directory.
-  private readonly ottoManualFetches = new Map<string, Promise<WorkspaceGitFetchResult>>();
+  // SHASEO(git-fetch): manual fetches of unobserved checkouts share one run per common Git directory.
+  private readonly shaseoManualFetches = new Map<string, Promise<WorkspaceGitFetchResult>>();
   private readonly logger: pino.Logger;
   private readonly paseoHome: string;
   private readonly worktreesRoot: string | undefined;
@@ -1241,7 +1241,7 @@ export class WorkspaceGitServiceImpl implements WorkspaceGitService {
         : {}),
       ...(options.ignoreWhitespace === true ? { ignoreWhitespace: true } : {}),
       ...(options.includeStructured === true ? { includeStructured: true } : {}),
-      ...(options.includeStructuralSource ? { includeStructuralSource: true } : {}), // OTTO(structural-diff)
+      ...(options.includeStructuralSource ? { includeStructuralSource: true } : {}), // SHASEO(structural-diff)
     };
   }
 
@@ -3973,7 +3973,7 @@ export class WorkspaceGitServiceImpl implements WorkspaceGitService {
       refreshWorktree: true,
       includeForge: options?.includeForge ?? true,
       reason: options?.reason ?? defaultReason,
-      queueIfBusy: (force && options?.afterInFlight === true) || options?.queueIfBusy === true, // OTTO(diff-base)
+      queueIfBusy: (force && options?.afterInFlight === true) || options?.queueIfBusy === true, // SHASEO(diff-base)
       movedRemoteRefs: new Set(),
     };
   }
@@ -4719,7 +4719,7 @@ export class WorkspaceGitServiceImpl implements WorkspaceGitService {
     }
   }
 
-  // OTTO(git-fetch): explicit requests need no observer. Observed repositories go through
+  // SHASEO(git-fetch): explicit requests need no observer. Observed repositories go through
   // Paseo's background fetch state machine; unobserved checkouts fetch once, then refresh.
   async fetchWorkspace(cwd: string): Promise<void> {
     this.assertNotDisposed();
@@ -4733,22 +4733,22 @@ export class WorkspaceGitServiceImpl implements WorkspaceGitService {
       await this.runRepoFetch(target);
       return;
     }
-    let pending = this.ottoManualFetches.get(commonRoot);
+    let pending = this.shaseoManualFetches.get(commonRoot);
     if (!pending) {
       pending = this.deps
         .runGitFetch(
           directory,
           { onRefSnapshot: () => {} },
-          createRunGitCommand("otto-manual-fetch"),
+          createRunGitCommand("shaseo-manual-fetch"),
         )
-        .finally(() => this.ottoManualFetches.delete(commonRoot));
-      this.ottoManualFetches.set(commonRoot, pending);
+        .finally(() => this.shaseoManualFetches.delete(commonRoot));
+      this.shaseoManualFetches.set(commonRoot, pending);
     }
     const result = await pending;
     await this.getSnapshot(directory, {
       force: true,
       includeForge: false,
-      reason: "otto-manual-fetch",
+      reason: "shaseo-manual-fetch",
     });
     if (result.error)
       throw new Error("Git fetch did not finish successfully.", { cause: result.error });
@@ -5501,7 +5501,7 @@ async function loadForgeSnapshot(options: {
     // The auth probe succeeded, so a failure here is a command error, not an
     // auth problem — surface it as an error while keeping features enabled.
     return buildForgeSnapshot("authenticated", null, {
-      message: forgeStatusErrorMessage(error), // OTTO(forge-errors): keep command dumps in host diagnostics.
+      message: forgeStatusErrorMessage(error), // SHASEO(forge-errors): keep command dumps in host diagnostics.
     });
   }
 }

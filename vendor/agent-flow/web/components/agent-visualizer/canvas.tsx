@@ -37,8 +37,8 @@ interface CanvasProps {
   onAgentClick: (agentId: string | null) => void
   onAgentHover: (agentId: string | null) => void
   onAgentDrag: (agentId: string, x: number, y: number) => void
-  /** OTTO PATCH (OTTO-PATCHES.md): optional — the right-click menu was removed
-   * from Otto's embed, so no callback is passed. Right-click still calls
+  /** SHASEO PATCH (SHASEO-PATCHES.md): optional — the right-click menu was removed
+   * from Shaseo's embed, so no callback is passed. Right-click still calls
    * preventDefault (use-canvas-interaction) to swallow the browser's menu. */
   onContextMenu?: (e: React.MouseEvent, type: 'agent' | 'edge' | 'canvas', id?: string) => void
   onToolCallClick?: (toolCallId: string | null) => void
@@ -46,12 +46,12 @@ interface CanvasProps {
   onDiscoveryClick?: (discoveryId: string | null) => void
   selectedDiscoveryId?: string | null
   showCostOverlay?: boolean
-  /** OTTO PATCH (see OTTO-PATCHES.md): host-toggleable render layers plus the
+  /** SHASEO PATCH (see SHASEO-PATCHES.md): host-toggleable render layers plus the
    * agent-node silhouette. Omitted keys (and an omitted object) keep every
    * layer on and the node shape at its historical hexagon. */
   renderOptions?: { bloom?: boolean; nodeGlow?: boolean; stars?: boolean; backdrop?: boolean; nodeShape?: NodeShape; contextDisplay?: ContextDisplay }
-  /** OTTO PATCH (see OTTO-PATCHES.md): auto-fit framing profile. Omitted keys
-   * keep the tab-tuned defaults; Otto's PIP sends a tighter profile because the
+  /** SHASEO PATCH (see SHASEO-PATCHES.md): auto-fit framing profile. Omitted keys
+   * keep the tab-tuned defaults; Shaseo's PIP sends a tighter profile because the
    * shared constants were tuned for a full-tab viewport. */
   cameraFraming?: CameraFramingConfig
 }
@@ -140,7 +140,7 @@ export function AgentCanvas({
 
   // ─── Setup ──────────────────────────────────────────────────────────────
 
-  // OTTO PATCH (see OTTO-PATCHES.md): dimensions the depth-particle field was
+  // SHASEO PATCH (see SHASEO-PATCHES.md): dimensions the depth-particle field was
   // last laid out against, so a resize can remap star positions proportionally
   // instead of letting the draw loop's wrap logic collapse them (below).
   const particleDimsRef = useRef({ width: dimensions.width, height: dimensions.height })
@@ -153,7 +153,7 @@ export function AgentCanvas({
   // eslint-disable-next-line react-hooks/exhaustive-deps -- particles created once, resized by draw loop
   }, [])
 
-  // OTTO PATCH (see OTTO-PATCHES.md): keep the star field filling the pane on
+  // SHASEO PATCH (see SHASEO-PATCHES.md): keep the star field filling the pane on
   // resize. The field's extent is proportional to width/height (createDepth-
   // Particles spans [-w*0.5, w*1.5]; updateDepthParticles wraps against the
   // live w/h). Shrinking the pane makes width*1.5 tiny, so the wrap snaps every
@@ -215,7 +215,7 @@ export function AgentCanvas({
   const drawRef = useRef<(timestamp: number) => void>(() => {})
 
   const draw = useCallback((timestamp: number) => {
-    // OTTO PATCH (OTTO-PATCHES.md): stop drawing while off screen.
+    // SHASEO PATCH (SHASEO-PATCHES.md): stop drawing while off screen.
     if (isRenderPaused()) { animationRef.current = 0; return }
     animationRef.current = requestAnimationFrame((ts) => drawRef.current(ts))
 
@@ -244,7 +244,7 @@ export function AgentCanvas({
         simTime, pauseAutoFit, dimensions, onAgentDrag,
         isDragging, renderOptions,
       } = drawPropsRef.current
-      // OTTO PATCH: host-toggleable render layers (default all on) + node shape
+      // SHASEO PATCH: host-toggleable render layers (default all on) + node shape
       const showBloom = renderOptions?.bloom !== false
       const showNodeGlow = renderOptions?.nodeGlow !== false
       const showStars = renderOptions?.stars !== false
@@ -355,7 +355,7 @@ export function AgentCanvas({
 
       ctx.restore()
 
-      // OTTO PATCH (OTTO-PATCHES.md): the cost summary panel moved to the DOM
+      // SHASEO PATCH (SHASEO-PATCHES.md): the cost summary panel moved to the DOM
       // (cost-panel.tsx) to match the Files panel; only the on-node cost pills
       // (drawCostLabels, above) still draw on the canvas.
       if (showBloom && bloomRef.current) bloomRef.current.apply(canvas, ctx)

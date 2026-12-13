@@ -1,5 +1,5 @@
 #!/usr/bin/env npx tsx
-// OTTO(identity): password changes suggest the installed Otto command.
+// SHASEO(identity): password changes suggest the installed Shaseo command.
 
 import assert from "node:assert";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";

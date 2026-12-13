@@ -13,12 +13,12 @@ import { getCM, vim } from "@replit/codemirror-vim";
 import type { WorkspaceFileLocation } from "@/workspace/file-open";
 import type { FileEditorModel } from "./model";
 import { editorBaseExtensions, editorTheme, type EditorVisualTheme } from "./extensions.web";
-import { editorLocationSelection } from "@/otto/editor/code/navigation"; // OTTO(editor)
-import { editorFindTarget } from "@/otto/editor/code/find-bridge"; // OTTO(editor)
-import { isMarkdownPath } from "@/otto/editor/markdown/markdown-path"; // OTTO(editor)
+import { editorLocationSelection } from "@/shaseo/editor/code/navigation"; // SHASEO(editor)
+import { editorFindTarget } from "@/shaseo/editor/code/find-bridge"; // SHASEO(editor)
+import { isMarkdownPath } from "@/shaseo/editor/markdown/markdown-path"; // SHASEO(editor)
 
 interface FileEditorViewProps {
-  ottoExtensions?: Extension; // OTTO(editor): owned semantic extensions; the Paseo model still owns the file.
+  shaseoExtensions?: Extension; // SHASEO(editor): owned semantic extensions; the Paseo model still owns the file.
   model: FileEditorModel;
   filename: string;
   location: WorkspaceFileLocation;
@@ -35,7 +35,7 @@ const languageCompartment = new Compartment();
 const wrappingCompartment = new Compartment();
 const themeCompartment = new Compartment();
 const vimCompartment = new Compartment();
-const ottoCompartment = new Compartment(); // OTTO(editor)
+const shaseoCompartment = new Compartment(); // SHASEO(editor)
 
 /** Markdown is prose, so its paragraphs wrap; code keeps its lines. */
 const WRAPPED_EXTENSIONS = new Set(["md", "markdown"]);
@@ -46,7 +46,7 @@ function wrappingForFile(filename: string) {
 }
 
 export function FileEditorView({
-  ottoExtensions, // OTTO(editor)
+  shaseoExtensions, // SHASEO(editor)
   model,
   filename,
   location,
@@ -68,8 +68,8 @@ export function FileEditorView({
     vimEnabled,
     content: snapshot.content,
     onReady,
-    ottoExtensions,
-  }); // OTTO(editor)
+    shaseoExtensions,
+  }); // SHASEO(editor)
   const onCursorChangeRef = useRef(onCursorChange);
   onCursorChangeRef.current = onCursorChange;
 
@@ -82,13 +82,13 @@ export function FileEditorView({
         doc: values.content,
         extensions: [
           vimCompartment.of(values.vimEnabled ? vim() : []),
-          ottoCompartment.of(values.ottoExtensions ?? []), // OTTO(editor)
+          shaseoCompartment.of(values.shaseoExtensions ?? []), // SHASEO(editor)
           find.extension,
           editorFindTarget.of((editor) => {
             find.open(editor);
             return true;
-          }), // OTTO(editor): registry commands use Paseo's query and focus owner.
-          ...editorBaseExtensions(() => void values.model.save(), !values.ottoExtensions), // OTTO(editor)
+          }), // SHASEO(editor): registry commands use Paseo's query and focus owner.
+          ...editorBaseExtensions(() => void values.model.save(), !values.shaseoExtensions), // SHASEO(editor)
           languageCompartment.of(getLanguageForFile(values.filename)?.extension ?? []),
           wrappingCompartment.of(wrappingForFile(values.filename)),
           themeCompartment.of(editorTheme(values.theme)),
@@ -119,8 +119,8 @@ export function FileEditorView({
   }, [find]);
 
   useEffect(() => {
-    viewRef.current?.dispatch({ effects: ottoCompartment.reconfigure(ottoExtensions ?? []) });
-  }, [ottoExtensions]); // OTTO(editor): one extension seam, no parallel document/save owner.
+    viewRef.current?.dispatch({ effects: shaseoCompartment.reconfigure(shaseoExtensions ?? []) });
+  }, [shaseoExtensions]); // SHASEO(editor): one extension seam, no parallel document/save owner.
 
   useEffect(() => {
     const view = viewRef.current;
@@ -143,7 +143,7 @@ export function FileEditorView({
       lineEnd: location.lineEnd,
       columnStart: location.columnStart,
       columnEnd: location.columnEnd,
-    }); // OTTO(editor)
+    }); // SHASEO(editor)
     view.dispatch({
       selection,
       effects: EditorView.scrollIntoView(selection.anchor, { y: "center" }),
@@ -154,7 +154,7 @@ export function FileEditorView({
     location.columnStart,
     location.columnEnd,
     navigationRevision,
-  ]); // OTTO(editor)
+  ]); // SHASEO(editor)
 
   useEffect(() => {
     viewRef.current?.dispatch({
@@ -192,13 +192,13 @@ export function FileEditorView({
       <div
         ref={hostRef}
         data-pmono=""
-        data-otto-editor-language={isMarkdownPath(filename) ? "markdown" : "code"} // OTTO(editor): scope registry shortcuts to the focused source content.
+        data-shaseo-editor-language={isMarkdownPath(filename) ? "markdown" : "code"} // SHASEO(editor): scope registry shortcuts to the focused source content.
         data-testid="file-source-editor"
         aria-label={`Source editor for ${filename}`}
         style={HOST_STYLE}
       />
-      <FileFind model={find} editor={viewRef} shortcutsManaged={Boolean(ottoExtensions)} />
-      {/* OTTO(editor): no hardcoded shortcut after unassignment. */}
+      <FileFind model={find} editor={viewRef} shortcutsManaged={Boolean(shaseoExtensions)} />
+      {/* SHASEO(editor): no hardcoded shortcut after unassignment. */}
     </div>
   );
 }

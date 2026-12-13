@@ -8,7 +8,7 @@ export type KeyboardFocusScope =
   | "editable"
   | "browser"
   | "code-editor"
-  | "markdown-editor" // OTTO(editor): focus in the file editor's source content
+  | "markdown-editor" // SHASEO(editor): focus in the file editor's source content
   | "other";
 
 /** The live focus and platform state a key press arrives with. */

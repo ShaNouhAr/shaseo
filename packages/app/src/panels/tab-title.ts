@@ -65,7 +65,7 @@ export function readTabTitle({ serverId, workspaceId, target }: TabTitleInput): 
     case "file":
       return fileTabLabel(target.path);
     case "file_history":
-      return `History: ${fileTabLabel(target.path)}`; // OTTO(file-history)
+      return `History: ${fileTabLabel(target.path)}`; // SHASEO(file-history)
     case "working_diff":
       return i18n.t("panels.diff.diffLabel");
     case "plugin":

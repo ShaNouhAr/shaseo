@@ -22,11 +22,11 @@ export { FileFindModel } from "./model.web";
 export function FileFind({
   model,
   editor,
-  shortcutsManaged = false, // OTTO(editor): registry + owned keymap already handle the focused source.
+  shortcutsManaged = false, // SHASEO(editor): registry + owned keymap already handle the focused source.
 }: {
   model: FileFindModel;
   editor: RefObject<EditorView | null>;
-  shortcutsManaged?: boolean; // OTTO(editor)
+  shortcutsManaged?: boolean; // SHASEO(editor)
 }) {
   const { t } = useTranslation();
   const state = useSyncExternalStore(model.subscribe, model.getSnapshot, model.getSnapshot);
@@ -35,14 +35,14 @@ export function FileFind({
   const active = useRetainedPanelActive();
   useEffect(() => {
     if (state.open) widget.current?.focus();
-  }, [state.open, state.focusRevision]); // OTTO(editor): commands can reopen an already visible query.
+  }, [state.open, state.focusRevision]); // SHASEO(editor): commands can reopen an already visible query.
   // RN Web hands the underlying DOM element to a View ref; the model measures it.
   const setWidgetNode = useCallback(
     (node: ViewInstance | null) => model.setWidgetNode(node as unknown as HTMLElement | null),
     [model],
   );
   useEffect(() => {
-    if (!isInteractive || !active || shortcutsManaged) return; // OTTO(editor)
+    if (!isInteractive || !active || shortcutsManaged) return; // SHASEO(editor)
     function onKeyDown(event: KeyboardEvent) {
       if (event.defaultPrevented || hasActiveOverlay() || isImeComposingKeyboardEvent(event))
         return;
@@ -54,7 +54,7 @@ export function FileFind({
     }
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
-  }, [active, editor, isInteractive, model, shortcutsManaged]); // OTTO(editor)
+  }, [active, editor, isInteractive, model, shortcutsManaged]); // SHASEO(editor)
 
   const replace = useMemo(
     () =>

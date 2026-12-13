@@ -1,4 +1,4 @@
-// OTTO(storage): browser fixtures seed the physical Otto storage keys.
+// SHASEO(storage): browser fixtures seed the physical Shaseo storage keys.
 import { expect, test } from "../support/fixtures";
 import type { Page } from "@playwright/test";
 import { openSettingsSection } from "../support/helpers/settings";
@@ -42,7 +42,7 @@ test("keeps settings usable while editing code and interface font families", asy
 test("opens settings with defaults when a malformed font was already saved", async ({ page }) => {
   await page.addInitScript(() => {
     localStorage.setItem(
-      "@otto:app-settings",
+      "@shaseo:app-settings",
       JSON.stringify({ monoFontFamily: "'foo", uiFontFamily: '"foo' }),
     );
   });
@@ -69,9 +69,9 @@ test("upgrades Shaseo 0.9 settings without losing supported choices or dormant S
     openInSidePane: { explorerChanges: true, chatFiles: true, brain: true },
   };
   await page.addInitScript((settings) => {
-    if (!sessionStorage.getItem("otto-upgrade-fixture-seeded")) {
-      localStorage.setItem("@otto:app-settings", JSON.stringify(settings));
-      sessionStorage.setItem("otto-upgrade-fixture-seeded", "1");
+    if (!sessionStorage.getItem("shaseo-upgrade-fixture-seeded")) {
+      localStorage.setItem("@shaseo:app-settings", JSON.stringify(settings));
+      sessionStorage.setItem("shaseo-upgrade-fixture-seeded", "1");
     }
   }, previous);
   await openAppearance(page);
@@ -84,14 +84,16 @@ test("upgrades Shaseo 0.9 settings without losing supported choices or dormant S
   await setFontFamily(page, "Code font family", "Consolas, monospace");
   await expect
     .poll(() =>
-      page.evaluate(() => JSON.parse(localStorage.getItem("@otto:app-settings") ?? "null")),
+      page.evaluate(() => JSON.parse(localStorage.getItem("@shaseo:app-settings") ?? "null")),
     )
     .toMatchObject({
       ...previous,
       monoFontFamily: "Consolas, monospace",
     });
   await expect
-    .poll(() => page.evaluate(() => localStorage.getItem("@otto:pre-0.10/%40otto%3Aapp-settings")))
+    .poll(() =>
+      page.evaluate(() => localStorage.getItem("@shaseo:pre-0.10/%40shaseo%3Aapp-settings")),
+    )
     .toBe(JSON.stringify(previous));
   await page.reload();
   await expect(page.getByRole("textbox", { name: "Code font family" })).toHaveValue(

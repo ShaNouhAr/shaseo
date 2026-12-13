@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # FORK(web-pages): builds the static Shaseo web app and publishes it on the repository's GitHub Pages
-# (https://<owner>.github.io/<repo>/), the default target of pairing links (OTTO_APP_BASE_URL). The
+# (https://<owner>.github.io/<repo>/), the default target of pairing links (SHASEO_APP_BASE_URL). The
 # app holds no data and talks only to the daemon, directly or through the relay named in the link.
 #
 # Usage: fork/web/publish-pages.sh            (from the repository, committed tree; needs gh auth)

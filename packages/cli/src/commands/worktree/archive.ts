@@ -63,7 +63,7 @@ export async function runArchiveCommandWithDeps(
     const error: CommandError = {
       code: "MISSING_WORKTREE_NAME",
       message: "Worktree name is required",
-      // OTTO(identity)
+      // SHASEO(identity)
       details: "Usage: shaseo worktree archive <name>",
     };
     throw error;
@@ -78,7 +78,7 @@ export async function runArchiveCommandWithDeps(
     const error: CommandError = {
       code: "DAEMON_NOT_RUNNING",
       message: `Cannot connect to daemon at ${host}: ${message}`,
-      // OTTO(identity)
+      // SHASEO(identity)
       details: "Start the daemon with: shaseo daemon start",
     };
     throw error;
@@ -155,7 +155,7 @@ async function resolveWorktreePath(
     const error: CommandError = {
       code: "WORKTREE_NOT_FOUND",
       message: `Worktree not found: ${name}`,
-      // OTTO(identity)
+      // SHASEO(identity)
       details: 'Use "shaseo worktree ls" to list available worktrees',
     };
     throw error;

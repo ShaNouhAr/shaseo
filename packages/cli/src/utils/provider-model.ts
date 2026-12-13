@@ -29,7 +29,7 @@ export function resolveProviderAndModel(
       code: "MISSING_PROVIDER",
       message: "Provider is required",
       details:
-        // OTTO(identity)
+        // SHASEO(identity)
         "Pass --provider <provider> or --provider <provider>/<model>. Use `shaseo provider ls` to see providers and `shaseo provider models <provider>` to see models.",
     };
     throw error;

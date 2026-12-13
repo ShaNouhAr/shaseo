@@ -8,7 +8,7 @@ const ALL_FOCUS_SCOPES: readonly KeyboardFocusScope[] = [
   "editable",
   "browser",
   "code-editor",
-  "markdown-editor", // OTTO(editor)
+  "markdown-editor", // SHASEO(editor)
   "other",
 ];
 
@@ -16,7 +16,7 @@ const EDITABLE_FOCUS_SCOPES: ReadonlySet<KeyboardFocusScope> = new Set([
   "message-input",
   "editable",
   "code-editor",
-  "markdown-editor", // OTTO(editor): the file editor types text like any input
+  "markdown-editor", // SHASEO(editor): the file editor types text like any input
 ]);
 
 /** Every field narrows the clause; an absent field matches anything. */

@@ -17,7 +17,7 @@ import type { AgentProfile } from "@getpaseo/protocol/messages";
 import type { TailscaleNetwork } from "../listeners.js";
 
 interface TestPaseoDaemonOptions {
-  // OTTO(paseo-version): product and plugin API versions are independent.
+  // SHASEO(paseo-version): product and plugin API versions are independent.
   pluginApiVersion?: string;
   daemonVersion?: string;
   desktopManaged?: boolean;

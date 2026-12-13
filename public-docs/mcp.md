@@ -6,7 +6,7 @@ order: 30
 category: Orchestration
 ---
 
-<!-- OTTO(website): retain Shaseo public site and manual content. -->
+<!-- SHASEO(website): retain Shaseo public site and manual content. -->
 
 # Shaseo MCP
 
@@ -24,7 +24,7 @@ Depending on the provider, Shaseo delivers tools through its native tool interfa
 ## Limit Shaseo tools by provider
 
 Use provider policies when different agent profiles should receive different Shaseo tools. Enable
-tool injection globally, then add `ottoTools` to the exact provider IDs you launch:
+tool injection globally, then add `shaseoTools` to the exact provider IDs you launch:
 
 ```json
 {
@@ -45,14 +45,14 @@ tool injection globally, then add `ottoTools` to the exact provider IDs you laun
       "codex-worker": {
         "extends": "codex",
         "label": "Codex Worker",
-        "ottoTools": {
+        "shaseoTools": {
           "disabledTools": ["create_chat", "send_chat_prompt", "delete_chat"]
         }
       },
       "codex-isolated": {
         "extends": "codex",
         "label": "Codex Isolated",
-        "ottoTools": {
+        "shaseoTools": {
           "enabled": false
         }
       }
@@ -64,7 +64,7 @@ tool injection globally, then add `ottoTools` to the exact provider IDs you laun
 Run `shaseo reload` after editing `~/.shaseo/config.json`, then start a new agent or reload an
 existing one. A running session keeps the catalog it received at launch.
 
-Omitting `ottoTools` enables the complete catalog. Set `enabled` to `false` to remove the catalog,
+Omitting `shaseoTools` enables the complete catalog. Set `enabled` to `false` to remove the catalog,
 or list exact tool IDs in `disabledTools` to remove selected tools. Custom profiles do not inherit
 this policy from `extends`; configure each custom provider ID separately.
 
@@ -157,11 +157,11 @@ Personalities are also spawned through `create_chat` (its `agentProfile` argumen
 
 ### Worktrees
 
-| Tool               | Function                                                                        |
-| ------------------ | ------------------------------------------------------------------------------- |
-| `list_worktrees`   | List Shaseo-managed git worktrees for a repository.                             |
-| `create_worktree`  | Create an Shaseo-managed git worktree from a branch, base branch, or GitHub PR. |
-| `archive_worktree` | Delete an Shaseo-managed git worktree.                                          |
+| Tool               | Function                                                                       |
+| ------------------ | ------------------------------------------------------------------------------ |
+| `list_worktrees`   | List Shaseo-managed git worktrees for a repository.                            |
+| `create_worktree`  | Create a Shaseo-managed git worktree from a branch, base branch, or GitHub PR. |
+| `archive_worktree` | Delete a Shaseo-managed git worktree.                                          |
 
 ### Permissions
 

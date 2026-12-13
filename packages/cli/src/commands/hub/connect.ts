@@ -50,7 +50,7 @@ export async function runHubConnect(
     ) {
       await daemon.disconnectHub(false).catch(() => undefined);
       throw new Error(
-        // OTTO(identity)
+        // SHASEO(identity)
         "The daemon did not honor the requested Hub access. Update Shaseo before connecting it.",
       );
     }

@@ -491,7 +491,7 @@ export class DaemonSession {
         type: "diagnostics.response",
         payload: {
           requestId: msg.requestId,
-          // OTTO(identity)
+          // SHASEO(identity)
           diagnostic: `Shaseo diagnostics\n  Error: ${
             error instanceof Error ? error.message : String(error)
           }`,

@@ -1,4 +1,4 @@
-// OTTO(identity): product name values are Otto.
+// SHASEO(identity): product name values are Shaseo.
 import { en, type TranslationResources } from "./en";
 import { pluginSettings } from "./plugin-settings";
 
@@ -353,7 +353,7 @@ export const es: TranslationResources = {
     loading: "Cargando...",
     loadFailed: "No se pudieron cargar los agentes archivados: {{message}}",
   },
-  // OTTO(history): the fork keeps the History screen Paseo 0.21 removed, with its strings.
+  // SHASEO(history): the fork keeps the History screen Paseo 0.21 removed, with its strings.
   agentList: {
     fallbackTitle: "Nueva sesión",
     dateSections: {
@@ -382,7 +382,7 @@ export const es: TranslationResources = {
       archive: "Archivo",
     },
   },
-  // OTTO(history)
+  // SHASEO(history)
   sessions: {
     title: "Historial",
     empty: "Aún no hay sesiones",
@@ -1093,7 +1093,7 @@ export const es: TranslationResources = {
           mergePrNoGithub:
             "FusionarPRno está disponible en este momento porqueGitHubno está conectado",
           archiveNotWorktree:
-            "El archivo no está disponible aquí porque este espacio de trabajo no se creó como un árbol de trabajoOtto",
+            "El archivo no está disponible aquí porque este espacio de trabajo no se creó como un árbol de trabajoShaseo",
           mergePrNoForge:
             "Fusionar {{noun}} no está disponible en este momento porque {{brand}} no está conectado",
           mergePrMissing:
@@ -1683,7 +1683,7 @@ export const es: TranslationResources = {
       close: "Cerrar ventana",
     },
     quitting: {
-      title: "Saliendo deOtto...",
+      title: "Saliendo deShaseo...",
       detail: "Deteniendo el demonio local.",
     },
     daemon: {
@@ -1698,7 +1698,7 @@ export const es: TranslationResources = {
       },
       management: {
         title: "Administrar demonio incorporado",
-        hint: "Deje que Otto inicie y detenga el demonio incorporado",
+        hint: "Deje que Shaseo inicie y detenga el demonio incorporado",
         pauseTitle: "Pausar el demonio incorporado",
         pauseMessage:
           "Esto detendrá el demonio incorporado inmediatamente. Se detendrán los agentes en ejecución y los terminales conectados al demonio integrado.",
@@ -1706,12 +1706,12 @@ export const es: TranslationResources = {
         registrationFailed:
           "Built-in daemon started, but Shaseo could not save the localhost connection. Toggle daemon management off and on again, or add localhost manually.",
         pausedStopFailed:
-          "La gestión del demonio integrado se pausó, pero Otto no pudo detener el demonio.",
+          "La gestión del demonio integrado se pausó, pero Shaseo no pudo detener el demonio.",
         updateFailed: "No se puede actualizar la gestión de demonios integrada.",
       },
       keepRunning: {
         title: "Mantener el demonio en ejecución después de salir",
-        hint: "Daemonsigue ejecutándose cuando sales deOtto",
+        hint: "Daemonsigue ejecutándose cuando sales deShaseo",
       },
       logs: {
         title: "Archivo de registro",
@@ -1800,7 +1800,7 @@ export const es: TranslationResources = {
     },
     rosetta: {
       title: "Descargue la compilaciónApple Silicon",
-      runningIntel: "Estás ejecutando la compilación Intel de Otto en Rosetta en Apple Silicon.",
+      runningIntel: "Estás ejecutando la compilación Intel de Shaseo en Rosetta en Apple Silicon.",
       highCpu:
         "Esto provoca un uso elevado de la CPU. Descargue la compilaciónApple Siliconpara solucionarlo.",
       download: "Descargar",
@@ -1847,7 +1847,7 @@ export const es: TranslationResources = {
         microphone: "El estado del micrófono aún no se ha comprobado.",
       },
       testNotification: {
-        title: "Prueba de notificaciónOtto",
+        title: "Prueba de notificaciónShaseo",
         body: "Si puede ver esto, las notificaciones de escritorio funcionan.",
         notDelivered:
           "La notificación no fue entregada. Verifique Configuración del sistema> Notificaciones.",
@@ -1857,10 +1857,10 @@ export const es: TranslationResources = {
     integrations: {
       cli: {
         statusFailed: "No se puede verificar el estado de instalación deCLI.",
-        installFailed: "No se puede instalar elOttoCLI.",
+        installFailed: "No se puede instalar elShaseoCLI.",
         uninstallFailed: "No se pudo desinstalar la CLI de Shaseo.",
         keptForeign:
-          "Se conservó un comando otto que Shaseo no instaló. Elimínalo tú mismo para desinstalarlo.",
+          "Se conservó un comando shaseo que Shaseo no instaló. Elimínalo tú mismo para desinstalarlo.",
       },
     },
   },
@@ -1995,7 +1995,7 @@ export const es: TranslationResources = {
         },
       },
     },
-    title: "Bienvenido aOtto",
+    title: "Bienvenido aShaseo",
     subtitle: "Conecte su computadora para comenzar",
     actions: {
       settings: "Ajustes",
@@ -2445,7 +2445,7 @@ export const es: TranslationResources = {
       tailscaleDocsAccessibility: "Leer cómo conectarse con Tailscale",
       updateRequired: "Actualice el host para habilitar el relé desde Shaseo Desktop.",
       unavailable: "Oferta de maridaje no disponible.",
-      hint: "Escanee este código QR con Otto en su teléfono o copie el enlace a continuación.",
+      hint: "Escanee este código QR con Shaseo en su teléfono o copie el enlace a continuación.",
       securityWarning:
         "Trata este enlace de emparejamiento como una contraseña. Cualquiera que lo tenga puede acceder a este daemon.",
       passwordProtected:
@@ -2482,7 +2482,7 @@ export const es: TranslationResources = {
   serviceUrl: {
     title: "Servicio abiertoURL",
     message: "¿Abrir{{url}}?",
-    inPaseo: "EnOtto",
+    inPaseo: "EnShaseo",
     externalBrowser: "Navegador externo",
     dontAskAgain: "no vuelvas a preguntar",
   },
@@ -2898,7 +2898,7 @@ export const es: TranslationResources = {
       providers: "Proveedores",
       usage: "Uso",
       terminals: "Terminals",
-      code: "Código", // OTTO(editor)
+      code: "Código", // SHASEO(editor)
       plugins: "Plugins",
       host: "Resumen",
       daemon: "Daemon",
@@ -3078,7 +3078,7 @@ export const es: TranslationResources = {
       serviceUrls: {
         options: {
           ask: "Preguntar",
-          inApp: "EnOtto",
+          inApp: "EnShaseo",
           external: "Navegador externo",
         },
       },
@@ -3178,7 +3178,7 @@ export const es: TranslationResources = {
         downloadTo: "Descargar {{version}}",
         downloading: "Descargando...",
         installTitle: "Instalar actualización de escritorio",
-        installMessage: "Esto actualiza Otto en esta computadora.",
+        installMessage: "Esto actualiza Shaseo en esta computadora.",
         installConfirm: "Instalar actualización",
         update: "Actualizar",
         updateTo: "Actualización a{{version}}",
@@ -3469,8 +3469,8 @@ export const es: TranslationResources = {
         title: "Habilidades de orquestación",
         description: "Enseña a tus agentes a usar las herramientas de Shaseo",
         updateAvailable: "Actualización disponible",
-        updateTitle: "¿Actualizar las habilidades deOtto?",
-        uninstallTitle: "¿Desinstalar las habilidadesOtto?",
+        updateTitle: "¿Actualizar las habilidades deShaseo?",
+        uninstallTitle: "¿Desinstalar las habilidadesShaseo?",
         uninstallMessage:
           "Elimina todas las habilidades de orquestación Shaseo de ~/.agents, ~/.claude, ~/.codex y ~/.gemini/config.",
         choose: "Elegir habilidades",
@@ -3681,10 +3681,10 @@ export const es: TranslationResources = {
             "Este host no está conectado. Espere a que se conecte antes de reiniciar.",
           offlineTitle: "Hostfuera de línea",
           offlineMessage:
-            "Este anfitrión está desconectado. Otto se vuelve a conectar automáticamente; espere hasta que vuelva a estar en línea antes de reiniciar.",
+            "Este anfitrión está desconectado. Shaseo se vuelve a conectar automáticamente; espere hasta que vuelva a estar en línea antes de reiniciar.",
           requestFailedTitle: "Error",
           requestFailedMessage:
-            "No se pudo enviar la solicitud de reinicio. Otto se vuelve a conectar automáticamente; inténtelo nuevamente una vez que el host se muestre en línea.",
+            "No se pudo enviar la solicitud de reinicio. Shaseo se vuelve a conectar automáticamente; inténtelo nuevamente una vez que el host se muestre en línea.",
           closeTerminals: "Reiniciar y cerrar terminales",
           closeTerminalsHint:
             "Reinicia y además cierra todas las terminales abiertas en este host.",
@@ -3902,7 +3902,7 @@ export const es: TranslationResources = {
         newScript: "Nuevo guión",
         editScript: "Editar{{name}}",
         runAsService: "Ejecutar como servicio",
-        serviceHint: "Otto supervisa el proceso y asigna un puerto vía $PASEO_PORT",
+        serviceHint: "Shaseo supervisa el proceso y asigna un puerto vía $PASEO_PORT",
         actions: {
           add: "Agregar guión",
           edit: "Editar",
@@ -3911,7 +3911,7 @@ export const es: TranslationResources = {
       },
       metadata: {
         title: "Generación de metadatos",
-        info: "Instrucciones específicas del proyecto inyectadas en los mensajes de IA que Otto utiliza para generar metadatos; úselas para hacer cumplir las convenciones de su equipo, como la denominación de ramas, el estilo de confirmación o el formatoPR.",
+        info: "Instrucciones específicas del proyecto inyectadas en los mensajes de IA que Shaseo utiliza para generar metadatos; úselas para hacer cumplir las convenciones de su equipo, como la denominación de ramas, el estilo de confirmación o el formatoPR.",
         branchName: "Nombres de sucursales",
         branchNamePlaceholder: "Prefijo ramas con feat/ o fix/, mb/ para ramas personales",
         commitMessage: "Confirmar mensajes",

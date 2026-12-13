@@ -88,7 +88,7 @@ plus persisted per-task writes. On resume, recompute the id; skip if a non-error
 |*Yes.* This is the model.
 |===
 
-**Otto's rule:** seed the memoised result map from the persisted run before execution starts. A
+**Shaseo's rule:** seed the memoised result map from the persisted run before execution starts. A
 node whose phase is `done` resolves immediately to its recorded output; a node that is `skipped`
 resolves skipped; everything else runs.
 
@@ -128,12 +128,12 @@ Three details are load-bearing:
 double-click or a retried RPC cannot create two pending gates.
 
 *Handle the decision-arrives-first race.* A user can respond before the engine finishes
-persisting the pause. Otto already solves this in memory; the durable version needs the same
+persisting the pause. Shaseo already solves this in memory; the durable version needs the same
 buffering, persisted.
 
 *The boot path is the whole fix for indefinite gates.* Activepieces' boot-time "refill paused
 jobs" pass is a one-shot migration guarded by a Redis key, **not** a watchdog - their durable
-mechanism is a job scheduled at pause time. Otto's equivalent is simpler: a paused run is a
+mechanism is a job scheduled at pause time. Shaseo's equivalent is simpler: a paused run is a
 record nothing is driving, so the boot path only needs to stop marking it failed and restore it
 as paused. Gates *with timeouts* would need the scheduled-job equivalent.
 
@@ -145,7 +145,7 @@ misassigns answers. Key by node id and iteration from day one.
 
 The genuinely hard case, and the one no studied framework has: *the daemon restarted and the
 node's agent is still running.* Every framework surveyed assumes in-process work, so a crash
-kills it. Ours does not - Otto agents are separate processes with persisted state.
+kills it. Ours does not - Shaseo agents are separate processes with persisted state.
 
 That makes the correct behaviour *adoption*, not restart:
 
@@ -154,7 +154,7 @@ That makes the correct behaviour *adoption*, not restart:
 . Agent exists and settled → harvest its output as the node's result.
 . Agent gone → the node counts as failed, subject to its failure policy.
 
-This is strictly better than any in-process engine can offer, and it falls out of Otto's
+This is strictly better than any in-process engine can offer, and it falls out of Shaseo's
 existing architecture rather than needing new machinery.
 
 A lease with a visibility timeout is the backstop for two daemons driving one run - currently

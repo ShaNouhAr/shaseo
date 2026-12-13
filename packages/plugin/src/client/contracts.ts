@@ -75,8 +75,8 @@ interface PluginNavigableHostProps extends PluginHostProps {
       readonly workspaceId: string;
       readonly serverId?: string;
     }) => void;
-    /** OTTO(kanban): canonical app-owned project settings, bound to this surface's host. */
-    // COMPAT(ottoProjectSettingsNavigation): added in v0.10.0; remove optional after 2027-04-24.
+    /** SHASEO(kanban): canonical app-owned project settings, bound to this surface's host. */
+    // COMPAT(shaseoProjectSettingsNavigation): added in v0.10.0; remove optional after 2027-04-24.
     readonly openProjectSettings?: (input: {
       readonly projectId: string;
       readonly serverId?: string;
@@ -98,7 +98,7 @@ export interface PluginScreenLocation {
 }
 
 export interface PluginSurfaceProps extends PluginNavigableHostProps {
-  /** OTTO(plugin-activity): app visibility and retained-panel activity, owned by the app. */
+  /** SHASEO(plugin-activity): app visibility and retained-panel activity, owned by the app. */
   // COMPAT(pluginSurfaceActivity): added in v0.10.0; remove optional after 2027-04-25.
   readonly active?: boolean;
 }
@@ -154,7 +154,7 @@ export interface PluginSidebarItemContribution<Text extends PluginText = string>
   id: string;
   /** Settings row label, accessibility label, and default label for SidebarRow. */
   title: Text;
-  /** OTTO(sidebar-icons): Lucide name for this item's settings row. */
+  /** SHASEO(sidebar-icons): Lucide name for this item's settings row. */
   icon?: string;
   Component: ComponentType<PluginSidebarItemProps>;
 }

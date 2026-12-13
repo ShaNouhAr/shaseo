@@ -18,7 +18,7 @@ function parseHex(hex: string): [number, number, number] | null {
   return [hexChannel(h, 0), hexChannel(h, 2), hexChannel(h, 4)]
 }
 
-/** OTTO PATCH (OTTO-PATCHES.md): linearly blend two hex colors. `t` is the
+/** SHASEO PATCH (SHASEO-PATCHES.md): linearly blend two hex colors. `t` is the
  *  weight of `to` (0 → `from`, 1 → `to`). Used to derive a personality node's
  *  muted (idle) and vivid (thinking) tints from its identity color and to
  *  darken it into the node interior fill. Falls back to `from` if either
@@ -33,7 +33,7 @@ export function mixHex(from: string, to: string, t: number): string {
 }
 
 /** Format a token count for display (e.g. 128500 → '128k', 1000000 → '1M').
- *  OTTO PATCH (OTTO-PATCHES.md): render millions as 'M' so a 1M context budget
+ *  SHASEO PATCH (SHASEO-PATCHES.md): render millions as 'M' so a 1M context budget
  *  reads '1M' instead of '1000k'. */
 export function formatTokens(tokens: number): string {
   if (tokens >= 1_000_000) {

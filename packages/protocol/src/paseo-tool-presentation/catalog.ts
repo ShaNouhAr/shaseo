@@ -240,7 +240,7 @@ export const PASEO_TOOL_CATALOG = {
   move_chat_to_workspace: {
     label: "Move chat to workspace",
     completedLabel: "Moved chat to workspace",
-  }, // OTTO(workspace-lifecycle)
+  }, // SHASEO(workspace-lifecycle)
   list_workspaces: {
     label: "List workspaces",
     completedLabel: "Listed workspaces",
@@ -420,7 +420,7 @@ export const PASEO_TOOL_CATALOG = {
     detail: { inputOrder: ["provider"] },
   },
   list_profiles: { label: "List profiles", completedLabel: "Listed profiles" },
-  // OTTO(profile-memory): keep lesson text in the expandable detail.
+  // SHASEO(profile-memory): keep lesson text in the expandable detail.
   remember_lesson: {
     label: "Remember lesson",
     completedLabel: "Remembered lesson",
@@ -440,7 +440,7 @@ export const PASEO_TOOL_CATALOG = {
     detail: { inputOrder: ["provider", "cwd", "settings"] },
   },
 
-  // OTTO(widgets, suggested-tasks): chat tools share the canonical timeline presentation.
+  // SHASEO(widgets, suggested-tasks): chat tools share the canonical timeline presentation.
   widget_contract: { label: "Read widget contract", completedLabel: "Read widget contract" },
   show_widget: { label: "Show widget", completedLabel: "Showed widget", context: field("title") },
   suggest_task: {

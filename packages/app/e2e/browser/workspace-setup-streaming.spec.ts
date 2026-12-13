@@ -1,4 +1,4 @@
-// OTTO(identity): fixture paths and labels follow Otto's persisted identity.
+// SHASEO(identity): fixture paths and labels follow Shaseo's persisted identity.
 import { daemonTest, test, expect } from "../support/fixtures";
 import { createTempGitRepo } from "../support/helpers/workspace";
 import {
@@ -274,7 +274,7 @@ test.describe("Workspace setup streaming", () => {
       await openHomeWithProject(page, repo.path);
       await navigateToWorkspaceViaSidebar(page, workspace.id);
       await expectFailedSetupTabSeededInMainPane(page, workspace.id);
-      await expect(page.getByText(/Failed to parse otto\.json at/)).toBeVisible();
+      await expect(page.getByText(/Failed to parse shaseo\.json at/)).toBeVisible();
       await closeSetupTab(page, workspace.id);
       await clickNewChat(page);
       await expectComposerVisible(page);

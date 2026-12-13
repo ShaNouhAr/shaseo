@@ -1,7 +1,7 @@
 import { DAEMON_PERMISSIONS } from "@getpaseo/protocol/messages";
 import pino from "pino";
 import { describe, expect, test } from "vitest";
-import { z } from "zod"; // OTTO(tool-metadata)
+import { z } from "zod"; // SHASEO(tool-metadata)
 import { createAgentMcpServer } from "../mcp-server.js";
 import type { AgentManager } from "../agent-manager.js";
 import type { AgentStorage } from "../agent-storage.js";
@@ -226,11 +226,11 @@ describe("Paseo Tool Registry grouping, scope, and permission metadata", () => {
     expect([...catalog.tools.keys()]).toEqual(["speak"]);
   });
 
-  // OTTO(tool-metadata): connector tools enter the catalog without the built-in registration function.
-  test("applies permission filtering to Otto connector tools", () => {
+  // SHASEO(tool-metadata): connector tools enter the catalog without the built-in registration function.
+  test("applies permission filtering to Shaseo connector tools", () => {
     const deps = createMinimalDeps({
       callerAgentId: "agent-1",
-      ottoConnectorTools: [
+      shaseoConnectorTools: [
         {
           name: "connector_read",
           description: "Read a connector record",

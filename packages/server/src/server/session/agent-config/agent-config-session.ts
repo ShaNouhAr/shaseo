@@ -33,7 +33,7 @@ export interface AgentConfigMutationOptions {
 }
 
 export interface AgentConfigOperations {
-  selectProfile?(agentId: string, id: string): Promise<AgentProviderNotice | null>; // OTTO(agent-teams)
+  selectProfile?(agentId: string, id: string): Promise<AgentProviderNotice | null>; // SHASEO(agent-teams)
   ensureLoaded(agentId: string, options?: AgentConfigMutationOptions): Promise<void>;
   setMode(
     agentId: string,
@@ -209,10 +209,10 @@ export class AgentConfigSession {
     config: AgentConfigApply,
     options?: AgentConfigMutationOptions,
   ): Promise<AgentProviderNotice | null> {
-    if (config.ottoProfileId !== undefined) {
+    if (config.shaseoProfileId !== undefined) {
       if (!this.operations.selectProfile) throw new Error("Update the host to apply this Profile.");
-      return this.operations.selectProfile(agentId, config.ottoProfileId);
-    } // OTTO(agent-teams)
+      return this.operations.selectProfile(agentId, config.shaseoProfileId);
+    } // SHASEO(agent-teams)
     let notice: AgentProviderNotice | null = null;
 
     if (config.modelId !== undefined) {

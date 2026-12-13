@@ -1,4 +1,4 @@
-import { DiffPresentationControl, useHostDiffReview } from "@/otto/diff/preferences"; // OTTO(structural-diff)
+import { DiffPresentationControl, useHostDiffReview } from "@/shaseo/diff/preferences"; // SHASEO(structural-diff)
 import { resolveChangesPresentation } from "./changes/presentation";
 import { useCallback, useMemo, type ReactNode } from "react";
 import { Text, View } from "react-native";
@@ -203,7 +203,7 @@ function CommitDiffPanel() {
 
   return (
     <View style={styles.container} testID="commit-diff-panel">
-      {/* OTTO(structural-diff): keep the picker available in the existing review toolbar. */}
+      {/* SHASEO(structural-diff): keep the picker available in the existing review toolbar. */}
       {panelPreferences.canUseSplitLayout || files.length > 0 ? (
         <PaneContentToolbar style={styles.toolbar} testID="commit-diff-header">
           <View style={styles.toolbarActions} testID="commit-diff-toolbar">

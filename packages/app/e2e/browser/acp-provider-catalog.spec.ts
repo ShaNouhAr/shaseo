@@ -1,4 +1,4 @@
-// OTTO(storage): browser fixtures seed the physical Otto storage keys.
+// SHASEO(storage): browser fixtures seed the physical Shaseo storage keys.
 import {
   closeModelPicker,
   openModelPicker,
@@ -102,7 +102,7 @@ for (const theme of ["light", "dark"] as const) {
         (await client.getProvidersSnapshot()).entries.some((entry) => entry.provider === "hoplite"),
       ).toBe(false);
       await page.addInitScript((value) => {
-        localStorage.setItem("@otto:app-settings", JSON.stringify({ theme: value }));
+        localStorage.setItem("@shaseo:app-settings", JSON.stringify({ theme: value }));
       }, theme);
       await gotoAppShell(page);
       await openSettings(page);

@@ -172,7 +172,7 @@ export async function runHubGuidedSetup(
     });
     log.success("Deployed");
   } else {
-    // OTTO(identity)
+    // SHASEO(identity)
     reportMessage(environment, "Skipped deployment. Run `shaseo hub deploy` when ready.");
   }
 
@@ -221,7 +221,7 @@ export async function continueHubGuidedSetup(
     if (!grantExecution) {
       reportMessage(
         environment,
-        // OTTO(identity)
+        // SHASEO(identity)
         "Daemon connected with no permissions.\n\nEnable Hub automations later:\n  shaseo hub permissions grant hub.execute",
       );
     }
@@ -294,7 +294,7 @@ async function ensureDaemonConnection(
     if (permissions.includes("hub.execute") && !status.permissions.includes("hub.execute")) {
       throw new HubCommandError(
         "HUB_DAEMON_EXECUTION_NOT_ALLOWED",
-        // OTTO(identity)
+        // SHASEO(identity)
         "This daemon is connected to Hub but cannot run Hub automations. Run `shaseo hub permissions grant hub.execute`, then run Hub init again.",
       );
     }
@@ -367,7 +367,7 @@ async function waitForDaemonReady(
         if (Date.now() >= deadline) {
           throw new HubCommandError(
             "HUB_DAEMON_CONNECTION_TIMEOUT",
-            // OTTO(identity)
+            // SHASEO(identity)
             "The daemon did not connect within 60 seconds. Check `shaseo hub status`, then run Hub init again.",
           );
         }
@@ -387,7 +387,7 @@ async function resolveStarterTriggerConnections(
   const connections = availableStarterTriggerConnections(resources, repository);
   if (connections.length === 0) {
     throw new HubInitCancelledError(
-      // OTTO(identity)
+      // SHASEO(identity)
       "No Hub app connection is ready for this trigger.\nConnect GitHub, Slack, or Discord in Hub → Apps, then run `shaseo hub init` again.",
     );
   }
@@ -398,7 +398,7 @@ function reportStarterTriggerConnections(
   environment: HubGuidedSetupEnvironment,
   connections: readonly HubStarterTriggerConnection[],
 ): void {
-  // OTTO(identity)
+  // SHASEO(identity)
   const details = `${connections.map(({ label }) => label).join("\n")}\n\nOnly configured connections are shown. To add another, open Hub → Apps, then run \`shaseo hub init\` again.`;
   if (environment.prompts === undefined) {
     note(details, "Hub app connections ready for this trigger");
@@ -424,7 +424,7 @@ async function chooseStarterTriggerConnection(
   if (connection === undefined) {
     throw new HubCommandError(
       "HUB_PROVIDER_CONNECTION_INVALID",
-      // OTTO(identity)
+      // SHASEO(identity)
       "The selected Hub app connection is no longer available. Run shaseo hub init again.",
     );
   }
@@ -443,7 +443,7 @@ async function chooseStarterAgentRuntime(
   if (runtime?.mode === undefined) {
     throw new HubCommandError(
       "HUB_AGENT_RUNTIME_SELECTION_INVALID",
-      // OTTO(identity)
+      // SHASEO(identity)
       "The selected starter agent runtime is no longer available. Run shaseo hub init again.",
     );
   }
@@ -465,21 +465,21 @@ async function waitForStarterAgentProviders(
           if (providers.length > 0) return providers;
           throw new HubCommandError(
             "HUB_AGENT_RUNTIME_REQUIRED",
-            // OTTO(identity)
+            // SHASEO(identity)
             "No agent runtime with an execution mode is available from this daemon. Configure one, then run shaseo hub init again.",
           );
         }
         if (state.kind === "unavailable") {
           throw new HubCommandError(
             "HUB_AGENT_RUNTIME_REQUIRED",
-            // OTTO(identity)
+            // SHASEO(identity)
             "No usable agent runtime is available from this daemon. Configure an enabled provider with a selectable model, then run shaseo hub init again.",
           );
         }
         if (Date.now() >= deadline) {
           throw new HubCommandError(
             "HUB_AGENT_RUNTIME_TIMEOUT",
-            // OTTO(identity)
+            // SHASEO(identity)
             "Agent runtime discovery did not finish within 60 seconds. Check the daemon's provider configuration, then run shaseo hub init again.",
           );
         }
@@ -546,7 +546,7 @@ async function chooseStarterAgentMode(
 function invalidStarterAgentSelection(): HubCommandError {
   return new HubCommandError(
     "HUB_AGENT_RUNTIME_SELECTION_INVALID",
-    // OTTO(identity)
+    // SHASEO(identity)
     "The selected starter agent runtime is no longer available. Run shaseo hub init again.",
   );
 }
@@ -777,7 +777,7 @@ function requireInteractiveTerminal(
   environment: Omit<HubGuidedSetupEnvironment, "daemonTarget">,
 ): void {
   if (!(environment.isInteractive?.() ?? (process.stdin.isTTY && process.stdout.isTTY))) {
-    // OTTO(identity)
+    // SHASEO(identity)
     throw new HubCommandError("HUB_INIT_INTERACTIVE_REQUIRED", "shaseo hub init requires a TTY.");
   }
 }

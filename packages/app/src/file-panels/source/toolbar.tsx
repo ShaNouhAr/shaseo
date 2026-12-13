@@ -1,5 +1,5 @@
 import { Text, View } from "react-native";
-import type { ReactNode } from "react"; // OTTO(editor)
+import type { ReactNode } from "react"; // SHASEO(editor)
 import { StyleSheet, withUnistyles } from "react-native-unistyles";
 import { useTranslation } from "react-i18next";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
@@ -28,9 +28,9 @@ export function TextFileToolbar({
   cursor,
   vimMode,
   conflict,
-  actions, // OTTO(editor)
-  showMetadata = true, // OTTO(editor): source metadata lives in its responsive status strip.
-  modeControl, // OTTO(editor): owned three-mode control; unchanged fallback for read-only previews.
+  actions, // SHASEO(editor)
+  showMetadata = true, // SHASEO(editor): source metadata lives in its responsive status strip.
+  modeControl, // SHASEO(editor): owned three-mode control; unchanged fallback for read-only previews.
 }: {
   size: number;
   lineCount: number;
@@ -40,9 +40,9 @@ export function TextFileToolbar({
   cursor?: { line: number; column: number };
   vimMode?: string | null;
   conflict?: FileConflictAlertState | null;
-  actions?: ReactNode; // OTTO(editor): owned toolbar contribution, no extra row.
-  showMetadata?: boolean; // OTTO(editor)
-  modeControl?: ReactNode; // OTTO(editor)
+  actions?: ReactNode; // SHASEO(editor): owned toolbar contribution, no extra row.
+  showMetadata?: boolean; // SHASEO(editor)
+  modeControl?: ReactNode; // SHASEO(editor)
 }) {
   const { t } = useTranslation();
   const views = [
@@ -78,13 +78,13 @@ export function TextFileToolbar({
                     {t("panels.file.editor.lines", { count: lineCount })}
                   </Text>
                 </>
-              ) : null /* OTTO(editor) */
+              ) : null /* SHASEO(editor) */
             }
           </View>
           <View
             style={styles.status}
             accessibilityLabel={
-              editorStatus && showMetadata // OTTO(editor): the source footer owns its status label.
+              editorStatus && showMetadata // SHASEO(editor): the source footer owns its status label.
                 ? t("panels.file.editor.editorStatus", { status: editorStatus })
                 : undefined
             }
@@ -121,8 +121,8 @@ export function TextFileToolbar({
               </Text>
             ) : null}
           </View>
-          {actions /* OTTO(editor) */}
-          {modeControl /* OTTO(editor) */ ??
+          {actions /* SHASEO(editor) */}
+          {modeControl /* SHASEO(editor) */ ??
             (view && onViewChange ? (
               <SegmentedControl
                 size="sm"

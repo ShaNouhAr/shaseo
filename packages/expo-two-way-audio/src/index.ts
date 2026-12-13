@@ -1,4 +1,4 @@
 export * from "./core";
 export * from "./events";
 export * from "./hooks";
-export * from "./otto-wake-word"; // OTTO(wake-word)
+export * from "./shaseo-wake-word"; // SHASEO(wake-word)

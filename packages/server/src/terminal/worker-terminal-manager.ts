@@ -111,7 +111,7 @@ export interface TerminalCreateEnvironment {
 }
 
 interface WorkerTerminalManagerOptions {
-  getOttoPreferences?: () => import("@getpaseo/plugin/otto/terminal").TerminalPreferences; // OTTO(terminal)
+  getShaseoPreferences?: () => import("@getpaseo/plugin/shaseo/terminal").TerminalPreferences; // SHASEO(terminal)
   worker: TerminalWorkerConnection;
   /** Reconnects a surviving worker; null means it is confirmed gone or the owner stopped. */
   reconnect?: () => Promise<TerminalWorkerConnection | null>;
@@ -850,7 +850,7 @@ export function createWorkerTerminalManager(
           type: "createTerminal",
           options: {
             ...options,
-            ottoPreferences: managerOptions.getOttoPreferences?.(), // OTTO(terminal)
+            shaseoPreferences: managerOptions.getShaseoPreferences?.(), // SHASEO(terminal)
             id: terminalId,
             activityToken,
             activityUrl: terminalActivityUrl,
@@ -1012,7 +1012,7 @@ export interface StartWorkerTerminalManagerOptions {
   paseoVersion: string;
   logger: Logger;
   getTerminalActivityUrl?: () => string | null;
-  getOttoPreferences?: () => import("@getpaseo/plugin/otto/terminal").TerminalPreferences; // OTTO(terminal)
+  getShaseoPreferences?: () => import("@getpaseo/plugin/shaseo/terminal").TerminalPreferences; // SHASEO(terminal)
   requestTimeoutMs?: number;
   /**
    * When false, skip launching a fresh terminal worker until the first terminal
@@ -1211,7 +1211,9 @@ export async function startWorkerTerminalManager(
       ...(options.getTerminalActivityUrl
         ? { getTerminalActivityUrl: options.getTerminalActivityUrl }
         : {}),
-      ...(options.getOttoPreferences ? { getOttoPreferences: options.getOttoPreferences } : {}), // OTTO(terminal)
+      ...(options.getShaseoPreferences
+        ? { getShaseoPreferences: options.getShaseoPreferences }
+        : {}), // SHASEO(terminal)
       closeTerminals: closeAll,
     });
     const count = await manager.adoptTerminals();

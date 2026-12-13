@@ -171,17 +171,17 @@ reach the system through MCP tools instead - `start_run`, `get_run_status`, `wai
 == Labels: the spawn-side carrier
 
 A node's declarations reach its agent as **labels**, not as a second protocol. The per-agent
-Otto tool catalog reads them back.
+Shaseo tool catalog reads them back.
 
 [cols="1,2"]
 |===
 |Label |Carries
 
-|`otto.orchestration-run-id` |Which run this agent belongs to.
-|`otto.orchestration-policy` |`deterministic` or `autonomous`.
-|`otto.orchestration-output-fields` |The declared fields - the trigger to mint `submit_output`.
-|`otto.orchestration-tool-groups` |The node's Otto tool allowlist.
-|`otto.orchestration-query-tools` |The node's read-only lookups.
+|`shaseo.orchestration-run-id` |Which run this agent belongs to.
+|`shaseo.orchestration-policy` |`deterministic` or `autonomous`.
+|`shaseo.orchestration-output-fields` |The declared fields - the trigger to mint `submit_output`.
+|`shaseo.orchestration-tool-groups` |The node's Shaseo tool allowlist.
+|`shaseo.orchestration-query-tools` |The node's read-only lookups.
 |===
 
 This indirection is why structured output and per-node authority are provider-neutral: no
@@ -197,10 +197,10 @@ forward compatibility is the optional-field rule doing its job.
 |===
 |Path |Holds
 
-|`$OTTO_HOME/runs/{runId}.json` |One run projection each; write-heavy - saved on every change.
-|`$OTTO_HOME/orchestration-graphs/{graphId}.json` |Authored templates. Host-level because a
+|`$SHASEO_HOME/runs/{runId}.json` |One run projection each; write-heavy - saved on every change.
+|`$SHASEO_HOME/orchestration-graphs/{graphId}.json` |Authored templates. Host-level because a
 graph is generic; it binds to a workspace only at start.
-|`$OTTO_HOME/prompt-templates/` |Prompt templates and snippets.
+|`$SHASEO_HOME/prompt-templates/` |Prompt templates and snippets.
 |===
 
 == Decided, not built
@@ -266,7 +266,7 @@ sockets. **Ports land with the gate node, or the gate is built wrong.**
 
 === Run values: three scopes, opt-in both ways
 
-Otto's nodes are separate agent sessions, not handlers sharing a heap, so shared state is *text
+Shaseo's nodes are separate agent sessions, not handlers sharing a heap, so shared state is *text
 injected into a prompt*. Every scope decision is therefore a token-cost decision, which rules
 out global-by-default.
 
@@ -318,7 +318,7 @@ trace unit (`docs/references.md` §2.1).
 
 === Grading has more than one mechanism
 
-Today Otto grades with exactly one: an agent judger returning a prose verdict - the most
+Today Shaseo grades with exactly one: an agent judger returning a prose verdict - the most
 expensive, slowest and driftiest option available. The decision is that a node's acceptance test
 may be **deterministic** where the answer is checkable, and a model judge only where it is not.
 The `check` node (command + expectation, no model, ground truth rather than opinion) is the
@@ -342,7 +342,7 @@ cannot be drawn by hand. The grouping is borrowed in shape, not code, from Dify'
 need `isolation: "worktree"` per node - the existing Isolation vocabulary reused verbatim.
 
 *A richer node output.* Beyond prose and declared fields: `artifacts: ArtifactRef[]`
-(workspace paths or Otto artifact ids, passed as *references* so nothing large is inlined into
+(workspace paths or Shaseo artifact ids, passed as *references* so nothing large is inlined into
 the run record); `evidence: { command, exitCode, output }` arrives with the `check` node - the
 proof, not the claim.
 

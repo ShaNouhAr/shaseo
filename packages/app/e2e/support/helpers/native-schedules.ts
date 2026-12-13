@@ -3,8 +3,8 @@ import { nativeScheduleCapabilityFloor } from "./schedule-native-capability-floo
 
 export { expect, type Page } from "../fixtures";
 
-// OTTO(schedules): keep the original native UI journeys as explicit old-host
-// compatibility proof. Upgraded hosts use the separate Otto Schedule journeys.
+// SHASEO(schedules): keep the original native UI journeys as explicit old-host
+// compatibility proof. Upgraded hosts use the separate Shaseo Schedule journeys.
 export const test = base.extend<{ nativeScheduleFloor: void }>({
   nativeScheduleFloor: [
     async ({ page }, provide, info) => {

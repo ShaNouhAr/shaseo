@@ -1,4 +1,4 @@
-// OTTO PATCH (OTTO-PATCHES.md): absence is distinct from a provider-reported zero.
+// SHASEO PATCH (SHASEO-PATCHES.md): absence is distinct from a provider-reported zero.
 export function reportedCost(value: unknown): number | null {
   return typeof value === 'number' && Number.isFinite(value) && value >= 0 ? value : null
 }

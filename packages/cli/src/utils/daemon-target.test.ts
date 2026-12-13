@@ -1,4 +1,4 @@
-// OTTO(identity): fixtures use Otto's daemon lock filename.
+// SHASEO(identity): fixtures use Shaseo's daemon lock filename.
 import { parseHostTarget } from "@getpaseo/protocol/host-target";
 import { test, expect } from "vitest";
 import { selectDaemonTarget, describeDaemonTarget } from "./daemon-target.js";

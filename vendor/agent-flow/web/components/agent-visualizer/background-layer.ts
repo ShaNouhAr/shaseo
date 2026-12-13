@@ -2,11 +2,11 @@ import { DepthParticle } from '@/lib/agent-types'
 import { COLORS } from '@/lib/colors'
 
 const NUM_PARTICLES = 80
-// OTTO PATCH (see OTTO-PATCHES.md): a second, farther star layer — denser and
+// SHASEO PATCH (see SHASEO-PATCHES.md): a second, farther star layer — denser and
 // smaller than the near layer, giving the backdrop a two-depth parallax field.
 const NUM_FAR_PARTICLES = 150
 
-// OTTO PATCH (see OTTO-PATCHES.md): depth-of-field blur baked into the parallax
+// SHASEO PATCH (see SHASEO-PATCHES.md): depth-of-field blur baked into the parallax
 // star field, so the backdrop reads as soft/out-of-focus depth behind the crisp
 // node graph. These radii are the blur (CSS px) baked into each layer's star
 // sprite ONCE at build time — NOT a per-frame ctx.filter (see the sprite cache
@@ -23,7 +23,7 @@ const FAR_BACKDROP_BLUR_RADIUS = 0.5
 const NEAR_STAR_MAX_RADIUS = 2.0
 const FAR_STAR_MAX_RADIUS = 0.8
 
-// OTTO PATCH (see OTTO-PATCHES.md): pre-rendered soft-star sprite cache. The
+// SHASEO PATCH (see SHASEO-PATCHES.md): pre-rendered soft-star sprite cache. The
 // field used to run TWO live ctx.filter gaussian passes over ~230 particles
 // every frame — the dominant visualizer cost. Instead we bake each layer's
 // blurred star into an offscreen canvas ONCE and blit it per star with
@@ -39,7 +39,7 @@ type StarSprite = { canvas: HTMLCanvasElement; half: number; radius: number }
 let nearStarSprite: StarSprite | null = null
 let farStarSprite: StarSprite | null = null
 
-// OTTO PATCH (see OTTO-PATCHES.md): on a light stage the accent-colored stars
+// SHASEO PATCH (see SHASEO-PATCHES.md): on a light stage the accent-colored stars
 // (COLORS.holoBase) nearly vanish against the near-white void — the whole point
 // is to see stars on an almost-white background. Multiply each star's final
 // alpha by this boost (clamped to 1 at blit time) so most stars go near-opaque
@@ -99,7 +99,7 @@ export function createDepthParticles(width: number, height: number): DepthPartic
       twinkleSpeed: Math.random() * 3 + 1.6,
     })
   }
-  // OTTO PATCH: far layer — smaller stars (size 0.3–0.8 vs the near layer's
+  // SHASEO PATCH: far layer — smaller stars (size 0.3–0.8 vs the near layer's
   // 0.4–2.0), a higher brightness floor so they stay visible, and a slower
   // autonomous drift. Their camera-parallax is dialed down at draw time so this
   // "distant" layer never scrolls faster than the near layer.
@@ -145,7 +145,7 @@ export function drawBackground(
   transform: { x: number; y: number; scale: number },
   time: number,
   activeAgentPos?: { x: number; y: number; color: string },
-  // OTTO PATCH (see OTTO-PATCHES.md): false skips the void fill + spotlight
+  // SHASEO PATCH (see SHASEO-PATCHES.md): false skips the void fill + spotlight
   // (the page body behind the canvas is near-black anyway).
   showBackdrop: boolean = true,
 ): void {
@@ -166,14 +166,14 @@ export function drawBackground(
     }
   }
 
-  // Depth particles (parallax) — soft depth-of-field backdrop (OTTO PATCH).
+  // Depth particles (parallax) — soft depth-of-field backdrop (SHASEO PATCH).
   // Far layer draws first (behind), near on top. Each star is a blit of that
   // layer's pre-blurred sprite (no per-frame ctx.filter).
   drawStarLayer(ctx, particles, transform, true, time)
   drawStarLayer(ctx, particles, transform, false, time)
 }
 
-// OTTO PATCH (see OTTO-PATCHES.md): draw one star layer (near or far) by
+// SHASEO PATCH (see SHASEO-PATCHES.md): draw one star layer (near or far) by
 // blitting that layer's pre-blurred sprite once per star — no per-frame
 // ctx.filter. Passing the whole array and filtering by `far` avoids
 // re-allocating per frame.
@@ -201,7 +201,7 @@ function drawStarLayer(
     const size = far ? p.size : p.size * (0.5 + p.depth * 0.5)
     let alpha = far ? p.brightness : p.brightness * (0.5 + p.depth * 0.5)
 
-    // OTTO PATCH: twinkle — modulate alpha by a per-star sine so each star
+    // SHASEO PATCH: twinkle — modulate alpha by a per-star sine so each star
     // fades in/out independently. Multiplier swings [0.1, 1.0]: a wide swing so
     // stars sparkle brightly at peak and go nearly transparent (never fully) in
     // the trough. No-op for stars without a twinkle phase.
@@ -209,7 +209,7 @@ function drawStarLayer(
       alpha *= 0.55 + 0.45 * Math.sin(time * p.twinkleSpeed + (p.twinklePhase ?? 0))
     }
 
-    // OTTO PATCH: light-stage visibility boost (no-op on dark stages).
+    // SHASEO PATCH: light-stage visibility boost (no-op on dark stages).
     alpha = Math.min(1, alpha * STAR_ALPHA_BOOST)
 
     // Blit the layer sprite scaled to this star's size (its baked blur scales

@@ -6,7 +6,7 @@ import {
 } from "@getpaseo/protocol/search/text-match";
 import type { CommandCenterContribution } from "./contributions";
 import type { CommandCenterListMetrics } from "./list-metrics";
-import type { ChatMessageResult } from "@/otto/history/message-result"; // OTTO(chat-search)
+import type { ChatMessageResult } from "@/shaseo/history/message-result"; // SHASEO(chat-search)
 
 /** Sections pinned above every contribution section. */
 export const LEADING_SECTION_BAND = -1;
@@ -121,7 +121,7 @@ export interface CommandCenterContributionResult {
 export type CommandCenterResult =
   | CommandCenterWorkspaceResult
   | CommandCenterFileResult
-  | ChatMessageResult // OTTO(chat-search)
+  | ChatMessageResult // SHASEO(chat-search)
   | CommandCenterContributionResult;
 
 export interface CommandCenterResultSection {
@@ -273,7 +273,7 @@ function contributionSearchFields(
 
 /** How many lines of text the row draws, which decides its height. */
 function resultLineCount(result: CommandCenterResult): 1 | 2 | 3 {
-  if (result.kind === "message") return 2; // OTTO(chat-search)
+  if (result.kind === "message") return 2; // SHASEO(chat-search)
   if (result.kind === "workspace") return result.matchedAgent ? 3 : 2;
   if (result.kind === "file") return 1;
   const presentation = result.contribution.presentation;

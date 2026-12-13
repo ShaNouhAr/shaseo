@@ -46,7 +46,7 @@ export interface OwnedOperation {
 
 export interface OwnedBinaryOperation extends OwnedOperation {
   emitBinary(frame: Uint8Array): void;
-} // OTTO(browser-frames): source-owned application frames share existing proof and teardown.
+} // SHASEO(browser-frames): source-owned application frames share existing proof and teardown.
 
 export interface OwnedSubscription {
   readonly id: string;
@@ -356,14 +356,14 @@ export class SessionDelivery {
     accepts: (message: SessionOutboundMessage) => boolean,
     stop: () => void | Promise<void>,
   ): OwnedOperation {
-    return this.retainOperation(accepts, stop); // OTTO(browser-frames): keep ordinary operation semantics intact.
+    return this.retainOperation(accepts, stop); // SHASEO(browser-frames): keep ordinary operation semantics intact.
   }
 
   binaryOperation(stop: () => void | Promise<void>): OwnedBinaryOperation {
     if (!this.currentRequest?.source.modern)
       throw new Error("Host Browser streaming requires an owned-source client.");
     return this.retainOperation(() => false, stop);
-  } // OTTO(browser-frames): no legacy or broadcast fallback.
+  } // SHASEO(browser-frames): no legacy or broadcast fallback.
 
   private retainOperation(
     accepts: (message: SessionOutboundMessage) => boolean,
@@ -393,7 +393,7 @@ export class SessionDelivery {
         if (!owner.active || !source.active) return;
         this.proofs.set(frame, owner);
         this.sendBinary(source.socket, frame);
-      }, // OTTO(browser-frames): same proof boundary as owned subscriptions, scoped to this operation.
+      }, // SHASEO(browser-frames): same proof boundary as owned subscriptions, scoped to this operation.
       release: () => this.releaseOwner(owner),
     };
   }

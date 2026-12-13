@@ -13,12 +13,12 @@ import type { SurfaceBackdrop } from "@/styles/surface-backdrop";
 import { buildDraftStoreKey } from "@/stores/draft-keys";
 import { hasUnsavedDraft, useDraftStore } from "@/stores/draft-store";
 import { usePanelInstanceAttributes } from "@/panels/panel-instance-attributes";
-import { ChatTabIcon } from "@/otto/chat/identity/tab-icon"; // OTTO(chat-identity): released status artwork, without changing descriptors.
-import { useChatProfileColors } from "@/otto/chat/identity/use-profile-colors";
-import type { SpinnerColors } from "@/otto/chat/identity/palette";
+import { ChatTabIcon } from "@/shaseo/chat/identity/tab-icon"; // SHASEO(chat-identity): released status artwork, without changing descriptors.
+import { useChatProfileColors } from "@/shaseo/chat/identity/use-profile-colors";
+import type { SpinnerColors } from "@/shaseo/chat/identity/palette";
 
 export interface WorkspaceTabPresentation {
-  chatSpinnerColors?: SpinnerColors; // OTTO(chat-profile): captured identity, separate from workspace blue.
+  chatSpinnerColors?: SpinnerColors; // SHASEO(chat-profile): captured identity, separate from workspace blue.
   key: string;
   kind: WorkspaceTabDescriptor["kind"];
   label: string;
@@ -152,7 +152,7 @@ export function WorkspaceTabIcon({
 }: WorkspaceTabIconProps): ReactElement {
   const Icon = presentation.icon;
   const iconColor = active ? styles.iconActive.color : styles.iconInactive.color;
-  // OTTO(chat-identity): chat tabs show the released status artwork instead of the shared badge.
+  // SHASEO(chat-identity): chat tabs show the released status artwork instead of the shared badge.
   if (presentation.kind === "agent")
     return (
       <ChatTabIcon

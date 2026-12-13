@@ -33,7 +33,7 @@ import {
 import { HostRefusalInlineAlert } from "@/hosts/host-refusal-body";
 import { useHardwareKeyboardPresent } from "@/keyboard/availability";
 import { getConnectionHelloRejection } from "@/utils/test-daemon-connection";
-import { OTTO_DEFAULT_DAEMON_PORT } from "@getpaseo/protocol/otto/identity";
+import { SHASEO_DEFAULT_DAEMON_PORT } from "@getpaseo/protocol/shaseo/identity";
 import {
   canSwitchToForm,
   commitHost,
@@ -715,7 +715,7 @@ function DirectFormFields({
               onSelectionChange={handlePortSelectionChange}
               onFocus={fieldEvents.onFocus}
               onBlur={fieldEvents.onBlur}
-              placeholder={String(OTTO_DEFAULT_DAEMON_PORT)} /* OTTO(identity) */
+              placeholder={String(SHASEO_DEFAULT_DAEMON_PORT)} /* SHASEO(identity) */
               autoCapitalize="none"
               autoCorrect={false}
               keyboardType="number-pad"
@@ -809,7 +809,7 @@ function DirectUriFields({
           onFocus={fieldEvents.onFocus}
           onBlur={fieldEvents.onBlur}
           autoFocus={fieldEvents.autoFocus}
-          placeholder={`tcp://localhost:${OTTO_DEFAULT_DAEMON_PORT}?ssl=true`} /* OTTO(identity) */
+          placeholder={`tcp://localhost:${SHASEO_DEFAULT_DAEMON_PORT}?ssl=true`} /* SHASEO(identity) */
           autoCapitalize="none"
           autoCorrect={false}
           keyboardType="url"

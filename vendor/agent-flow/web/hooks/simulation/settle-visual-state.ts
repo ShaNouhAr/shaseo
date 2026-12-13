@@ -2,7 +2,7 @@ import type { SimulationState } from './types'
 import { MIN_VISIBLE_OPACITY } from '@/lib/canvas-constants'
 
 /**
- * OTTO PATCH (OTTO-PATCHES.md): "jump to the settled end state" for a batch of
+ * SHASEO PATCH (SHASEO-PATCHES.md): "jump to the settled end state" for a batch of
  * backfilled history the user did NOT watch happen live (see the `hydrate`
  * flag on SimulationEvent, threaded from the host's attach / visibility-regain
  * replay).

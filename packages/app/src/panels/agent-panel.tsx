@@ -1,7 +1,7 @@
 import { getHostRuntimeStore } from "@/runtime/host-runtime";
 import { useNativeSplashHold } from "@/native-splash";
-import { ArchitecturalChatBoundary } from "@/otto/architectural-views/chat-bridge"; // OTTO(architectural-views): presentation-only boundary; ordinary chat subtree stays unchanged.
-import { visualizerChatViewport } from "@/otto/visualizer/chat-bridge"; // OTTO(visualizer): fixed viewport only; Composer, timeline and scrolling remain Paseo-owned.
+import { ArchitecturalChatBoundary } from "@/shaseo/architectural-views/chat-bridge"; // SHASEO(architectural-views): presentation-only boundary; ordinary chat subtree stays unchanged.
+import { visualizerChatViewport } from "@/shaseo/visualizer/chat-bridge"; // SHASEO(visualizer): fixed viewport only; Composer, timeline and scrolling remain Paseo-owned.
 import { Button } from "@/components/ui/button";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { LoadingState } from "@/components/ui/loading-state";
@@ -35,7 +35,7 @@ import { RetainedChatContent } from "./retained-chat-content";
 import { Composer } from "@/composer";
 import type { ComposerInputMode } from "@/composer/input-mode";
 import { AgentCommandsProvider } from "@/agent-commands";
-import { WorkflowComposerBoundary } from "@/otto/workflows/chat-boundary"; // OTTO(workflows): only explicitly owned chats replace their composer; ordinary Paseo session behavior is unchanged.
+import { WorkflowComposerBoundary } from "@/shaseo/workflows/chat-boundary"; // SHASEO(workflows): only explicitly owned chats replace their composer; ordinary Paseo session behavior is unchanged.
 import {
   useComposerEditingSession,
   useComposerFullscreen,
@@ -419,7 +419,7 @@ export function AgentConversationPanel() {
 
   return (
     <RetainedChatContent>
-      {/* OTTO(architectural-views): only a real chat binds a view; drafts render as in Paseo. */}
+      {/* SHASEO(architectural-views): only a real chat binds a view; drafts render as in Paseo. */}
       {target.kind === "agent" ? (
         <ArchitecturalChatBoundary
           serverId={serverId}
@@ -1790,7 +1790,7 @@ const AgentComposerSection = memo(function WorkflowAwareComposer(
       <AgentComposerContent {...props} />
     </WorkflowComposerBoundary>
   );
-}); // OTTO(workflows)
+}); // SHASEO(workflows)
 const AgentComposerContent = memo(function AgentComposerContent({
   agentId,
   serverId,

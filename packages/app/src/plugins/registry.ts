@@ -17,7 +17,7 @@ import { createPluginSubscribe } from "./subscriptions";
 import { runPluginClientBundle } from "./evaluate";
 import { pluginExecutionApprovals } from "./execution-approval";
 import type { InstalledPlugin } from "./types";
-import { OTTO_PASEO_BASE_VERSION } from "@getpaseo/protocol/otto/identity";
+import { SHASEO_PASEO_BASE_VERSION } from "@getpaseo/protocol/shaseo/identity";
 
 type CatalogPlugin = Awaited<ReturnType<DaemonClient["getPluginCatalog"]>>[number];
 export type PluginCatalogStatus = "loading" | "ready" | "error";
@@ -366,8 +366,8 @@ export const pluginRegistry = new PluginRegistry({
       };
     },
   },
-  // OTTO(paseo-version): plugins target the Paseo API, not Otto's version.
-  version: OTTO_PASEO_BASE_VERSION,
+  // SHASEO(paseo-version): plugins target the Paseo API, not Shaseo's version.
+  version: SHASEO_PASEO_BASE_VERSION,
   createRuntime: createPluginClientRuntime,
   isExecutionApproved: (serverId, pluginId) =>
     pluginExecutionApprovals.isApproved(serverId, pluginId),

@@ -1,5 +1,5 @@
 import type { KeybindingInput } from "@/keyboard";
-import { outsideEditor } from "@/otto/editor/shortcuts/registry"; // OTTO(editor)
+import { outsideEditor } from "@/shaseo/editor/shortcuts/registry"; // SHASEO(editor)
 
 /**
  * Paseo's default shortcuts, in resolution order: among bindings that match
@@ -406,13 +406,13 @@ export const CORE_BINDINGS: readonly KeybindingInput[] = [
     id: "command-center-toggle-cmd-k-mac",
     actionId: "paseo/command-center.toggle",
     combo: "Cmd+K",
-    when: { mac: true, focusScope: outsideEditor("markdown-editor") }, // OTTO(editor)
+    when: { mac: true, focusScope: outsideEditor("markdown-editor") }, // SHASEO(editor)
   },
   {
     id: "command-center-toggle-ctrl-k-non-mac",
     actionId: "paseo/command-center.toggle",
     combo: "Ctrl+K",
-    when: { mac: false, terminal: false, focusScope: outsideEditor("markdown-editor") }, // OTTO(editor)
+    when: { mac: false, terminal: false, focusScope: outsideEditor("markdown-editor") }, // SHASEO(editor)
   },
   // --- Keyboard shortcuts dialog ---
   {
@@ -427,7 +427,7 @@ export const CORE_BINDINGS: readonly KeybindingInput[] = [
     id: "sidebar-toggle-left-mac-cmd-b",
     actionId: "paseo/sidebar.toggle.left",
     combo: "Cmd+B",
-    when: { mac: true, focusScope: outsideEditor("code-editor", "markdown-editor") }, // OTTO(editor)
+    when: { mac: true, focusScope: outsideEditor("code-editor", "markdown-editor") }, // SHASEO(editor)
   },
   {
     id: "sidebar-toggle-left-ctrl-period-non-mac",
@@ -437,7 +437,7 @@ export const CORE_BINDINGS: readonly KeybindingInput[] = [
       mac: false,
       commandCenter: false,
       terminal: false,
-      focusScope: outsideEditor("code-editor", "markdown-editor"), // OTTO(editor)
+      focusScope: outsideEditor("code-editor", "markdown-editor"), // SHASEO(editor)
     },
   },
   {

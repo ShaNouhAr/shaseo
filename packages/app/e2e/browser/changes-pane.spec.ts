@@ -1,4 +1,4 @@
-// OTTO(storage): browser fixtures seed the physical Otto storage keys.
+// SHASEO(storage): browser fixtures seed the physical Shaseo storage keys.
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, rmSync } from "node:fs";
 import { mkdir, readFile, unlink, writeFile } from "node:fs/promises";
@@ -42,7 +42,7 @@ interface CleanupTask {
 }
 
 const cleanupTasks: CleanupTask[] = [];
-const APP_SETTINGS_KEY = "@otto:app-settings";
+const APP_SETTINGS_KEY = "@shaseo:app-settings";
 
 function changesTree(page: Page) {
   return page.getByTestId("changes-file-tree").filter({ visible: true });
@@ -93,7 +93,7 @@ async function failNextDiscardRequest(page: Page): Promise<void> {
   });
 }
 
-const CHANGES_PREFERENCES_KEY = "@otto:changes-preferences";
+const CHANGES_PREFERENCES_KEY = "@shaseo:changes-preferences";
 
 const BEFORE = `import { useLayoutEffect, useMemo, useRef, useState } from "react";
 

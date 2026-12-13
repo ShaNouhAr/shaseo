@@ -64,7 +64,7 @@ export async function archiveAgent(
     const error: CommandError = {
       code: "MISSING_AGENT_ID",
       message: "Agent ID is required",
-      // OTTO(identity)
+      // SHASEO(identity)
       details: "Usage: shaseo agent archive <id-or-name>",
     };
     throw error;
@@ -78,7 +78,7 @@ export async function archiveAgent(
       const error: CommandError = {
         code: "AGENT_NOT_FOUND",
         message: `Agent not found: ${agentIdArg}`,
-        // OTTO(identity)
+        // SHASEO(identity)
         details: 'Use "shaseo ls" to list available agents',
       };
       throw error;
@@ -101,7 +101,7 @@ export async function archiveAgent(
         code: "AGENT_RUNNING",
         message: `Agent ${agentId.slice(0, 7)} is currently running`,
         details:
-          // OTTO(identity)
+          // SHASEO(identity)
           "Use --force to archive a running agent (it will interrupt the active run), or stop it first with: shaseo agent stop. Use shaseo agent delete to hard-delete it.",
       };
       throw error;

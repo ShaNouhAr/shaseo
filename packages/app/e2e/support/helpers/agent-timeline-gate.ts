@@ -141,7 +141,7 @@ function recordOwnedTimelineEntries(
         entry.seqStart >= pageStartSeq &&
         entry.seqStart <= pageEndSeq);
     if (!belongsToPage) continue;
-    // OTTO(legacy-pagination): sequence ranges identify page ownership. Some
+    // SHASEO(legacy-pagination): sequence ranges identify page ownership. Some
     // older daemons return the same assistant message ID in more than one range.
     const { type, messageId } = entry.item;
     const id =

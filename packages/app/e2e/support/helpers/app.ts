@@ -370,7 +370,7 @@ export const selectModel = async (page: Page, model: string) => {
   // Type to search/filter models
   await searchInput.fill(normalizedModel);
 
-  // OTTO(model-picker): the provider and cross-provider views both accept a model ID or label.
+  // SHASEO(model-picker): the provider and cross-provider views both accept a model ID or label.
   const escaped = escapeRegex(normalizedModel);
   const byId = page.getByTestId(new RegExp(`^model-row-.+-${escaped}$`, "i"));
   const byLabel = page.getByTestId(/^model-row-/).filter({

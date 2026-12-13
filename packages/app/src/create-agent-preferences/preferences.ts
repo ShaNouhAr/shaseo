@@ -14,8 +14,8 @@ export interface ProviderPreferences {
 export type LaunchTarget = { kind: "chat" } | { kind: "terminal"; profileId: string };
 
 export interface FormPreferences {
-  roleProfileByHost?: Record<string, Partial<Record<"scheduler" | "artificer", string>>>; // OTTO(role-pickers)
-  chatterByHost?: Record<string, string>; // OTTO(agent-teams): explicit create-surface choices only.
+  roleProfileByHost?: Record<string, Partial<Record<"scheduler" | "artificer", string>>>; // SHASEO(role-pickers)
+  chatterByHost?: Record<string, string>; // SHASEO(agent-teams): explicit create-surface choices only.
   provider?: string;
   providerPreferences?: Record<string, ProviderPreferences>;
   favoriteModels?: Array<{ provider: string; modelId: string }>;
@@ -70,8 +70,8 @@ export const FormPreferencesSchema = z.strictObject({
       z.string(),
       z.object({ scheduler: z.string().optional(), artificer: z.string().optional() }),
     )
-    .optional(), // OTTO(role-pickers)
-  chatterByHost: z.record(z.string(), z.string()).optional(), // OTTO(agent-teams)
+    .optional(), // SHASEO(role-pickers)
+  chatterByHost: z.record(z.string(), z.string()).optional(), // SHASEO(agent-teams)
   provider: z.string().optional(),
   providerPreferences: z
     .record(z.string(), providerPreferencesSchema)

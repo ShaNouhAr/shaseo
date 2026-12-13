@@ -1,4 +1,4 @@
-// OTTO(storage): browser fixtures seed the physical Otto storage keys.
+// SHASEO(storage): browser fixtures seed the physical Shaseo storage keys.
 import { startIsolatedHostDaemon } from "./isolated-host-daemon";
 import { seedWorkspace, type SeededWorkspace } from "./seed-client";
 

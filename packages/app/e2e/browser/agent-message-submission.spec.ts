@@ -1,7 +1,7 @@
-import { unassignedRoster } from "../support/helpers/otto-provider-roster"; // OTTO(profiles)
-// OTTO(storage): browser fixtures seed the physical Otto storage keys.
+import { unassignedRoster } from "../support/helpers/shaseo-provider-roster"; // SHASEO(profiles)
+// SHASEO(storage): browser fixtures seed the physical Shaseo storage keys.
 import type { Locator, Page } from "@playwright/test";
-import { expect, test as baseTest } from "../support/helpers/otto-individual-actions"; // OTTO(chat-actions)
+import { expect, test as baseTest } from "../support/helpers/shaseo-individual-actions"; // SHASEO(chat-actions)
 import {
   awaitToolCall,
   expectAgentIdle,
@@ -357,7 +357,7 @@ async function selectSendBehaviorInSettings(
   await page.getByRole("menuitem", { name: behaviorLabel, exact: true }).click();
   await expect
     .poll(async () => {
-      const raw = await page.evaluate(() => localStorage.getItem("@otto:app-settings"));
+      const raw = await page.evaluate(() => localStorage.getItem("@shaseo:app-settings"));
       return raw ? (JSON.parse(raw) as { sendBehavior?: unknown }).sendBehavior : null;
     })
     .toBe(stored);

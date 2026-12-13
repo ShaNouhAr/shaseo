@@ -216,8 +216,8 @@ export const COLORS = {
   scrollbarThumb: 'rgba(100,200,255,0.15)',
 } as const
 
-// OTTO PATCH (see OTTO-PATCHES.md): host-seedable palette. An embedding host
-// may define `window.__OTTO_THEME__` BEFORE this bundle executes (Otto's
+// SHASEO PATCH (see SHASEO-PATCHES.md): host-seedable palette. An embedding host
+// may define `window.__SHASEO_THEME__` BEFORE this bundle executes (Shaseo's
 // shell script does, from a build-time placeholder); its `colors` overlay is
 // merged over the defaults above at module init — before ROLE_COLORS below
 // and before any importer reads COLORS. Absent (upstream builds, demo shell),
@@ -226,11 +226,11 @@ export const COLORS = {
 // withAlpha, etc.).
 declare global {
   interface Window {
-    __OTTO_THEME__?: { colors?: Partial<Record<keyof typeof COLORS, string>> }
+    __SHASEO_THEME__?: { colors?: Partial<Record<keyof typeof COLORS, string>> }
   }
 }
-if (typeof window !== 'undefined' && window.__OTTO_THEME__?.colors) {
-  Object.assign(COLORS as Record<string, string>, window.__OTTO_THEME__.colors)
+if (typeof window !== 'undefined' && window.__SHASEO_THEME__?.colors) {
+  Object.assign(COLORS as Record<string, string>, window.__SHASEO_THEME__.colors)
 }
 
 // ─── Role Colors (message feed & bubbles) ───────────────────────────────────
@@ -260,7 +260,7 @@ export function getDiscoveryTypeColor(type: string): string {
     case 'file': return COLORS.discoveryFile
     case 'pattern': return COLORS.discoveryPattern
     case 'finding': return COLORS.discoveryFinding
-    // OTTO PATCH (OTTO-PATCHES.md): failure-shaped discoveries (failed command /
+    // SHASEO PATCH (SHASEO-PATCHES.md): failure-shaped discoveries (failed command /
     // failed tests) render in the error red, not the green "finding" color.
     case 'error': return COLORS.error
     default: return COLORS.discoveryCode
@@ -272,13 +272,13 @@ export function withAlpha(rgbaBase: string, alpha: number): string {
   return `${rgbaBase} ${alpha})`
 }
 
-// OTTO PATCH (OTTO-PATCHES.md): the breakdown is an open-ended labeled list now
+// SHASEO PATCH (SHASEO-PATCHES.md): the breakdown is an open-ended labeled list now
 // (providers report their own category names), so a segment's color is derived
 // from its label instead of its position in a fixed struct.
 //
 // Well-known labels keep their original semantic color so the same slice reads
 // the same across providers — "Tool results" stays amber whether it came from
-// Claude's own accounting or Otto's estimate. Matching is on a normalized label
+// Claude's own accounting or Shaseo's estimate. Matching is on a normalized label
 // and ORDERED: 'System prompt' must hit the system rule before the prompt/
 // message rule, so the first match wins by design.
 const CONTEXT_LABEL_COLOR_RULES: { test: (label: string) => boolean; color: string }[] = [

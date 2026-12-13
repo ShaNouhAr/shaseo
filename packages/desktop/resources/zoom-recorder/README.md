@@ -6,7 +6,7 @@ the Desktop title-bar surface and packages the helper with its Python runtime.
 
 The helper has one Shaseo-specific command:
 
-    otto-zoom-recorder otto-download-models
+    shaseo-zoom-recorder shaseo-download-models
 
 It downloads the recognition and voice-activity models into the location named
 by ZOOM_RECORDER_HOME. The Desktop process owns that variable and reports

@@ -35,7 +35,7 @@ export const OPENCODE_PLUGIN_SOURCE = [
   "  if (!process.env.PASEO_TERMINAL_ID) return;",
   "  pendingHook = pendingHook.then(async () => {",
   "    try {",
-  // OTTO(identity): the hook command on PATH is otto.
+  // SHASEO(identity): the hook command on PATH is shaseo.
   '      const child = Bun.spawn(["shaseo", "hooks", "opencode", event], {',
   '        stdin: "ignore",',
   '        stdout: "ignore",',
@@ -78,7 +78,7 @@ export function createOpenCodePluginInstallStrategy(): AgentHookPluginFileInstal
     configDirBase: "xdg-config",
     configFile: "plugins/paseo-terminal-activity.js",
     configDirEnvOverride: "OPENCODE_CONFIG_DIR",
-    hookMarker: "shaseo hooks opencode", // OTTO(identity)
+    hookMarker: "shaseo hooks opencode", // SHASEO(identity)
     source: OPENCODE_PLUGIN_SOURCE,
   };
 }

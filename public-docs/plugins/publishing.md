@@ -6,7 +6,7 @@ order: 45
 category: Plugins
 ---
 
-<!-- OTTO(plugins): current Paseo 0.12 SDK contract with Shaseo CLI identity. -->
+<!-- SHASEO(plugins): current Paseo 0.12 SDK contract with Shaseo CLI identity. -->
 
 # Publish a plugin
 

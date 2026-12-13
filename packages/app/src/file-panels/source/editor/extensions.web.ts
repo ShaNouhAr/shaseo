@@ -28,7 +28,7 @@ export interface EditorVisualTheme {
 }
 
 export function editorBaseExtensions(onSave: () => void, manageSaveKey = true) {
-  // OTTO(editor): owned renderers take every rebindable key from the registry.
+  // SHASEO(editor): owned renderers take every rebindable key from the registry.
   return [
     lineNumbers(),
     history(),
@@ -40,7 +40,7 @@ export function editorBaseExtensions(onSave: () => void, manageSaveKey = true) {
     keymap.of([
       ...(manageSaveKey
         ? [{ key: "Mod-s", preventDefault: true, run: () => (onSave(), true) }]
-        : []), // OTTO(editor)
+        : []), // SHASEO(editor)
       indentWithTab,
       ...defaultKeymap,
       ...historyKeymap,

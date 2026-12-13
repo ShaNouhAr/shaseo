@@ -163,7 +163,7 @@ test("commit history explains when the workspace has no commits ahead of its bas
   );
 });
 
-// OTTO(structural-diff): a local presentation switch must preserve commit review.
+// SHASEO(structural-diff): a local presentation switch must preserve commit review.
 test("commit history shows dates and shares diff layout preferences", async ({
   page,
   withWorkspace,
@@ -205,7 +205,7 @@ test("commit history shows dates and shares diff layout preferences", async ({
   await expect(layoutToggle).toHaveAccessibleName("Switch to side-by-side diff");
   await expect(panel.getByTestId("git-diff-canvas")).toBeVisible({ timeout: 30_000 });
   await expectCommitDiffHeaderGeometry(panel);
-  const presentation = panel.getByTestId("otto-diff-presentation");
+  const presentation = panel.getByTestId("shaseo-diff-presentation");
   await presentation.click();
   await page.getByText("Structural", { exact: true }).last().click();
   await expect(presentation).toContainText("Structural");
@@ -229,7 +229,7 @@ test("commit history shows dates and shares diff layout preferences", async ({
   );
 
   await page.setViewportSize({ width: 480, height: 900 });
-  // OTTO(structural-diff): compact review still offers Line/Structural.
+  // SHASEO(structural-diff): compact review still offers Line/Structural.
   await expect(panel.getByTestId("commit-diff-toggle-layout")).toHaveCount(0);
   await expect(presentation).toBeVisible();
   await expect(panel.getByTestId("git-diff-canvas")).toBeVisible();

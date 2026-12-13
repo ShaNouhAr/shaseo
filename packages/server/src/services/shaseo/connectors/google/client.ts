@@ -1,6 +1,6 @@
 import { z } from "zod";
-import type { IntegrationAuthorizationSecrets } from "../../../otto/integrations/authorization-secrets.js";
-import { ConnectorError } from "../../../otto/connectors/configuration.js";
+import type { IntegrationAuthorizationSecrets } from "../../../shaseo/integrations/authorization-secrets.js";
+import { ConnectorError } from "../../../shaseo/connectors/configuration.js";
 const client = z.object({
   client_id: z.string().endsWith(".apps.googleusercontent.com"),
   client_secret: z.string().min(1),
@@ -18,7 +18,7 @@ export function parseClient(json: string): Registration {
   }
 }
 export function publicOrigin() {
-  const value = process.env.SHASEO_PUBLIC_URL ?? process.env.OTTO_PUBLIC_URL;
+  const value = process.env.SHASEO_PUBLIC_URL;
   if (!value) return undefined;
   try {
     const url = new URL(value);
@@ -30,7 +30,7 @@ export function publicOrigin() {
   throw new ConnectorError("validation", "Configure a public HTTPS origin without a path.");
 }
 export function clientFile() {
-  return process.env.SHASEO_GOOGLE_OAUTH_CLIENT_FILE ?? process.env.OTTO_GOOGLE_OAUTH_CLIENT_FILE;
+  return process.env.SHASEO_GOOGLE_OAUTH_CLIENT_FILE;
 }
 export const scope = { integrationId: "shaseo-google", connectionId: "registration" };
 export async function saveClient(store: IntegrationAuthorizationSecrets, json: string) {

@@ -4,9 +4,9 @@ import { promises as fs } from "node:fs";
 import type { Logger } from "pino";
 import { z } from "zod";
 
-// OTTO(store-continuity): preserve Otto-only fields on disk, outside Paseo's runtime records.
-import { normalizeOttoWorkspaceRecord, writeOttoRegistry } from "./otto/store-continuity.js";
-import { OttoProjectMetadata } from "./otto/project-metadata.js"; // OTTO(feature-host): preserve owned project fields under the registry queue.
+// SHASEO(store-continuity): preserve Shaseo-only fields on disk, outside Paseo's runtime records.
+import { normalizeShaseoWorkspaceRecord, writeShaseoRegistry } from "./shaseo/store-continuity.js";
+import { ShaseoProjectMetadata } from "./shaseo/project-metadata.js"; // SHASEO(feature-host): preserve owned project fields under the registry queue.
 import { applyRecordPatch } from "./record-patch.js";
 import { areEquivalentPaths } from "../utils/path.js";
 import {
@@ -241,7 +241,7 @@ class FileBackedRegistry<TRecord extends RegistryRecord> {
     this.writeRecords =
       options.writeRecords ??
       ((file, records) =>
-        writeOttoRegistry(file, records, (raw) => this.schema.parse(raw), this.getId)); // OTTO(store-continuity)
+        writeShaseoRegistry(file, records, (raw) => this.schema.parse(raw), this.getId)); // SHASEO(store-continuity)
   }
 
   async initialize(): Promise<void> {
@@ -322,10 +322,10 @@ class FileBackedRegistry<TRecord extends RegistryRecord> {
     try {
       const raw = await fs.readFile(this.filePath, "utf8");
       const decoded: unknown = JSON.parse(raw);
-      // OTTO(store-continuity): adopt Paseo's field names for earlier Otto workspace records.
+      // SHASEO(store-continuity): adopt Paseo's field names for earlier Shaseo workspace records.
       const parsed = z
         .array(this.schema)
-        .parse(Array.isArray(decoded) ? decoded.map(normalizeOttoWorkspaceRecord) : decoded);
+        .parse(Array.isArray(decoded) ? decoded.map(normalizeShaseoWorkspaceRecord) : decoded);
       for (const record of parsed) {
         this.cache.set(this.getId(record), record);
       }
@@ -413,7 +413,7 @@ export class FileBackedProjectRegistry
   extends FileBackedRegistry<PersistedProjectRecord>
   implements ProjectRegistry
 {
-  readonly ottoMetadata: OttoProjectMetadata; // OTTO(feature-host): daemon-only, never part of Paseo's project wire record.
+  readonly shaseoMetadata: ShaseoProjectMetadata; // SHASEO(feature-host): daemon-only, never part of Paseo's project wire record.
   async list(): Promise<PersistedProjectRecord[]> {
     return this.listAll();
   }
@@ -448,15 +448,15 @@ export class FileBackedProjectRegistry
       writeRecords: options?.writeRecords,
     });
     this.projectIdFactory = options?.projectIdFactory ?? generateProjectId;
-    // OTTO(feature-host): feature writes serialize with project rename/archive/delete.
-    this.ottoMetadata = new OttoProjectMetadata({
+    // SHASEO(feature-host): feature writes serialize with project rename/archive/delete.
+    this.shaseoMetadata = new ShaseoProjectMetadata({
       file: filePath,
       parse: (value) => PersistedProjectRecordSchema.parse(value),
-      exclusive: (run) => this.withOttoMetadata(run),
+      exclusive: (run) => this.withShaseoMetadata(run),
     });
   }
 
-  private async withOttoMetadata<T>(run: () => Promise<T>): Promise<T> {
+  private async withShaseoMetadata<T>(run: () => Promise<T>): Promise<T> {
     let result!: T;
     await this.mutateCache(() => undefined, {
       forcePersist: () => true,

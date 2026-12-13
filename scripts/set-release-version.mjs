@@ -61,7 +61,7 @@ if (args.print) {
   process.exit(0);
 }
 
-// OTTO(release): invoke npm through its own JS entry point (npm sets
+// SHASEO(release): invoke npm through its own JS entry point (npm sets
 // npm_execpath for any script it runs) instead of "npm"/"npm.cmd". On Windows
 // the "--message" value's parens would otherwise be re-parsed by cmd.exe.
 const npmExecPath = process.env.npm_execpath;

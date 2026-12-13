@@ -108,7 +108,7 @@ import { createPerformanceTrace } from "@/performance/native-trace";
 import { revokePushNotifications } from "@/push-notifications";
 import { createAppFrameCodecs } from "./frame-codecs";
 import { createAppWebSocketFactory } from "./websocket-factory";
-import { OTTO_DEFAULT_DAEMON_PORT } from "@getpaseo/protocol/otto/identity";
+import { SHASEO_DEFAULT_DAEMON_PORT } from "@getpaseo/protocol/shaseo/identity";
 
 export type HostRuntimeConnectionStatus = "idle" | "connecting" | "online" | "offline" | "error";
 export type PairingNavigationTarget = "openProject" | "hostRoot" | "hostSettings";
@@ -1940,7 +1940,7 @@ export class HostRuntimeController {
 }
 
 const REGISTRY_STORAGE_KEY = "@paseo:daemon-registry";
-const LOCALHOST_FALLBACK_ENDPOINT = `localhost:${OTTO_DEFAULT_DAEMON_PORT}`; // OTTO(identity)
+const LOCALHOST_FALLBACK_ENDPOINT = `localhost:${SHASEO_DEFAULT_DAEMON_PORT}`; // SHASEO(identity)
 const DEFAULT_LOCALHOST_BOOTSTRAP_TIMEOUT_MS = 2500;
 const DEFAULT_PASSWORD_SUBMIT_TIMEOUT_MS = 10_000;
 const E2E_STORAGE_KEY = "@paseo:e2e";

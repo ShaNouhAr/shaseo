@@ -1,4 +1,4 @@
-// OTTO(identity): plugin migration hints target Otto and its Paseo API.
+// SHASEO(identity): plugin migration hints target Shaseo and its Paseo API.
 import { mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { tmpdir } from "node:os";

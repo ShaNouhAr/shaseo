@@ -23,9 +23,9 @@ import { useSessionStore, type DaemonServerInfo } from "@/stores/session-store";
 import type { Theme } from "@/styles/theme";
 import { FormTextInput } from "@/components/ui/form-field";
 import type { EditingTextInputHandle } from "@/components/ui/text-input";
-import { OTTO_DOCS_URL } from "@getpaseo/protocol/otto/identity";
+import { SHASEO_DOCS_URL } from "@getpaseo/protocol/shaseo/identity";
 
-const RELAY_DOCS_URL = `${OTTO_DOCS_URL}/security.md`; // OTTO(identity)
+const RELAY_DOCS_URL = `${SHASEO_DOCS_URL}/security.md`; // SHASEO(identity)
 export const CONNECTIVITY_DOCS_URL = "https://paseo.sh/docs/connectivity";
 const TAILSCALE_DOCS_URL = `${CONNECTIVITY_DOCS_URL}#tailscale`;
 const FLEX_ONE_STYLE = { flex: 1 } as const;

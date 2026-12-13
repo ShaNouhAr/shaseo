@@ -1,4 +1,4 @@
-import { authorProfile, metadataRoster } from "./otto/agent-profiles/author.js"; // OTTO(profile-authoring)
+import { authorProfile, metadataRoster } from "./shaseo/agent-profiles/author.js"; // SHASEO(profile-authoring)
 import { DiffSession } from "./diff/index.js";
 import { type WorkspaceRuntimeStore } from "./workspace-runtime-store/index.js";
 import type { AgentMessageBehavior, AgentMessageDelivery } from "./agent/agent-messages/index.js";
@@ -24,7 +24,7 @@ import type { WorkspaceBaseBranchSetRequest } from "@getpaseo/protocol/messages"
 
 import { searchTimeline } from "./agent/chat-search/index.js";
 import type { BrowserToolsBroker } from "./browser-tools/broker.js";
-import { hostBrowserRequestSource } from "./otto/browser/host/source.js"; // OTTO(browser-frames): authenticate frame ownership in the existing session.
+import { hostBrowserRequestSource } from "./shaseo/browser/host/source.js"; // SHASEO(browser-frames): authenticate frame ownership in the existing session.
 import { BrowserAutomationHostCapabilitySchema } from "@getpaseo/protocol/browser-automation/capabilities";
 import type {
   SessionEventSubscription,
@@ -208,13 +208,13 @@ import {
 } from "./agent/agent-sdk-types.js";
 import type { StoredAgentRecord } from "./agent/agent-storage.js";
 import type { AgentStorage } from "./agent/agent-storage.js";
-import { ArchiveHost, isArchiveHistoryRequest } from "./otto/history/archive-host.js"; // OTTO(history)
-import { filterHistoryCandidates } from "./otto/history/filter.js"; // OTTO(history)
+import { ArchiveHost, isArchiveHistoryRequest } from "./shaseo/history/archive-host.js"; // SHASEO(history)
+import { filterHistoryCandidates } from "./shaseo/history/filter.js"; // SHASEO(history)
 import {
   dispatchChatSearch,
   isChatSearchRequest,
   isSearchableRecord,
-} from "./otto/history/search/host.js"; // OTTO(chat-search)
+} from "./shaseo/history/search/host.js"; // SHASEO(chat-search)
 import { createSessionAuthorization } from "./fork/chat-share/authorization.js"; // FORK(chat-share)
 import { dispatchChatShare, isChatShareMessage } from "./fork/chat-share/dispatch.js"; // FORK(chat-share)
 import {
@@ -670,10 +670,10 @@ export interface SessionOptions {
       method: string,
       input: unknown,
       clientId?: string,
-      source?: import("./otto/browser/host/views.js").HostBrowserSource, // OTTO(browser-frames)
-    ): Promise<unknown>; // OTTO(feature-host)
-    releaseClient?(clientId: string): void; // OTTO(feature-host): authenticated subscription ownership.
-    supportsBuiltinRpc?(pluginId: string): boolean; // OTTO(feature-host): concrete built-in capability.
+      source?: import("./shaseo/browser/host/views.js").HostBrowserSource, // SHASEO(browser-frames)
+    ): Promise<unknown>; // SHASEO(feature-host)
+    releaseClient?(clientId: string): void; // SHASEO(feature-host): authenticated subscription ownership.
+    supportsBuiltinRpc?(pluginId: string): boolean; // SHASEO(feature-host): concrete built-in capability.
     subscribePluginRpc(
       pluginId: string,
       method: string,
@@ -949,7 +949,7 @@ export class Session {
 
   private agentManager: AgentManager;
   private readonly agentStorage: AgentStorage;
-  private ottoArchiveHost?: ArchiveHost; // OTTO(history): lazy and bound to this session's sources.
+  private shaseoArchiveHost?: ArchiveHost; // SHASEO(history): lazy and bound to this session's sources.
   private readonly projectRegistry: ProjectRegistry;
   private readonly workspaceRegistry: WorkspaceRegistry;
   private readonly agentDirectory: AgentDirectory;
@@ -1031,7 +1031,7 @@ export class Session {
   private readonly usageSession: UsageSession;
   private readonly speechModelsSession: SpeechModelsSession;
   private readonly workspaceFilesSession: WorkspaceFilesSession;
-  private readonly profileGeneration: ReturnType<typeof createAgentStructuredTextGeneration>; // OTTO(profile-authoring)
+  private readonly profileGeneration: ReturnType<typeof createAgentStructuredTextGeneration>; // SHASEO(profile-authoring)
   private readonly agentConfigSession: AgentConfigSession;
   private readonly projectConfigSession: ProjectConfigSession;
   private readonly daemonSession: DaemonSession;
@@ -1244,7 +1244,7 @@ export class Session {
       readDaemonConfig: () => this.readStructuredGenerationDaemonConfig(),
       getFocusedSelection: (cwd) => this.getFocusedAgentSelectionForCwd(cwd),
       logger: this.sessionLogger,
-    }); // OTTO(profile-authoring): reuse the host metadata provider chain.
+    }); // SHASEO(profile-authoring): reuse the host metadata provider chain.
     this.diffSession = new DiffSession(checkoutDiffManager.streams, this.sessionLogger);
     this.checkoutSession = new CheckoutSession({
       host: {
@@ -1262,7 +1262,7 @@ export class Session {
         workspaceGitService: this.workspaceGitService,
         readHostInstructions: () =>
           this.readStructuredGenerationDaemonConfig().metadataGeneration?.instructions,
-        generation: this.profileGeneration, // OTTO(profile-authoring)
+        generation: this.profileGeneration, // SHASEO(profile-authoring)
         logger: this.sessionLogger,
       }),
       paseoHome: this.paseoHome,
@@ -1352,9 +1352,9 @@ export class Session {
               { agentId, modeId, expectedProvider: mutationOptions?.expectedProvider },
             )
           ).notice,
-        selectProfile: (agentId, id) => agentManager.selectChatProfile(agentId, id), // OTTO(agent-teams)
+        selectProfile: (agentId, id) => agentManager.selectChatProfile(agentId, id), // SHASEO(agent-teams)
         setModel: async (agentId, modelId, mutationOptions) => {
-          // OTTO(agent-teams): a model choice goes through the Profile selection lane.
+          // SHASEO(agent-teams): a model choice goes through the Profile selection lane.
           agentManager.assertSettingsMutationAllowedDuringSwitch(agentId, mutationOptions);
           await agentManager.selectChatProfile(agentId, null, modelId);
         },
@@ -1755,7 +1755,7 @@ export class Session {
     return source ? this.supportsForSource(capability, source) : this.supports(capability);
   }
 
-  // OTTO(prompt-suggestions): transient predictions require explicit client support.
+  // SHASEO(prompt-suggestions): transient predictions require explicit client support.
   private supportsAgentStreamEvent(
     event: Extract<SessionOutboundMessage, { type: "agent_stream" }>["payload"]["event"],
     source: object,
@@ -1807,7 +1807,7 @@ export class Session {
       if (!this.supportsAgentStreamEvent(serializedEvent, source)) continue;
       subscription.owner.emit(messageFor(source));
     }
-    if (serializedEvent.type === "prompt_suggestion") return; // OTTO(prompt-suggestions): never broadcast a prediction.
+    if (serializedEvent.type === "prompt_suggestion") return; // SHASEO(prompt-suggestions): never broadcast a prediction.
     // COMPAT(ownedSubscriptions): added in v0.8.0, remove implicit timeline delivery after 2027-03-09.
     for (const [source, { capabilities }] of this.clientSources) {
       if (this.delivery.isModern(source) || capabilities.has(CLIENT_CAPS.selectiveAgentTimeline))
@@ -2032,7 +2032,7 @@ export class Session {
   }
 
   private readStructuredGenerationDaemonConfig(): StructuredGenerationDaemonConfig {
-    return metadataRoster(this.daemonConfigStore.get()); // OTTO(agent-teams)
+    return metadataRoster(this.daemonConfigStore.get()); // SHASEO(agent-teams)
   }
 
   public getRuntimeMetrics(): SessionRuntimeMetrics {
@@ -3043,7 +3043,7 @@ export class Session {
       this.dispatchAgentObservationMessage(msg, source) ??
       this.dispatchHubExecutionMessage(msg) ??
       this.dispatchCreationMessage(msg, source) ??
-      this.dispatchAgentLifecycleMessage(msg, source) ?? // OTTO(history): bind the review to the connection.
+      this.dispatchAgentLifecycleMessage(msg, source) ?? // SHASEO(history): bind the review to the connection.
       this.dispatchConfigMessage(msg, source) ??
       this.dispatchCheckoutMessage(msg) ??
       this.dispatchWorkspaceLifecycleMessage(msg) ??
@@ -3265,8 +3265,8 @@ export class Session {
           msg.method,
           msg.input,
           this.sessionId,
-          msg.pluginId === "otto-browser" ? hostBrowserRequestSource(this.delivery) : undefined,
-        ) // OTTO(browser-frames): no socket capability reaches third-party plugin code. // OTTO(feature-host)
+          msg.pluginId === "shaseo-browser" ? hostBrowserRequestSource(this.delivery) : undefined,
+        ) // SHASEO(browser-frames): no socket capability reaches third-party plugin code. // SHASEO(feature-host)
         .then((output) => this.replyPluginRpc(msg, output));
     }
     if (msg.type === "plugin.rpc.subscribe.request") return this.subscribePluginRpc(msg);
@@ -3633,7 +3633,7 @@ export class Session {
 
   private dispatchAgentLifecycleMessage(
     msg: SessionInboundMessage,
-    source?: object, // OTTO(history)
+    source?: object, // SHASEO(history)
   ): Promise<void> | undefined {
     switch (msg.type) {
       case "fetch_agents_request":
@@ -3675,7 +3675,7 @@ export class Session {
       case "clear_agent_attention":
         return this.handleClearAgentAttention(msg.agentId, msg.requestId);
       default:
-        return this.dispatchForkOrOttoHistory(msg, source); // OTTO(history, chat-search) FORK(chat-share)
+        return this.dispatchForkOrShaseoHistory(msg, source); // SHASEO(history, chat-search) FORK(chat-share)
     }
   }
 
@@ -3707,12 +3707,12 @@ export class Session {
       );
   }
 
-  // OTTO(agent-profiles): keep Profile operations outside Paseo's configuration dispatch.
-  private dispatchOttoProfileMessage(msg: SessionInboundMessage): Promise<void> | undefined {
+  // SHASEO(agent-profiles): keep Profile operations outside Paseo's configuration dispatch.
+  private dispatchShaseoProfileMessage(msg: SessionInboundMessage): Promise<void> | undefined {
     switch (msg.type) {
-      // OTTO(profile-authoring)
+      // SHASEO(profile-authoring)
       case "agent.profile.memory.request":
-        return this.dispatchProfileMemory(msg); // OTTO(profile-memory)
+        return this.dispatchProfileMemory(msg); // SHASEO(profile-memory)
       case "agent.profile.author.request": {
         return authorProfile(this.profileGeneration, msg.input).then((result) =>
           this.emit({
@@ -3807,7 +3807,7 @@ export class Session {
       case "daemon.update.request":
         return this.daemonSession.handleUpdateRequest(msg);
       default:
-        return this.dispatchOttoProfileMessage(msg);
+        return this.dispatchShaseoProfileMessage(msg);
     }
   }
 
@@ -4251,8 +4251,8 @@ export class Session {
     // stays, so the user still sees the agent, can keep using it, and can delete it again.
     try {
       await this.agentManager.deleteAgentState(agentId);
-      // OTTO(chat-search): never put the index on the normal chat-create path.
-      void this.agentManager.ottoChatSearch?.forget(agentId).catch((error: unknown) => {
+      // SHASEO(chat-search): never put the index on the normal chat-create path.
+      void this.agentManager.shaseoChatSearch?.forget(agentId).catch((error: unknown) => {
         this.sessionLogger.warn(
           { err: error, agentId },
           "Could not remove the derived chat search source",
@@ -6891,7 +6891,7 @@ export class Session {
     }
     return filterHistoryCandidates(agents, request).sort((left, right) =>
       this.agentsPager.compare(left, right, sort),
-    ); // OTTO(history)
+    ); // SHASEO(history)
   }
 
   private async listSortedFetchAgentsEntries(input: {
@@ -7811,12 +7811,12 @@ export class Session {
     }
   }
 
-  // FORK(chat-share): owner RPCs for live chat shares, then Otto's history and search.
-  private dispatchForkOrOttoHistory(
+  // FORK(chat-share): owner RPCs for live chat shares, then Shaseo's history and search.
+  private dispatchForkOrShaseoHistory(
     message: SessionInboundMessage,
     source?: object,
   ): Promise<void> | undefined {
-    if (!isChatShareMessage(message)) return this.dispatchOttoHistory(message, source);
+    if (!isChatShareMessage(message)) return this.dispatchShaseoHistory(message, source);
     return dispatchChatShare(message, {
       service: this.agentManager.shaseoChatShares,
       agentExists: async (agentId) =>
@@ -7825,21 +7825,21 @@ export class Session {
     });
   }
 
-  // OTTO(history): the archive coordinator uses the existing agent and workspace update owners.
-  private dispatchOttoHistory(
+  // SHASEO(history): the archive coordinator uses the existing agent and workspace update owners.
+  private dispatchShaseoHistory(
     message: SessionInboundMessage,
     source?: object,
   ): Promise<void> | undefined {
     if (isChatSearchRequest(message)) {
       return dispatchChatSearch(message, {
-        service: this.agentManager.ottoChatSearch,
+        service: this.agentManager.shaseoChatSearch,
         visibleProvider: (provider) => this.isProviderVisibleToClient(provider),
         open: (agentId) => this.openChatSearchTimeline(agentId),
         emit: (reply) => this.emit(reply),
       });
     }
     if (!isArchiveHistoryRequest(message)) return undefined;
-    this.ottoArchiveHost ??= new ArchiveHost({
+    this.shaseoArchiveHost ??= new ArchiveHost({
       storage: this.agentStorage,
       manager: this.agentManager,
       logger: this.sessionLogger,
@@ -7848,10 +7848,10 @@ export class Session {
         if (workspaceId) await this.emitWorkspaceUpdateForWorkspaceId(workspaceId);
       },
     });
-    return this.ottoArchiveHost.dispatch(message, source ?? this, (reply) => this.emit(reply));
+    return this.shaseoArchiveHost.dispatch(message, source ?? this, (reply) => this.emit(reply));
   }
 
-  // OTTO(chat-search): a click uses the normal loader; query/indexing never opens a session.
+  // SHASEO(chat-search): a click uses the normal loader; query/indexing never opens a session.
   private async openChatSearchTimeline(agentId: string) {
     const record = await this.agentStorage.get(agentId);
     if (!record || record.archivedAt || !isSearchableRecord(record)) return null;
@@ -10168,7 +10168,7 @@ export class Session {
                     timestamp: new Date().toISOString(),
                     item: {
                       type: "assistant_message",
-                      // OTTO(identity)
+                      // SHASEO(identity)
                       text: "Please upgrade the Shaseo app to view this subagent conversation.",
                     },
                   },
@@ -10978,7 +10978,7 @@ export class Session {
       ...snapshot,
       status: "failed" as const,
       error:
-        // OTTO(identity)
+        // SHASEO(identity)
         "Workspace setup is blocked pending approval of code from a fork pull request. Update Shaseo to review and run setup.",
     };
     return message.type === "workspace_setup_progress"
@@ -11035,7 +11035,7 @@ export class Session {
   public async cleanup(): Promise<void> {
     this.sessionLogger.trace({}, "agent.session.lifecycle.cleanup");
     this.isCleanedUp = true;
-    this.pluginRuntime?.releaseClient?.(this.sessionId); // OTTO(feature-host): no feed survives its client session.
+    this.pluginRuntime?.releaseClient?.(this.sessionId); // SHASEO(feature-host): no feed survives its client session.
     this.unsubscribeSetupObservation();
     await this.delivery.close();
 

@@ -1,4 +1,4 @@
-import type { SpeechSnapshot } from "@getpaseo/plugin/otto/speech";
+import type { SpeechSnapshot } from "@getpaseo/plugin/shaseo/speech";
 export function speechSnapshot(): SpeechSnapshot {
   return {
     hostId: "host",

@@ -43,7 +43,7 @@ Use **Move to host** or **Move to repository** on a settled artifact to transfer
 
 ## Update data without redesigning it
 
-Generated artifacts are asked to include an `otto-artifact-data` JSON contract. When present, **Update data only** replaces that block while preserving every byte outside it. Use this for a dashboard whose numbers changed but whose design should stay fixed.
+Generated artifacts are asked to include a `shaseo-artifact-data` JSON contract. When present, **Update data only** replaces that block while preserving every byte outside it. Use this for a dashboard whose numbers changed but whose design should stay fixed.
 
 Older artifacts without a data contract cannot use this update path. Regenerate them to create a new design and data contract instead.
 

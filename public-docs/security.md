@@ -6,7 +6,7 @@ order: 5
 category: Getting started
 ---
 
-<!-- OTTO(website): retain Shaseo public site and manual content. -->
+<!-- SHASEO(website): retain Shaseo public site and manual content. -->
 
 # Security
 
@@ -119,7 +119,7 @@ For Docker deployments:
 - Use HTTPS at your reverse proxy for browser access outside localhost.
 - Set `SHASEO_HOSTNAMES` for any DNS names you use to reach the container.
 - Keep `/workspace` mounts scoped to repositories the agents should be able to read and write.
-- Treat `/home/otto` as sensitive, it can contain daemon state and provider credentials.
+- Treat `/home/shaseo` as sensitive, it can contain daemon state and provider credentials.
 
 The image runs the daemon and launched agents as the non-root `shaseo` user, but container user isolation is not a substitute for careful mounts. Agents can still access whatever code and credentials you mount into the container.
 

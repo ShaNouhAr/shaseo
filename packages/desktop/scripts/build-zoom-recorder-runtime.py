@@ -15,7 +15,7 @@ from pathlib import Path
 
 DESKTOP_ROOT = Path(__file__).resolve().parents[1]
 HELPER_ROOT = DESKTOP_ROOT / "resources" / "zoom-recorder"
-ENTRY_POINT = HELPER_ROOT / "otto_zoom_recorder.py"
+ENTRY_POINT = HELPER_ROOT / "shaseo_zoom_recorder.py"
 OUTPUT_ROOT = HELPER_ROOT / "bin" / "x64"
 SCRATCH_ROOT = DESKTOP_ROOT.parents[1] / ".tmp"
 
@@ -48,7 +48,7 @@ def build(output: Path) -> None:
 
 
 def freeze(system: str, output: Path, build_root: Path) -> None:
-    executable_name = "otto-zoom-recorder.exe" if system == "Windows" else "otto-zoom-recorder"
+    executable_name = "shaseo-zoom-recorder.exe" if system == "Windows" else "shaseo-zoom-recorder"
     command = [
         sys.executable,
         "-m",
@@ -57,7 +57,7 @@ def freeze(system: str, output: Path, build_root: Path) -> None:
         "--clean",
         "--onefile",
         "--name",
-        "otto-zoom-recorder",
+        "shaseo-zoom-recorder",
         "--paths",
         str(HELPER_ROOT),
         "--distpath",
@@ -114,7 +114,7 @@ def smoke_test(executable: Path) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Freeze Otto Zoom Recorder helper")
+    parser = argparse.ArgumentParser(description="Freeze Shaseo Zoom Recorder helper")
     parser.add_argument("--output", type=Path, default=OUTPUT_ROOT)
     args = parser.parse_args()
     build(args.output.resolve())

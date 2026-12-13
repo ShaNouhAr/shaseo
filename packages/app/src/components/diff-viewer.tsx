@@ -10,13 +10,13 @@ import { inlineUnistylesStyle } from "@/styles/unistyles-inline-style";
 import { getCodeInsets } from "./code-insets";
 import { CODE_SURFACE_DATASET } from "@/styles/code-surface";
 import { isWeb } from "@/constants/platform";
-import { DiffPresentationControl, useDiffPresentation } from "@/otto/diff/preferences"; // OTTO(structural-diff)
+import { DiffPresentationControl, useDiffPresentation } from "@/shaseo/diff/preferences"; // SHASEO(structural-diff)
 import {
   buildStructuralDiffRows,
   getStructuralDiffUnavailableReason,
   type DiffPresentation,
   type StructuralDiffInput,
-} from "@/otto/diff/structural";
+} from "@/shaseo/diff/structural";
 import { ScrollView } from "@/components/ui/scroll-view";
 
 // Horizontal code scrolls through the shared ScrollView, which keeps its swipes from the mobile
@@ -27,8 +27,8 @@ interface DiffViewerProps {
   diffLines: DiffLine[];
   emptyLabel?: string;
   fillAvailableHeight?: boolean;
-  structuralSource?: Omit<StructuralDiffInput, "lines">; // OTTO(structural-diff)
-  previewPresentation?: DiffPresentation; // OTTO(structural-diff)
+  structuralSource?: Omit<StructuralDiffInput, "lines">; // SHASEO(structural-diff)
+  previewPresentation?: DiffPresentation; // SHASEO(structural-diff)
 }
 
 function DiffLineRow({ line }: { line: DiffLine }) {
@@ -133,12 +133,12 @@ export function DiffViewer({
   emptyLabel,
   fillAvailableHeight = false,
   structuralSource,
-  previewPresentation, // OTTO(structural-diff)
+  previewPresentation, // SHASEO(structural-diff)
 }: DiffViewerProps) {
   const { t } = useTranslation();
   const [scrollViewWidth, setScrollViewWidth] = React.useState(0);
   const resolvedEmptyLabel = emptyLabel ?? t("diffViewer.empty");
-  // OTTO(structural-diff): compact review surfaces keep their established line renderer.
+  // SHASEO(structural-diff): compact review surfaces keep their established line renderer.
   const { presentation: selectedPresentation, select } = useDiffPresentation();
   const presentation = previewPresentation ?? selectedPresentation;
   const structural = React.useMemo(() => {

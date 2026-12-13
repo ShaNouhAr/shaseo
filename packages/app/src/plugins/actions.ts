@@ -13,8 +13,8 @@ import { resolvePluginPanelOpenLocation } from "./workspace-panels/locations";
 import { buildPluginPanelTarget } from "./workspace-panels/resolution";
 import { parsePluginOpenScreenInput } from "./surface-contribution";
 import type { InstalledPlugin } from "./types";
-// OTTO(kanban): bind workspace commands through the owning app's canonical workspace state.
-import { kanbanProjectContext } from "@/otto/kanban/navigation-context";
+// SHASEO(kanban): bind workspace commands through the owning app's canonical workspace state.
+import { kanbanProjectContext } from "@/shaseo/kanban/navigation-context";
 import { pluginWorkspaceLayoutSource } from "./workspace-layout";
 
 export interface PluginPanelOpenPayload {

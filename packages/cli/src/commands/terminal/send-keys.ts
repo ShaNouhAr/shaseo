@@ -45,7 +45,7 @@ async function executeSendKeysCommand(
       throw {
         code: "TERMINAL_NOT_FOUND",
         message: `No terminal found matching: ${terminalId}`,
-        // OTTO(identity)
+        // SHASEO(identity)
         details: "Use `shaseo terminal ls --all` to list available terminals.",
       };
     }

@@ -1,4 +1,4 @@
-// OTTO(identity): expect Otto-facing product text.
+// SHASEO(identity): expect Shaseo-facing product text.
 import { mkdir, mkdtemp, realpath, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";

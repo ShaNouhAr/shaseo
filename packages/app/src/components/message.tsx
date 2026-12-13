@@ -2,7 +2,7 @@ import { AppearanceText } from "@/appearance/text";
 import { useDisclosureHold } from "@/agent-stream/disclosure";
 import { MessagePreview, MessageSender } from "@/components/user-message";
 import { useStableEvent } from "@/hooks/use-stable-event";
-import { AssistantSpeechBubble } from "@/otto/speech/assistant-bubble"; // OTTO(speech): isolated left-hand bubble and inset playback.
+import { AssistantSpeechBubble } from "@/shaseo/speech/assistant-bubble"; // SHASEO(speech): isolated left-hand bubble and inset playback.
 import { getAgentAttachmentPillContent } from "@/attachments/attachment-pill-content";
 import type { AttachmentMetadata } from "@/attachments/types";
 import { useDaemonUploadedImage } from "@/attachments/use-daemon-uploaded-image";
@@ -833,7 +833,7 @@ export const LiveElapsed = memo(function LiveElapsed({
 });
 
 interface AssistantMessageProps {
-  ottoSpeechItemId?: string; // OTTO(speech): canonical item identity, independent of visual image keys.
+  shaseoSpeechItemId?: string; // SHASEO(speech): canonical item identity, independent of visual image keys.
   renderFullContent?: boolean;
   occurrenceKey: string;
   message: string;
@@ -1100,7 +1100,7 @@ const expandableBadgeStylesheet = StyleSheet.create((theme) => ({
 }));
 
 export const AssistantMessage = memo(function AssistantMessage({
-  ottoSpeechItemId,
+  shaseoSpeechItemId,
   renderFullContent = false,
   occurrenceKey,
   message,

@@ -19,10 +19,10 @@ export interface DiscoveryDataSnapshot {
   agentId: string
 }
 
-// OTTO PATCH (OTTO-PATCHES.md): the ContextMenuState interface and the
+// SHASEO PATCH (SHASEO-PATCHES.md): the ContextMenuState interface and the
 // contextMenu/setContextMenu/handleContextMenu members were removed along with
 // the in-canvas right-click GlassContextMenu — its actions live in the native
-// Otto toolbar and nothing read the state anymore.
+// Shaseo toolbar and nothing read the state anymore.
 
 export interface ScreenPos {
   x: number

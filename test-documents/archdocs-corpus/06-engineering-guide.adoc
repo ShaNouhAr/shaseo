@@ -165,7 +165,7 @@ for all IDE tooling. Then `docs/text-editor.md`, `docs/safe-unattended.md`.
 ----
 flowchart LR
   AG["Agent tool call"]
-  CAT["Otto tool catalog<br/>(native injection or MCP)"]
+  CAT["Shaseo tool catalog<br/>(native injection or MCP)"]
   PERM["Permission / policy layer"]
   PREV["DevServerManager<br/>preview_* (launch.json)"]
   BT["BrowserToolsBroker<br/>browser_*"]
@@ -188,7 +188,7 @@ flowchart LR
    daemon's tool catalog and reaches all providers - natively where supported, via
    MCP otherwise. A capability that works for one provider is unfinished, not done.
 2. *The daemon never fakes a browser.* Browser tools broker to a real tab in a
-   connected Otto client, and tab binding is daemon-enforced - an agent can only
+   connected Shaseo client, and tab binding is daemon-enforced - an agent can only
    drive tabs it was handed.
 3. *Guardrails live in the tool descriptions.* The tool text itself carries the
    contract (what proof to show, when not to act); changing a description is a

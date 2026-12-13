@@ -1,19 +1,19 @@
 ---
 title: Connectivity
-description: Connect an Shaseo client to your daemon through SSH, the relay, or Tailscale.
+description: Connect a Shaseo client to your daemon through SSH, the relay, or Tailscale.
 nav: Connectivity
 order: 4
 category: Getting started
 ---
 
-<!-- OTTO(website): retain Shaseo public site and manual content. -->
+<!-- SHASEO(website): retain Shaseo public site and manual content. -->
 
 # Connectivity
 
 Your Shaseo app connects to the daemon running on your computer or server. Shaseo Desktop and the CLI can tunnel through SSH. Mobile clients can connect through the Shaseo relay or directly with Tailscale.
 
 - [SSH](#ssh)
-- [Shaseo relay](#otto-relay)
+- [Shaseo relay](#shaseo-relay)
 - [Tailscale](#tailscale)
 
 ## SSH

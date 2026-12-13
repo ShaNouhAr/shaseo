@@ -27,7 +27,7 @@ import { toCheckoutError } from "../../checkout-git-utils.js";
 import {
   commitSelectedPaths,
   selectedCommitOutput,
-} from "../../otto/workspace-git/selected-commit.js"; // OTTO(manual-commit): isolate selected-path execution from Paseo's generated commit path.
+} from "../../shaseo/workspace-git/selected-commit.js"; // SHASEO(manual-commit): isolate selected-path execution from Paseo's generated commit path.
 import {
   buildCheckoutPrStatusPayloadFromSnapshot,
   buildCheckoutStatusPayloadFromSnapshot,
@@ -776,11 +776,11 @@ export class CheckoutSession {
     msg: Extract<SessionInboundMessage, { type: "checkout_commit_request" }>,
   ): Promise<void> {
     const { cwd, requestId } = msg;
-    let consoleOutput: string | undefined; // OTTO(manual-commit)
+    let consoleOutput: string | undefined; // SHASEO(manual-commit)
 
     try {
       let message = msg.message?.trim() ?? "";
-      if (msg.paths && !message) throw new Error("Write a commit message first."); // OTTO(manual-commit): never generate text for an explicit manual operation.
+      if (msg.paths && !message) throw new Error("Write a commit message first."); // SHASEO(manual-commit): never generate text for an explicit manual operation.
       if (!message) {
         message = await this.gitMetadataGenerator.generateCommitMessage(cwd);
       }
@@ -789,7 +789,7 @@ export class CheckoutSession {
       }
 
       if (msg.paths)
-        consoleOutput = await commitSelectedPaths(cwd, message, msg.paths); // OTTO(manual-commit)
+        consoleOutput = await commitSelectedPaths(cwd, message, msg.paths); // SHASEO(manual-commit)
       else
         await commitChanges(cwd, {
           message,
@@ -803,7 +803,7 @@ export class CheckoutSession {
         payload: {
           cwd,
           success: true,
-          consoleOutput, // OTTO(manual-commit)
+          consoleOutput, // SHASEO(manual-commit)
           error: null,
           requestId,
         },
@@ -814,7 +814,7 @@ export class CheckoutSession {
         payload: {
           cwd,
           success: false,
-          consoleOutput: consoleOutput ?? selectedCommitOutput(error), // OTTO(manual-commit)
+          consoleOutput: consoleOutput ?? selectedCommitOutput(error), // SHASEO(manual-commit)
           error: toCheckoutError(error),
           requestId,
         },

@@ -57,7 +57,7 @@ export async function runDeleteCommand(
     const error: CommandError = {
       code: "MISSING_ARGUMENT",
       message: "Agent ID required unless --all or --cwd is specified",
-      // OTTO(identity)
+      // SHASEO(identity)
       details: "Usage: shaseo agent delete <id> | --all | --cwd <path>",
     };
     throw error;
@@ -80,7 +80,7 @@ export async function runDeleteCommand(
         const error: CommandError = {
           code: "AGENT_NOT_FOUND",
           message: `No agent found matching: ${id}`,
-          // OTTO(identity)
+          // SHASEO(identity)
           details: "Use `shaseo ls` to list available agents",
         };
         throw error;

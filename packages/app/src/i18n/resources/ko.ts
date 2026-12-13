@@ -1,4 +1,4 @@
-// OTTO(identity): product name values are Otto.
+// SHASEO(identity): product name values are Shaseo.
 import { en, type TranslationResources } from "./en";
 import { pluginSettings } from "./plugin-settings";
 
@@ -349,7 +349,7 @@ export const ko: TranslationResources = {
     loading: "불러오는 중...",
     loadFailed: "보관된 에이전트를 불러오지 못했습니다: {{message}}",
   },
-  // OTTO(history): the fork keeps the History screen Paseo 0.21 removed, with its strings.
+  // SHASEO(history): the fork keeps the History screen Paseo 0.21 removed, with its strings.
   agentList: {
     fallbackTitle: "새 세션",
     dateSections: {
@@ -378,7 +378,7 @@ export const ko: TranslationResources = {
       archive: "보관",
     },
   },
-  // OTTO(history)
+  // SHASEO(history)
   sessions: {
     title: "기록",
     empty: "아직 세션이 없습니다",
@@ -437,7 +437,7 @@ export const ko: TranslationResources = {
       details: "세부 정보",
     },
     dictation: {
-      insecureContext: "마이크를 사용하려면 HTTPS 또는 localhost에서 Otto를 여세요.",
+      insecureContext: "마이크를 사용하려면 HTTPS 또는 localhost에서 Shaseo를 여세요.",
       unsupported: "이 브라우저에서는 받아쓰기를 사용할 수 없습니다.",
       noMicrophone: "마이크를 연결한 후 다시 시도하세요.",
       permissionDenied: "마이크 접근을 허용한 후 다시 시도하세요.",
@@ -1685,19 +1685,19 @@ export const ko: TranslationResources = {
       },
       management: {
         title: "내장 데몬 관리",
-        hint: "Otto가 내장 데몬을 시작하고 중지하도록 허용합니다",
+        hint: "Shaseo가 내장 데몬을 시작하고 중지하도록 허용합니다",
         pauseTitle: "내장 데몬 일시 중지",
         pauseMessage:
           "내장 데몬이 즉시 중지됩니다. 내장 데몬에 연결된 실행 중인 에이전트와 터미널이 중지됩니다.",
         pauseAndStop: "일시 중지 후 중지",
         registrationFailed:
-          "내장 데몬이 시작되었지만 Otto가 localhost 연결을 저장하지 못했습니다. 데몬 관리를 껐다가 다시 켜거나 localhost를 수동으로 추가하세요.",
-        pausedStopFailed: "내장 데몬 관리가 일시 중지되었지만 Otto가 데몬을 중지하지 못했습니다.",
+          "내장 데몬이 시작되었지만 Shaseo가 localhost 연결을 저장하지 못했습니다. 데몬 관리를 껐다가 다시 켜거나 localhost를 수동으로 추가하세요.",
+        pausedStopFailed: "내장 데몬 관리가 일시 중지되었지만 Shaseo가 데몬을 중지하지 못했습니다.",
         updateFailed: "내장 데몬 관리를 업데이트할 수 없습니다.",
       },
       keepRunning: {
         title: "종료 후에도 데몬 계속 실행",
-        hint: "Otto를 종료해도 데몬이 계속 실행됩니다",
+        hint: "Shaseo를 종료해도 데몬이 계속 실행됩니다",
       },
       logs: {
         title: "로그 파일",
@@ -1781,7 +1781,7 @@ export const ko: TranslationResources = {
     },
     rosetta: {
       title: "Apple Silicon 빌드 다운로드",
-      runningIntel: "Apple Silicon에서 Rosetta로 Otto의 Intel 빌드를 실행하고 있습니다.",
+      runningIntel: "Apple Silicon에서 Rosetta로 Shaseo의 Intel 빌드를 실행하고 있습니다.",
       highCpu:
         "이로 인해 CPU 사용량이 높아집니다. 이를 해결하려면 Apple Silicon 빌드를 다운로드하세요.",
       download: "다운로드",
@@ -1836,12 +1836,12 @@ export const ko: TranslationResources = {
         installFailed: "Shaseo CLI를 설치할 수 없습니다.",
         uninstallFailed: "Shaseo CLI를 제거할 수 없습니다.",
         keptForeign:
-          "Otto가 설치하지 않은 otto 명령은 그대로 두었습니다. 제거하려면 직접 삭제하세요.",
+          "Shaseo가 설치하지 않은 shaseo 명령은 그대로 두었습니다. 제거하려면 직접 삭제하세요.",
       },
     },
   },
   rootError: {
-    title: "Otto에 문제가 발생했습니다.",
+    title: "Shaseo에 문제가 발생했습니다.",
     body: "앱을 다시 로드해 보세요. 이런 일이 계속 발생하면 신고할 때 아래 세부정보를 포함하세요.",
     details: "세부",
   },
@@ -1932,13 +1932,13 @@ export const ko: TranslationResources = {
       steps: {
         appearance: {
           label: "모양",
-          title: "Otto에 오신 것을 환영합니다",
+          title: "Shaseo에 오신 것을 환영합니다",
           description: "먼저 모양을 골라 보세요",
         },
         providers: {
           label: "제공자",
           title: "제공자",
-          description: "Otto는 이 컴퓨터에 이미 설치된 에이전트 CLI를 사용합니다",
+          description: "Shaseo는 이 컴퓨터에 이미 설치된 에이전트 CLI를 사용합니다",
         },
         projects: {
           label: "프로젝트",
@@ -1958,7 +1958,7 @@ export const ko: TranslationResources = {
         },
         orchestration: {
           label: "오케스트레이션",
-          title: "에이전트가 Otto를 사용하도록 허용",
+          title: "에이전트가 Shaseo를 사용하도록 허용",
           description: "에이전트가 워크스페이스를 만들고 다른 에이전트와 대화하게 하세요",
         },
         phone: {
@@ -1971,7 +1971,7 @@ export const ko: TranslationResources = {
         },
       },
     },
-    title: "Otto에 오신 것을 환영합니다",
+    title: "Shaseo에 오신 것을 환영합니다",
     subtitle: "시작하려면 컴퓨터를 연결하세요",
     actions: {
       settings: "설정",
@@ -2416,7 +2416,7 @@ export const ko: TranslationResources = {
       tailscaleDocsAccessibility: "Tailscale로 연결하는 방법 읽기",
       updateRequired: "Shaseo 데스크톱에서 릴레이를 활성화하려면 호스트를 업데이트하세요.",
       unavailable: "페어링 정보를 사용할 수 없습니다.",
-      hint: "휴대폰의 Otto로 이 QR 코드를 스캔하거나 아래 링크를 복사하세요.",
+      hint: "휴대폰의 Shaseo로 이 QR 코드를 스캔하거나 아래 링크를 복사하세요.",
       securityWarning:
         "이 페어링 링크는 비밀번호처럼 취급하세요. 링크를 가진 사람은 누구나 이 데몬에 접근할 수 있습니다.",
       passwordProtected:
@@ -2453,7 +2453,7 @@ export const ko: TranslationResources = {
   serviceUrl: {
     title: "서비스 URL 열기",
     message: "{{url}}을(를) 열까요?",
-    inPaseo: "Otto에서",
+    inPaseo: "Shaseo에서",
     externalBrowser: "외부 브라우저",
     dontAskAgain: "다시 묻지 않기",
   },
@@ -2608,8 +2608,8 @@ export const ko: TranslationResources = {
       other: "기타 도구 {{count}}개 사용함",
     },
     paseoCalls: {
-      one: "Otto를 {{count}}회 호출함",
-      other: "Otto를 {{count}}회 호출함",
+      one: "Shaseo를 {{count}}회 호출함",
+      other: "Shaseo를 {{count}}회 호출함",
     },
     and: "그리고",
   },
@@ -2781,7 +2781,7 @@ export const ko: TranslationResources = {
       backToHosts: "호스트로 돌아가기",
       routesTitle: "이 기기의 연결 방식",
       routesInfo:
-        "이 기기가 이 호스트에 연결할 때 사용하는 저장된 경로입니다. Otto가 가장 빠른 경로를 선택합니다.",
+        "이 기기가 이 호스트에 연결할 때 사용하는 저장된 경로입니다. Shaseo가 가장 빠른 경로를 선택합니다.",
       addRoute: "경로 추가",
       activeRoute: "활성",
     },
@@ -2888,7 +2888,7 @@ export const ko: TranslationResources = {
       send: "보내기",
       sending: "보내는 중...",
       sentTitle: "테스트 알림을 보냈습니다",
-      sentDescription: "Otto가 알림을 운영 체제에 전달했습니다.",
+      sentDescription: "Shaseo가 알림을 운영 체제에 전달했습니다.",
       sendFailedTitle: "테스트 알림을 보낼 수 없음",
     },
     hostSections: {
@@ -2903,7 +2903,7 @@ export const ko: TranslationResources = {
       providers: "프로바이더",
       usage: "사용량",
       terminals: "터미널",
-      code: "코드", // OTTO(editor)
+      code: "코드", // SHASEO(editor)
       plugins: "플러그인",
       host: "개요",
       daemon: "데몬",
@@ -2927,10 +2927,10 @@ export const ko: TranslationResources = {
       selection: "모델 선택",
       automatic: "자동",
       preferred: "수동",
-      automaticHint: "Otto가 사용 가능한 빠른 모델을 선택합니다",
-      preferredHint: "Otto에서 사용할 모델을 선택하세요",
+      automaticHint: "Shaseo가 사용 가능한 빠른 모델을 선택합니다",
+      preferredHint: "Shaseo에서 사용할 모델을 선택하세요",
       model: "모델",
-      modelHint: "이 모델만 사용합니다. 실패해도 Otto는 다른 모델을 시도하지 않습니다",
+      modelHint: "이 모델만 사용합니다. 실패해도 Shaseo는 다른 모델을 시도하지 않습니다",
       instructions: "지침",
       instructionsHint: "이 호스트에서 생성되는 모든 메타데이터에 적용됩니다",
       instructionsPlaceholder:
@@ -3092,7 +3092,7 @@ export const ko: TranslationResources = {
       serviceUrls: {
         options: {
           ask: "물어보기",
-          inApp: "Otto에서",
+          inApp: "Shaseo에서",
           external: "외부 브라우저",
         },
       },
@@ -3191,7 +3191,7 @@ export const ko: TranslationResources = {
         downloadTo: "{{version}} 다운로드",
         downloading: "다운로드 중...",
         installTitle: "데스크톱 업데이트 설치",
-        installMessage: "이 컴퓨터의 Otto를 업데이트합니다",
+        installMessage: "이 컴퓨터의 Shaseo를 업데이트합니다",
         installConfirm: "업데이트 설치",
         update: "업데이트",
         updateTo: "{{version}}(으)로 업데이트",
@@ -3694,10 +3694,10 @@ export const ko: TranslationResources = {
             "이 호스트는 연결되어 있지 않습니다. 재시작하기 전에 온라인 상태가 될 때까지 기다리세요.",
           offlineTitle: "호스트 오프라인",
           offlineMessage:
-            "이 호스트는 오프라인입니다. Otto가 자동으로 다시 연결하므로 다시 온라인이 될 때까지 기다린 후 재시작하세요.",
+            "이 호스트는 오프라인입니다. Shaseo가 자동으로 다시 연결하므로 다시 온라인이 될 때까지 기다린 후 재시작하세요.",
           requestFailedTitle: "오류",
           requestFailedMessage:
-            "재시작 요청을 보내지 못했습니다. Otto가 자동으로 다시 연결하므로 호스트가 온라인으로 표시되면 다시 시도하세요.",
+            "재시작 요청을 보내지 못했습니다. Shaseo가 자동으로 다시 연결하므로 호스트가 온라인으로 표시되면 다시 시도하세요.",
           closeTerminals: "재시작하고 터미널 닫기",
           closeTerminalsHint: "재시작하면서 이 호스트의 모든 터미널도 닫습니다.",
           closeTerminalsConfirmMessage:
@@ -3872,13 +3872,13 @@ export const ko: TranslationResources = {
         savedToast: "프로젝트가 업데이트되었습니다.",
       },
       readFailures: {
-        invalidTitle: "otto.json을 파싱할 수 없습니다",
+        invalidTitle: "shaseo.json을 파싱할 수 없습니다",
         invalidDescription: "디스크의 파일을 수정한 후 다시 로드하세요.",
         missingTitle: "이 호스트에는 이 프로젝트가 없습니다",
         missingSingleHost: "선택한 호스트에 이 프로젝트의 기록이 없습니다.",
-        transportTitle: "otto.json을 불러올 수 없습니다",
+        transportTitle: "shaseo.json을 불러올 수 없습니다",
         transportFallback: "호스트가 응답하지 않았습니다.",
-        failedTitle: "otto.json을 불러올 수 없습니다",
+        failedTitle: "shaseo.json을 불러올 수 없습니다",
         failedDescription: "다시 로드하여 재시도하세요.",
       },
       worktree: {
@@ -3912,7 +3912,7 @@ export const ko: TranslationResources = {
         newScript: "새 스크립트",
         editScript: "{{name}} 편집",
         runAsService: "서비스로 실행",
-        serviceHint: "Otto가 프로세스를 감독하고 $PASEO_PORT를 통해 포트를 할당합니다",
+        serviceHint: "Shaseo가 프로세스를 감독하고 $PASEO_PORT를 통해 포트를 할당합니다",
         actions: {
           add: "스크립트 추가",
           edit: "편집",
@@ -3921,7 +3921,7 @@ export const ko: TranslationResources = {
       },
       metadata: {
         title: "메타데이터 생성",
-        info: "Otto가 메타데이터를 생성하는 데 사용하는 AI 프롬프트에 주입되는 프로젝트별 지침 - 브랜치 이름, 커밋 스타일, PR 형식 같은 팀 규칙을 적용하는 데 사용하세요",
+        info: "Shaseo가 메타데이터를 생성하는 데 사용하는 AI 프롬프트에 주입되는 프로젝트별 지침 - 브랜치 이름, 커밋 스타일, PR 형식 같은 팀 규칙을 적용하는 데 사용하세요",
         branchName: "브랜치 이름",
         branchNamePlaceholder:
           "브랜치에 feat/ 또는 fix/를 접두사로, 개인 브랜치에는 mb/를 붙이세요",
@@ -3932,8 +3932,8 @@ export const ko: TranslationResources = {
       },
       writeFailures: {
         staleTitle: "디스크에서 구성이 변경되었습니다",
-        staleDescription: "저장하기 전에 다시 로드하여 최신 otto.json을 가져오세요.",
-        failedTitle: "otto.json을 저장할 수 없습니다",
+        staleDescription: "저장하기 전에 다시 로드하여 최신 shaseo.json을 가져오세요.",
+        failedTitle: "shaseo.json을 저장할 수 없습니다",
         failedDescription: "다시 시도하거나 디스크에서 최신 버전을 다시 로드하세요.",
       },
       actions: {

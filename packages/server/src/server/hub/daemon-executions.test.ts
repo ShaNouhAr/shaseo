@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import type { SessionOutboundMessage } from "../messages.js";
-// OTTO(identity): assertions follow Otto identity values.
+// SHASEO(identity): assertions follow Shaseo identity values.
 import type { AgentClient } from "../agent/agent-sdk-types.js";
 import { validateProviderOptions } from "../agent/provider-options.js";
 import { CodexProviderOptionsSchema } from "../agent/providers/codex/options.js";
@@ -69,7 +69,7 @@ test("Hub MCP configuration reaches the provider alongside Paseo MCP without ent
     payload: { success: true, agent: { provider: "codex" }, error: null },
   });
   expect(hub.latestProviderCreateConfig()?.mcpServers).toMatchObject({
-    otto: { type: "http" },
+    shaseo: { type: "http" },
     hub: {
       type: "http",
       url: "https://hub.test/mcp/executions/mcp-execution",
@@ -188,7 +188,7 @@ test("new Hub executions cannot override the daemon-owned Paseo MCP server", asy
   const hub = await launchRelationship();
   hub.beginOwnedCreate("reserved-mcp-create", "reserved-mcp-execution", {
     mcpServers: {
-      otto: { type: "http", url: "https://hub.test/replace-paseo" },
+      shaseo: { type: "http", url: "https://hub.test/replace-paseo" },
     },
   });
 
@@ -220,7 +220,7 @@ test("reserved Paseo MCP input does not invalidate replay of an owned execution"
 
   hub.beginOwnedCreate("replay-create", "replayed-execution", {
     mcpServers: {
-      otto: { type: "http", url: "https://hub.test/replace-paseo" },
+      shaseo: { type: "http", url: "https://hub.test/replace-paseo" },
     },
   });
   const replay = await hub.ownedCreateResult("replay-create");

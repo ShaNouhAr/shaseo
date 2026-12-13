@@ -1,10 +1,10 @@
 import { create } from "zustand";
-import type { GithubRepositoryChoice } from "@/add-project-flow/model"; // OTTO(bitbucket): reuse the existing generic Git clone composition.
+import type { GithubRepositoryChoice } from "@/add-project-flow/model"; // SHASEO(bitbucket): reuse the existing generic Git clone composition.
 
 export interface AddProjectFlowRequest {
   id: number;
   preferredHostId?: string;
-  repository?: GithubRepositoryChoice; // OTTO(bitbucket): complete remote, never an API credential.
+  repository?: GithubRepositoryChoice; // SHASEO(bitbucket): complete remote, never an API credential.
 }
 
 interface AddProjectFlowStoreState {
@@ -12,7 +12,7 @@ interface AddProjectFlowStoreState {
   /** The parent directory last used to clone or create a project, per host, for this session. */
   lastLocationByHost: Record<string, string>;
   open: (preferredHostId?: string) => void;
-  openRepository: (hostId: string, repository: GithubRepositoryChoice) => void; // OTTO(bitbucket)
+  openRepository: (hostId: string, repository: GithubRepositoryChoice) => void; // SHASEO(bitbucket)
   close: () => void;
   rememberLocation: (hostId: string, location: string) => void;
 }
@@ -32,7 +32,7 @@ export const useAddProjectFlowStore = create<AddProjectFlowStoreState>((set) => 
   },
   close: () => set({ request: null }),
   openRepository: (preferredHostId, repository) =>
-    set({ request: { id: nextRequestId++, preferredHostId, repository } }), // OTTO(bitbucket)
+    set({ request: { id: nextRequestId++, preferredHostId, repository } }), // SHASEO(bitbucket)
   rememberLocation: (hostId, location) =>
     set((state) => ({ lastLocationByHost: { ...state.lastLocationByHost, [hostId]: location } })),
 }));

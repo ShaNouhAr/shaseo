@@ -3,7 +3,7 @@ import { Pressable, StyleSheet } from "react-native";
 import { GestureDetector, type GestureType } from "react-native-gesture-handler";
 import Animated, { useAnimatedStyle, useSharedValue } from "react-native-reanimated";
 import { isWeb } from "@/constants/platform";
-import { visualizerSidebarLayer } from "@/otto/visualizer/sidebar-layer"; // OTTO(visualizer): transient web sidebars above ambient PIP; native gesture hosts stay intact.
+import { visualizerSidebarLayer } from "@/shaseo/visualizer/sidebar-layer"; // SHASEO(visualizer): transient web sidebars above ambient PIP; native gesture hosts stay intact.
 import { useLeadingRegionLayout } from "@/shell-layout/provider";
 import { useViewportSnapshot } from "@/shell-layout/viewport-context";
 import { useWindowChromeCorners, WindowChromeRootRegion } from "@/utils/desktop-window";
@@ -144,7 +144,7 @@ export function MobilePanelOverlay({
       </Animated.View>
     </GestureDetector>
   );
-  // OTTO(visualizer): only a transient overlay is lifted above the ambient PIP. A docked
+  // SHASEO(visualizer): only a transient overlay is lifted above the ambient PIP. A docked
   // panel is part of the window layout; inside the fixed full-viewport layer it would lose
   // its row's height (content-sized, pushing the sidebar footer off-screen) and its
   // full-width, click-capturing host would cover the window controls.

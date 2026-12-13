@@ -47,41 +47,41 @@ function bundle(body: string): string {
 describe("evaluatePluginClientBundle", () => {
   it("loads Schedules settings lazily, shares its contracts and rejects an unrelated UI consumer", () => {
     const source = bundle(
-      'const ui=require("@getpaseo/plugin/client/otto-schedules");const rpc=require("@getpaseo/plugin/otto/schedules");rpc.readScheduleDefaults.input.parse({hostId:"host"});plugin.addSettingsScreen({id:"schedules",title:"Schedules",icon:"Settings",Component:ui.SchedulesSettings});',
+      'const ui=require("@getpaseo/plugin/client/shaseo-schedules");const rpc=require("@getpaseo/plugin/shaseo/schedules");rpc.readScheduleDefaults.input.parse({hostId:"host"});plugin.addSettingsScreen({id:"schedules",title:"Schedules",icon:"Settings",Component:ui.SchedulesSettings});',
     );
-    const plugin = evaluatePluginClientBundle("otto-schedules", source);
+    const plugin = evaluatePluginClientBundle("shaseo-schedules", source);
     expect(plugin.settingsScreens.map((entry) => entry.id)).toContain("schedules");
     expect(() => evaluatePluginClientBundle("unrelated-schedules", source)).toThrow();
-  }); // OTTO(schedules)
+  }); // SHASEO(schedules)
   it("loads Speech settings lazily through its trusted presentation bridge", () => {
     const source = bundle(
-      'const ui=require("@getpaseo/plugin/client/otto-speech");const rpc=require("@getpaseo/plugin/otto/speech");rpc.readSpeech.input.parse({hostId:"host"});plugin.addSettingsScreen({id:"speech",title:"Speech",icon:"Mic",Component:ui.SpeechSettings});',
+      'const ui=require("@getpaseo/plugin/client/shaseo-speech");const rpc=require("@getpaseo/plugin/shaseo/speech");rpc.readSpeech.input.parse({hostId:"host"});plugin.addSettingsScreen({id:"speech",title:"Speech",icon:"Mic",Component:ui.SpeechSettings});',
     );
-    const plugin = evaluatePluginClientBundle("otto-speech", source);
+    const plugin = evaluatePluginClientBundle("shaseo-speech", source);
     expect(plugin.settingsScreens.map((entry) => entry.id)).toContain("speech");
     expect(() => evaluatePluginClientBundle("untrusted-speech", source)).toThrow();
-  }); // OTTO(speech): preserve the unit runner's classic JSX import boundary as well as Metro.
+  }); // SHASEO(speech): preserve the unit runner's classic JSX import boundary as well as Metro.
   it("keeps Artifacts preview and forms lazy and built-in-only", () => {
     const source = bundle(
-      'const ui=require("@getpaseo/plugin/client/otto-artifacts");const rpc=require("@getpaseo/plugin/otto/artifacts");rpc.aggregateArtifacts.input.parse({hostId:"host"});plugin.addScreen({id:"artifacts",title:"Artifacts",Component:ui.ArtifactsScreen});',
+      'const ui=require("@getpaseo/plugin/client/shaseo-artifacts");const rpc=require("@getpaseo/plugin/shaseo/artifacts");rpc.aggregateArtifacts.input.parse({hostId:"host"});plugin.addScreen({id:"artifacts",title:"Artifacts",Component:ui.ArtifactsScreen});',
     );
-    const plugin = evaluatePluginClientBundle("otto-artifacts", source);
+    const plugin = evaluatePluginClientBundle("shaseo-artifacts", source);
     expect(plugin.surfaces.map((screen) => screen.id)).toContain("artifacts");
     expect(() => evaluatePluginClientBundle("untrusted-artifacts", source)).toThrow();
-  }); // OTTO(artifacts)
+  }); // SHASEO(artifacts)
   it("keeps Preview UI lazy and built-in-only while exposing structural RPC contracts", () => {
     const source = bundle(
-      `const ui=require("@getpaseo/plugin/client/otto-preview"); const rpc=require("@getpaseo/plugin/otto/preview"); rpc.readPreviewConfig.input.parse({hostId:"host",workspaceId:"workspace"}); plugin.addWorkspacePanel({id:"preview",title:"Preview Servers",icon:"MonitorPlay",context:"workspace",Component:ui.PreviewWorkspace});`,
+      `const ui=require("@getpaseo/plugin/client/shaseo-preview"); const rpc=require("@getpaseo/plugin/shaseo/preview"); rpc.readPreviewConfig.input.parse({hostId:"host",workspaceId:"workspace"}); plugin.addWorkspacePanel({id:"preview",title:"Preview Servers",icon:"MonitorPlay",context:"workspace",Component:ui.PreviewWorkspace});`,
     );
-    const plugin = evaluatePluginClientBundle("otto-browser", source);
+    const plugin = evaluatePluginClientBundle("shaseo-browser", source);
     expect(plugin.workspacePanels.map((panel) => panel.id)).toEqual(["preview"]);
     expect(() => evaluatePluginClientBundle("untrusted-preview", source)).toThrow();
   });
   it("keeps Context Management UI built-in-only and lazy while sharing structural contracts", () => {
     const source = bundle(
-      `const ui=require("@getpaseo/plugin/client/otto-knowledge");const rpc=require("@getpaseo/plugin/otto/context-management");rpc.readContextAgents.input.parse({hostId:"host",workspaceId:"workspace"});plugin.addWorkspacePanel({id:"context-management",title:"Context Management",icon:"Layers",context:"workspace",Component:ui.ContextManagementWorkspace});`,
+      `const ui=require("@getpaseo/plugin/client/shaseo-knowledge");const rpc=require("@getpaseo/plugin/shaseo/context-management");rpc.readContextAgents.input.parse({hostId:"host",workspaceId:"workspace"});plugin.addWorkspacePanel({id:"context-management",title:"Context Management",icon:"Layers",context:"workspace",Component:ui.ContextManagementWorkspace});`,
     );
-    const plugin = evaluatePluginClientBundle("otto-project-knowledge", source);
+    const plugin = evaluatePluginClientBundle("shaseo-project-knowledge", source);
     expect(plugin.workspacePanels.map(({ id, title }) => ({ id, title }))).toEqual([
       { id: "context-management", title: "Context Management" },
     ]);
@@ -89,10 +89,10 @@ describe("evaluatePluginClientBundle", () => {
   });
   it("loads the trusted Knowledge bridge without eagerly importing its Markdown surface", () => {
     const source = bundle(`
-      const ui = require("@getpaseo/plugin/client/otto-knowledge");
+      const ui = require("@getpaseo/plugin/client/shaseo-knowledge");
       plugin.addWorkspacePanel({id:"knowledge",title:"Knowledge",icon:"BookOpen",context:"workspace",Component:ui.ProjectKnowledgeWorkspace});
     `);
-    const plugin = evaluatePluginClientBundle("otto-project-knowledge", source);
+    const plugin = evaluatePluginClientBundle("shaseo-project-knowledge", source);
     expect(plugin.workspacePanels.map(({ id, context }) => ({ id, context }))).toEqual([
       { id: "knowledge", context: "workspace" },
     ]);
@@ -100,9 +100,9 @@ describe("evaluatePluginClientBundle", () => {
   });
   it("supplies shared Atlassian settings contracts without exposing credential storage", () => {
     const plugin = evaluatePluginClientBundle(
-      "otto-integrations",
+      "shaseo-integrations",
       bundle(`
-      const account = require("@getpaseo/plugin/otto/atlassian-settings");
+      const account = require("@getpaseo/plugin/shaseo/atlassian-settings");
       if ("KeyringCredentialVault" in account) throw new Error("Vault leaked");
       account.readAtlassianAccount.input.parse({hostId:"host"});
       plugin.addSettingsScreen({id:"atlassian",title:account.readAtlassianAccount.name,icon:"Plug",Component:function Settings(){return null;}});
@@ -112,12 +112,12 @@ describe("evaluatePluginClientBundle", () => {
       { id: "atlassian", title: "integrations.atlassian.read" },
     ]);
   });
-  // OTTO(kanban): shared contracts are supplied by the host; Node effects remain separate.
+  // SHASEO(kanban): shared contracts are supplied by the host; Node effects remain separate.
   it("supplies canonical Kanban contracts without exposing the host implementation", () => {
     const plugin = evaluatePluginClientBundle(
-      "otto-kanban",
+      "shaseo-kanban",
       bundle(`
-      const kanban = require("@getpaseo/plugin/otto/kanban");
+      const kanban = require("@getpaseo/plugin/shaseo/kanban");
       if ("createKanbanHandlers" in kanban) throw new Error("Host implementation leaked");
       kanban.getBoard.input.parse({hostId:"host-a",projectId:"project-a"});
       plugin.addScreen({id:"board",title:kanban.getBoard.name,Component:function Board(){return null;}});
@@ -405,7 +405,7 @@ describe("evaluatePluginClientBundle", () => {
         ),
       ),
     ).toThrow("Sidebar item main has no title");
-    // OTTO(sidebar-icons): since Paseo 0.21 an unknown Lucide name warns and renders a fallback
+    // SHASEO(sidebar-icons): since Paseo 0.21 an unknown Lucide name warns and renders a fallback
     // instead of rejecting the plugin, so a newer plugin still loads in an older app.
     const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
     try {

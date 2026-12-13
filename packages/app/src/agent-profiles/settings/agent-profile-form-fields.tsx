@@ -1,6 +1,6 @@
-// OTTO(agent-teams): Profile identity fields.
-import { IdentityFields } from "@/otto/agent-profiles/profile-fields";
-import type { OttoProfileIdentity } from "@/otto/agent-profiles/profile-identity-session";
+// SHASEO(agent-teams): Profile identity fields.
+import { IdentityFields } from "@/shaseo/agent-profiles/profile-fields";
+import type { ShaseoProfileIdentity } from "@/shaseo/agent-profiles/profile-identity-session";
 import { useCallback, useMemo, useRef, type ReactElement, type ReactNode } from "react";
 import { Text, View } from "react-native";
 import { useTranslation } from "react-i18next";
@@ -72,7 +72,7 @@ export interface AgentProfileFormFieldsProps {
   showInlineIcon?: boolean;
   /** Collapses Mode, Thinking, Notes, and Options behind a SettingsCollapsibleRow until expanded. */
   collapsibleDefaults?: boolean;
-  ottoIdentity?: OttoProfileIdentity; // OTTO(agent-teams): Profile identity fields on Shaseo hosts.
+  shaseoIdentity?: ShaseoProfileIdentity; // SHASEO(agent-teams): Profile identity fields on Shaseo hosts.
 }
 
 function ThinkingField({
@@ -328,7 +328,7 @@ export function AgentProfileFormFields({
   controlSize = "md",
   showInlineIcon = true,
   collapsibleDefaults = false,
-  ottoIdentity,
+  shaseoIdentity,
 }: AgentProfileFormFieldsProps): ReactElement {
   const { t } = useTranslation();
   const nameInputRef = useRef<EditingTextInputHandle>(null);
@@ -554,13 +554,13 @@ export function AgentProfileFormFields({
         advancedFields
       )}
 
-      {ottoIdentity ? (
-        // OTTO(agent-teams)
+      {shaseoIdentity ? (
+        // SHASEO(agent-teams)
         <IdentityFields
           serverId={serverId}
           name={state.name}
-          fields={ottoIdentity.identity}
-          set={ottoIdentity.setIdentity}
+          fields={shaseoIdentity.identity}
+          set={shaseoIdentity.setIdentity}
         />
       ) : null}
       {state.submitError ? (

@@ -1,6 +1,6 @@
 /**
  * The CSS custom properties a widget fragment is written against, and the
- * mapping from Otto's semantic theme tokens onto them.
+ * mapping from Shaseo's semantic theme tokens onto them.
  *
  * The HOST assembles the guest document, not the daemon - because only the
  * client knows which theme is live, and a theme switch has to re-skin an
@@ -9,7 +9,7 @@
  */
 
 export interface WidgetThemeInput {
-  /** True when the live Otto theme is a dark one. Drives the tint direction. */
+  /** True when the live Shaseo theme is a dark one. Drives the tint direction. */
   isDark: boolean;
   surface0: string;
   surface1: string;
@@ -91,7 +91,7 @@ function mix(color: string, base: string, amount: number): string {
 
 /**
  * A role color legible as TEXT on the widget background. The raw accent/danger
- * tokens are tuned to sit on Otto's chrome, which is not always the same
+ * tokens are tuned to sit on Shaseo's chrome, which is not always the same
  * contrast problem as body copy on `--surface-0`, so nudge toward the
  * foreground on dark themes and away from it on light ones.
  */

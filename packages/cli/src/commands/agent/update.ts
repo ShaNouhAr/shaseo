@@ -166,7 +166,7 @@ function parseAgentChanges(options: AgentUpdateOptions): AgentChanges {
       code: "INVALID_THINKING_OPTION",
       message: "--thinking cannot be empty",
       details:
-        // OTTO(identity)
+        // SHASEO(identity)
         'Provide a thinking option ID. Use "shaseo provider models <provider> --thinking" to list valid IDs.',
     } satisfies CommandError;
   }
@@ -209,7 +209,7 @@ export async function runUpdateCommand(
     const error: CommandError = {
       code: "MISSING_AGENT_ID",
       message: "Agent ID is required",
-      // OTTO(identity)
+      // SHASEO(identity)
       details: "Usage: shaseo agent update <id> [--name <name>] [--label <key=value>]",
     };
     throw error;
@@ -225,7 +225,7 @@ export async function runUpdateCommand(
       const error: CommandError = {
         code: "AGENT_NOT_FOUND",
         message: `Agent not found: ${agentIdArg}`,
-        // OTTO(identity)
+        // SHASEO(identity)
         details: 'Use "shaseo ls" to list available agents',
       };
       throw error;

@@ -520,7 +520,7 @@ export async function spawnWorkspaceScript(
   const config = scriptConfigs.get(scriptName);
   if (!config) {
     throw new Error(
-      `Script '${scriptName}' is not configured in ${basename(resolvePaseoConfigPath(repoRoot))}`, // OTTO(identity)
+      `Script '${scriptName}' is not configured in ${basename(resolvePaseoConfigPath(repoRoot))}`, // SHASEO(identity)
     );
   }
 

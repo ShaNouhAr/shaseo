@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# OTTO(identity): default app id is Otto's debug package.
+# SHASEO(identity): default app id is Shaseo's debug package.
 # iOS native regression harness for sidebar drag cancellation and recovery.
 set -euo pipefail
 
@@ -71,7 +71,7 @@ render_flow() {
   local source="$1"
   local target="$2"
   perl -0pe '
-    s/^appId: fr\.shanouhar\.shaseo(?: \# OTTO\(identity\))?$/appId: $ENV{PASEO_MAESTRO_APP_ID}/m;
+    s/^appId: fr\.shanouhar\.shaseo(?: \# SHASEO\(identity\))?$/appId: $ENV{PASEO_MAESTRO_APP_ID}/m;
     s/\$\{PASEO_MAESTRO_APP_ID\}/$ENV{PASEO_MAESTRO_APP_ID}/g;
     s/\$\{PASEO_MAESTRO_DIRECT_ENDPOINT\}/$ENV{PASEO_MAESTRO_DIRECT_ENDPOINT}/g;
     s/\$\{PASEO_MAESTRO_DRAG_A_NAME\}/$ENV{PASEO_MAESTRO_DRAG_A_NAME}/g;

@@ -8,7 +8,7 @@ import type {
   PiSessionStats,
 } from "./rpc-types.js";
 import type { ProviderRuntimeSettings } from "../../provider-launch-config.js";
-import { readOnlyPiArgs } from "../../../otto/context-management/native-generation-policy.js"; // OTTO(context-generation)
+import { readOnlyPiArgs } from "../../../shaseo/context-management/native-generation-policy.js"; // SHASEO(context-generation)
 
 export interface PiRuntimeLaunch {
   cwd: string;
@@ -28,7 +28,7 @@ export interface PiRuntimeLaunch {
 }
 
 export interface PiStartSessionInput {
-  ottoReadOnlyGeneration?: true; // OTTO(context-generation): runtime-only utility launch policy.
+  shaseoReadOnlyGeneration?: true; // SHASEO(context-generation): runtime-only utility launch policy.
   cwd: string;
   signal?: AbortSignal;
   env?: Record<string, string>;
@@ -97,8 +97,8 @@ export function buildPiLaunch(input: {
 
   const protocolMode = input.session.protocolMode ?? "rpc";
   appendPiLaunchArgs(argv, input.session, protocolMode);
-  if (input.session.ottoReadOnlyGeneration) {
-    // OTTO(context-generation): apply after configured launch arguments.
+  if (input.session.shaseoReadOnlyGeneration) {
+    // SHASEO(context-generation): apply after configured launch arguments.
     argv.splice(
       1,
       argv.length - 1,

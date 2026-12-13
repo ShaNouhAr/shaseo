@@ -82,7 +82,7 @@ test("npm pack tarball names are reduced to a file name", () => {
   );
   assert.equal(
     packedFilename('[{"filename":"@shaseo/cli-0.10.0.tgz"}]'),
-    "otto-code-cli-0.10.0.tgz",
+    "shaseo-code-cli-0.10.0.tgz",
   );
 });
 

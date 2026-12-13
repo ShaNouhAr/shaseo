@@ -1,20 +1,20 @@
 import { isSyntaxThemeId, type SyntaxThemeId } from "@getpaseo/highlight";
-// OTTO(action-groups): recognize the existing device preference without replacing Paseo settings.
+// SHASEO(action-groups): recognize the existing device preference without replacing Paseo settings.
 import {
   actionGroupingDefaults,
   actionGroupingStoredPreferences,
   type ActionGroupingPreferences,
-} from "@/otto/chat/preferences";
+} from "@/shaseo/chat/preferences";
 import {
   editorPreferenceDefaults,
   editorStoredPreferences,
   type EditorPreferences,
-} from "@/otto/editor/preferences"; // OTTO(editor)
+} from "@/shaseo/editor/preferences"; // SHASEO(editor)
 import {
   speechPreferenceDefaults,
   speechStoredPreferences,
   type SpeechPreferences,
-} from "@/otto/speech/preferences"; // OTTO(speech): preserve existing per-device keys and units.
+} from "@/shaseo/speech/preferences"; // SHASEO(speech): preserve existing per-device keys and units.
 import {
   turnTokenDefaults,
   turnTokenStoredPreferences,
@@ -68,11 +68,11 @@ import {
   visualizerPreferenceDefaults,
   visualizerStoredPreferences,
   type VisualizerPreferences,
-} from "@/otto/visualizer/preferences"; // OTTO(visualizer)
+} from "@/shaseo/visualizer/preferences"; // SHASEO(visualizer)
 import { APP_SETTINGS_KEY, LEGACY_SETTINGS_KEY } from "./keys";
 import { migrateAppSettings } from "./migrations";
-// OTTO(storage): preserve dormant Otto preferences when supported settings change.
-import { serializeOttoPersistedState } from "@/otto/persisted-state";
+// SHASEO(storage): preserve dormant Shaseo preferences when supported settings change.
+import { serializeShaseoPersistedState } from "@/shaseo/persisted-state";
 
 export { APP_SETTINGS_KEY } from "./keys";
 export const APP_SETTINGS_QUERY_KEY = ["app-settings"];
@@ -133,8 +133,8 @@ export interface AppSettings
     ActionGroupingPreferences,
     TurnTokenPreferences /* FORK(turn-tokens) */,
     AppUpdatePreferences /* FORK(app-updates) */ {
-  // OTTO(action-groups)
-  // OTTO(editor): recognize retained device settings through their original keys.
+  // SHASEO(action-groups)
+  // SHASEO(editor): recognize retained device settings through their original keys.
   theme: ThemePreference;
   /** Which contributed theme `theme: "plugin"` selects. */
   pluginThemeId: string | null;
@@ -202,10 +202,10 @@ export interface Settings extends AppSettings {
 }
 
 export const DEFAULT_CLIENT_SETTINGS: AppSettings = {
-  ...editorPreferenceDefaults, // OTTO(editor)
-  ...speechPreferenceDefaults, // OTTO(speech)
-  ...actionGroupingDefaults, // OTTO(action-groups)
-  ...visualizerPreferenceDefaults, // OTTO(visualizer)
+  ...editorPreferenceDefaults, // SHASEO(editor)
+  ...speechPreferenceDefaults, // SHASEO(speech)
+  ...actionGroupingDefaults, // SHASEO(action-groups)
+  ...visualizerPreferenceDefaults, // SHASEO(visualizer)
   ...turnTokenDefaults, // FORK(turn-tokens)
   ...appUpdateDefaults, // FORK(app-updates)
   theme: DEFAULT_THEME_PREFERENCE,
@@ -291,10 +291,10 @@ const DEFAULT_STORED_APP_SETTINGS = {
 
 const StoredAppSettingsSchema = z
   .looseObject({
-    ...editorStoredPreferences, // OTTO(editor)
-    ...speechStoredPreferences, // OTTO(speech)
-    ...actionGroupingStoredPreferences, // OTTO(action-groups)
-    ...visualizerStoredPreferences, // OTTO(visualizer)
+    ...editorStoredPreferences, // SHASEO(editor)
+    ...speechStoredPreferences, // SHASEO(speech)
+    ...actionGroupingStoredPreferences, // SHASEO(action-groups)
+    ...visualizerStoredPreferences, // SHASEO(visualizer)
     ...turnTokenStoredPreferences, // FORK(turn-tokens)
     ...appUpdateStoredPreferences, // FORK(app-updates)
     theme: ThemePreferenceSchema.catch(DEFAULT_THEME_PREFERENCE),
@@ -719,7 +719,7 @@ async function writeAppSettings(
   const storedSidebarRowItems = persistedStored.sidebarRowItems;
   await storage.setItem(
     APP_SETTINGS_KEY,
-    serializeOttoPersistedState(
+    serializeShaseoPersistedState(
       APP_SETTINGS_KEY,
       await storage.getItem(APP_SETTINGS_KEY),
       {

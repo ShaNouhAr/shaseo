@@ -34,7 +34,7 @@ export async function connectScheduleClient(
     throw {
       code: "DAEMON_NOT_RUNNING",
       message: `Cannot connect to daemon at ${resolvedHost}: ${message}`,
-      // OTTO(identity)
+      // SHASEO(identity)
       details: "Start the daemon with: shaseo daemon start",
     } satisfies CommandError;
   }
@@ -130,8 +130,8 @@ function resolveScheduleTarget(args: {
     if (!currentAgentId) {
       throw {
         code: "INVALID_TARGET",
-        // OTTO(identity)
-        message: "--target self requires running inside an Shaseo agent",
+        // SHASEO(identity)
+        message: "--target self requires running inside a Shaseo agent",
       } satisfies CommandError;
     }
     return { type: "self", agentId: currentAgentId };

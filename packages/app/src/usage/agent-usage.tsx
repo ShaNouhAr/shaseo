@@ -4,7 +4,7 @@ import { Text, View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
 import { UsageCard } from "./card";
 import { useUsageDisplay } from "./display";
-import type { AgentUsageView } from "./model"; // OTTO(usage-popup): the open popup owns the request.
+import type { AgentUsageView } from "./model"; // SHASEO(usage-popup): the open popup owns the request.
 import type { UsageReportEntry } from "./types";
 
 /**

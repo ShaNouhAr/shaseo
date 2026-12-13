@@ -44,10 +44,10 @@ import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { useRetainedPanelActive } from "@/components/retained-panel";
-import { useOttoBrowserActions } from "@/otto/browser/actions.electron"; // OTTO(browser-actions)
-import { useOttoBrowserHistory } from "@/otto/browser/history.electron"; // OTTO(browser-history)
-import { PreviewWorkspaceMenuItem } from "@/otto/preview/workspace-menu-item"; // OTTO(preview): add only to More; visible Paseo controls stay intact.
-import { OpenHostBrowserMenuItem } from "@/otto/browser/host/open-menu-item"; // OTTO(browser-host): explicit URL open; native cookies and controls stay on the desktop.
+import { useShaseoBrowserActions } from "@/shaseo/browser/actions.electron"; // SHASEO(browser-actions)
+import { useShaseoBrowserHistory } from "@/shaseo/browser/history.electron"; // SHASEO(browser-history)
+import { PreviewWorkspaceMenuItem } from "@/shaseo/preview/workspace-menu-item"; // SHASEO(preview): add only to More; visible Paseo controls stay intact.
+import { OpenHostBrowserMenuItem } from "@/shaseo/browser/host/open-menu-item"; // SHASEO(browser-host): explicit URL open; native cookies and controls stay on the desktop.
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useToast } from "@/contexts/toast-context";
 import {
@@ -1038,7 +1038,7 @@ export function BrowserPane({
       syncNavigationState();
     };
     const handleNavigate = (event: Event) => {
-      // OTTO(browser-history): iframe changes cannot become top-level visits or address-bar state.
+      // SHASEO(browser-history): iframe changes cannot become top-level visits or address-bar state.
       if (
         !webview.isConnected ||
         (event as Event & { isMainFrame?: boolean }).isMainFrame === false
@@ -1748,8 +1748,8 @@ export function BrowserPane({
     webviewClipRef.current = node instanceof HTMLElement ? node : null;
   }, []);
 
-  // OTTO(browser-actions): missing actions use the existing pane's retained guest.
-  const history = useOttoBrowserHistory({
+  // SHASEO(browser-actions): missing actions use the existing pane's retained guest.
+  const history = useShaseoBrowserHistory({
     serverId,
     workspaceId,
     page: browser,
@@ -1757,8 +1757,8 @@ export function BrowserPane({
     inputRef: urlInputRef,
     active: isPresented && Boolean(isInteractive),
     onNavigate: navigate,
-  }); // OTTO(browser-history): native and SPA visits share the canonical browser state.
-  const ottoExtraActions = useMemo(
+  }); // SHASEO(browser-history): native and SPA visits share the canonical browser state.
+  const shaseoExtraActions = useMemo(
     () => (
       <>
         {history.menuItem}
@@ -1775,14 +1775,14 @@ export function BrowserPane({
       </>
     ),
     [history.menuItem, serverId, workspaceId, browser?.url],
-  ); // OTTO(preview)
-  const ottoActions = useOttoBrowserActions({
+  ); // SHASEO(preview)
+  const shaseoActions = useShaseoBrowserActions({
     browserId,
     pageUrl: browser?.url ?? null,
     active: isPresented && Boolean(isInteractive),
     guestRef: webviewRef,
     triggerStyle: baseIconButtonStyle,
-    extraActions: ottoExtraActions, // OTTO(preview) // OTTO(browser-history)
+    extraActions: shaseoExtraActions, // SHASEO(preview) // SHASEO(browser-history)
   });
 
   if (!isElectronRuntime()) {
@@ -1848,7 +1848,7 @@ export function BrowserPane({
             initialValue={draftUrl}
           />
           {
-            history.suggestions /* OTTO(browser-history): existing address input, shared overlay primitives. */
+            history.suggestions /* SHASEO(browser-history): existing address input, shared overlay primitives. */
           }
         </View>
         <ProfileSelector
@@ -1905,12 +1905,12 @@ export function BrowserPane({
               }
             />
           </ToolbarButton>
-          {ottoActions.more}
+          {shaseoActions.more}
         </View>
       </View>
-      {ottoActions.findBar}
-      {ottoActions.error}
-      {history.feedback /* OTTO(browser-history) */}
+      {shaseoActions.findBar}
+      {shaseoActions.error}
+      {history.feedback /* SHASEO(browser-history) */}
       {catalog.error || browser?.lastError ? (
         <View style={styles.errorRow}>
           <Text numberOfLines={1} style={errorTextStyle}>

@@ -1,4 +1,4 @@
-// OTTO(storage): browser fixtures seed the physical Otto storage keys.
+// SHASEO(storage): browser fixtures seed the physical Shaseo storage keys.
 import { expect, test } from "../support/fixtures";
 import type { FormPreferences } from "@/create-agent-preferences/preferences";
 import {
@@ -40,7 +40,7 @@ import { seedWorkspace } from "../support/helpers/seed-client";
 import { closeMobileAgentSidebar, openMobileAgentSidebar } from "../support/helpers/sidebar";
 import { buildSchedulesRoute } from "@/utils/host-routes";
 
-const CREATE_AGENT_PREFERENCES_KEY = "@otto:create-agent-preferences";
+const CREATE_AGENT_PREFERENCES_KEY = "@shaseo:create-agent-preferences";
 
 async function seedMockDraftPreferences(page: import("@playwright/test").Page): Promise<void> {
   await page.addInitScript(

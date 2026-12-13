@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// OTTO(identity): retain Otto's simulator app identity and dev lane.
+// SHASEO(identity): retain Shaseo's simulator app identity and dev lane.
 import { createHash } from "node:crypto";
 import { closeSync, existsSync, mkdirSync, openSync, readdirSync } from "node:fs";
 import { basename, dirname, join, resolve as resolvePath } from "node:path";
@@ -7,8 +7,8 @@ import { spawn, spawnSync } from "node:child_process";
 
 const rootDir = resolvePath(import.meta.dirname, "..");
 const appDir = join(rootDir, "packages/app");
-const appProductName = "OttoDebug";
-const appScheme = "otto";
+const appProductName = "ShaseoDebug";
+const appScheme = "shaseo";
 const preferredSimulatorType = process.env.PASEO_IOS_DEVICE_TYPE || "iPhone 16 Pro";
 const paseoPort = requiredEnv("PASEO_PORT");
 const worktreePath = process.env.PASEO_WORKTREE_PATH || rootDir;

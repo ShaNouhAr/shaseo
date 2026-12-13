@@ -1,4 +1,4 @@
-// OTTO(identity): product name values are Otto.
+// SHASEO(identity): product name values are Shaseo.
 import { en, type TranslationResources } from "./en";
 import { pluginSettings } from "./plugin-settings";
 
@@ -353,7 +353,7 @@ export const ja: TranslationResources = {
     loading: "読み込み中...",
     loadFailed: "アーカイブ済みのエージェントを読み込めませんでした: {{message}}",
   },
-  // OTTO(history): the fork keeps the History screen Paseo 0.21 removed, with its strings.
+  // SHASEO(history): the fork keeps the History screen Paseo 0.21 removed, with its strings.
   agentList: {
     fallbackTitle: "新しいセッション",
     dateSections: {
@@ -382,7 +382,7 @@ export const ja: TranslationResources = {
       archive: "アーカイブ",
     },
   },
-  // OTTO(history)
+  // SHASEO(history)
   sessions: {
     title: "履歴",
     empty: "セッションがまだありません",
@@ -1079,7 +1079,7 @@ export const ja: TranslationResources = {
           updateCurrent: "このブランチはすでに{{baseRef}}と最新の状態のため、更新は利用できません",
           mergePrNoGithub: "GitHubが接続されていないため、PRのマージは現在利用できません",
           archiveNotWorktree:
-            "このワークスペースはOttoワークツリーとして作成されていないため、アーカイブはここでは利用できません",
+            "このワークスペースはShaseoワークツリーとして作成されていないため、アーカイブはここでは利用できません",
           mergePrNoForge: "{{brand}}が接続されていないため、{{noun}}のマージは現在利用できません",
           mergePrMissing: "プルリクエストがまだないため、PRのマージは利用できません",
           mergePrDraft: "プルリクエストがまだドラフトのため、PRのマージは利用できません",
@@ -1660,7 +1660,7 @@ export const ja: TranslationResources = {
       close: "ウィンドウを閉じる",
     },
     quitting: {
-      title: "Ottoを終了中...",
+      title: "Shaseoを終了中...",
       detail: "ローカルデーモンを停止中。",
     },
     daemon: {
@@ -1675,20 +1675,20 @@ export const ja: TranslationResources = {
       },
       management: {
         title: "組み込みデーモンを管理",
-        hint: "Ottoが組み込みデーモンを起動・停止できるようにする",
+        hint: "Shaseoが組み込みデーモンを起動・停止できるようにする",
         pauseTitle: "組み込みデーモンを一時停止",
         pauseMessage:
           "これにより組み込みデーモンが即座に停止します。組み込みデーモンに接続されている実行中のエージェントとターミナルが停止されます。",
         pauseAndStop: "一時停止して停止",
         registrationFailed:
-          "組み込みデーモンは起動しましたが、Ottoがlocalhostの接続を保存できませんでした。デーモン管理をオフにしてから再度オンにするか、localhostを手動で追加してください。",
+          "組み込みデーモンは起動しましたが、Shaseoがlocalhostの接続を保存できませんでした。デーモン管理をオフにしてから再度オンにするか、localhostを手動で追加してください。",
         pausedStopFailed:
-          "組み込みデーモン管理は一時停止されましたが、Ottoがデーモンを停止できませんでした。",
+          "組み込みデーモン管理は一時停止されましたが、Shaseoがデーモンを停止できませんでした。",
         updateFailed: "組み込みデーモン管理を更新できません。",
       },
       keepRunning: {
         title: "終了後もデーモンを実行し続ける",
-        hint: "Ottoを終了してもデーモンは実行し続けます",
+        hint: "Shaseoを終了してもデーモンは実行し続けます",
       },
       logs: {
         title: "ログファイル",
@@ -1774,7 +1774,7 @@ export const ja: TranslationResources = {
     },
     rosetta: {
       title: "Apple Siliconビルドをダウンロード",
-      runningIntel: "Apple Silicon上のRosettaでOttoのIntelビルドを実行しています。",
+      runningIntel: "Apple Silicon上のRosettaでShaseoのIntelビルドを実行しています。",
       highCpu:
         "これにより高いCPU使用率が発生します。修正するにはApple Siliconビルドをダウンロードしてください。",
       download: "ダウンロード",
@@ -1817,7 +1817,7 @@ export const ja: TranslationResources = {
         microphone: "マイクのステータスはまだ確認されていません。",
       },
       testNotification: {
-        title: "Otto通知テスト",
+        title: "Shaseo通知テスト",
         body: "これが見えれば、デスクトップ通知は機能しています。",
         notDelivered: "通知が届きませんでした。システム設定 > 通知を確認してください。",
         failed: "通知の送信に失敗しました。",
@@ -1829,7 +1829,7 @@ export const ja: TranslationResources = {
         installFailed: "Shaseo CLIをインストールできません。",
         uninstallFailed: "Shaseo CLI をアンインストールできません。",
         keptForeign:
-          "Ottoがインストールしていないottoコマンドは残しました。アンインストールするには手動で削除してください。",
+          "Shaseoがインストールしていないshaseoコマンドは残しました。アンインストールするには手動で削除してください。",
       },
     },
   },
@@ -1965,7 +1965,7 @@ export const ja: TranslationResources = {
         },
       },
     },
-    title: "Ottoへようこそ",
+    title: "Shaseoへようこそ",
     subtitle: "始めるにはコンピューターに接続してください",
     actions: {
       settings: "設定",
@@ -2410,7 +2410,7 @@ export const ja: TranslationResources = {
       tailscaleDocsAccessibility: "Tailscale で接続する方法を読む",
       updateRequired: "Shaseo Desktop からリレーを有効にするにはホストを更新してください。",
       unavailable: "ペアリングオファーが利用できません。",
-      hint: "スマートフォンのOttoでこのQRコードをスキャンするか、以下のリンクをコピーしてください。",
+      hint: "スマートフォンのShaseoでこのQRコードをスキャンするか、以下のリンクをコピーしてください。",
       securityWarning:
         "このペアリングリンクはパスワードと同様に扱ってください。リンクを知っている人は誰でもこのデーモンにアクセスできます。",
       passwordProtected:
@@ -2447,7 +2447,7 @@ export const ja: TranslationResources = {
   serviceUrl: {
     title: "サービスURLを開く",
     message: "{{url}}を開きますか？",
-    inPaseo: "Ottoで",
+    inPaseo: "Shaseoで",
     externalBrowser: "外部ブラウザ",
     dontAskAgain: "次回から確認しない",
   },
@@ -2603,8 +2603,8 @@ export const ja: TranslationResources = {
       other: "その他のツールを{{count}}回使用",
     },
     paseoCalls: {
-      one: "Ottoを{{count}}回呼び出し",
-      other: "Ottoを{{count}}回呼び出し",
+      one: "Shaseoを{{count}}回呼び出し",
+      other: "Shaseoを{{count}}回呼び出し",
     },
     and: "および",
   },
@@ -2777,7 +2777,7 @@ export const ja: TranslationResources = {
       backToHosts: "ホスト一覧に戻る",
       routesTitle: "このデバイスの接続経路",
       routesInfo:
-        "このデバイスがこのホストに到達するために保存された経路です。Ottoは利用可能な最速の経路を選びます。",
+        "このデバイスがこのホストに到達するために保存された経路です。Shaseoは利用可能な最速の経路を選びます。",
       addRoute: "経路を追加",
       activeRoute: "接続中",
     },
@@ -2864,7 +2864,7 @@ export const ja: TranslationResources = {
       providers: "プロバイダー",
       usage: "使用状況",
       terminals: "ターミナル",
-      code: "コード", // OTTO(editor)
+      code: "コード", // SHASEO(editor)
       plugins: "プラグイン",
       host: "概要",
       daemon: "デーモン",
@@ -3039,7 +3039,7 @@ export const ja: TranslationResources = {
       serviceUrls: {
         options: {
           ask: "確認する",
-          inApp: "Ottoで",
+          inApp: "Shaseoで",
           external: "外部ブラウザ",
         },
       },
@@ -3132,13 +3132,13 @@ export const ja: TranslationResources = {
         label: "アプリの更新",
         readyToInstall: "インストール準備完了: {{version}}",
         downloadTitle: "デスクトップの更新をダウンロード",
-        downloadMessage: "このコンピューターにOttoの更新をダウンロードしてインストールします",
+        downloadMessage: "このコンピューターにShaseoの更新をダウンロードしてインストールします",
         downloadConfirm: "ダウンロードしてインストール",
         download: "ダウンロード",
         downloadTo: "{{version}}をダウンロード",
         downloading: "ダウンロード中...",
         installTitle: "デスクトップの更新をインストール",
-        installMessage: "このコンピューターのOttoを更新します",
+        installMessage: "このコンピューターのShaseoを更新します",
         installConfirm: "更新をインストール",
         update: "更新",
         updateTo: "{{version}}に更新",
@@ -3430,10 +3430,10 @@ export const ja: TranslationResources = {
         title: "オーケストレーションスキル",
         description: "エージェントに Shaseo ツールの使い方を教えます",
         updateAvailable: "更新が利用可能",
-        updateTitle: "Ottoスキルを更新しますか？",
-        uninstallTitle: "Ottoスキルをアンインストールしますか？",
+        updateTitle: "Shaseoスキルを更新しますか？",
+        uninstallTitle: "Shaseoスキルをアンインストールしますか？",
         uninstallMessage:
-          "~/.agents、~/.claude、~/.codex、~/.gemini/configからすべてのOttoオーケストレーションスキルを削除します。",
+          "~/.agents、~/.claude、~/.codex、~/.gemini/configからすべてのShaseoオーケストレーションスキルを削除します。",
         choose: "スキルを選択",
         chooseAll: "すべてのスキル",
         chooseAllHint:
@@ -3644,10 +3644,10 @@ export const ja: TranslationResources = {
             "このホストは接続されていません。再起動する前にオンラインになるまでお待ちください。",
           offlineTitle: "ホストオフライン",
           offlineMessage:
-            "このホストはオフラインです。Ottoが自動再接続します。再起動は、ホストがオンラインに戻ってから行ってください。",
+            "このホストはオフラインです。Shaseoが自動再接続します。再起動は、ホストがオンラインに戻ってから行ってください。",
           requestFailedTitle: "エラー",
           requestFailedMessage:
-            "再起動リクエストの送信に失敗しました。Ottoは自動的に再接続します。ホストがオンラインになったら再試行してください。",
+            "再起動リクエストの送信に失敗しました。Shaseoは自動的に再接続します。ホストがオンラインになったら再試行してください。",
           closeTerminals: "再起動してターミナルを閉じる",
           closeTerminalsHint: "再起動し、このホストのすべてのターミナルも閉じます。",
           closeTerminalsConfirmMessage:
@@ -3656,7 +3656,7 @@ export const ja: TranslationResources = {
         },
         update: {
           desktopManagedHint:
-            "このデーモンはOtto Desktopによって管理されています。ホスト上のOtto Desktopを更新してください。",
+            "このデーモンはShaseo Desktopによって管理されています。ホスト上のShaseo Desktopを更新してください。",
           title: "デーモンを更新",
           hint: "デーモンを最新バージョンに更新して再起動します",
           confirm: "更新",
@@ -3821,13 +3821,13 @@ export const ja: TranslationResources = {
         savedToast: "プロジェクトを更新しました",
       },
       readFailures: {
-        invalidTitle: "otto.jsonを解析できませんでした",
+        invalidTitle: "shaseo.jsonを解析できませんでした",
         invalidDescription: "ディスク上のファイルを修正してから再読み込みしてください。",
         missingTitle: "このホストにはこのプロジェクトがありません",
         missingSingleHost: "選択したホストにはこのプロジェクトの記録がありません。",
-        transportTitle: "otto.jsonを読み込めませんでした",
+        transportTitle: "shaseo.jsonを読み込めませんでした",
         transportFallback: "ホストが応答しませんでした。",
-        failedTitle: "otto.jsonを読み込めませんでした",
+        failedTitle: "shaseo.jsonを読み込めませんでした",
         failedDescription: "再読み込みして再試行してください。",
       },
       worktree: {
@@ -3863,7 +3863,7 @@ export const ja: TranslationResources = {
         newScript: "新しいスクリプト",
         editScript: "{{name}}を編集",
         runAsService: "サービスとして実行",
-        serviceHint: "Ottoがプロセスを監督し、$PASEO_PORTを通じてポートを割り当てます",
+        serviceHint: "Shaseoがプロセスを監督し、$PASEO_PORTを通じてポートを割り当てます",
         actions: {
           add: "スクリプトを追加",
           edit: "編集",
@@ -3872,7 +3872,7 @@ export const ja: TranslationResources = {
       },
       metadata: {
         title: "メタデータ生成",
-        info: "Ottoがメタデータ生成に使うAIプロンプトへ追加する、プロジェクト固有の指示です。ブランチ名、コミット形式、PR形式など、チームの規約を反映するために使います。",
+        info: "Shaseoがメタデータ生成に使うAIプロンプトへ追加する、プロジェクト固有の指示です。ブランチ名、コミット形式、PR形式など、チームの規約を反映するために使います。",
         branchName: "ブランチ名",
         branchNamePlaceholder: "ブランチ名は feat/ または fix/ で始め、個人ブランチは mb/ にする",
         commitMessage: "コミットメッセージ",
@@ -3882,8 +3882,8 @@ export const ja: TranslationResources = {
       },
       writeFailures: {
         staleTitle: "設定がディスク上で変更されました",
-        staleDescription: "保存する前に最新のotto.jsonを取得するために再読み込みしてください。",
-        failedTitle: "otto.jsonを保存できませんでした",
+        staleDescription: "保存する前に最新のshaseo.jsonを取得するために再読み込みしてください。",
+        failedTitle: "shaseo.jsonを保存できませんでした",
         failedDescription: "再試行するか、ディスクから最新バージョンを再読み込みしてください。",
       },
       actions: {

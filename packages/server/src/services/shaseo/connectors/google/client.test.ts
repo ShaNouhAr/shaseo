@@ -2,11 +2,11 @@ import { it, expect } from "vitest";
 import { parseClient } from "./client.js";
 import { createServer } from "node:http";
 import { once } from "node:events";
-import { ConnectorOAuthBroker } from "../../../otto/connectors/oauth-broker.js";
+import { ConnectorOAuthBroker } from "../../../shaseo/connectors/oauth-broker.js";
 import {
   connectorServerSummary,
   type ConnectorBundle,
-} from "../../../otto/connectors/configuration.js";
+} from "../../../shaseo/connectors/configuration.js";
 it("distinguishes web clients and rejects malformed registrations without echoing input", () => {
   const fixture = { client_id: "fixture.apps.googleusercontent.com", client_secret: "synthetic" };
   expect(parseClient(JSON.stringify({ installed: fixture }))).toEqual(fixture);

@@ -1,5 +1,0 @@
-{
-  "id": "otto-kanban",
-  "name": "Shaseo Kanban",
-  "requirements": { "paseo": ">=0.12.0" }
-}

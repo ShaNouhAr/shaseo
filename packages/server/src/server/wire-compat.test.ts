@@ -1,6 +1,6 @@
 import { createWorkspaceRuntimeStore } from "./workspace-runtime-store/index.js";
 import { createAgentMessageDeliveryStub } from "./test-utils/session-stubs.js";
-// OTTO(identity): expect Otto-facing product text.
+// SHASEO(identity): expect Shaseo-facing product text.
 import {
   createMessageReceiptsStub,
   createTestCreationService,

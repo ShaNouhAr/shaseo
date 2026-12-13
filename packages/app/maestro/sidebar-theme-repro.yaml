@@ -1,4 +1,4 @@
-appId: fr.shanouhar.shaseo # OTTO(identity)
+appId: fr.shanouhar.shaseo # SHASEO(identity)
 ---
 # Ensure sidebar is closed: if sidebar-schedules is visible, close it via swipe left
 - runFlow:

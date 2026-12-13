@@ -1,4 +1,4 @@
-// OTTO(identity): product name values are Otto.
+// SHASEO(identity): product name values are Shaseo.
 import { en, type TranslationResources } from "./en";
 import { pluginSettings } from "./plugin-settings";
 
@@ -352,7 +352,7 @@ export const ru: TranslationResources = {
     loading: "Загрузка...",
     loadFailed: "Не удалось загрузить архивных агентов: {{message}}",
   },
-  // OTTO(history): the fork keeps the History screen Paseo 0.21 removed, with its strings.
+  // SHASEO(history): the fork keeps the History screen Paseo 0.21 removed, with its strings.
   agentList: {
     fallbackTitle: "Новая сессия",
     dateSections: {
@@ -381,7 +381,7 @@ export const ru: TranslationResources = {
       archive: "Архивировать",
     },
   },
-  // OTTO(history)
+  // SHASEO(history)
   sessions: {
     title: "История",
     empty: "Сессий пока нет",
@@ -1842,7 +1842,7 @@ export const ru: TranslationResources = {
         installFailed: "Не удалось установить Shaseo CLI.",
         uninstallFailed: "Не удалось удалить Shaseo CLI.",
         keptForeign:
-          "Команда otto, установленная не Shaseo, оставлена. Чтобы удалить её, сделайте это вручную.",
+          "Команда shaseo, установленная не Shaseo, оставлена. Чтобы удалить её, сделайте это вручную.",
       },
     },
   },
@@ -2882,7 +2882,7 @@ export const ru: TranslationResources = {
       providers: "Провайдеры",
       usage: "Использование",
       terminals: "Терминалы",
-      code: "Код", // OTTO(editor)
+      code: "Код", // SHASEO(editor)
       plugins: "Плагины",
       host: "Обзор",
       daemon: "Демон",

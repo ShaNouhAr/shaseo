@@ -1,4 +1,4 @@
-// OTTO(identity): expect Otto-facing product text.
+// SHASEO(identity): expect Shaseo-facing product text.
 import { describe, expect, test } from "vitest";
 
 import {

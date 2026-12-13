@@ -17,6 +17,9 @@ modifies Otto. Summary of the modifications:
     self-hostable relay server is provided in fork/relay/.
   * Fork tooling and additions under fork/ and in files marked "FORK(<name>)",
     which serves as the prominent notice of modification for those files.
+  * Internal names (2026-12-13): Otto's modules, directories, plugins,
+    identifiers and "OTTO(<name>)" markers carry Shaseo's name ("shaseo/",
+    "shaseo-*", "SHASEO(<name>)"). The upstream notice below stays verbatim.
   * Shaseo merges new Paseo releases as they come out.
 
 Shaseo is an independent project, not endorsed by, sponsored by, or affiliated

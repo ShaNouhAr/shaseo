@@ -182,10 +182,10 @@ function stateSource() {
 }
 
 describe("plugin Command Center contributions", () => {
-  // OTTO(kanban): verify real workspace command context, not an unscoped project hint.
+  // SHASEO(kanban): verify real workspace command context, not an unscoped project hint.
   it("binds the Kanban workspace command to its actual installation host and project", async () => {
     const installed = plugin(() => undefined);
-    installed.id = "otto-kanban";
+    installed.id = "shaseo-kanban";
     installed.surfaces = [{ id: "board", title: "Kanban", Component: () => null }];
     installed.commandCenterItems = [
       {
@@ -224,7 +224,7 @@ describe("plugin Command Center contributions", () => {
     await actions[0]?.run?.();
     expect(opened).toEqual([
       {
-        pluginId: "otto-kanban",
+        pluginId: "shaseo-kanban",
         screenId: "board",
         params: {
           workspaceId: "workspace-1",

@@ -58,7 +58,7 @@ export interface StreamViewportHandle {
   focus?: () => void;
   scrollToBottom: (reason?: BottomAnchorLocalRequest["reason"]) => void;
   prepareForViewportChange: () => void;
-  // OTTO(action-groups): an explicit detail-reading action relinquishes bottom follow without scrolling.
+  // SHASEO(action-groups): an explicit detail-reading action relinquishes bottom follow without scrolling.
   holdReadingPosition?: () => void;
   /**
    * Run a disclosure's state change so the row that owns its trigger keeps the edge the trigger

@@ -1,5 +1,5 @@
-import { OTTO_PROJECT_CONFIG_FILE } from "@getpaseo/protocol/otto/identity";
-import { constants, existsSync, type Stats } from "node:fs"; // OTTO(identity): sync shaseo.json probe
+import { SHASEO_PROJECT_CONFIG_FILE } from "@getpaseo/protocol/shaseo/identity";
+import { constants, existsSync, type Stats } from "node:fs"; // SHASEO(identity): sync shaseo.json probe
 import { open, realpath, rename, rm, stat, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import pLimit from "p-limit";
@@ -25,12 +25,12 @@ export const PASEO_CONFIG_FILE_NAME = "paseo.json";
 // Configuration is deliberately small. Bound both IO and main-thread JSON/schema work.
 export const MAX_PASEO_CONFIG_BYTES = 256 * 1024;
 
-// OTTO(identity): Otto's project config is otto.json. A project that only has
+// SHASEO(identity): Shaseo's project config is shaseo.json. A project that only has
 // Paseo's paseo.json keeps working, and edits go to that file in place.
 export function resolvePaseoConfigFileName(repoRoot: string): string {
-  if (existsSync(join(repoRoot, OTTO_PROJECT_CONFIG_FILE))) return OTTO_PROJECT_CONFIG_FILE;
+  if (existsSync(join(repoRoot, SHASEO_PROJECT_CONFIG_FILE))) return SHASEO_PROJECT_CONFIG_FILE;
   if (existsSync(join(repoRoot, PASEO_CONFIG_FILE_NAME))) return PASEO_CONFIG_FILE_NAME;
-  return OTTO_PROJECT_CONFIG_FILE;
+  return SHASEO_PROJECT_CONFIG_FILE;
 }
 
 export type ReadPaseoConfigForEditResult =
@@ -49,7 +49,7 @@ export interface WritePaseoConfigForEditInput {
 }
 
 export function resolvePaseoConfigPath(repoRoot: string): string {
-  return join(repoRoot, resolvePaseoConfigFileName(repoRoot)); // OTTO(identity)
+  return join(repoRoot, resolvePaseoConfigFileName(repoRoot)); // SHASEO(identity)
 }
 
 function revision(stats: Stats): PaseoConfigRevision {

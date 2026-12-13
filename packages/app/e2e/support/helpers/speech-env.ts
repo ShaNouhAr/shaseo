@@ -17,7 +17,7 @@ const DISABLED_E2E_SPEECH_ENV = {
 } as const;
 
 export function withDisabledE2ESpeechEnv(env: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
-  // OTTO(speech): only the explicit isolated settings journey removes fixture
+  // SHASEO(speech): only the explicit isolated settings journey removes fixture
   // overrides. Its persisted boot config disables speech until localhost setup.
   if (env.PASEO_E2E_MANAGED_SPEECH === "1") {
     const managed = { ...env };

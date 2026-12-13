@@ -808,7 +808,7 @@ describe("ClaudeTaskProtocolSource effort from hooks", () => {
   });
 });
 
-// OTTO(observed-subagents): a stop identity exists only for the current live query.
+// SHASEO(observed-subagents): a stop identity exists only for the current live query.
 it("resolves only the exact live task in this query and drops the stop target on settle or reset", () => {
   const source = new ClaudeTaskProtocolSource();
   const id = "toolu_01DgLoPMW9";

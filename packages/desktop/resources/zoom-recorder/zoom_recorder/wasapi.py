@@ -15,8 +15,8 @@ import os
 
 from .targets import Endpoints
 
-# Match Zoom's executable names exactly.  A substring check also matches Otto's
-# own otto-zoom-recorder.exe, whose microphone capture then makes the watcher
+# Match Zoom's executable names exactly.  A substring check also matches Shaseo's
+# own shaseo-zoom-recorder.exe, whose microphone capture then makes the watcher
 # believe a meeting continues forever after Zoom has left.
 ZOOM_PROCESS_NAMES = {"zoom", "zoom.exe", "cpthost", "cpthost.exe"}
 STATE_ACTIVE = 1

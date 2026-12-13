@@ -6,21 +6,21 @@ order: 6
 category: Getting started
 ---
 
-<!-- OTTO(website): retain Shaseo public site and manual content. -->
+<!-- SHASEO(website): retain Shaseo public site and manual content. -->
 
 # Docker
 
 The official Shaseo Docker image runs the daemon and serves the bundled browser UI from the same HTTP origin. It is meant for servers, dev boxes, NAS devices, homelab hosts, and other places where you want Shaseo running without the desktop app.
 
-Docker images follow the stable Shaseo release cadence. `ghcr.io/draek2077/otto:latest` points at the latest stable release, not an arbitrary `main` build.
+Docker images follow the stable Shaseo release cadence. `ghcr.io/draek2077/shaseo:latest` points at the latest stable release, not an arbitrary `main` build.
 
 ```bash
-docker run -d --name otto \
+docker run -d --name shaseo \
   -p 6868:6868 \
   -e SHASEO_PASSWORD=change-me \
-  -v "$PWD/otto-home:/home/otto" \
+  -v "$PWD/shaseo-home:/home/shaseo" \
   -v "$PWD:/workspace" \
-  ghcr.io/draek2077/otto:latest
+  ghcr.io/draek2077/shaseo:latest
 ```
 
 Then open:
@@ -38,7 +38,7 @@ The image:
 - installs the Shaseo daemon and CLI
 - serves the bundled web UI
 - listens on `0.0.0.0:6868` inside the container
-- stores daemon state under `/home/otto/.shaseo`
+- stores daemon state under `/home/shaseo/.shaseo`
 - runs the daemon and launched agents as the non-root `shaseo` user
 
 The image does not bundle agent CLIs such as Claude Code, Codex, OpenCode, Copilot, or Pi. Add the agents you use with a small child image.
@@ -47,17 +47,17 @@ The image does not bundle agent CLIs such as Claude Code, Codex, OpenCode, Copil
 
 ```yaml
 services:
-  otto:
-    image: ghcr.io/draek2077/otto:latest
-    container_name: otto
+  shaseo:
+    image: ghcr.io/draek2077/shaseo:latest
+    container_name: shaseo
     restart: unless-stopped
     ports:
       - "6868:6868"
     environment:
       SHASEO_PASSWORD: "change-me"
-      # SHASEO_HOSTNAMES: "otto.example.com,.lan"
+      # SHASEO_HOSTNAMES: "shaseo.example.com,.lan"
     volumes:
-      - ./otto-home:/home/otto
+      - ./shaseo-home:/home/shaseo
       - ./workspace:/workspace
 ```
 
@@ -72,7 +72,7 @@ docker compose up -d
 Create a child image for the providers you want available:
 
 ```Dockerfile
-FROM ghcr.io/draek2077/otto:latest
+FROM ghcr.io/draek2077/shaseo:latest
 
 USER root
 RUN npm install -g @openai/codex @anthropic-ai/claude-code opencode-ai
@@ -81,30 +81,30 @@ RUN npm install -g @openai/codex @anthropic-ai/claude-code opencode-ai
 Build it:
 
 ```bash
-docker build -t otto-with-agents .
+docker build -t shaseo-with-agents .
 ```
 
-Then use `image: otto-with-agents` in Compose.
+Then use `image: shaseo-with-agents` in Compose.
 
 Leave the child image user as root. The base entrypoint uses root only for first-run mounted-volume setup, then drops the daemon and launched agents to the non-root `shaseo` user.
 
 You can authenticate agents either by passing provider environment variables or by running the provider login flow inside the container:
 
 ```bash
-docker exec -it --user otto otto codex
-docker exec -it --user otto otto claude
+docker exec -it --user shaseo shaseo codex
+docker exec -it --user shaseo shaseo claude
 ```
 
-Agent credentials persist in `/home/otto`.
+Agent credentials persist in `/home/shaseo`.
 
 ## Volumes
 
 Mount two paths for most deployments:
 
-| Mount        | Purpose                                                                    |
-| ------------ | -------------------------------------------------------------------------- |
-| `/home/otto` | Shaseo state plus agent config and credentials such as `.codex`, `.claude` |
-| `/workspace` | Code that Shaseo and launched agents can read and write                    |
+| Mount          | Purpose                                                                    |
+| -------------- | -------------------------------------------------------------------------- |
+| `/home/shaseo` | Shaseo state plus agent config and credentials such as `.codex`, `.claude` |
+| `/workspace`   | Code that Shaseo and launched agents can read and write                    |
 
 On Linux, the built-in `shaseo` user is uid/gid `1000:1000`. Make mounted directories writable by that user, or run the container with Docker's `--user` / Compose `user:` option.
 
@@ -115,7 +115,7 @@ Forward normal HTTP traffic and WebSocket upgrades to the container.
 Caddy:
 
 ```caddy
-otto.example.com {
+shaseo.example.com {
   reverse_proxy 127.0.0.1:6868
 }
 ```
@@ -125,7 +125,7 @@ Nginx:
 ```nginx
 server {
     listen 443 ssl;
-    server_name otto.example.com;
+    server_name shaseo.example.com;
 
     location / {
         proxy_pass http://127.0.0.1:6868;
@@ -142,7 +142,7 @@ If you reach Shaseo by DNS name, allow that host:
 
 ```yaml
 environment:
-  SHASEO_HOSTNAMES: "otto.example.com,.lan"
+  SHASEO_HOSTNAMES: "shaseo.example.com,.lan"
 ```
 
 IPs and `localhost` are allowed by default.
@@ -153,7 +153,7 @@ Set `SHASEO_PASSWORD` for any published port or network-reachable deployment. Us
 
 The static web UI is public on the daemon origin. The daemon API and WebSocket are protected by password auth when configured.
 
-Agents can access whatever you mount into `/workspace` and whatever credentials you place in `/home/otto`. Keep those mounts scoped to what the agents should be able to use.
+Agents can access whatever you mount into `/workspace` and whatever credentials you place in `/home/shaseo`. Keep those mounts scoped to what the agents should be able to use.
 
 See [Security](/docs/security) for the full daemon trust model.
 
@@ -163,4 +163,4 @@ See [Security](/docs/security) for the full daemon trust model.
 - **403 Host not allowed:** set `SHASEO_HOSTNAMES` to the DNS names you use.
 - **Provider not available:** install that agent CLI in a child image or make sure the binary is on `PATH`.
 - **Permission errors in `/workspace`:** make the mounted directory writable by uid/gid `1000:1000`, or run the container as the host uid/gid.
-- **Logs:** run `docker logs otto`, or inspect `/home/otto/.shaseo/daemon.log` inside the container.
+- **Logs:** run `docker logs shaseo`, or inspect `/home/shaseo/.shaseo/daemon.log` inside the container.

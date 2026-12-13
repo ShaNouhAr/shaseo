@@ -95,7 +95,7 @@ can import `SettingsGroup` and `SettingsSection` directly from their modules in
 `@/components/settings/headings/`.
 The plugin UI entry exposes the same components; keep them independent of storage and routing.
 
-<!-- OTTO(settings): preferences follow the instant-save contract. -->
+<!-- SHASEO(settings): preferences follow the instant-save contract. -->
 
 Ordinary preferences save when changed, without a Save footer. A plain form model owns
 debouncing for text, a single writer, and queued edits; React only renders and dispatches.

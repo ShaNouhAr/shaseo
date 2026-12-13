@@ -17,7 +17,7 @@ import { aggregateSidebarStateBuckets } from "@/utils/sidebar-agent-state";
 import { shortenPath } from "@/utils/shorten-path";
 import type { WorkspaceAgentActivity } from "@/utils/workspace-agent-activity";
 import { resolveWorkspaceMapKeyByIdentity } from "@/utils/workspace-identity";
-import { workspaceStatusPriority } from "@/otto/chat/identity/workspace-activity"; // OTTO(chat-identity): priority and motion are separate presentation facts.
+import { workspaceStatusPriority } from "@/shaseo/chat/identity/workspace-activity"; // SHASEO(chat-identity): priority and motion are separate presentation facts.
 
 const EMPTY_PROJECTS: SidebarProjectEntry[] = [];
 
@@ -40,7 +40,7 @@ export interface SidebarWorkspacePlacement {
 export interface SidebarStatusWorkspacePlacement extends SidebarWorkspacePlacement {
   statusBucket: SidebarStateBucket;
   statusEnteredAt: Date | null;
-  hasActiveChat?: boolean; // OTTO(chat-identity): canonical root-chat activity, independent of the winning status.
+  hasActiveChat?: boolean; // SHASEO(chat-identity): canonical root-chat activity, independent of the winning status.
   /** Everything the workspace's agents wait on, from the descriptor. 0 from an older daemon. */
   waitingOn: number;
   /** The workspace's active heartbeats, from the descriptor. 0 from an older daemon. */

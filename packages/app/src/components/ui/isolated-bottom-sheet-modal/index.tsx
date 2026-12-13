@@ -28,7 +28,7 @@ import {
 } from "@/components/ui/bottom-sheet-scope";
 import { runOnJS, useAnimatedReaction, useSharedValue } from "react-native-reanimated";
 import { SheetBackdrop } from "./sheet-backdrop";
-import { useVisualizerSheetLayer } from "@/otto/visualizer/sheet-layer"; // OTTO(visualizer): root web sheets stay above ambient PIP and swooped sidebars.
+import { useVisualizerSheetLayer } from "@/shaseo/visualizer/sheet-layer"; // SHASEO(visualizer): root web sheets stay above ambient PIP and swooped sidebars.
 
 type GorhomBottomSheetModalMethods = ElementRef<typeof GorhomBottomSheetModal>;
 

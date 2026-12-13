@@ -74,7 +74,7 @@ export function ProjectLeadingVisual({
   /** The row's current background, so the status badge can knock out of it. */
   backdrop: SidebarSurfaceBackdrop;
   isArchiving?: boolean;
-  hasActiveChat?: boolean; // OTTO(chat-identity): explicit root-chat activity from the same workspace entries.
+  hasActiveChat?: boolean; // SHASEO(chat-identity): explicit root-chat activity from the same workspace entries.
 }) {
   if (isArchiving) {
     return (
@@ -119,7 +119,7 @@ export function ProjectStatusIndicator({
   /** The row's current background, so the status badge can knock out of it. */
   backdrop: SidebarSurfaceBackdrop;
   loading?: boolean;
-  hasActiveChat?: boolean; // OTTO(chat-identity): motion does not replace the semantic status.
+  hasActiveChat?: boolean; // SHASEO(chat-identity): motion does not replace the semantic status.
   /** An archived workspace has no status: no badge, and the icon recedes with the row. */
   archived?: boolean;
   testID?: string;
@@ -182,7 +182,7 @@ function ProjectStatusBadge({
   backdrop: SidebarSurfaceBackdrop;
 }) {
   const { t } = useTranslation();
-  // OTTO(chat-identity): creation/indexing/aggregate status alone never animates.
+  // SHASEO(chat-identity): creation/indexing/aggregate status alone never animates.
   // Only the parent's explicit root-chat activity branch mounts the blue ring.
   return (
     <View

@@ -3,12 +3,12 @@ import { homedir } from "node:os";
 import path from "node:path";
 import { spawnProcess } from "@getpaseo/server/process";
 import { buildAgentDeepLink, type AgentDeepLinkTarget } from "@getpaseo/protocol/agent-deep-link";
-import { OTTO_PRODUCT_NAME, OTTO_RELEASES_URL } from "@getpaseo/protocol/otto/identity";
+import { SHASEO_PRODUCT_NAME, SHASEO_RELEASES_URL } from "@getpaseo/protocol/shaseo/identity";
 
 function findDesktopApp(): string | null {
   if (process.platform === "darwin") {
     const candidates = [
-      // OTTO(identity): the installed desktop app is named Otto.
+      // SHASEO(identity): the installed desktop app is named Shaseo.
       "/Applications/Shaseo.app",
       path.join(homedir(), "Applications", "Shaseo.app"),
     ];
@@ -24,7 +24,7 @@ function findDesktopApp(): string | null {
 
   if (process.platform === "linux") {
     const candidates = [
-      // OTTO(identity): the installed desktop app is named Otto.
+      // SHASEO(identity): the installed desktop app is named Shaseo.
       "/usr/bin/Shaseo",
       "/opt/Shaseo/Shaseo",
       path.join(homedir(), "Applications", "Shaseo.AppImage"),
@@ -45,7 +45,7 @@ function findDesktopApp(): string | null {
       return null;
     }
 
-    // OTTO(identity)
+    // SHASEO(identity)
     const candidate = path.join(localAppData, "Programs", "Shaseo", "Shaseo.exe");
     return existsSync(candidate) ? candidate : null;
   }
@@ -74,14 +74,14 @@ function spawnDetached(command: string, args: string[]): void {
 
 function launchDesktop(args: string[]): void {
   if (process.env.PASEO_DESKTOP_CLI === "1") {
-    // OTTO(identity)
+    // SHASEO(identity)
     throw new Error("Cannot open Shaseo Desktop while running in desktop CLI passthrough mode.");
   }
 
   const desktopApp = findDesktopApp();
   if (!desktopApp) {
     throw new Error(
-      `${OTTO_PRODUCT_NAME} desktop app not found. Install it from ${OTTO_RELEASES_URL}` /* OTTO(identity) */,
+      `${SHASEO_PRODUCT_NAME} desktop app not found. Install it from ${SHASEO_RELEASES_URL}` /* SHASEO(identity) */,
     );
   }
 

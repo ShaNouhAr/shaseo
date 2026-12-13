@@ -167,7 +167,7 @@ describe("plugin host navigation", () => {
       browserAvailable: false,
       isHostRegistered: () => true,
       resolveWorkspace: () => null,
-      openProjectSettings: unavailable, // OTTO(kanban)
+      openProjectSettings: unavailable, // SHASEO(kanban)
       openAgent: unavailable,
       openWorkspace: unavailable,
       createBrowser: unavailable,
@@ -227,7 +227,7 @@ describe("plugin host navigation", () => {
     expect(browsers).toEqual([]);
   });
 
-  // OTTO(kanban): project settings use the installation host unless explicitly selected.
+  // SHASEO(kanban): project settings use the installation host unless explicitly selected.
   it("opens canonical Project Settings on the selected or explicit host without creating tabs", () => {
     const { navigation, destinations, browsers } = setup(false);
     navigation.openProjectSettings!({ projectId: "project-a" });

@@ -20,7 +20,7 @@ export type { AgentProfileListUpdater };
 export interface UseAgentProfilesResult {
   /** `null` until the daemon config has arrived. */
   profiles: AgentProfile[] | null;
-  teams?: import("@getpaseo/protocol/otto/agent-teams").AgentTeams; // OTTO(agent-teams)
+  teams?: import("@getpaseo/protocol/shaseo/agent-teams").AgentTeams; // SHASEO(agent-teams)
   /** False on daemons that predate agent profiles, or while disconnected. */
   isSupported: boolean;
   /** Writes the whole list; there is no per-profile RPC. */
@@ -72,7 +72,7 @@ export function useAgentProfiles(serverId: string | null): UseAgentProfilesResul
   );
 
   return {
-    teams: config?.agentTeams, // OTTO(agent-teams)
+    teams: config?.agentTeams, // SHASEO(agent-teams)
     profiles: config ? (config.agentProfiles ?? []) : null,
     isSupported,
     saveProfiles,

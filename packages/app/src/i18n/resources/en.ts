@@ -1,4 +1,4 @@
-// OTTO(identity): product name values are Otto.
+// SHASEO(identity): product name values are Shaseo.
 import { pluginGallery } from "./plugin-gallery";
 
 export const en = {
@@ -347,7 +347,7 @@ export const en = {
     loading: "Loading...",
     loadFailed: "Could not load archived agents: {{message}}",
   },
-  // OTTO(history): the fork keeps the History screen Paseo 0.21 removed, with its strings.
+  // SHASEO(history): the fork keeps the History screen Paseo 0.21 removed, with its strings.
   agentList: {
     fallbackTitle: "New session",
     dateSections: {
@@ -376,7 +376,7 @@ export const en = {
       archive: "Archive",
     },
   },
-  // OTTO(history)
+  // SHASEO(history)
   sessions: {
     title: "History",
     empty: "No sessions yet",
@@ -1078,7 +1078,7 @@ export const en = {
             "Update isn't available because this branch is already up to date with {{baseRef}}",
           mergePrNoGithub: "Merge PR isn't available right now because GitHub isn't connected",
           archiveNotWorktree:
-            "Archive isn't available here because this workspace was not created as an Shaseo worktree",
+            "Archive isn't available here because this workspace was not created as a Shaseo worktree",
           mergePrNoForge:
             "Merge {{noun}} isn't available right now because {{brand}} isn't connected",
           mergePrMissing: "Merge PR isn't available because there isn't a pull request yet",
@@ -1840,7 +1840,7 @@ export const en = {
         installFailed: "Unable to install the Shaseo CLI.",
         uninstallFailed: "Unable to uninstall the Shaseo CLI.",
         keptForeign:
-          "Kept an otto command that Shaseo didn't install. Remove it yourself to uninstall it.",
+          "Kept a shaseo command that Shaseo didn't install. Remove it yourself to uninstall it.",
       },
     },
   },
@@ -2346,7 +2346,7 @@ export const en = {
     },
     remoteSsh: {
       title: "Remote SSH",
-      helper: "Connect to an Shaseo daemon running on the remote host.",
+      helper: "Connect to a Shaseo daemon running on the remote host.",
       fields: {
         target: "SSH host",
         password: "Daemon password",
@@ -2908,7 +2908,7 @@ export const en = {
       providers: "Providers",
       usage: "Usage",
       terminals: "Terminals",
-      code: "Code", // OTTO(editor)
+      code: "Code", // SHASEO(editor)
       plugins: "Plugins",
       host: "Overview",
       daemon: "Daemon",

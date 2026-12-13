@@ -1,5 +1,5 @@
 import type { createDaemonListeners } from "./listeners.js";
-import { cleanTeamReferences } from "./otto/agent-profiles/team-references.js"; // OTTO(agent-teams)
+import { cleanTeamReferences } from "./shaseo/agent-profiles/team-references.js"; // SHASEO(agent-teams)
 import {
   loadPersistedConfig,
   savePersistedConfigAsync,
@@ -57,7 +57,7 @@ interface SupportedMutableConfigPatch {
   appendSystemPrompt?: string;
   terminalProfiles?: MutableDaemonConfig["terminalProfiles"];
   agentProfiles?: MutableDaemonConfig["agentProfiles"];
-  agentTeams?: MutableDaemonConfig["agentTeams"]; // OTTO(agent-teams)
+  agentTeams?: MutableDaemonConfig["agentTeams"]; // SHASEO(agent-teams)
   skills?: MutableDaemonConfig["skills"];
   pluginsEnabled?: boolean;
   plugins?: MutableDaemonConfig["plugins"];
@@ -320,7 +320,7 @@ const RELOADABLE_PATHS = [
   "daemon.appendSystemPrompt",
   "daemon.terminalProfiles",
   "daemon.agentProfiles",
-  "daemon.agentTeams", // OTTO(agent-teams)
+  "daemon.agentTeams", // SHASEO(agent-teams)
   "app.baseUrl",
   "agents.idleRuntimeCleanup",
   "agents.resumeOnStartup",
@@ -354,7 +354,7 @@ const PERSISTED_TO_MUTABLE_PATH = new Map<string, string>([
   ["daemon.appendSystemPrompt", "appendSystemPrompt"],
   ["daemon.terminalProfiles", "terminalProfiles"],
   ["daemon.agentProfiles", "agentProfiles"],
-  ["daemon.agentTeams", "agentTeams"], // OTTO(agent-teams)
+  ["daemon.agentTeams", "agentTeams"], // SHASEO(agent-teams)
   ["app.baseUrl", "app.baseUrl"],
   ["agents.idleRuntimeCleanup", "idleRuntimeCleanup"],
   ["agents.resumeOnStartup", "resumeOnStartup"],
@@ -434,7 +434,7 @@ function pickMetadataGenerationPatch(
     ...(metadataGeneration?.instructions !== undefined
       ? { instructions: metadataGeneration.instructions }
       : {}),
-    // OTTO(agent-teams): the writer-profile preference travels with the other settings.
+    // SHASEO(agent-teams): the writer-profile preference travels with the other settings.
     ...(metadataGeneration?.preferWriterProfiles !== undefined
       ? { preferWriterProfiles: metadataGeneration.preferWriterProfiles }
       : {}),
@@ -557,7 +557,7 @@ function pickSupportedPatchFields(patch: MutableDaemonConfigPatch): SupportedMut
       : {}),
     ...(patch.terminalProfiles !== undefined ? { terminalProfiles: patch.terminalProfiles } : {}),
     ...(patch.agentProfiles !== undefined ? { agentProfiles: patch.agentProfiles } : {}),
-    ...(patch.agentTeams !== undefined ? { agentTeams: patch.agentTeams } : {}), // OTTO(agent-teams)
+    ...(patch.agentTeams !== undefined ? { agentTeams: patch.agentTeams } : {}), // SHASEO(agent-teams)
     ...(patch.pluginsEnabled !== undefined ? { pluginsEnabled: patch.pluginsEnabled } : {}),
     ...(patch.plugins !== undefined ? { plugins: patch.plugins } : {}),
     ...(patch.features !== undefined ? { features: patch.features } : {}),
@@ -668,7 +668,7 @@ export class DaemonConfigStore {
   ): Promise<MutableDaemonConfig> {
     return this.enqueue(() => {
       const resolved = typeof partial === "function" ? partial(this.current) : partial;
-      // OTTO(agent-teams): an edit dialog holds the exact roster it opened with.
+      // SHASEO(agent-teams): an edit dialog holds the exact roster it opened with.
       if (
         resolved.expectedTeamRoster &&
         !isEqualValue(resolved.expectedTeamRoster, this.current.agentTeams?.teams ?? [])
@@ -733,8 +733,8 @@ export class DaemonConfigStore {
       merged.skills = { selection: parsedPatch.skills.selection };
     }
     if (parsedPatch.agentTeams?.projectDefaults !== undefined && merged.agentTeams)
-      merged.agentTeams.projectDefaults = parsedPatch.agentTeams.projectDefaults; // OTTO(agent-teams): replacement admits removal of a workspace default.
-    cleanTeamReferences(merged.agentTeams, parsedPatch.agentTeams?.teams); // OTTO(agent-teams)
+      merged.agentTeams.projectDefaults = parsedPatch.agentTeams.projectDefaults; // SHASEO(agent-teams): replacement admits removal of a workspace default.
+    cleanTeamReferences(merged.agentTeams, parsedPatch.agentTeams?.teams); // SHASEO(agent-teams)
     if (parsedPatch.plugins !== undefined) merged.plugins = parsedPatch.plugins;
     const next = MutableDaemonConfigSchema.parse(
       normalizeMetadataGeneration(
@@ -762,7 +762,7 @@ export class DaemonConfigStore {
       return this.current;
     }
 
-    // OTTO(agent-teams): persist the effective roster together on a roster edit. A first
+    // SHASEO(agent-teams): persist the effective roster together on a roster edit. A first
     // selection may refer to seeded ids; deleted Teams must also clear persisted references.
     const persistedPatch =
       patch.agentTeams || patch.agentProfiles
@@ -1249,7 +1249,7 @@ function mergeMutableDaemonPatch(
   if (patch.appendSystemPrompt !== undefined) next.appendSystemPrompt = patch.appendSystemPrompt;
   if (patch.terminalProfiles !== undefined) next.terminalProfiles = patch.terminalProfiles;
   if (patch.agentProfiles !== undefined) next.agentProfiles = patch.agentProfiles;
-  if (patch.agentTeams !== undefined) next.agentTeams = { ...next.agentTeams, ...patch.agentTeams }; // OTTO(agent-teams)
+  if (patch.agentTeams !== undefined) next.agentTeams = { ...next.agentTeams, ...patch.agentTeams }; // SHASEO(agent-teams)
   return Object.keys(next).length > 0 ? next : undefined;
 }
 
@@ -1273,7 +1273,7 @@ function mergeMetadataGenerationPatch(
   }
 
   if (patch?.preferWriterProfiles !== undefined) {
-    next.preferWriterProfiles = patch.preferWriterProfiles; // OTTO(agent-teams)
+    next.preferWriterProfiles = patch.preferWriterProfiles; // SHASEO(agent-teams)
   }
   if (patch?.instructions !== undefined) {
     const trimmed = patch.instructions.trim();

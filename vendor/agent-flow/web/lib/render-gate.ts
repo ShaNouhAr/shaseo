@@ -1,4 +1,4 @@
-// OTTO PATCH (OTTO-PATCHES.md): render gate. Every requestAnimationFrame loop in
+// SHASEO PATCH (SHASEO-PATCHES.md): render gate. Every requestAnimationFrame loop in
 // the page stops while the host reports the surface off screen (config.paused)
 // or the document itself is hidden, and restarts on resume. Chromium's own
 // throttling of hidden frames is not relied on: whether a hidden guest keeps

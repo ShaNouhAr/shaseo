@@ -42,7 +42,7 @@ class DetectionTests(unittest.TestCase):
         self.com = MagicMock()
         self.enterContext(patch.object(wasapi, "_com", return_value=self.com))
         self.enterContext(patch.object(wasapi, "app_running", return_value=True))
-        names = {100: "Zoom.exe", 200: "otto-zoom-recorder.exe", 300: "music.exe"}
+        names = {100: "Zoom.exe", 200: "shaseo-zoom-recorder.exe", 300: "music.exe"}
         self.enterContext(patch.object(wasapi, "_process_name", side_effect=lambda pid: names.get(pid, "")))
         self.enumerator = self.com.CoCreateInstance.return_value
         self.devices(render=[], capture=[])

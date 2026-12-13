@@ -8,8 +8,8 @@ import type { AgentSnapshotPayload } from "@getpaseo/protocol/messages";
 export function addImportOptions(cmd: Command): Command {
   return (
     cmd
-      // OTTO(identity)
-      .description("Import an existing provider session as an Shaseo agent")
+      // SHASEO(identity)
+      .description("Import an existing provider session as a Shaseo agent")
       .argument("<id>", "Provider session/thread ID to import")
       .requiredOption("--provider <provider>", "Agent provider id")
       .option("--cwd <path>", "Working directory for providers that require it")
@@ -47,7 +47,7 @@ function parseImportProvider(provider: string | undefined): string {
     throw {
       code: "MISSING_PROVIDER",
       message: "Provider is required",
-      // OTTO(identity)
+      // SHASEO(identity)
       details: "Usage: shaseo import --provider <provider> <id>",
     } satisfies CommandError;
   }
@@ -108,7 +108,7 @@ export async function runImportCommand(
     throw {
       code: "MISSING_SESSION_ID",
       message: "Session ID is required",
-      // OTTO(identity)
+      // SHASEO(identity)
       details: "Usage: shaseo import --provider <provider> <id>",
     } satisfies CommandError;
   }

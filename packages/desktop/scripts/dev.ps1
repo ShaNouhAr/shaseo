@@ -6,9 +6,9 @@ $AppDir = (Resolve-Path "$DesktopDir\..\app").Path
 $RootDir = (Resolve-Path "$DesktopDir\..\..").Path
 $env:PATH = "$RootDir\node_modules\.bin;$env:PATH"
 
-# OTTO(dev-runtime): refresh the source-matched daemon before Electron manages it.
+# SHASEO(dev-runtime): refresh the source-matched daemon before Electron manages it.
 npm --prefix $RootDir run build:dev-runtime
-if ($LASTEXITCODE) { throw 'Could not build the Otto development daemon.' }
+if ($LASTEXITCODE) { throw 'Could not build the Shaseo development daemon.' }
 # Build the Electron main process
 npm run build:main
 
@@ -49,9 +49,9 @@ Remove-Item Env:\PASEO_DEV_RUNTIME_FALLBACK_ROOT -ErrorAction SilentlyContinue
 # the daemon binds to localhost and this script is never used for production.
 $env:PASEO_CORS_ORIGINS = "*"
 
-# OTTO(dev-isolation): share the root launcher's Otto home and port.
+# SHASEO(dev-isolation): share the root launcher's Shaseo home and port.
 . "$RootDir/scripts/dev-home.ps1"
-$DevEnvironment = Initialize-OttoDevEnvironment
+$DevEnvironment = Initialize-ShaseoDevEnvironment
 New-Item -ItemType Directory -Force -Path $env:PASEO_ELECTRON_USER_DATA_DIR | Out-Null
 
 Write-Host @"

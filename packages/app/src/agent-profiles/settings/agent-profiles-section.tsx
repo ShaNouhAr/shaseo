@@ -41,7 +41,7 @@ import {
 import { useAgentProfileFormSession } from "../internal/use-profile-form-model";
 import { AGENT_PROFILE_DRAWER_WIDTH, AgentProfileDrawer } from "./agent-profile-drawer";
 import { AgentProfileEditModal } from "./agent-profile-edit-modal";
-import { mergeEditedProfile } from "@/otto/agent-profiles/edits"; // OTTO(profile-continuity)
+import { mergeEditedProfile } from "@/shaseo/agent-profiles/edits"; // SHASEO(profile-continuity)
 import {
   AgentProfileRow,
   ROSTER_COL_PROFILE_WIDTH,
@@ -288,7 +288,7 @@ function useAgentProfileRosterActions({
       await mutateProfiles((current) =>
         editingId
           ? current.map((entry) =>
-              // OTTO(profile-continuity): keep stored Otto extensions the form does not edit.
+              // SHASEO(profile-continuity): keep stored Shaseo extensions the form does not edit.
               entry.id === editingId ? mergeEditedProfile(entry, value) : entry,
             )
           : [...current, { id: generateAgentProfileId(), ...value }],

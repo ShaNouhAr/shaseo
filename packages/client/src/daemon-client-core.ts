@@ -1,4 +1,4 @@
-import type { SubscribeCheckoutDiffRequest } from "@getpaseo/protocol/messages"; // OTTO(structural-diff)
+import type { SubscribeCheckoutDiffRequest } from "@getpaseo/protocol/messages"; // SHASEO(structural-diff)
 import {
   DiffStreamRouter,
   DiffSubscriptionError,
@@ -18,7 +18,7 @@ import {
   type HostRouteFrame,
 } from "@getpaseo/protocol/binary-frames/host-route";
 import { messageTooLargeError } from "./daemon-client-transport-utils.js";
-import { BrowserPaintSubscriptions, type BrowserPaintObserver } from "./otto/browser-paints.js"; // OTTO(browser-frames): source-local binary demand, never another connection.
+import { BrowserPaintSubscriptions, type BrowserPaintObserver } from "./shaseo/browser-paints.js"; // SHASEO(browser-frames): source-local binary demand, never another connection.
 import type { HostAdd, HostUpdate, HostDirectory } from "@getpaseo/protocol/hosts";
 import type { DaemonClientsSnapshot, HelloClientInfo } from "@getpaseo/protocol/daemon-clients";
 import type { PluginListingDetail, PluginListingIndex } from "@getpaseo/protocol/plugin-registry";
@@ -67,13 +67,13 @@ import type {
 } from "@getpaseo/protocol/messages";
 import type { DaemonProtocolCodec, OutboundValidationResult } from "./daemon-protocol-codec.js";
 import { leanProtocolCodec } from "./daemon-protocol-codec-lean.js";
-// OTTO(protocol): contain the 0.9 wire-name bridge at the transport boundary.
+// SHASEO(protocol): contain the 0.9 wire-name bridge at the transport boundary.
 import {
-  encodeOttoClientMessage,
-  isDormantOttoNotification,
-  isLegacyOttoServerInfo,
-  normalizeOttoServerMessage,
-} from "@getpaseo/protocol/otto/wire-compatibility";
+  encodeShaseoClientMessage,
+  isDormantShaseoNotification,
+  isLegacyShaseoServerInfo,
+  normalizeShaseoServerMessage,
+} from "@getpaseo/protocol/shaseo/wire-compatibility";
 import type {
   AgentStreamEventPayload,
   AgentSnapshotPayload,
@@ -1239,7 +1239,7 @@ export interface CreateScheduleOptions {
           modeId?: string;
           model?: string;
           thinkingOptionId?: string;
-          agentProfile?: string; // OTTO(schedule-profiles)
+          agentProfile?: string; // SHASEO(schedule-profiles)
           archiveOnFinish?: boolean;
           isolation?: "local" | "worktree";
           title?: string | null;
@@ -1258,7 +1258,7 @@ export interface InspectScheduleOptions {
   requestId?: string;
 }
 export interface UpdateScheduleNewAgentConfig {
-  agentProfile?: string | null; // OTTO(schedule-profiles)
+  agentProfile?: string | null; // SHASEO(schedule-profiles)
   provider?: string;
   model?: string | null;
   modeId?: string | null;
@@ -1810,7 +1810,7 @@ export class DaemonClientCore {
     failed: (error) => this.logger.error({ err: error }, "Diff observer failed"),
   });
   private readonly terminalStreams = new TerminalStreamRouter();
-  private readonly ottoBrowserPaints = new BrowserPaintSubscriptions(); // OTTO(browser-frames)
+  private readonly shaseoBrowserPaints = new BrowserPaintSubscriptions(); // SHASEO(browser-frames)
   private pendingBinaryFileReads = new Map<string, PendingBinaryFileRead>();
   private activeBinaryFileTransfers = new Map<string, BinaryFileTransferState>();
   private completedBinaryFileReads = new Map<string, FileReadResult>();
@@ -1836,8 +1836,8 @@ export class DaemonClientCore {
   private readonly logClientIdHash: string;
   private readonly logGeneration: number | null;
   private lastServerInfoMessage: ServerInfoStatusPayload | null = null;
-  // OTTO(protocol): selected from validated server_info before pending sends flush.
-  private legacyOttoWireNames = false;
+  // SHASEO(protocol): selected from validated server_info before pending sends flush.
+  private legacyShaseoWireNames = false;
   private runtimeMetricsInterval: ReturnType<typeof setInterval> | null = null;
   private runtimeMetrics: DaemonClientRuntimeMetrics | null = null;
   private pingProbe: PingProbe | null = null;
@@ -2599,9 +2599,9 @@ export class DaemonClientCore {
         ...describeRequestIdentity(message),
       });
     try {
-      // OTTO(protocol): old Otto hosts retain their existing worktree RPC names.
+      // SHASEO(protocol): old Shaseo hosts retain their existing worktree RPC names.
       return this.sendTransportFrame(
-        JSON.stringify(encodeOttoClientMessage(message, this.legacyOttoWireNames)),
+        JSON.stringify(encodeShaseoClientMessage(message, this.legacyShaseoWireNames)),
         submitted,
       );
     } finally {
@@ -3390,7 +3390,7 @@ export class DaemonClientCore {
       type: "fetch_agent_history_request",
       requestId: resolvedRequestId,
       ...(options?.filter ? { filter: options.filter } : {}),
-      ...(options?.archiveStatus ? { archiveStatus: options.archiveStatus } : {}), // OTTO(history)
+      ...(options?.archiveStatus ? { archiveStatus: options.archiveStatus } : {}), // SHASEO(history)
       ...(options?.search ? { search: options.search } : {}),
       ...(options?.sort ? { sort: options.sort } : {}),
       ...(options?.page ? { page: options.page } : {}),
@@ -3411,7 +3411,7 @@ export class DaemonClientCore {
     });
   }
 
-  // OTTO(history): new clients explicitly review an owning host's archive before clearing it.
+  // SHASEO(history): new clients explicitly review an owning host's archive before clearing it.
   getArchiveSummary() {
     return this.sendNamespacedCorrelatedSessionRequest<"history.archives.get_summary.response">({
       message: { type: "history.archives.get_summary.request" },
@@ -3431,7 +3431,7 @@ export class DaemonClientCore {
     });
   }
 
-  // OTTO(chat-search): only called after the host advertises content search.
+  // SHASEO(chat-search): only called after the host advertises content search.
   searchChatMessages(
     input: Omit<
       Extract<SessionInboundMessage, { type: "search.chats.query.request" }>,
@@ -5345,7 +5345,7 @@ export class DaemonClientCore {
    * provider rejection can still leave earlier steps applied.
    * Gated on `server_info.features.agentConfigApply`.
    */
-  // OTTO(profile-authoring): user-initiated draft generation uses the selected host.
+  // SHASEO(profile-authoring): user-initiated draft generation uses the selected host.
   async profileMemoryCounts() {
     const result = await this.requestProfileMemory({ kind: "counts" });
     if (result.kind !== "counts")
@@ -5354,7 +5354,7 @@ export class DaemonClientCore {
   }
   async profileMemory(
     input: Exclude<
-      import("@getpaseo/protocol/otto/profile-memory").MemoryAction,
+      import("@getpaseo/protocol/shaseo/profile-memory").MemoryAction,
       { kind: "counts" }
     >,
   ) {
@@ -5364,7 +5364,7 @@ export class DaemonClientCore {
     return result;
   }
   private async requestProfileMemory(
-    input: import("@getpaseo/protocol/otto/profile-memory").MemoryAction,
+    input: import("@getpaseo/protocol/shaseo/profile-memory").MemoryAction,
   ) {
     const requestId = this.createRequestId();
     const message = this.codec.parseInbound({
@@ -5384,7 +5384,7 @@ export class DaemonClientCore {
     if (result.kind === "error") throw new Error(result.message);
     return result;
   }
-  async authorProfile(input: import("@getpaseo/protocol/otto/profile-authoring").AuthorInput) {
+  async authorProfile(input: import("@getpaseo/protocol/shaseo/profile-authoring").AuthorInput) {
     const requestId = this.createRequestId();
     const message = this.codec.parseInbound({
       type: "agent.profile.author.request",
@@ -5847,7 +5847,7 @@ export class DaemonClientCore {
     return responsePromise;
   }
 
-  // OTTO(structural-diff): one projection of the wire compare keeps the explicit source request.
+  // SHASEO(structural-diff): one projection of the wire compare keeps the explicit source request.
   private normalizeCheckoutDiffCompare(
     compare: SubscribeCheckoutDiffRequest["compare"],
   ): SubscribeCheckoutDiffRequest["compare"] {
@@ -5856,13 +5856,13 @@ export class DaemonClientCore {
       mode: compare.mode,
       ...(baseRef ? { baseRef } : {}),
       ...(compare.ignoreWhitespace === true ? { ignoreWhitespace: true } : {}),
-      ...(compare.includeStructuralSource ? { includeStructuralSource: true } : {}), // OTTO(structural-diff)
+      ...(compare.includeStructuralSource ? { includeStructuralSource: true } : {}), // SHASEO(structural-diff)
     };
   }
 
   async getCheckoutDiff(
     cwd: string,
-    compare: SubscribeCheckoutDiffRequest["compare"], // OTTO(structural-diff)
+    compare: SubscribeCheckoutDiffRequest["compare"], // SHASEO(structural-diff)
     requestId?: string,
   ): Promise<CheckoutDiffPayload> {
     return this.sendCorrelatedSessionRequest({
@@ -5898,7 +5898,7 @@ export class DaemonClientCore {
 
   observeCheckoutDiff(
     cwd: string,
-    compare: SubscribeCheckoutDiffRequest["compare"], // OTTO(structural-diff)
+    compare: SubscribeCheckoutDiffRequest["compare"], // SHASEO(structural-diff)
     options?: { requestId?: string; signal?: AbortSignal },
   ): OwnedSubscription<SubscribeCheckoutDiffPayload> {
     return this.observe(
@@ -5914,7 +5914,7 @@ export class DaemonClientCore {
 
   async checkoutCommit(
     cwd: string,
-    input: { message?: string; addAll?: boolean; paths?: string[] }, // OTTO(manual-commit): existing correlated request and ownership.
+    input: { message?: string; addAll?: boolean; paths?: string[] }, // SHASEO(manual-commit): existing correlated request and ownership.
     requestId?: string,
   ): Promise<CheckoutCommitPayload> {
     return this.sendCorrelatedSessionRequest({
@@ -5924,7 +5924,7 @@ export class DaemonClientCore {
         cwd,
         message: input.message,
         addAll: input.addAll,
-        paths: input.paths, // OTTO(manual-commit)
+        paths: input.paths, // SHASEO(manual-commit)
       },
       responseType: "checkout_commit_response",
     });
@@ -6039,7 +6039,7 @@ export class DaemonClientCore {
     sha: string,
     path: string,
     requestId?: string,
-    includeStructuralSource?: true, // OTTO(structural-diff)
+    includeStructuralSource?: true, // SHASEO(structural-diff)
   ): Promise<{ file: ParsedDiffFile | null }> {
     const payload =
       await this.sendNamespacedCorrelatedSessionRequest<"checkout.commits.file_diff.response">({
@@ -6049,7 +6049,7 @@ export class DaemonClientCore {
           cwd,
           sha,
           path,
-          ...(includeStructuralSource ? { includeStructuralSource } : {}), // OTTO(structural-diff)
+          ...(includeStructuralSource ? { includeStructuralSource } : {}), // SHASEO(structural-diff)
         },
         timeout: 60000,
       });
@@ -7864,7 +7864,7 @@ export class DaemonClientCore {
    * A `Uint8Array` input or output crosses the wire as a binary frame. Any other value is JSON and
    * must not contain a `Uint8Array`.
    */
-  // OTTO(git-fetch): explicit long operations can use a bounded per-call budget; other RPC defaults stay intact.
+  // SHASEO(git-fetch): explicit long operations can use a bounded per-call budget; other RPC defaults stay intact.
   async invokePluginRpc(
     pluginId: string,
     method: string,
@@ -7889,7 +7889,7 @@ export class DaemonClientCore {
           input,
         },
         responseType: "plugin.rpc.invoke.response",
-        timeout: timeoutMs, // OTTO(git-fetch)
+        timeout: timeoutMs, // SHASEO(git-fetch)
       });
       return payload.output;
     }
@@ -7899,7 +7899,7 @@ export class DaemonClientCore {
       requestId,
       message: { type: "plugin.rpc.invoke.request", requestId, pluginId, method, input: null },
       responseType: "plugin.rpc.invoke.response",
-      timeout: timeoutMs, // OTTO(git-fetch)
+      timeout: timeoutMs, // SHASEO(git-fetch)
       options: { skipQueue: true },
       transmit: () => this.sendBinaryFrame(frame),
     });
@@ -8440,8 +8440,8 @@ export class DaemonClientCore {
   }
 
   observeHostBrowserPaint(ticket: string, observer: BrowserPaintObserver): () => void {
-    return this.ottoBrowserPaints.observe(ticket, observer);
-  } // OTTO(browser-frames): register before the explicit watch RPC to avoid losing its first paint.
+    return this.shaseoBrowserPaints.observe(ticket, observer);
+  } // SHASEO(browser-frames): register before the explicit watch RPC to avoid losing its first paint.
 
   async waitForTerminalStreamEvent(
     predicate: (event: TerminalStreamEvent) => boolean,
@@ -8570,7 +8570,7 @@ export class DaemonClientCore {
     this.owned.disconnected();
     this.syncStores.disconnected();
     this.diffStreams.disconnected();
-    this.ottoBrowserPaints.disconnected(); // OTTO(browser-frames): old tickets cannot follow a new source.
+    this.shaseoBrowserPaints.disconnected(); // SHASEO(browser-frames): old tickets cannot follow a new source.
     this.providerSnapshotUpdates.clear();
     this.stopLivenessHeartbeat();
     this.cleanupTransport();
@@ -8690,13 +8690,13 @@ export class DaemonClientCore {
       this.endTraceSection(parseTraceOpen);
     }
 
-    // OTTO(protocol): former stats/task UI invalidations have no consumer yet.
-    if (this.legacyOttoWireNames && isDormantOttoNotification(parsedJson)) return;
+    // SHASEO(protocol): former stats/task UI invalidations have no consumer yet.
+    if (this.legacyShaseoWireNames && isDormantShaseoNotification(parsedJson)) return;
     const validationTrace = this.beginTraceSection("paseo.ws.validate");
     let parsed: OutboundValidationResult;
     try {
-      // OTTO(protocol): decoding aliases never bypasses complete message validation.
-      parsed = this.codec.validateOutbound(normalizeOttoServerMessage(parsedJson));
+      // SHASEO(protocol): decoding aliases never bypasses complete message validation.
+      parsed = this.codec.validateOutbound(normalizeShaseoServerMessage(parsedJson));
     } finally {
       this.endTraceSection(validationTrace);
     }
@@ -8774,7 +8774,7 @@ export class DaemonClientCore {
   }
 
   private tryHandleBinaryFrame(rawBytes: Uint8Array): boolean {
-    if (this.ottoBrowserPaints.handle(rawBytes)) return true; // OTTO(browser-frames): consume only its reserved application opcode.
+    if (this.shaseoBrowserPaints.handle(rawBytes)) return true; // SHASEO(browser-frames): consume only its reserved application opcode.
     const hostFrame = decodeHostRouteFrame(rawBytes);
     if (rawBytes[0] === HOST_ROUTE_OPCODE && !hostFrame) {
       this.disposeTransport(1008, "Invalid host routing frame");
@@ -8994,7 +8994,7 @@ export class DaemonClientCore {
     this.owned.disconnected();
     this.syncStores.disconnected();
     this.diffStreams.disconnected();
-    this.ottoBrowserPaints.disconnected(); // OTTO(browser-frames): release tickets on an unexpected source loss too.
+    this.shaseoBrowserPaints.disconnected(); // SHASEO(browser-frames): release tickets on an unexpected source loss too.
     this.providerSnapshotUpdates.clear();
 
     // Clear all pending waiters and queued sends since the connection was lost
@@ -9193,8 +9193,8 @@ export class DaemonClientCore {
     if (consumerMessage.type === "status") {
       const serverInfo = this.codec.parseServerInfo(consumerMessage.payload);
       if (serverInfo) {
-        // OTTO(protocol): inspect preserved feature metadata before typed projection.
-        this.legacyOttoWireNames = isLegacyOttoServerInfo(consumerMessage.payload);
+        // SHASEO(protocol): inspect preserved feature metadata before typed projection.
+        this.legacyShaseoWireNames = isLegacyShaseoServerInfo(consumerMessage.payload);
         this.applyServerFrameNegotiation(serverInfo);
         this.lastServerInfoMessage = serverInfo;
         this.destinationServerId = serverInfo.serverId;

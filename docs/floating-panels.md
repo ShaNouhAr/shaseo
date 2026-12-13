@@ -422,7 +422,7 @@ The "render invisible to measure, then reveal" pattern is the canonical
 solution to chicken-and-egg positioning in this codebase. Reach for it before
 anything fancier.
 
-<!-- OTTO(menu-geometry): preserve position while asynchronous menu content grows. -->
+<!-- SHASEO(menu-geometry): preserve position while asynchronous menu content grows. -->
 
 For content that changes after opening, keep geometry under the positioning code's control.
 Custom Reanimated web keyframes restore an animation-end snapshot during delayed cleanup. That

@@ -1,4 +1,4 @@
-// OTTO(identity): test the installed Otto identity.
+// SHASEO(identity): test the installed Shaseo identity.
 import { spawnSync } from "node:child_process";
 import {
   chmodSync,
@@ -56,7 +56,7 @@ function createFakeMacBundle(options: {
     "MacOS",
     "Shaseo Helper",
   );
-  // OTTO(identity): helpers carry the product name.
+  // SHASEO(identity): helpers carry the product name.
   const pluginHelperPath = join(
     contentsPath,
     "Frameworks",
@@ -155,7 +155,7 @@ describe("desktop packaging", () => {
     const config = readFileSync(join(packageRoot, "electron-builder.yml"), "utf8");
 
     expect(config).toContain("name: Shaseo agent link");
-    expect(config).toContain("- otto");
+    expect(config).toContain("- shaseo");
   });
 
   // electron-builder packs production dependencies declared in package.json into

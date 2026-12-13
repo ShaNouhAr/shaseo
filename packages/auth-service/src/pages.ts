@@ -1,6 +1,6 @@
 import { version } from "../package.json";
 
-// Geometry mirrors branding/otto-icon.svg, the same mark used by the app and site.
+// Geometry mirrors branding/shaseo-icon.svg, the same mark used by the app and site.
 // Inline SVG avoids sending sign-in visitors to an external asset host.
 const logo = `<svg viewBox="0 0 512 512" fill="none" aria-hidden="true" focusable="false"><g stroke="currentColor" stroke-width="28"><circle cx="114.72778" cy="280" r="70"/><circle cx="397.27271" cy="280" r="70"/><path d="M155.08434 162h96M216 162v202M260.91559 162h96M296 162v202"/><circle cx="114.72778" cy="280" r="22" fill="currentColor" stroke="none"/><circle cx="397.27271" cy="280" r="22" fill="currentColor" stroke="none"/></g></svg>`;
 
@@ -50,7 +50,7 @@ export function escapeHtml(value: string): string {
 }
 
 export function renderAuthPage(body: string, nonce: string): string {
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Shaseo sign-in</title><style nonce="${escapeHtml(nonce)}">${css}</style></head><body><main><section class="card" aria-labelledby="page-title"><a class="brand" href="https://github.com/ShaNouhAr/shaseo" rel="noreferrer" aria-label="Shaseo homepage">${logo}</a>${body}</section><footer><a href="https://github.com/ShaNouhAr/shaseo" rel="noreferrer">otto-code.me</a><span>Shaseo sign-in · v${escapeHtml(version)}</span></footer></main></body></html>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Shaseo sign-in</title><style nonce="${escapeHtml(nonce)}">${css}</style></head><body><main><section class="card" aria-labelledby="page-title"><a class="brand" href="https://github.com/ShaNouhAr/shaseo" rel="noreferrer" aria-label="Shaseo homepage">${logo}</a>${body}</section><footer><a href="https://github.com/ShaNouhAr/shaseo" rel="noreferrer">shaseo-code.me</a><span>Shaseo sign-in · v${escapeHtml(version)}</span></footer></main></body></html>`;
 }
 
 export function consentContent(view: { vendor: string; scopes: string; state: string }): string {

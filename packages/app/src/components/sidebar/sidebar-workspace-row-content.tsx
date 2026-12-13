@@ -1,4 +1,4 @@
-import { WorkspaceActivityIndicator } from "@/otto/chat/identity/workspace-indicator"; // OTTO(chat-identity)
+import { WorkspaceActivityIndicator } from "@/shaseo/chat/identity/workspace-indicator"; // SHASEO(chat-identity)
 import { memo, useMemo, useCallback, useState, type ReactNode } from "react";
 import { Text, View, type PointerEvent } from "react-native";
 import { useTranslation } from "react-i18next";
@@ -136,7 +136,7 @@ export type SidebarWorkspaceRowSubject = Pick<
   | "name"
   | "currentBranch"
   | "statusBucket"
-  | "hasActiveChat" // OTTO(chat-identity)
+  | "hasActiveChat" // SHASEO(chat-identity)
   | "workspaceKind"
   | "labels"
   | "waitingOn"
@@ -217,7 +217,7 @@ export const SidebarWorkspaceRowContent = memo(function SidebarWorkspaceRowConte
         displayName={leadingProjectName}
         projectViewKey={workspace.projectViewKey}
         statusBucket={workspace.statusBucket}
-        hasActiveChat={workspace.hasActiveChat} // OTTO(chat-identity)
+        hasActiveChat={workspace.hasActiveChat} // SHASEO(chat-identity)
         backdrop={backdrop}
         loading={isLoading}
         archived={isArchived}
@@ -228,7 +228,7 @@ export const SidebarWorkspaceRowContent = memo(function SidebarWorkspaceRowConte
     leadingVisual = (
       <WorkspaceStatusIndicator
         bucket={workspace.statusBucket}
-        hasActiveChat={workspace.hasActiveChat} // OTTO(chat-identity)
+        hasActiveChat={workspace.hasActiveChat} // SHASEO(chat-identity)
         workspaceKind={workspace.workspaceKind}
         loading={isLoading}
         reserveIdleSpace={reserveIdleStatusIndicatorSpace}
@@ -372,7 +372,7 @@ function WorkspaceSelectionCheckbox({
   );
 }
 
-// OTTO(chat-identity): workspace activity surrounds, and never replaces, the semantic center dot.
+// SHASEO(chat-identity): workspace activity surrounds, and never replaces, the semantic center dot.
 function WorkspaceStatusIndicator({
   bucket,
   loading = false,

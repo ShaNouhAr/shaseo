@@ -1,8 +1,8 @@
-// oxlint-disable-next-line import/no-unassigned-import -- OTTO(environment): map OTTO_* onto PASEO_* first.
-import "@getpaseo/protocol/otto/apply-environment";
-// oxlint-disable-next-line import/no-unassigned-import -- FORK(desktop-identity): own home and port, right after the OTTO_* mapping.
+// oxlint-disable-next-line import/no-unassigned-import -- SHASEO(environment): map SHASEO_* onto PASEO_* first.
+import "@getpaseo/protocol/shaseo/apply-environment";
+// oxlint-disable-next-line import/no-unassigned-import -- FORK(desktop-identity): own home and port, right after the SHASEO_* mapping.
 import "./fork/shaseo-desktop-environment.js";
-import { applyOttoEnvironment } from "@getpaseo/protocol/otto/environment";
+import { applyShaseoEnvironment } from "@getpaseo/protocol/shaseo/environment";
 import { protectConsoleStreams } from "./diagnostics/console-streams.js";
 protectConsoleStreams();
 
@@ -59,35 +59,35 @@ import { showWindowWhenReady } from "./window/show-when-ready.js";
 import { resolveDesktopWindowChromeMode, windowChromeModeArgument } from "./window/chrome.js";
 import { registerDialogHandlers, showExternalProtocolPrompt } from "./features/dialogs.js";
 import { createExternalProtocolPolicy } from "./features/external-protocol-policy.js";
-import { registerWakeWordHandlers } from "./otto/speech/wake-word.js"; // OTTO(wake-word)
+import { registerWakeWordHandlers } from "./shaseo/speech/wake-word.js"; // SHASEO(wake-word)
 import {
   registerZoomRecorderHandlers,
   restoreZoomRecorderPreference,
   shutdownZoomRecorderForQuit,
-} from "./otto/zoom-recorder/zoom-recorder.js"; // OTTO(zoom-recorder)
-import { registerEditorPrint } from "./otto/editor/print.js"; // OTTO(editor)
+} from "./shaseo/zoom-recorder/zoom-recorder.js"; // SHASEO(zoom-recorder)
+import { registerEditorPrint } from "./shaseo/editor/print.js"; // SHASEO(editor)
 import {
   VISUALIZER_PARTITION,
   isVisualizerAttach,
   hardenVisualizerPreferences,
   hardenVisualizerSession,
   hardenVisualizerContents,
-} from "./otto/visualizer/guest.js"; // OTTO(visualizer): isolated offline render guest, never a browser profile.
-import { attachVisualizerWindowVisibility } from "./otto/visualizer/window-visibility.js"; // OTTO(visualizer)
+} from "./shaseo/visualizer/guest.js"; // SHASEO(visualizer): isolated offline render guest, never a browser profile.
+import { attachVisualizerWindowVisibility } from "./shaseo/visualizer/window-visibility.js"; // SHASEO(visualizer)
 import {
   hardenWidgetWebviewPreferences,
   isWidgetWebviewAttach,
   lockDownWidgetWebviewContents,
   registerWidgetWebviewSessionGuards,
   WIDGET_WEBVIEW_PARTITION,
-} from "./otto/widgets/widget-webview.js"; // OTTO(widgets)
+} from "./shaseo/widgets/widget-webview.js"; // SHASEO(widgets)
 import {
   registerNotificationHandlers,
   ensureNotificationCenterRegistration,
 } from "./features/notifications.js";
 import { createExternalUrlOpener } from "./features/opener.js";
 import { createBrowserCaptureService } from "./features/browser-capture.js";
-import { createBrowserFaviconHandler } from "./otto/browser/favicon-ipc.js"; // OTTO(browser-favicon)
+import { createBrowserFaviconHandler } from "./shaseo/browser/favicon-ipc.js"; // SHASEO(browser-favicon)
 import { registerEditorTargetHandlers } from "./features/editor-targets/ipc.js";
 import { resolveAppIconPath } from "./features/stamped-icon.js";
 import { setupApplicationMenu } from "./features/menu.js";
@@ -111,7 +111,7 @@ import {
 import {
   isNamedBrowserProfileSlug,
   parseBrowserPartition,
-  PASEO_BROWSER_PROFILE_PARTITION, // OTTO(browser-favicon)
+  PASEO_BROWSER_PROFILE_PARTITION, // SHASEO(browser-favicon)
 } from "./features/browser-partition.js";
 import {
   clearPaseoBrowserProfile,
@@ -162,14 +162,14 @@ import {
   type PaseoInternalLinkTarget,
 } from "@getpaseo/protocol/internal-link";
 import { InternalNavigationInbox, parseInternalLinkFromArgv } from "./agent-navigation.js";
-import { OTTO_PRODUCT_NAME, OTTO_URL_SCHEME } from "@getpaseo/protocol/otto/identity";
+import { SHASEO_PRODUCT_NAME, SHASEO_URL_SCHEME } from "@getpaseo/protocol/shaseo/identity";
 
 const DEV_SERVER_URL = process.env.EXPO_DEV_URL ?? "http://localhost:8081";
-// OTTO(identity): the scheme is also the renderer origin, so it keys stored app state.
-const APP_SCHEME = OTTO_URL_SCHEME;
+// SHASEO(identity): the scheme is also the renderer origin, so it keys stored app state.
+const APP_SCHEME = SHASEO_URL_SCHEME;
 const PASEO_DEBUG = process.env.PASEO_DEBUG === "1";
 const DISABLE_SINGLE_INSTANCE_LOCK = process.env.PASEO_DISABLE_SINGLE_INSTANCE_LOCK === "1";
-const APP_NAME = process.env.PASEO_TEST_APP_NAME?.trim() || OTTO_PRODUCT_NAME; // OTTO(identity)
+const APP_NAME = process.env.PASEO_TEST_APP_NAME?.trim() || SHASEO_PRODUCT_NAME; // SHASEO(identity)
 const DESKTOP_WINDOW_CHROME_MODE = resolveDesktopWindowChromeMode({
   platform: process.platform,
   override: process.env.PASEO_DESKTOP_WINDOW_CONTROLS,
@@ -402,8 +402,8 @@ if (forcedUserDataDir) {
         "userData",
         path.join(
           app.getPath("appData"),
-          `${OTTO_PRODUCT_NAME}-${devWorktreeName}`,
-        ) /* OTTO(identity) */,
+          `${SHASEO_PRODUCT_NAME}-${devWorktreeName}`,
+        ) /* SHASEO(identity) */,
       );
       log.info("[worktree] isolated userData for worktree:", devWorktreeName);
     } else {
@@ -428,9 +428,10 @@ if (electronFlags) {
 
 if (process.platform === "linux") {
   // Keep the desktop/dock identity independent of the wrapped Electron filename.
-  // OTTO(identity): Linux desktop entry and window class follow the product name.
-  app.setDesktopName(`${OTTO_PRODUCT_NAME}.desktop`);
-  if (!app.commandLine.hasSwitch("class")) app.commandLine.appendSwitch("class", OTTO_PRODUCT_NAME);
+  // SHASEO(identity): Linux desktop entry and window class follow the product name.
+  app.setDesktopName(`${SHASEO_PRODUCT_NAME}.desktop`);
+  if (!app.commandLine.hasSwitch("class"))
+    app.commandLine.appendSwitch("class", SHASEO_PRODUCT_NAME);
   log.info("[linux-sandbox]", {
     enabled: !app.commandLine.hasSwitch("no-sandbox"),
     reason: process.env.PASEO_DESKTOP_SANDBOX_REASON ?? "Chromium default",
@@ -752,7 +753,7 @@ const browserCapture = createBrowserCaptureService<Electron.NativeImage>({
   warn: (event, details) => log.warn(`[browser-capture] ${event}`, details),
 });
 
-// OTTO(browser-favicon): use the guest's cookie profile and return a bounded image,
+// SHASEO(browser-favicon): use the guest's cookie profile and return a bounded image,
 // including restored tabs whose resident guest has not attached yet.
 const browserFavicons = createBrowserFaviconHandler({
   trusted: (event) =>
@@ -765,9 +766,9 @@ const browserFavicons = createBrowserFaviconHandler({
       profile.fetch(url, { signal: init.signal, credentials: "include", redirect: "follow" });
   },
 });
-ipcMain.handle("otto:browser:resolve-favicon", (event, input: unknown) =>
+ipcMain.handle("shaseo:browser:resolve-favicon", (event, input: unknown) =>
   browserFavicons.resolve(event, input),
-); // OTTO(browser-favicon)
+); // SHASEO(browser-favicon)
 
 ipcMain.handle("paseo:browser:capture-element", (event, browserId: unknown, rect: unknown) =>
   browserCapture.capture({ browserId, hostWebContentsId: event.sender.id, rect }),
@@ -1001,7 +1002,7 @@ async function createWindow(
   setupDarwinCompositorWatchdog(mainWindow);
   reloadWhenRendererExits(mainWindow);
   setupWindowResizeEvents(mainWindow);
-  attachVisualizerWindowVisibility(mainWindow); // OTTO(visualizer): scope native visibility to this window.
+  attachVisualizerWindowVisibility(mainWindow); // SHASEO(visualizer): scope native visibility to this window.
   if (windowStateStore) {
     setupWindowStatePersistence(mainWindow, windowStateStore);
   }
@@ -1045,13 +1046,13 @@ async function createWindow(
     ),
   );
   mainWindow.webContents.on("will-attach-webview", (event, webPreferences, params) => {
-    // OTTO(visualizer): no browser keyboard preload, Node, network or permissions.
+    // SHASEO(visualizer): no browser keyboard preload, Node, network or permissions.
     if (isVisualizerAttach(params)) {
       hardenVisualizerPreferences(webPreferences, params);
       hardenVisualizerSession(session.fromPartition(VISUALIZER_PARTITION));
       return;
     }
-    // OTTO(widgets): the fixed, offline guest receives its own sandboxed preload.
+    // SHASEO(widgets): the fixed, offline guest receives its own sandboxed preload.
     if (isWidgetWebviewAttach(params)) {
       delete params.preload;
       delete (params as { preloadURL?: string }).preloadURL;
@@ -1090,12 +1091,12 @@ async function createWindow(
     webPreferences.preload = getBrowserKeyboardPreloadPath();
   });
   mainWindow.webContents.on("did-attach-webview", (_event, contents) => {
-    // OTTO(visualizer): do not register the render guest as an automatable browser.
+    // SHASEO(visualizer): do not register the render guest as an automatable browser.
     if (contents.session === session.fromPartition(VISUALIZER_PARTITION)) {
       hardenVisualizerContents(contents);
       return;
     }
-    // OTTO(widgets): private render guests are outside Browser tools.
+    // SHASEO(widgets): private render guests are outside Browser tools.
     if (contents.session === session.fromPartition(WIDGET_WEBVIEW_PARTITION)) {
       lockDownWidgetWebviewContents(contents);
       return;
@@ -1327,8 +1328,8 @@ async function bootstrap(): Promise<void> {
   registerDaemonManager({ attachments: desktopAttachments });
   registerWindowManager({ mode: DESKTOP_WINDOW_CHROME_MODE });
   registerDialogHandlers();
-  registerWakeWordHandlers(); // OTTO(wake-word): device-local opt-in listener.
-  // OTTO(zoom-recorder): only the main frame of an app-owned window may read notes or arm capture.
+  registerWakeWordHandlers(); // SHASEO(wake-word): device-local opt-in listener.
+  // SHASEO(zoom-recorder): only the main frame of an app-owned window may read notes or arm capture.
   registerZoomRecorderHandlers({
     isTrustedSender: (event) => {
       if (
@@ -1345,7 +1346,7 @@ async function bootstrap(): Promise<void> {
     },
   });
   restoreZoomRecorderPreference();
-  registerEditorPrint(); // OTTO(editor): explicit export, no startup child/window.
+  registerEditorPrint(); // SHASEO(editor): explicit export, no startup child/window.
   registerNotificationHandlers();
   ipcMain.handle("paseo:opener:openUrl", async (event, value: unknown) => {
     await externalUrlOpener.open(value, {
@@ -1406,10 +1407,10 @@ async function bootstrap(): Promise<void> {
 void runDesktopStartup({
   hasPendingGuiLaunchRequest: Boolean(pendingOpenProjectPath || pendingInternalNavigation),
   runCliPassthroughIfRequested,
-  // OTTO(environment): OTTO_* settings from the login shell arrive here too.
+  // SHASEO(environment): SHASEO_* settings from the login shell arrive here too.
   inheritLoginShellEnv: (...args: Parameters<typeof inheritLoginShellEnv>) => {
     inheritLoginShellEnv(...args);
-    applyOttoEnvironment(process.env);
+    applyShaseoEnvironment(process.env);
   },
   bootstrapGui: bootstrap,
 }).catch((error) => {
@@ -1433,7 +1434,7 @@ const quitLifecycle = createQuitLifecycle({
     });
   },
   stopDesktopManagedDaemonIfNeeded: async () => {
-    // OTTO(zoom-recorder): stop only this app's helper alongside the ordinary daemon quit.
+    // SHASEO(zoom-recorder): stop only this app's helper alongside the ordinary daemon quit.
     const [, daemonStopped] = await Promise.all([
       shutdownZoomRecorderForQuit(),
       stopDesktopManagedDaemonOnQuitIfNeeded({

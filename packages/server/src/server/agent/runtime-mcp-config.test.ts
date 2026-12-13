@@ -1,4 +1,4 @@
-// OTTO(identity): assertions follow Otto identity values.
+// SHASEO(identity): assertions follow Shaseo identity values.
 import { describe, expect, test } from "vitest";
 
 import type { AgentSessionConfig } from "./agent-sdk-types.js";

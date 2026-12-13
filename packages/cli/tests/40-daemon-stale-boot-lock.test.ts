@@ -1,5 +1,5 @@
 #!/usr/bin/env npx tsx
-// OTTO(identity): fixtures use Otto's daemon lock filename.
+// SHASEO(identity): fixtures use Shaseo's daemon lock filename.
 
 /**
  * Regression: a reboot reassigns the supervisor's PID to an unrelated process. The lock

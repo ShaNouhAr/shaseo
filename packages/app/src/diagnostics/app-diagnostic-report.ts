@@ -1,7 +1,7 @@
 import type { ServerInfoStatusPayload } from "@getpaseo/protocol/messages";
 import type { HostRuntimeSnapshot } from "@/runtime/host-runtime";
 import type { HostConnection, HostProfile } from "@/types/host-connection";
-import { OTTO_PRODUCT_NAME } from "@getpaseo/protocol/otto/identity";
+import { SHASEO_PRODUCT_NAME } from "@getpaseo/protocol/shaseo/identity";
 
 interface DiagnosticEntry {
   label: string;
@@ -23,8 +23,8 @@ export function formatAppDiagnosticHeader(input: {
   isDesktopApp: boolean;
   hostCount: number;
 }): string {
-  // OTTO(identity)
-  return formatDiagnosticSection(`${OTTO_PRODUCT_NAME} app diagnostics`, [
+  // SHASEO(identity)
+  return formatDiagnosticSection(`${SHASEO_PRODUCT_NAME} app diagnostics`, [
     { label: "Collected at", value: new Date().toISOString() },
     { label: "App version", value: input.appVersion ?? "unknown" },
     { label: "Platform", value: input.platform },
@@ -115,7 +115,7 @@ export function redactAppDiagnosticReport(report: string, hosts: HostProfile[]):
     redacted = redacted.split(value).join("[redacted]");
   }
   return redacted
-    .replace(/(?:otto|paseo):\/\/\S+/gi, "shaseo://[redacted]") // OTTO(identity)
+    .replace(/(?:shaseo|paseo):\/\/\S+/gi, "shaseo://[redacted]") // SHASEO(identity)
     .replace(
       /([?&](?:password|token|secret|key|publicKey|daemonPublicKeyB64)=)[^&\s"']+/gi,
       "$1[redacted]",

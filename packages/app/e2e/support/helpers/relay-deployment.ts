@@ -1,4 +1,4 @@
-// OTTO(storage): browser fixtures seed the physical Otto storage keys.
+// SHASEO(storage): browser fixtures seed the physical Shaseo storage keys.
 import { expect, type Page } from "@playwright/test";
 import { parseConnectionOfferFromUrl } from "@getpaseo/protocol/connection-offer";
 import type { LocalElixirRelay } from "./local-elixir-relay";
@@ -58,8 +58,8 @@ export async function connectDaemonWebAppOnlyThroughRelay(
   });
   await page.addInitScript(
     ({ storedHost, preferences }) => {
-      localStorage.setItem("@otto:daemon-registry", JSON.stringify([storedHost]));
-      localStorage.setItem("@otto:create-agent-preferences", JSON.stringify(preferences));
+      localStorage.setItem("@shaseo:daemon-registry", JSON.stringify([storedHost]));
+      localStorage.setItem("@shaseo:create-agent-preferences", JSON.stringify(preferences));
     },
     { storedHost: host, preferences: buildCreateAgentPreferences() },
   );

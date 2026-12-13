@@ -1466,9 +1466,9 @@ export class OpenCodeAgentClient implements AgentClient {
     launchContext?: AgentLaunchContext,
     options?: AgentCreateSessionOptions,
   ): Promise<AgentSession> {
-    // OTTO(context-generation): final session permission policy also overrides configured aliases.
+    // SHASEO(context-generation): final session permission policy also overrides configured aliases.
     const openCodeConfig = this.assertConfig(
-      launchContext?.ottoReadOnlyGeneration
+      launchContext?.shaseoReadOnlyGeneration
         ? {
             ...config,
             modeId: "plan",

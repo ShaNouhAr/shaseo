@@ -6,7 +6,7 @@ order: 90
 category: Troubleshooting
 ---
 
-<!-- OTTO(website): retain Shaseo public site and manual content. -->
+<!-- SHASEO(website): retain Shaseo public site and manual content. -->
 
 # Troubleshooting
 
@@ -39,7 +39,7 @@ Use the global `--host` option when the affected daemon is not the CLI's default
 
 ### Fix it
 
-The durable fix is to make sure the command is on `PATH` for a normal login shell, then restart Shaseo, see [why Shaseo's environment can differ](#why-ottos-environment-can-differ-from-your-terminal) for why that's the test that matters.
+The durable fix is to make sure the command is on `PATH` for a normal login shell, then restart Shaseo, see [why Shaseo's environment can differ](#why-shaseos-environment-can-differ-from-your-terminal) for why that's the test that matters.
 
 If you'd rather pin it directly, set the binary path in `~/.shaseo/config.json`:
 

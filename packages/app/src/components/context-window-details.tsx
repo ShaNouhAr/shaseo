@@ -1,11 +1,11 @@
-// OTTO(usage-popup): reuse the existing details inside the anchored usage popup.
+// SHASEO(usage-popup): reuse the existing details inside the anchored usage popup.
 import { Text, View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
 import { useTranslation } from "react-i18next";
 import type { AgentMetric } from "@getpaseo/protocol/agent-types";
 import { AgentUsage } from "@/usage";
 import { useAgentUsage } from "@/usage/queries";
-import { UsageDetailsPopup } from "@/otto/ui/usage-details-button";
+import { UsageDetailsPopup } from "@/shaseo/ui/usage-details-button";
 import { formatTokenCount } from "./context-window-meter.utils";
 import { MetricsList } from "./metrics-list";
 
@@ -41,7 +41,7 @@ export function ContextWindowDetails({
   refreshable,
 }: ContextWindowDetailsProps) {
   const { t } = useTranslation();
-  // OTTO(usage-popup): measuring the menu can remount its body. Keep one usage read per opening.
+  // SHASEO(usage-popup): measuring the menu can remount its body. Keep one usage read per opening.
   const usage = useAgentUsage(serverId, agentId);
   const providerReportsCost = sessionMetrics.some(
     (metric) => metric.label.toLowerCase() === "cost",

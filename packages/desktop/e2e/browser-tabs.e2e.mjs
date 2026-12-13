@@ -27,8 +27,8 @@ import {
 import { runBrowserPermissionsRegression } from "./browser-permissions.electron.mjs";
 import { runBrowserTabDragRegression } from "./browser-tab-drag.electron.mjs";
 import { runSettingsMemoryRegression } from "./settings-memory.electron.mjs";
-import { runBrowserHistoryRegression } from "./otto-browser-history.electron.mjs"; // OTTO(browser-history): real guest, daemon, native confirmation and persistent history.
-import { runVisualizerRegression } from "./otto-visualizer.electron.mjs"; // OTTO(visualizer): real private guest, browser layering and hidden-window teardown.
+import { runBrowserHistoryRegression } from "./shaseo-browser-history.electron.mjs"; // SHASEO(browser-history): real guest, daemon, native confirmation and persistent history.
+import { runVisualizerRegression } from "./shaseo-visualizer.electron.mjs"; // SHASEO(visualizer): real private guest, browser layering and hidden-window teardown.
 
 import { seedPluginLinks, runPluginLinksRegression } from "./plugin-links.electron.mjs";
 import { runWorkspaceSwitcherDesktopRegression } from "./workspace-switcher.electron.mjs";
@@ -1077,7 +1077,7 @@ async function runRegression({
   await verifyExpiredWaitNamesItsCondition(client, targetUrl);
 
   const originalDeck = page.getByTestId(`workspace-deck-entry-${serverId}:${originalWorkspaceId}`);
-  // OTTO(browser-host): agent creates use the daemon browser. This regression
+  // SHASEO(browser-host): agent creates use the daemon browser. This regression
   // exercises the resident Electron guest, which manual desktop creation retains.
   await originalDeck.getByTestId("workspace-new-tab-button").filter({ visible: true }).click();
   await page.getByTestId("workspace-new-tab-menu-browser").click();
@@ -1861,7 +1861,7 @@ async function main() {
       typingAgent,
       artifactDir,
     });
-    // OTTO(tab-drag): exercise the address bar before drag rearranges the split panes.
+    // SHASEO(tab-drag): exercise the address bar before drag rearranges the split panes.
     const history = await runBrowserHistoryRegression({
       page,
       execute: (name, args) => callBrowserTool(client, name, args),
@@ -1871,12 +1871,12 @@ async function main() {
       projectId: `project-${workspaceIds[0]}`,
       inspectorPort,
       artifactDir,
-    }); // OTTO(browser-history)
+    }); // SHASEO(browser-history)
     const visualizer = await runVisualizerRegression({
       page,
       setHidden: (hidden) => setWindowHidden(inspectorPort, hidden),
       artifactDir,
-      browserId: report.browserId, // OTTO(tab-drag): verify both real drop destinations.
+      browserId: report.browserId, // SHASEO(tab-drag): verify both real drop destinations.
     });
     const localUploadContainment = await verifyLocalUploadContainment({
       client,

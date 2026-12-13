@@ -1,4 +1,4 @@
-<!-- OTTO(usage-popup): native popup and overlay dismissal proof boundaries. -->
+<!-- SHASEO(usage-popup): native popup and overlay dismissal proof boundaries. -->
 
 # Native wide menu flows
 

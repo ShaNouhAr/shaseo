@@ -6,7 +6,7 @@ order: 22
 category: Providers
 ---
 
-<!-- OTTO(website): retain Shaseo public site and manual content. -->
+<!-- SHASEO(website): retain Shaseo public site and manual content. -->
 
 # Custom providers
 
@@ -194,6 +194,6 @@ Any agent that speaks [ACP](https://agentclientprotocol.com) over stdio can be a
 
 ## Full reference
 
-For the complete field reference (`extends`, `label`, `command`, `env`, `models`, `additionalModels`, `disallowedTools`, `ottoTools`, `enabled`, `order`), model and thinking-option schemas, and deeper examples for each plan, see [docs/custom-providers.md](https://github.com/ShaNouhAr/shaseo/blob/main/docs/custom-providers.md) on GitHub.
+For the complete field reference (`extends`, `label`, `command`, `env`, `models`, `additionalModels`, `disallowedTools`, `shaseoTools`, `enabled`, `order`), model and thinking-option schemas, and deeper examples for each plan, see [docs/custom-providers.md](https://github.com/ShaNouhAr/shaseo/blob/main/docs/custom-providers.md) on GitHub.
 
-See [Limit Shaseo tools by provider](/docs/mcp#limit-otto-tools-by-provider) for the `ottoTools` policy.
+See [Limit Shaseo tools by provider](/docs/mcp#limit-shaseo-tools-by-provider) for the `shaseoTools` policy.

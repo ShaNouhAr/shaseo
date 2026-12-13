@@ -32,7 +32,7 @@ This guide scaffolds a plugin, runs it, and adds a workspace panel to it.
 
 The manifest uses `requirements.paseo` for the integrated API range, currently
 `0.8.0`; it does not use Shaseo's package release number. Shaseo scaffolds
-`otto-plugin.json` and `@getpaseo/plugin` imports. An upstream `paseo-plugin.json`
+`shaseo-plugin.json` and `@getpaseo/plugin` imports. An upstream `paseo-plugin.json`
 and supported `@getpaseo/plugin` imports may be kept; never place both manifest
 filenames in one directory. See [requirements and aliases](/docs/plugins/v0.8/reference#requirements).
 
@@ -55,7 +55,7 @@ greeting through an RPC.
 
 ```text
 workspace-plugin/
-  otto-plugin.json      # plugin ID and supported Paseo API range
+  shaseo-plugin.json      # plugin ID and supported Paseo API range
   index.client.tsx       # runs in the Shaseo app
   index.server.ts        # runs in a daemon subprocess
   client/greeting.tsx    # the surface component
@@ -265,7 +265,7 @@ shaseo plugin logs workspace-plugin
 shaseo plugin logs workspace-plugin --json
 ```
 
-The tail includes `[otto]` loading, ready, stopping, and stopped entries, plus compilation and load
+The tail includes `[shaseo]` loading, ready, stopping, and stopped entries, plus compilation and load
 failures, and it survives reloads and crashes. Client-side output stays in the app. See
 [Debug backend output](/docs/plugins/v0.8/reference#debug-backend-output) for retention and what not to
 log.

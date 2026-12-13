@@ -85,7 +85,7 @@ async function readNextComposerPaintHeight(page: Page): Promise<number> {
   return page.evaluate(() => Reflect.get(globalThis, "__composerNextPaintHeight"));
 }
 
-// OTTO(composer-size): verify actual line geometry, rather than a fixed default font's pixels.
+// SHASEO(composer-size): verify actual line geometry, rather than a fixed default font's pixels.
 for (const [width, contentFontSize] of [
   [1280, 15],
   [390, 22],
@@ -93,7 +93,7 @@ for (const [width, contentFontSize] of [
   test(`starts at one line and grows and shrinks at ${width}px`, async ({ page }, testInfo) => {
     await page.setViewportSize({ width, height: 720 });
     await page.addInitScript((size) => {
-      localStorage.setItem("@otto:app-settings", JSON.stringify({ contentFontSize: size }));
+      localStorage.setItem("@shaseo:app-settings", JSON.stringify({ contentFontSize: size }));
     }, contentFontSize);
     const agent = await seedMockAgentWorkspace({
       repoPrefix: "composer-single-line-",

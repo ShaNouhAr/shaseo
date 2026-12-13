@@ -3,12 +3,12 @@ import { Agent, ToolCallNode, Discovery, ANIM, NODE } from '@/lib/agent-types'
 import { AGENT_DRAW, BUBBLE_DRAW, BUBBLE_FADE_OUT, BUBBLE_GAP, BUBBLE_HOLD, BUBBLE_MAX_LINES, BUBBLE_MAX_W, DISC_BOUNDS_HALF_H, DISC_BOUNDS_HALF_W, PERSISTENT_BUBBLE_MAX_LINES, TOOL_CARD_H, TOOL_CARD_W } from '@/lib/canvas-constants'
 
 /** Extra padding added to agent node radii for auto-fit bounding box */
-// OTTO: 22 -> 12. Stacks on top of ANIM.viewportPadding, so the two together
+// SHASEO: 22 -> 12. Stacks on top of ANIM.viewportPadding, so the two together
 // were over-inflating the fitted bounds and shrinking every node.
 const AUTOFIT_AGENT_PADDING = 16
 
 /**
- * Ceiling on the auto-fit zoom. OTTO: was an inline `2` in the Math.min below,
+ * Ceiling on the auto-fit zoom. SHASEO: was an inline `2` in the Math.min below,
  * which kept a small graph pinned at 2x however much room it had. CAMERA.maxZoom
  * (4) only bounds manual wheel zoom and does not apply here.
  */
@@ -20,9 +20,9 @@ const PERSISTENT_BUBBLE_MAX_H =
   BUBBLE_DRAW.normal.lineH * 0.8
 
 /**
- * OTTO PATCH (OTTO-PATCHES.md): host-overridable auto-fit framing.
+ * SHASEO PATCH (SHASEO-PATCHES.md): host-overridable auto-fit framing.
  *
- * The two constants above were tuned for a full-tab viewport. Otto's PIP mode
+ * The two constants above were tuned for a full-tab viewport. Shaseo's PIP mode
  * renders the same scene into a ~260x160 box, where they read wrong in both
  * directions: `viewportPadding` (56 world units, added on EACH side) eats most
  * of a small viewport's usable area, and `AUTOFIT_MAX_SCALE` 3.2 lets a
@@ -60,7 +60,7 @@ interface CameraOptions {
   agentCount: number
   zoomToFitTrigger?: number
   selectedAgentId: string | null
-  /** OTTO PATCH (OTTO-PATCHES.md): per-viewport auto-fit framing profile. */
+  /** SHASEO PATCH (SHASEO-PATCHES.md): per-viewport auto-fit framing profile. */
   framing?: CameraFramingConfig
 }
 
@@ -74,7 +74,7 @@ export function useCanvasCamera({
   selectedAgentId,
   framing,
 }: CameraOptions) {
-  // OTTO PATCH (OTTO-PATCHES.md): kept in a ref so computeFitTransform's
+  // SHASEO PATCH (SHASEO-PATCHES.md): kept in a ref so computeFitTransform's
   // identity (and therefore its fit cache) is unaffected by the profile.
   const framingRef = useRef<CameraFramingConfig | undefined>(framing)
   framingRef.current = framing
@@ -101,7 +101,7 @@ export function useCanvasCamera({
     }
   }, [agentCount, dimensions])
 
-  // OTTO PATCH (see OTTO-PATCHES.md): a newly spawned agent re-engages
+  // SHASEO PATCH (see SHASEO-PATCHES.md): a newly spawned agent re-engages
   // auto-fit. Manual pan/zoom otherwise disengages follow permanently (until
   // zoom-to-fit or a selection change), so a subagent spawning outside the
   // current viewport stayed invisible with nothing hinting it existed. A
@@ -164,7 +164,7 @@ export function useCanvasCamera({
       minY = Math.min(minY, agent.y - r)
       maxY = Math.max(maxY, agent.y + r)
       if (agent.messageBubbles.length > 0) {
-        // OTTO PATCH (OTTO-PATCHES.md): the focused chat background retains one
+        // SHASEO PATCH (SHASEO-PATCHES.md): the focused chat background retains one
         // persistent reply through the native bubble renderer. Unlike transient
         // event hints, it is conversational content, so the camera must reserve
         // its complete drawn bounds rather than just a visual nudge to the fit.
@@ -215,7 +215,7 @@ export function useCanvasCamera({
       fitCacheRef.current = { agents, toolCalls, discoveries, selectedAgentId, result: null }
       return null
     }
-    // OTTO PATCH (OTTO-PATCHES.md): the host's framing profile overrides the
+    // SHASEO PATCH (SHASEO-PATCHES.md): the host's framing profile overrides the
     // tab-tuned defaults. Read through a ref so a profile change never
     // re-creates this callback (its fit cache is keyed on the collections).
     const padding = framingRef.current?.viewportPadding ?? ANIM.viewportPadding

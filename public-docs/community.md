@@ -9,7 +9,7 @@ order: 7
 category: Getting started
 ---
 
-<!-- OTTO(website): retain Shaseo public site and manual content. -->
+<!-- SHASEO(website): retain Shaseo public site and manual content. -->
 
 # Community projects
 
@@ -25,29 +25,29 @@ us, so read a plugin's source before installing it.
 
 ## Tools and integrations
 
-| Project                                                                                      | What it does                                                                                                                         |
-| -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| [Shaseo for VS Code](https://marketplace.visualstudio.com/items?itemName=hinnes.otto-vscode) | Opens the matching Shaseo project or worktree in VS Code and adds agent chat, file mentions, and editor links.                       |
-| [VS Code Web plugin](https://github.com/itsjustanks/otto-plugin-vscode-web)                  | Opens a live Shaseo worktree in `vscode.dev` through a VS Code tunnel, including workspaces on headless hosts.                       |
-| [Shaseo Icon](https://github.com/gpambrozio/otto-menubar)                                    | Shows workspace status across Shaseo hosts in the macOS menu bar and opens a workspace with one click.                               |
-| [Shaseo Cross-Daemon Comms](https://github.com/xpufx/otto-cross-daemon-comms)                | Lets agents communicate with agents on another Shaseo daemon through an MCP server.                                                  |
-| [Shaseo Antigravity ACP](https://github.com/tiezbro/otto-agy-acp)                            | Connects Google Antigravity CLI to Shaseo through ACP, with Shaseo-specific context, permissions, and concurrency handling.          |
-| [Desvio](https://github.com/cleiter/desvio)                                                  | Rebuilds a personal fork from a set of branches, using an agent to resolve new conflicts and Git rerere to replay known resolutions. |
+| Project                                                                                        | What it does                                                                                                                         |
+| ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| [Shaseo for VS Code](https://marketplace.visualstudio.com/items?itemName=hinnes.shaseo-vscode) | Opens the matching Shaseo project or worktree in VS Code and adds agent chat, file mentions, and editor links.                       |
+| [VS Code Web plugin](https://github.com/itsjustanks/shaseo-plugin-vscode-web)                  | Opens a live Shaseo worktree in `vscode.dev` through a VS Code tunnel, including workspaces on headless hosts.                       |
+| [Shaseo Icon](https://github.com/gpambrozio/shaseo-menubar)                                    | Shows workspace status across Shaseo hosts in the macOS menu bar and opens a workspace with one click.                               |
+| [Shaseo Cross-Daemon Comms](https://github.com/xpufx/shaseo-cross-daemon-comms)                | Lets agents communicate with agents on another Shaseo daemon through an MCP server.                                                  |
+| [Shaseo Antigravity ACP](https://github.com/tiezbro/shaseo-agy-acp)                            | Connects Google Antigravity CLI to Shaseo through ACP, with Shaseo-specific context, permissions, and concurrency handling.          |
+| [Desvio](https://github.com/cleiter/desvio)                                                    | Rebuilds a personal fork from a set of branches, using an agent to resolve new conflicts and Git rerere to replay known resolutions. |
 
 ## Hosting and infrastructure
 
 ## Self-hosting
 
-- **[blockfeed/otto-selfhosted](https://github.com/blockfeed/otto-selfhosted)**, a Docker build that runs the Shaseo web UI connected to a self-hosted local daemon. A good reference if you want a containerized setup. For the built-in way to serve the UI from the daemon, see [Self-hosting the web UI](/docs/web-ui).
+- **[blockfeed/shaseo-selfhosted](https://github.com/blockfeed/shaseo-selfhosted)**, a Docker build that runs the Shaseo web UI connected to a self-hosted local daemon. A good reference if you want a containerized setup. For the built-in way to serve the UI from the daemon, see [Self-hosting the web UI](/docs/web-ui).
 
-- **[zenghongtu/otto-relay](https://github.com/zenghongtu/otto-relay)**, a lightweight self-hosted relay server for Shaseo, written in Go. Run your own relay instead of the hosted one for fully self-hosted remote access. For how the relay fits into Shaseo's connection model, see [Security](/docs/security).
+- **[zenghongtu/shaseo-relay](https://github.com/zenghongtu/shaseo-relay)**, a lightweight self-hosted relay server for Shaseo, written in Go. Run your own relay instead of the hosted one for fully self-hosted remote access. For how the relay fits into Shaseo's connection model, see [Security](/docs/security).
 
-- **[otto-vscode](https://marketplace.visualstudio.com/items?itemName=hinnes.otto-vscode)**, a VS Code extension.
+- **[shaseo-vscode](https://marketplace.visualstudio.com/items?itemName=hinnes.shaseo-vscode)**, a VS Code extension.
 
 ## Add your project
 
 Built something for Shaseo, a relay, a deployment recipe, an integration, a client? Open a pull request or an issue on [GitHub](https://github.com/ShaNouhAr/shaseo) to get it listed here.
 | Project | What it does |
 | ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
-| [Shaseo Self-hosted](https://github.com/blockfeed/otto-selfhosted) | Packages the Shaseo web UI and a local daemon as a Docker deployment. |
+| [Shaseo Self-hosted](https://github.com/blockfeed/shaseo-selfhosted) | Packages the Shaseo web UI and a local daemon as a Docker deployment. |
 | [Devbox Fleet](https://github.com/omrihaviv/devbox-fleet) | Provisions and maintains per-developer GCP devboxes with Shaseo, coding agents, and Tailscale access. |

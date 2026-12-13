@@ -79,7 +79,7 @@ export async function seedProjectForWorkspaceSetup(
 }
 
 export function projectNameFromPath(repoPath: string): string {
-  // OTTO(workspace-lifecycle): fixture paths use the operating system separator.
+  // SHASEO(workspace-lifecycle): fixture paths use the operating system separator.
   return repoPath.split(/[\\/]/).findLast(Boolean) ?? repoPath;
 }
 

@@ -4,7 +4,7 @@ import type { HostTransportSpec } from "@getpaseo/protocol/host-target";
 import type { PaseoInternalLinkTarget } from "@getpaseo/protocol/internal-link";
 import type { BrowserProxyStatusSnapshot } from "./features/browser-proxy/index.js";
 import type { DesktopWindowChromeMode } from "./window/chrome.js";
-import type { BrowserFaviconRequest } from "./otto/browser/favicon.js"; // OTTO(browser-favicon): type-only; keep the sandbox import boundary.
+import type { BrowserFaviconRequest } from "./shaseo/browser/favicon.js"; // SHASEO(browser-favicon): type-only; keep the sandbox import boundary.
 
 // This preload runs in Electron's sandbox and is tsc-compiled (not bundled), so it MUST
 // NOT emit any runtime module load other than "electron" — a require() of a local or
@@ -12,8 +12,8 @@ import type { BrowserFaviconRequest } from "./otto/browser/favicon.js"; // OTTO(
 // window.paseoDesktop undefined (the 0.1.108 regression, #2103). Keep this literal in sync
 // with PASEO_BROWSER_PROFILE_PARTITION in features/browser-profile.ts; preload-sandbox.test.ts
 // guards both the no-local-import rule and this drift. Type-only imports are fine (erased at emit).
-// OTTO(storage): same persisted Otto profile as features/browser-profile.ts.
-const PASEO_BROWSER_PROFILE_PARTITION = "persist:otto-browser";
+// SHASEO(storage): same persisted Shaseo profile as features/browser-profile.ts.
+const PASEO_BROWSER_PROFILE_PARTITION = "persist:shaseo-browser";
 
 type EventHandler = (payload: unknown) => void;
 
@@ -40,19 +40,19 @@ interface AttachedBrowserRegistration {
   webContentsId: number;
 }
 
-// OTTO(visualizer): cache the owning window's boolean before the app mounts. The
+// SHASEO(visualizer): cache the owning window's boolean before the app mounts. The
 // sandboxed preload cannot load a local module. Only main can publish this event.
 let visualizerWindowVisible = false;
 const visualizerVisibilityListeners = new Set<() => void>();
-ipcRenderer.on("otto:visualizer:window-visible", (_event, visible: unknown) => {
+ipcRenderer.on("shaseo:visualizer:window-visible", (_event, visible: unknown) => {
   if (typeof visible !== "boolean" || visible === visualizerWindowVisible) return;
   visualizerWindowVisible = visible;
   for (const listener of visualizerVisibilityListeners) listener();
 });
 
 contextBridge.exposeInMainWorld("paseoDesktop", {
-  documentExport: { print: (html: string) => ipcRenderer.invoke("otto:editor:print", { html }) }, // OTTO(editor): sandbox-safe, static document printing only.
-  // OTTO(visualizer): read-only window lifecycle; no privileged operation is exposed.
+  documentExport: { print: (html: string) => ipcRenderer.invoke("shaseo:editor:print", { html }) }, // SHASEO(editor): sandbox-safe, static document printing only.
+  // SHASEO(visualizer): read-only window lifecycle; no privileged operation is exposed.
   visualizerWindow: {
     getSnapshot: () => visualizerWindowVisible,
     subscribe: (listener: () => void) => {
@@ -60,25 +60,25 @@ contextBridge.exposeInMainWorld("paseoDesktop", {
       return () => visualizerVisibilityListeners.delete(listener);
     },
   },
-  // OTTO(wake-word): sandbox-safe literals; no renderer native-module access.
+  // SHASEO(wake-word): sandbox-safe literals; no renderer native-module access.
   wakeWord: {
-    capabilities: () => ipcRenderer.invoke("otto:wake-word:capabilities"),
+    capabilities: () => ipcRenderer.invoke("shaseo:wake-word:capabilities"),
     start: (input: { phrase: string; sensitivity: number }) =>
-      ipcRenderer.invoke("otto:wake-word:start", input),
-    audio: (pcm: string) => ipcRenderer.invoke("otto:wake-word:audio", { pcm }),
-    stop: () => ipcRenderer.invoke("otto:wake-word:stop"),
+      ipcRenderer.invoke("shaseo:wake-word:start", input),
+    audio: (pcm: string) => ipcRenderer.invoke("shaseo:wake-word:audio", { pcm }),
+    stop: () => ipcRenderer.invoke("shaseo:wake-word:stop"),
   },
-  // OTTO(zoom-recorder): fixed channels in the sandboxed preload.
+  // SHASEO(zoom-recorder): fixed channels in the sandboxed preload.
   zoomRecorder: {
-    status: () => ipcRenderer.invoke("otto:zoom-recorder:status"),
-    enable: () => ipcRenderer.invoke("otto:zoom-recorder:enable"),
-    disable: () => ipcRenderer.invoke("otto:zoom-recorder:disable"),
-    deleteModel: () => ipcRenderer.invoke("otto:zoom-recorder:delete-model"),
-    listTranscripts: () => ipcRenderer.invoke("otto:meeting-transcripts:local:list"),
+    status: () => ipcRenderer.invoke("shaseo:zoom-recorder:status"),
+    enable: () => ipcRenderer.invoke("shaseo:zoom-recorder:enable"),
+    disable: () => ipcRenderer.invoke("shaseo:zoom-recorder:disable"),
+    deleteModel: () => ipcRenderer.invoke("shaseo:zoom-recorder:delete-model"),
+    listTranscripts: () => ipcRenderer.invoke("shaseo:meeting-transcripts:local:list"),
     updateTranscript: (input: { id: string; title?: string; content?: string }) =>
-      ipcRenderer.invoke("otto:meeting-transcripts:local:update", input),
+      ipcRenderer.invoke("shaseo:meeting-transcripts:local:update", input),
     deleteTranscript: (id: string) =>
-      ipcRenderer.invoke("otto:meeting-transcripts:local:delete", id),
+      ipcRenderer.invoke("shaseo:meeting-transcripts:local:delete", id),
   },
   platform: process.platform,
   deviceName: readArgValue("--paseo-device-name="),
@@ -173,7 +173,7 @@ contextBridge.exposeInMainWorld("paseoDesktop", {
   },
   browser: {
     resolveFavicon: (input: BrowserFaviconRequest) =>
-      ipcRenderer.invoke("otto:browser:resolve-favicon", input), // OTTO(browser-favicon)
+      ipcRenderer.invoke("shaseo:browser:resolve-favicon", input), // SHASEO(browser-favicon)
     setShortcutPolicy: (input: BrowserKeyboardPolicy) =>
       ipcRenderer.invoke("paseo:browser:set-shortcut-policy", input),
     profilePartition: PASEO_BROWSER_PROFILE_PARTITION,

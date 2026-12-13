@@ -22,7 +22,7 @@ declared inputs. Executing a graph mints a fresh orchestration.
 
 |*Node*
 |`GraphNode`
-|One unit of the graph. A capability node becomes a real Otto agent; control nodes are
+|One unit of the graph. A capability node becomes a real Shaseo agent; control nodes are
 executed by the daemon itself and never spawn anything.
 
 |*Port*
@@ -163,10 +163,10 @@ Two properties of that picture matter downstream. *Saving is never blocked by va
 *compilation happens once, at start*: seat resolution is frozen there, so editing a team
 mid-run cannot shear a running orchestration.
 
-== How this sits on existing Otto systems
+== How this sits on existing Shaseo systems
 
 Nothing in this feature invents a parallel universe. Every node's agent is an ordinary
-Otto agent, which is why the expensive parts came free:
+Shaseo agent, which is why the expensive parts came free:
 
 [cols="1,2"]
 |===
@@ -182,7 +182,7 @@ Otto agent, which is why the expensive parts came free:
 |The execution environment. _(Per-node worktree isolation is designed, not built - parallel
 writing nodes share one tree today.)_
 
-|Otto tool catalog + permission modes
+|Shaseo tool catalog + permission modes
 |Per-node authority, enforced at spawn rather than by prompt
 
 |Runs (`RunService`, `RunStore`)

@@ -1,10 +1,10 @@
-// OTTO(storage): browser fixtures seed the physical Otto storage keys.
+// SHASEO(storage): browser fixtures seed the physical Shaseo storage keys.
 import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
 import { expect, type Page } from "../fixtures";
 import { drillIntoProvider, openModelPicker } from "./agent-profiles";
 
 export async function startWithoutRememberedModel(page: Page) {
-  await page.addInitScript(() => localStorage.removeItem("@otto:create-agent-preferences"));
+  await page.addInitScript(() => localStorage.removeItem("@shaseo:create-agent-preferences"));
 }
 
 export async function chooseModel(page: Page, provider: string, label: string) {
@@ -35,7 +35,7 @@ export async function expectSavedSelection(page: Page, provider: string, model: 
   await expect
     .poll(() =>
       page.evaluate(() =>
-        JSON.parse(localStorage.getItem("@otto:create-agent-preferences") ?? "null"),
+        JSON.parse(localStorage.getItem("@shaseo:create-agent-preferences") ?? "null"),
       ),
     )
     .toMatchObject({ provider, providerPreferences: { [provider]: { model } } });

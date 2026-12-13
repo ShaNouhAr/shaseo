@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace Otto.DotnetProbe;
+namespace Shaseo.DotnetProbe;
 
 /// <summary>
 /// Dispatch for one line of NDJSON.

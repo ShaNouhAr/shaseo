@@ -1,4 +1,4 @@
-// OTTO(identity): expect Otto-facing ACP client identity.
+// SHASEO(identity): expect Shaseo-facing ACP client identity.
 import { chmod, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -193,7 +193,7 @@ describe("respectful ACP probing", () => {
       );
       expect(initializeCall?.params).toMatchObject({
         clientInfo: {
-          name: "otto",
+          name: "shaseo",
           title: "Shaseo",
           version: resolveDaemonVersion(import.meta.url),
         },
@@ -355,7 +355,7 @@ describe("respectful ACP probing", () => {
       const init = events.find((event) => event.kind === "rpc" && event.method === "initialize");
       expect(init?.params).toMatchObject({
         clientInfo: {
-          name: "otto",
+          name: "shaseo",
           title: "Shaseo",
           version: resolveDaemonVersion(import.meta.url),
         },

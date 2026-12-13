@@ -1,4 +1,4 @@
-// OTTO(identity): publish the current daemon schema under Otto's existing URL.
+// SHASEO(identity): publish the current daemon schema under Shaseo's existing URL.
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import fs from "node:fs";
@@ -22,7 +22,7 @@ function main() {
     unrepresentable: "any",
     io: "input",
   });
-  schema.title = "OttoConfigV1";
+  schema.title = "ShaseoConfigV1";
 
   fs.writeFileSync(outPath, JSON.stringify(schema, null, 2) + "\n", "utf8");
   process.stdout.write(`Wrote ${outPath}\n`);

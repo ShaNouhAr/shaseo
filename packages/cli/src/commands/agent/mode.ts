@@ -40,7 +40,7 @@ export interface AgentModeOptions extends CommandOptions {
 const missingModeError = (): CommandError => ({
   code: "MISSING_ARGUMENT",
   message: "Mode argument required unless --list is specified",
-  // OTTO(identity)
+  // SHASEO(identity)
   details: "Usage: shaseo agent mode <id> <mode> | shaseo agent mode --list <id>",
 });
 
@@ -71,7 +71,7 @@ export async function runModeCommand(
       const error: CommandError = {
         code: "AGENT_NOT_FOUND",
         message: `No agent found matching: ${id}`,
-        // OTTO(identity)
+        // SHASEO(identity)
         details: "Use `shaseo ls` to list available agents",
       };
       throw error;
@@ -122,7 +122,7 @@ export async function runModeCommand(
       const error: CommandError = {
         code: "DAEMON_NOT_RUNNING",
         message: `Cannot connect to daemon at ${host}: ${message}`,
-        // OTTO(identity)
+        // SHASEO(identity)
         details: "Start the daemon with: shaseo daemon start",
       };
       throw error;

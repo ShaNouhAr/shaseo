@@ -1,4 +1,4 @@
-import { WriterSetting } from "@/otto/agent-profiles/writer-setting"; // OTTO(agent-teams)
+import { WriterSetting } from "@/shaseo/agent-profiles/writer-setting"; // SHASEO(agent-teams)
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Alert, Text, View } from "react-native";
 import { useTranslation } from "react-i18next";
@@ -22,9 +22,9 @@ import { useProvidersSnapshot } from "@/hooks/use-providers-snapshot";
 import { buildSelectableProviderSelectorProviders } from "@/provider-selection/provider-selection";
 import { useHostFeature } from "@/runtime/host-features";
 import { settingsStyles } from "@/styles/settings";
-import { OTTO_DOCS_URL } from "@getpaseo/protocol/otto/identity";
+import { SHASEO_DOCS_URL } from "@getpaseo/protocol/shaseo/identity";
 
-const METADATA_GENERATION_DOCS_URL = `${OTTO_DOCS_URL}/metadata-generation.md`; // OTTO(identity)
+const METADATA_GENERATION_DOCS_URL = `${SHASEO_DOCS_URL}/metadata-generation.md`; // SHASEO(identity)
 type SelectionMode = "automatic" | "preferred";
 
 function MetadataInstructionsSheet({
@@ -318,7 +318,7 @@ export function MetadataGenerationPage({ serverId }: { serverId: string }) {
       testID="metadata-generation-settings"
     >
       <SettingsCard>
-        <WriterSetting serverId={serverId} /> {/* OTTO(agent-teams) */}
+        <WriterSetting serverId={serverId} /> {/* SHASEO(agent-teams) */}
         <MetadataModelSelectionRows
           serverId={serverId}
           configuredProviders={config.metadataGeneration.providers}

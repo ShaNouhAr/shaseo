@@ -15,7 +15,7 @@ import {
   type ViewStyle,
 } from "react-native";
 import { useSharedValue } from "react-native-reanimated";
-import { VisualizerScopedSheets } from "@/otto/visualizer/sheet-scope"; // OTTO(visualizer): preserve scope geometry instead of promoting pane sheets to the window.
+import { VisualizerScopedSheets } from "@/shaseo/visualizer/sheet-scope"; // SHASEO(visualizer): preserve scope geometry instead of promoting pane sheets to the window.
 
 /**
  * Hosts the sheets presented from inside it.
@@ -74,7 +74,7 @@ export function SheetHostScope({
 
   return (
     <BottomSheetModalInternalProvider value={enabled ? value : parent}>
-      {/* OTTO(visualizer): a disabled scope keeps the enclosing scoped-sheet flag. */}
+      {/* SHASEO(visualizer): a disabled scope keeps the enclosing scoped-sheet flag. */}
       <VisualizerScopedSheets>
         <View style={[styles.scope, style]}>
           {children}

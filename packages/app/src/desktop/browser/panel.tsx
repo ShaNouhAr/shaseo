@@ -4,11 +4,11 @@ import { BrowserPane } from "@/desktop/browser/pane";
 import { usePaneContext, usePaneFocus } from "@/panels/pane-context";
 import { definePanel, type PanelDescriptor } from "@/panels/panel-registry";
 import { browserTabLabel } from "@/panels/tab-labels";
-import { createOttoBrowserTabIcon } from "@/otto/browser/tab-icon"; // OTTO(browser-favicon)
+import { createShaseoBrowserTabIcon } from "@/shaseo/browser/tab-icon"; // SHASEO(browser-favicon)
 import { useBrowserStore } from "@/desktop/browser/store";
 import { useWorkspaceDirectory } from "@/stores/session-store-hooks";
-import { BrowserSurface } from "@/otto/browser/host/surface"; // OTTO(browser-host): positive persisted ownership precedes any native guest.
-import { useHostBrowserBinding } from "@/otto/browser/host/ownership"; // OTTO(browser-host)
+import { BrowserSurface } from "@/shaseo/browser/host/surface"; // SHASEO(browser-host): positive persisted ownership precedes any native guest.
+import { useHostBrowserBinding } from "@/shaseo/browser/host/ownership"; // SHASEO(browser-host)
 
 function useBrowserPanelDescriptor(target: {
   kind: "browser";
@@ -18,12 +18,12 @@ function useBrowserPanelDescriptor(target: {
   const url = browser?.url ?? "about:blank";
   const faviconUrl = browser?.faviconUrl ?? null;
   const pageUrl = browser?.url ?? null;
-  const binding = useHostBrowserBinding(target.browserId); // OTTO(browser-host): host localhost/favicon requests stay on the host.
+  const binding = useHostBrowserBinding(target.browserId); // SHASEO(browser-host): host localhost/favicon requests stay on the host.
   const nativeIcon = binding.phase === "ready" && binding.value === null;
-  // OTTO(browser-favicon): preserve Paseo descriptor ownership; icon fetching/decoding lives in Otto files.
+  // SHASEO(browser-favicon): preserve Paseo descriptor ownership; icon fetching/decoding lives in Shaseo files.
   const icon = useMemo(
     () =>
-      createOttoBrowserTabIcon(
+      createShaseoBrowserTabIcon(
         pageUrl && nativeIcon ? { browserId: target.browserId, faviconUrl, pageUrl } : null,
       ),
     [target.browserId, faviconUrl, pageUrl, nativeIcon],

@@ -12,7 +12,7 @@ import type { PluginClientRuntime } from "./evaluate";
 import { createPluginNavigation } from "./navigation";
 import { pluginButtonStore } from "./buttons";
 import type { InstalledPlugin } from "./types";
-import { createBrainPluginUi } from "@/otto/brain/integration/client-bridge";
+import { createBrainPluginUi } from "@/shaseo/brain/integration/client-bridge";
 import { pluginWorkspaceLayoutSource } from "./workspace-layout";
 import { defaultSidebarViewSelectionStore } from "./sidebar-view/selection";
 
@@ -27,9 +27,9 @@ export function createPluginClientRuntime(
   );
   return {
     ...capabilities,
-    // OTTO(brain-ui): all built-in Brain surfaces share this installation's one controller.
-    ottoBrain:
-      installation.id === "otto-brain"
+    // SHASEO(brain-ui): all built-in Brain surfaces share this installation's one controller.
+    shaseoBrain:
+      installation.id === "shaseo-brain"
         ? createBrainPluginUi(installation, {
             openBrain: () => capabilities.openScreen({ screenId: "brain" }),
             openSettings: () => capabilities.openSettings("brain"),

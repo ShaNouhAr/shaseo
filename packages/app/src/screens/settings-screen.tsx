@@ -4,8 +4,8 @@ import { AppearanceText as Text } from "@/appearance/text";
 import { useHardwareKeyboardPresent } from "@/keyboard";
 import { useAddHost } from "@/hosts/add-host";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { OttoCodeSettings } from "@/otto/editor/settings/page"; // OTTO(editor)
-import { VisualizerAttribution } from "@/otto/visualizer/attribution"; // OTTO(visualizer): attribution stays in About, outside product identity.
+import { ShaseoCodeSettings } from "@/shaseo/editor/settings/page"; // SHASEO(editor)
+import { VisualizerAttribution } from "@/shaseo/visualizer/attribution"; // SHASEO(visualizer): attribution stays in About, outside product identity.
 import type { ComponentType, ReactNode } from "react";
 import {
   Alert,
@@ -37,7 +37,7 @@ import Smartphone from "lucide-react-native/icons/smartphone";
 import Sparkles from "lucide-react-native/icons/sparkles";
 import Mic from "lucide-react-native/icons/mic";
 import Blocks from "lucide-react-native/icons/blocks";
-import Code2 from "lucide-react-native/icons/code-xml"; // OTTO(editor)
+import Code2 from "lucide-react-native/icons/code-xml"; // SHASEO(editor)
 import PanelLeft from "lucide-react-native/icons/panel-left";
 import MessageSquare from "lucide-react-native/icons/message-square";
 import Layers from "lucide-react-native/icons/layers";
@@ -55,7 +55,7 @@ import {
   SettingsSection,
   SettingsSwitch,
 } from "@/components/settings";
-import { ZoomRecorderSettings } from "@/otto/zoom-recorder/settings"; // OTTO(zoom-recorder)
+import { ZoomRecorderSettings } from "@/shaseo/zoom-recorder/settings"; // SHASEO(zoom-recorder)
 import { AppearanceSection } from "@/screens/settings/appearance/appearance-section";
 import { OpenLocationSection } from "@/screens/settings/open-location/open-location-section";
 import { TerminalSection } from "@/screens/settings/terminal/terminal-section";
@@ -243,7 +243,7 @@ const HOST_SECTION_ITEMS: HostSectionItem[] = [
     icon: builtinSidebarNavIcon("usage"),
   },
   { id: "terminals", labelKey: "settings.hostSections.terminals", icon: SquareTerminal },
-  { id: "code", labelKey: "settings.hostSections.code", icon: Code2 }, // OTTO(editor)
+  { id: "code", labelKey: "settings.hostSections.code", icon: Code2 }, // SHASEO(editor)
   { id: "plugins", labelKey: "settings.hostSections.plugins", icon: Blocks },
   { id: "devices", labelKey: "devices.title", icon: Smartphone },
   { id: "daemon", labelKey: "settings.hostSections.daemon", icon: Server },
@@ -269,7 +269,7 @@ function renderHostSettingsContent(view: Extract<SettingsView, { kind: "host" }>
     case "terminals":
       return <HostTerminalsPage serverId={view.serverId} />;
     case "code":
-      return <OttoCodeSettings serverId={view.serverId} />; // OTTO(editor)
+      return <ShaseoCodeSettings serverId={view.serverId} />; // SHASEO(editor)
     case "plugins":
       return <PluginGalleryPage serverId={view.serverId} />;
     case "devices":
@@ -385,7 +385,7 @@ function GeneralSection({ settings, handleLanguageChange }: GeneralSectionProps)
         </SettingsCard>
       </SettingsSection>
       <ZoomRecorderSettings />
-      {/* OTTO(zoom-recorder) */}
+      {/* SHASEO(zoom-recorder) */}
     </>
   );
 }

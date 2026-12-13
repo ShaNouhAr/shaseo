@@ -33,7 +33,7 @@ export interface UseSchedulesResult {
   isRefetching: boolean;
 }
 
-// OTTO(schedules): the target-aware screen keeps old-host native reads on this
+// SHASEO(schedules): the target-aware screen keeps old-host native reads on this
 // original path; capable hosts use the owned API without duplicate inventory reads.
 export function useSchedules(options?: { serverIds: readonly string[] }): UseSchedulesResult {
   return useScheduleList(useHosts(), { staleTimeMs: 5_000, refetchOnMount: "always" }, options);
@@ -55,7 +55,7 @@ export function useHostSchedules(serverId: string): UseSchedulesResult {
 function useScheduleList(
   hosts: ReturnType<typeof useHosts>,
   freshness: { staleTimeMs: number; refetchOnMount: true | "always" },
-  options?: { serverIds: readonly string[] }, // OTTO(schedules)
+  options?: { serverIds: readonly string[] }, // SHASEO(schedules)
 ): UseSchedulesResult {
   const runtime = getHostRuntimeStore();
   const hostInputs = useMemo<ScheduleHostInput[]>(

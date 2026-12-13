@@ -6,7 +6,7 @@ order: 11
 category: Workspaces
 ---
 
-<!-- OTTO(website): retain Shaseo public site and manual content. -->
+<!-- SHASEO(website): retain Shaseo public site and manual content. -->
 
 # Git worktrees
 
@@ -32,7 +32,7 @@ With a custom root, Shaseo keeps the same hashed layout under that directory:
 ```json
 {
   "worktrees": {
-    "root": "/mnt/fast/otto-worktrees"
+    "root": "/mnt/fast/shaseo-worktrees"
   }
 }
 ```

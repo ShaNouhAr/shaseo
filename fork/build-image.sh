@@ -56,8 +56,8 @@ if [ "$(cat "${work}/dotnet-probe/.key" 2>/dev/null || true)" != "${probe_key}" 
     "${dotnet_image}" bash -c '
       set -euo pipefail
       cp -r /src /work && cd /work
-      dotnet restore OttoDotnetProbe.csproj --locked-mode --disable-parallel --nologo
-      dotnet publish OttoDotnetProbe.csproj -c Release -o /payload --no-restore --nologo -m:1 -p:UseSharedCompilation=false'
+      dotnet restore ShaseoDotnetProbe.csproj --locked-mode --disable-parallel --nologo
+      dotnet publish ShaseoDotnetProbe.csproj -c Release -o /payload --no-restore --nologo -m:1 -p:UseSharedCompilation=false'
   echo "${probe_key}" > "${work}/dotnet-probe/.key"
 else
   log "2/4 .NET probe payload unchanged, reused"
@@ -67,7 +67,7 @@ log "3/4 npm ci + pack (memory limit ${memory})"
 docker run --rm --memory="${memory}" --memory-swap="${memory}" --cpus=3 \
   -e ONNXRUNTIME_NODE_INSTALL=skip -e ELECTRON_SKIP_BINARY_DOWNLOAD=1 \
   -e PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 -e PUPPETEER_SKIP_DOWNLOAD=1 \
-  -e OTTO_DOTNET_PROBE_PAYLOAD=/payload -e SHASEO_VERSION="${version}" \
+  -e SHASEO_DOTNET_PROBE_PAYLOAD=/payload -e SHASEO_VERSION="${version}" \
   -e NODE_OPTIONS=--max-old-space-size=4608 -e npm_config_cache=/npm-cache \
   -v "${work}/src:/src" -v "${work}/packs:/out" -v "${work}/npm-cache:/npm-cache" \
   -v "${work}/dotnet-probe/out:/payload:ro" -w /src \

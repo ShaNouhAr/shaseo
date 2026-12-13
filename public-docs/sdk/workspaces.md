@@ -6,7 +6,7 @@ order: 53
 category: TypeScript SDK
 ---
 
-<!-- OTTO(website): retain Shaseo public site and manual content. -->
+<!-- SHASEO(website): retain Shaseo public site and manual content. -->
 
 # Workspaces with the SDK
 

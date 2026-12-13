@@ -21,8 +21,8 @@ import type {
 import type { PluginIconProps } from "../icons.js";
 import type { ProjectRef } from "../refs.js";
 import type { PluginIcon, PluginProviderIconProps } from "./contracts.js";
-// OTTO(provider-settings): reuse Paseo's controls in Otto-owned plugin settings.
-export { SettingsButton, SettingsExpander } from "../otto/settings-ui.js";
+// SHASEO(provider-settings): reuse Paseo's controls in Shaseo-owned plugin settings.
+export { SettingsButton, SettingsExpander } from "../shaseo/settings-ui.js";
 
 export interface ModalProps {
   title: string;

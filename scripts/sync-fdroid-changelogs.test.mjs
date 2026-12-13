@@ -85,7 +85,7 @@ test("writes the four stable 0.5.0 changelog files", () => {
     (dir) => {
       const result = syncFdroidChangelogs([], { cwd: dir });
       assert.deepEqual(
-        // OTTO(test): compare generated paths consistently on Windows and POSIX.
+        // SHASEO(test): compare generated paths consistently on Windows and POSIX.
         result.written.map((entry) =>
           entry
             .replace(/ \(.+\)$/, "")
@@ -140,8 +140,8 @@ test("stays inside the 500 character limit and keeps the full-notes link", () =>
         contents.length <= CHANGELOG_CHARACTER_LIMIT,
         `expected <= ${CHANGELOG_CHARACTER_LIMIT}, got ${contents.length}`,
       );
-      // OTTO(identity): F-Droid metadata links to Otto's release notes.
-      assert.match(contents, /Full notes: https:\/\/otto-code\.me\/changelog\n$/);
+      // SHASEO(identity): F-Droid metadata links to Shaseo's release notes.
+      assert.match(contents, /Full notes: https:\/\/shaseo-code\.me\/changelog\n$/);
       // Truncation happens at a bullet boundary, never mid-sentence.
       assert.equal(contents.includes("Shipped improvement number 0."), true);
       assert.equal(/- Shipped improvement number \d+\.\.\.$/m.test(contents), false);
@@ -273,9 +273,9 @@ test("renders the real 0.1.109 notice, which is the entry's whole point", () => 
 });
 
 test("preserves the standalone 0.1.96 Android notice", () => {
-  // OTTO(test-fixture): preserve the upstream regression independently of Otto's release history.
+  // SHASEO(test-fixture): preserve the upstream regression independently of Shaseo's release history.
   const changelog = readFileSync(
-    new URL("./otto/fixtures/paseo-android-update-notice.md", import.meta.url),
+    new URL("./shaseo/fixtures/paseo-android-update-notice.md", import.meta.url),
     "utf8",
   ).replaceAll("\r\n", "\n");
   const entry = changelog.match(/## 0\.1\.96 - 2026-06-13\n([\s\S]*?)(?=\n## |$)/)?.[1];

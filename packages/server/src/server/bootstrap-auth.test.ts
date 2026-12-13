@@ -1,4 +1,4 @@
-// OTTO(identity): fixtures use Otto's daemon lock filename.
+// SHASEO(identity): fixtures use Shaseo's daemon lock filename.
 import { WebSocket } from "ws";
 import { hash } from "bcryptjs";
 import { readFile, stat, writeFile } from "node:fs/promises";

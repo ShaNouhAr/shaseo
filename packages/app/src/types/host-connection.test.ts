@@ -56,7 +56,7 @@ describe("orderHostsLocalFirst", () => {
 });
 
 describe("normalizeStoredHostProfile", () => {
-  // OTTO(relay-migration): existing pairings keep their identity on Paseo's relay.
+  // SHASEO(relay-migration): existing pairings keep their identity on Paseo's relay.
   it("loads direct TCP connections stored before TLS and password fields existed", () => {
     const profile = normalizeStoredHostProfile({
       serverId: "srv_old",

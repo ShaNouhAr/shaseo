@@ -32,7 +32,7 @@ Plugin code is trusted and unsandboxed. Client surfaces run in the Shaseo app. B
 
 ```text
 my-plugin/
-  otto-plugin.json
+  shaseo-plugin.json
   index.client.tsx
   index.server.ts
   client/greeting.tsx
@@ -42,7 +42,7 @@ my-plugin/
   tsconfig.json
 ```
 
-The required root manifest is `otto-plugin.json`. It contains the default plugin ID and supported Paseo API range:
+The required root manifest is `shaseo-plugin.json`. It contains the default plugin ID and supported Paseo API range:
 
 ```json
 { "id": "my-plugin", "requirements": { "paseo": ">=0.8.0" } }
@@ -50,7 +50,7 @@ The required root manifest is `otto-plugin.json`. It contains the default plugin
 
 ### Requirements
 
-The root manifest is `otto-plugin.json`. An upstream plugin may instead keep
+The root manifest is `shaseo-plugin.json`. An upstream plugin may instead keep
 `paseo-plugin.json`; the loader accepts either filename and rejects a directory
 containing both. Keep one manifest with the same ID and build commands.
 
@@ -131,7 +131,7 @@ Shaseo provides these modules to client code:
 | `@getpaseo/plugin`                     | Shared data, `defineRpc`, `defineSettings`, `defineAttachmentSource`, `RpcInput`, and `RpcOutput` |
 | `@getpaseo/plugin/client/ui`           | Named, composable settings components                                                             |
 | `@getpaseo/plugin/client/react-native` | Shaseo UI components and UI hooks                                                                 |
-| `@getpaseo/plugin/client`              | Client contribution contexts, `useOtto`, `useRpc`, `useSettings`, and data hooks                  |
+| `@getpaseo/plugin/client`              | Client contribution contexts, `useShaseo`, `useRpc`, `useSettings`, and data hooks                |
 | `@tanstack/react-query`                | Request state and caching                                                                         |
 | `react`                                | Components and hooks                                                                              |
 | `react/jsx-runtime`                    | Compiled JSX                                                                                      |
@@ -153,7 +153,7 @@ host runtime also recognize the corresponding `@getpaseo/plugin` entries:
 shared root, `/client`, `/client/ui`, `/client/react-native`, `/server`,
 `/server/provider` and `/server/acp`. Both namespaces follow the same runtime
 boundaries and resolve through Shaseo's host-owned modules. Upstream `usePaseo`
-and callback `paseo` aliases address the same host API as `useOtto` and `shaseo`.
+and callback `paseo` aliases address the same host API as `useShaseo` and `shaseo`.
 The provider boundary adapts upstream provider records explicitly.
 
 Aliases do not restore obsolete root hooks, old `/ui` or `/provider` entrypoints,
@@ -276,10 +276,10 @@ export default function contribute(server: PluginServerContext) {
 }
 ```
 
-| Register                        | Callback receives                 | Return                                                       |
-| ------------------------------- | --------------------------------- | ------------------------------------------------------------ |
-| `server.on(name, callback)`     | `(event, { otto, signal })`       | `void` or `Promise<void>`                                    |
-| `server.before(name, callback)` | `({ request }, { otto, signal })` | Modified request, or `undefined` to keep it; async supported |
+| Register                        | Callback receives                   | Return                                                       |
+| ------------------------------- | ----------------------------------- | ------------------------------------------------------------ |
+| `server.on(name, callback)`     | `(event, { shaseo, signal })`       | `void` or `Promise<void>`                                    |
+| `server.before(name, callback)` | `({ request }, { shaseo, signal })` | Modified request, or `undefined` to keep it; async supported |
 
 Hooks run on the daemon while the plugin is enabled, even with no app connected.
 
@@ -382,7 +382,7 @@ export default function contribute(server: PluginServerContext) {
 
     const text = latestOutputText(event.timeline);
     if (/out of credits/i.test(text)) {
-      await context.otto.agents.ref(event.agent.id).send("Try again.");
+      await context.shaseo.agents.ref(event.agent.id).send("Try again.");
     }
   });
 
@@ -414,7 +414,7 @@ export default function contribute(server: PluginServerContext) {
       return;
     }
 
-    const agent = context.otto.agents.ref(event.agent.id);
+    const agent = context.shaseo.agents.ref(event.agent.id);
     if (/\brm\s+-rf\b/.test(command)) {
       await agent.respondToPermission({
         requestId: event.request.id,
@@ -562,7 +562,7 @@ saved; environment overrides are not persisted with it.
 
 | Contract                           | Behavior                                                                                                  |
 | ---------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| `context.otto`                     | Existing SDK connected to this daemon                                                                     |
+| `context.shaseo`                   | Existing SDK connected to this daemon                                                                     |
 | `context.signal`                   | Aborted on invocation timeout or plugin stop; pass to external requests                                   |
 | Input data                         | Detached snapshot; change state through returned requests or SDK commands                                 |
 | Registration result                | Idempotent remover, e.g. `const remove = server.on(...); remove();`                                       |
@@ -726,7 +726,7 @@ and wide tablets.
 The close button, backdrop, platform back action, web Escape key, and compact sheet gesture dismiss
 the modal. Dismissal calls `onOpenChange(false)`; the plugin must update `open` to close it.
 
-Modal children keep the plugin runtime context. `useOtto`, `useRpc`, `useWorkspace`, and
+Modal children keep the plugin runtime context. `useShaseo`, `useRpc`, `useWorkspace`, and
 `useAgent` work inside them.
 
 ### Scrolling
@@ -894,8 +894,8 @@ A server handler can add a plugin-owned row to canonical history:
 ```ts
 import type { PluginHandlerContext } from "@getpaseo/plugin/server";
 
-async function publishReview(agentId: string, { otto }: PluginHandlerContext) {
-  await otto.agents.ref(agentId).timeline.append({
+async function publishReview(agentId: string, { shaseo }: PluginHandlerContext) {
+  await shaseo.agents.ref(agentId).timeline.append({
     type: "plugin",
     id: "review",
     kind: "review-result",
@@ -1249,8 +1249,8 @@ client.addCommandCenterItem({
   icon: "Scan",
   keywords: ["inspect"],
   context: "agent",
-  async onSelect({ otto, rpc, workspace, agent, openPanel }) {
-    await otto.workspaces.ref(workspace.id).setTitle(`Review ${agent.id}`);
+  async onSelect({ shaseo, rpc, workspace, agent, openPanel }) {
+    await shaseo.workspaces.ref(workspace.id).setTitle(`Review ${agent.id}`);
     await rpc(refreshReview, { agentId: agent.id });
     openPanel("review");
   },
@@ -1275,7 +1275,7 @@ Every callback receives:
 | Field                     | Context             | Meaning                                                                                                         |
 | ------------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- |
 | `context`                 | All                 | Matching discriminator.                                                                                         |
-| `shaseo`                  | All                 | Selected host's existing `OttoApi`.                                                                             |
+| `shaseo`                  | All                 | Selected host's existing `ShaseoApi`.                                                                           |
 | `rpc(contract, input)`    | All                 | Typed call to this installation's daemon-side plugin handler.                                                   |
 | `openSurface(id)`         | All                 | Opens one of this plugin's registered global surfaces.                                                          |
 | `workspace`               | Workspace and agent | Synchronous workspace snapshot.                                                                                 |
@@ -1451,7 +1451,7 @@ owns all pointer interaction. The icon component can use plugin hooks.
 
 `PluginButtonContentProps` contains `theme`, `host`, `layout`, the target context, and `close()`.
 Render the body only; Shaseo owns anchoring, scrolling, padding, and sheet presentation. Content can
-use `useOtto`, `useRpc`, `useWorkspace`, `useAgent`, and the installation's React Query cache.
+use `useShaseo`, `useRpc`, `useWorkspace`, `useAgent`, and the installation's React Query cache.
 
 The target context is one of:
 
@@ -1481,17 +1481,17 @@ your subscriptions, timers, and other resources.
 
 ## Use the Shaseo SDK
 
-Use `useOtto()` for ordinary Shaseo operations from a surface. It borrows the selected host's existing connection; do not create another client.
+Use `useShaseo()` for ordinary Shaseo operations from a surface. It borrows the selected host's existing connection; do not create another client.
 
 ```tsx
-import { type PluginSurfaceProps, useOtto } from "@getpaseo/plugin/client";
+import { type PluginSurfaceProps, useShaseo } from "@getpaseo/plugin/client";
 import { Pressable, Text } from "react-native";
 
 function PullRequestAction({ theme }: PluginSurfaceProps) {
-  const otto = useOtto();
+  const shaseo = useShaseo();
 
   async function createReviewWorkspace() {
-    const workspace = await otto.workspaces.create({
+    const workspace = await shaseo.workspaces.create({
       title: "Review PR 42",
       source: {
         kind: "worktree",
@@ -1586,7 +1586,7 @@ export default function contribute(server: PluginServerContext) {
 
 Inputs and outputs are validated on both sides. RPC names start with a lowercase letter and contain lowercase letters, numbers, dots, hyphens, or underscores. `useRpc()` returns a typed async function. Use TanStack Query for request state, caching, and mutations.
 
-Backend handlers receive the same `OttoApi` as `{ otto }`. Their connection belongs to the subprocess and closes when the plugin stops. It does not subscribe to timelines or catalog events until plugin code subscribes. Follow the [SDK event contract](../../sdk/events.md) for cleanup and timeline replacements. Backend code can use Node APIs and dependencies installed in the plugin directory.
+Backend handlers receive the same `ShaseoApi` as `{ shaseo }`. Their connection belongs to the subprocess and closes when the plugin stops. It does not subscribe to timelines or catalog events until plugin code subscribes. Follow the [SDK event contract](../../sdk/events.md) for cleanup and timeline replacements. Backend code can use Node APIs and dependencies installed in the plugin directory.
 
 ## Debug backend output
 
@@ -1597,7 +1597,7 @@ console.log("Refreshing issues");
 console.error("Issue refresh failed", error);
 ```
 
-Shaseo adds `[otto]` entries when the plugin starts loading, becomes ready, starts stopping, and has
+Shaseo adds `[shaseo]` entries when the plugin starts loading, becomes ready, starts stopping, and has
 stopped. It records compilation and load failures as stderr entries, including failures that happen
 before the plugin subprocess starts. Shaseo also captures output emitted during initialization, RPC
 handlers, cleanup, and process failure. Protocol traffic uses a separate channel, so `console.log()`

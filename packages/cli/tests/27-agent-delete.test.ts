@@ -1,5 +1,5 @@
 #!/usr/bin/env npx tsx
-// OTTO(identity): match Otto CLI help and error hints.
+// SHASEO(identity): match Shaseo CLI help and error hints.
 
 /**
  * Delete Command Tests
@@ -130,7 +130,7 @@ try {
       assert.notStrictEqual(result.exitCode, 0, "delete should fail for an unknown ID");
       const { error } = JSON.parse(result.stderr);
       assert.strictEqual(error.code, "AGENT_NOT_FOUND", result.stderr);
-      assert.match(error.details, /otto ls/);
+      assert.match(error.details, /shaseo ls/);
     } finally {
       await daemon.stop();
     }

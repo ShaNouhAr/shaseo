@@ -177,9 +177,9 @@ The branching is one `useIsCompactFormFactor()` check at the top of the screen c
 
 The workspace screen (`packages/app/src/screens/workspace/workspace-screen.tsx`) follows a different but parallel rule: tabs collapse on compact, panes split on desktop. The sidebar (`packages/app/src/components/left-sidebar.tsx`) is overlaid on compact and pinned on desktop.
 
-<!-- OTTO(sidebar-navigation): the feature shortcut grid and Workspaces actions have distinct places. -->
+<!-- SHASEO(sidebar-navigation): the feature shortcut grid and Workspaces actions have distinct places. -->
 
-Otto's feature shortcuts use at most two columns when their available sidebar width is at least
+Shaseo's feature shortcuts use at most two columns when their available sidebar width is at least
 272px, including in the compact sidebar. Narrower grids use one column; labels wrap at the
 normal row density. Plugin header items share the grid with builtin shortcuts. History, Search and New workspace
 are tooltip-bearing icon actions in the Workspaces header, with New workspace immediately before
@@ -299,11 +299,11 @@ New status pills use `<StatusBadge>`. Identity icon badges use `<IdentityIconBad
 
 ---
 
-<!-- OTTO(chat-identity): product artwork is isolated from Paseo's session and theme owners. -->
+<!-- SHASEO(chat-identity): product artwork is isolated from Paseo's session and theme owners. -->
 
-## Otto chat activity and status
+## Shaseo chat activity and status
 
-Chat activity uses Otto's two-color plasma artwork in `src/otto/chat/identity/`.
+Chat activity uses Shaseo's two-color plasma artwork in `src/shaseo/chat/identity/`.
 The orbit geometry, default theme pairs and Siren, SirenQuestion and Error glyphs
 come from released version 0.9.35. Chat tabs replace the provider glyph while working
 or requesting attention; idle and completed tabs retain their ordinary glyph.
@@ -315,11 +315,11 @@ stale aggregate status do not manufacture chat activity.
 
 An explicitly selected Profile supplies its saved spinner pair to the chat tab and
 in-chat working indicator. Chats without custom Profile colors use the theme's
-Otto default pair. Captured Profile identity and appearance travel in the existing
-persisted agent label `otto.profile`, including draft handoffs and creation retries.
+Shaseo default pair. Captured Profile identity and appearance travel in the existing
+persisted agent label `shaseo.profile`, including draft handoffs and creation retries.
 Model/provider similarity never assigns a Profile. The label contains presentation
 metadata only; configuration, permissions, execution roles and Teams retain their
-own owners. Editing basic Profile fields preserves Otto extensions and still
+own owners. Editing basic Profile fields preserves Shaseo extensions and still
 allows ordinary optional fields to be cleared.
 
 Web motion uses the browser animation timeline. Native motion shares one UI clock;

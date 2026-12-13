@@ -1,10 +1,10 @@
 using System.Text.Json;
 using Microsoft.Build.Locator;
 
-namespace Otto.DotnetProbe;
+namespace Shaseo.DotnetProbe;
 
 /// <summary>
-/// The only thing in Otto that knows what a <c>.csproj</c> is.
+/// The only thing in Shaseo that knows what a <c>.csproj</c> is.
 ///
 /// Speaks newline-delimited JSON on stdin/stdout, one request per line, one response per line.
 /// The daemon owns the lifecycle (lazy spawn, idle reap, cap, crash backoff); this process owns
@@ -46,7 +46,7 @@ internal static class Program
             // Structure alone needs only the runtime, but per-project evaluation needs the SDK,
             // and a half-tree is worse than no switcher. Report and exit; the daemon reads this
             // as "this host cannot supply the feature".
-            await Console.Error.WriteLineAsync($"otto-dotnet-probe: no .NET SDK found: {error.Message}");
+            await Console.Error.WriteLineAsync($"shaseo-dotnet-probe: no .NET SDK found: {error.Message}");
             return 2;
         }
 

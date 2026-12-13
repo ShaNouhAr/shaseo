@@ -1,4 +1,4 @@
-import { OTTO_BITBUCKET_FORGE } from "./otto/bitbucket-forge.js"; // OTTO(bitbucket): declarative adapter registration.
+import { SHASEO_BITBUCKET_FORGE } from "./shaseo/bitbucket-forge.js"; // SHASEO(bitbucket): declarative adapter registration.
 
 /**
  * Declarative manifest of the git forges Paseo knows how to present, mirroring
@@ -58,7 +58,7 @@ export interface ForgeDefinition {
 }
 
 export const FORGE_DEFINITIONS: ForgeDefinition[] = [
-  OTTO_BITBUCKET_FORGE, // OTTO(bitbucket): implementation remains in Shaseo-owned modules.
+  SHASEO_BITBUCKET_FORGE, // SHASEO(bitbucket): implementation remains in Shaseo-owned modules.
   {
     id: "github",
     displayName: "GitHub",

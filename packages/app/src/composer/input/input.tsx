@@ -58,8 +58,8 @@ import Plus from "lucide-react-native/icons/plus";
 import Square from "lucide-react-native/icons/square";
 import * as Haptics from "expo-haptics";
 import { useDictation } from "@/hooks/use-dictation";
-import { useWakeListening } from "@/otto/speech/wake/use-listening"; // OTTO(wake-word)
-import { WakeWordButton } from "@/otto/speech/wake/button"; // OTTO(wake-word)
+import { useWakeListening } from "@/shaseo/speech/wake/use-listening"; // SHASEO(wake-word)
+import { WakeWordButton } from "@/shaseo/speech/wake/button"; // SHASEO(wake-word)
 import { hasFinePointer } from "@/hooks/pointer-capabilities";
 import { DictationOverlay } from "@/components/dictation-controls";
 import { RealtimeVoiceOverlay } from "@/components/realtime-voice-overlay";
@@ -96,8 +96,8 @@ import { useIsCompactFormFactor } from "@/constants/layout";
 import { useComposerKeyboardScope } from "@/composer/keyboard-scope";
 import { RenderProfile } from "@/utils/render-profiler";
 import { useComposerHeight } from "./height";
-// OTTO(composer-size): start with one font-sized line instead of reserving two on web.
-import { composerMinimumHeight } from "@/otto/chat/composer-size";
+// SHASEO(composer-size): start with one font-sized line instead of reserving two on web.
+import { composerMinimumHeight } from "@/shaseo/chat/composer-size";
 import { useSettings } from "@/hooks/use-settings";
 import { ComposerInputPresentation } from "./presentation";
 import { resolveComposerInputMode, type ComposerInputMode } from "@/composer/input-mode";
@@ -154,7 +154,7 @@ export interface ComposerInputSnapshot {
 
 export interface ComposerKeyPressEvent {
   key: string;
-  isPlainTab?: boolean; // OTTO(prompt-suggestions): preserve Shift+Tab focus traversal.
+  isPlainTab?: boolean; // SHASEO(prompt-suggestions): preserve Shift+Tab focus traversal.
   /** Shift, Alt, Ctrl, or Meta was held. */
   hasModifier: boolean;
   preventDefault: () => void;
@@ -481,7 +481,7 @@ interface DesktopKeyPressContext {
   handleDefaultSendAction: () => void;
 }
 
-// OTTO(prompt-suggestions): native gesture flags must not be consumed by suggestion acceptance.
+// SHASEO(prompt-suggestions): native gesture flags must not be consumed by suggestion acceptance.
 function isUnmodifiedTab(event: WebTextInputKeyPressEvent["nativeEvent"]): boolean {
   return (
     event.key === "Tab" && !event.shiftKey && !event.metaKey && !event.ctrlKey && !event.altKey
@@ -499,7 +499,7 @@ function handleDesktopKeyPressImpl(
   if (ctx.onKeyPressCallback) {
     const handled = ctx.onKeyPressCallback({
       key: event.nativeEvent.key,
-      // OTTO(prompt-suggestions): let ordinary focus navigation keep modified Tab.
+      // SHASEO(prompt-suggestions): let ordinary focus navigation keep modified Tab.
       isPlainTab: isUnmodifiedTab(event.nativeEvent),
       hasModifier: Boolean(shiftKey || metaKey || ctrlKey || altKey),
       preventDefault: () => event.preventDefault(),
@@ -1398,7 +1398,7 @@ export const MessageInput = forwardRef<MessageInputRef, MessageInputProps>(
     const mode = resolveComposerInputMode(inputMode);
     const { t } = useTranslation();
     const isCompact = useIsCompactFormFactor();
-    // OTTO(composer-size): a narrow settings subscription follows the actual content font.
+    // SHASEO(composer-size): a narrow settings subscription follows the actual content font.
     const contentFontSize = useSettings((settings) => settings.contentFontSize);
     const minInputHeight = composerMinimumHeight(isWeb, contentFontSize);
     const { height: windowHeight } = useWindowDimensions();
@@ -1498,7 +1498,7 @@ export const MessageInput = forwardRef<MessageInputRef, MessageInputProps>(
     const composerHeight = useComposerHeight({
       getText: getLiveText,
       textareaRef: webTextareaRef,
-      minHeight: minInputHeight, // OTTO(composer-size)
+      minHeight: minInputHeight, // SHASEO(composer-size)
       maxHeight: maxInputHeight,
       onRenderedLinesChange: setRenderedLines,
       presentationKey: isFullscreen,
@@ -1676,9 +1676,9 @@ export const MessageInput = forwardRef<MessageInputRef, MessageInputProps>(
       disabled,
     );
 
-    const wakePcm = useRef<ReturnType<typeof useWakeListening> | null>(null); // OTTO(wake-word): one active-command owner.
-    const handleWakePcm = useCallback((pcm: string) => wakePcm.current?.accept(pcm), []); // OTTO(wake-word)
-    const handleWakeEnd = useCallback(() => wakePcm.current?.stop(), []); // OTTO(wake-word)
+    const wakePcm = useRef<ReturnType<typeof useWakeListening> | null>(null); // SHASEO(wake-word): one active-command owner.
+    const handleWakePcm = useCallback((pcm: string) => wakePcm.current?.accept(pcm), []); // SHASEO(wake-word)
+    const handleWakeEnd = useCallback(() => wakePcm.current?.stop(), []); // SHASEO(wake-word)
     const {
       isRecording: isDictating,
       isRecordingActive: isDictationActive,
@@ -1696,8 +1696,8 @@ export const MessageInput = forwardRef<MessageInputRef, MessageInputProps>(
       retryFailedDictation,
       discardFailedDictation,
     } = useDictation({
-      ottoOnPcmSegment: handleWakePcm, // OTTO(wake-word)
-      ottoOnCaptureEnd: handleWakeEnd, // OTTO(wake-word)
+      shaseoOnPcmSegment: handleWakePcm, // SHASEO(wake-word)
+      shaseoOnCaptureEnd: handleWakeEnd, // SHASEO(wake-word)
       client,
       onTranscript: handleDictationTranscript,
       onError: handleDictationError,
@@ -1705,7 +1705,7 @@ export const MessageInput = forwardRef<MessageInputRef, MessageInputProps>(
       canConfirm: canConfirmDictation,
       enableDuration: true,
     });
-    // OTTO(wake-word): only the current composer can receive a detected command.
+    // SHASEO(wake-word): only the current composer can receive a detected command.
     wakePcm.current = useWakeListening({
       active: isActiveComposer,
       voiceInput: mode.showVoice,
@@ -2161,7 +2161,7 @@ export const MessageInput = forwardRef<MessageInputRef, MessageInputProps>(
         styles.readOnlyText,
         { minHeight: minInputHeight },
       ],
-      [mode.isMonospace, minInputHeight], // OTTO(composer-size)
+      [mode.isMonospace, minInputHeight], // SHASEO(composer-size)
     );
     // Fullscreen always shows Send; without content it is disabled, and looks it.
     // With nothing to send and no voice mode, a disabled Send holds the trailing disc so the row
@@ -2410,8 +2410,8 @@ export const MessageInput = forwardRef<MessageInputRef, MessageInputProps>(
         t,
         leftContent,
         beforeVoiceContent,
-        isActiveComposer, // OTTO(wake-word)
-        isCompact, // OTTO(wake-word): desktop uses the workspace gutter.
+        isActiveComposer, // SHASEO(wake-word)
+        isCompact, // SHASEO(wake-word): desktop uses the workspace gutter.
         mode.showVoice,
         showOverlay,
         dictationStartError,
@@ -2617,7 +2617,7 @@ const styles = StyleSheet.create((theme: Theme) => ({
     fontFamily: theme.fontFamily.mono,
   },
   readOnlyText: {
-    // OTTO(composer-size): the current font-sized minimum is supplied by the caller.
+    // SHASEO(composer-size): the current font-sized minimum is supplied by the caller.
     color: theme.colors.foregroundMuted,
   },
   hiddenToolbar: { display: "none" },

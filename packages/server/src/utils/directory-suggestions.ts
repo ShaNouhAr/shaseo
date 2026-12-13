@@ -258,7 +258,7 @@ async function searchCandidates(input: SearchInput): Promise<RankedEntry[]> {
   return searchTree(input, typedParent);
 }
 
-/** OTTO(editor): index discovery shares Paseo's gitignore, symlink, hidden
+/** SHASEO(editor): index discovery shares Paseo's gitignore, symlink, hidden
  * directory and bounded round-robin traversal policy, without ranking or the
  * interactive search result cap. No second filesystem walker. */
 export async function walkWorkspaceSourceFiles(

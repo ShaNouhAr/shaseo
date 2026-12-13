@@ -1,6 +1,6 @@
 import { AgentMessageSchema } from "./agent-message.js";
-import { ParsedDiffFileSchema } from "./otto/checkout-diff.js"; // OTTO(file-history)
-export { ParsedDiffFileSchema } from "./otto/checkout-diff.js";
+import { ParsedDiffFileSchema } from "./shaseo/checkout-diff.js"; // SHASEO(file-history)
+export { ParsedDiffFileSchema } from "./shaseo/checkout-diff.js";
 import { AgentQueueCollection } from "./sync/resources.js";
 import {
   DAEMON_PERMISSIONS,
@@ -54,12 +54,12 @@ import {
   PluginListingDetailSchema,
   PluginListingIndexSchema,
 } from "./plugin-registry.js";
-import { historyArchiveRequests, historyArchiveResponses } from "./otto/history-archive.js"; // OTTO(history)
-import { chatSearchRequests, chatSearchResponses } from "./otto/chat-search.js"; // OTTO(chat-search)
+import { historyArchiveRequests, historyArchiveResponses } from "./shaseo/history-archive.js"; // SHASEO(history)
+import { chatSearchRequests, chatSearchResponses } from "./shaseo/chat-search.js"; // SHASEO(chat-search)
 import { chatShareRequests, chatShareResponses } from "./fork/chat-share.js"; // FORK(chat-share)
-import { MemoryRequest, MemoryResponse } from "./otto/profile-memory.js"; // OTTO(profile-memory)
-import { AuthorRequest, AuthorResponse } from "./otto/profile-authoring.js"; // OTTO(profile-authoring)
-import { AgentTeams, Team } from "./otto/agent-teams.js"; // OTTO(agent-teams)
+import { MemoryRequest, MemoryResponse } from "./shaseo/profile-memory.js"; // SHASEO(profile-memory)
+import { AuthorRequest, AuthorResponse } from "./shaseo/profile-authoring.js"; // SHASEO(profile-authoring)
+import { AgentTeams, Team } from "./shaseo/agent-teams.js"; // SHASEO(agent-teams)
 import { AgentProfileSchema, AgentSkillSelectionSchema } from "./agent-profile.js";
 export {
   AgentProfileSchema,
@@ -232,7 +232,7 @@ const MutableStructuredGenerationProviderSchema = z
 
 const MutableMetadataGenerationConfigSchema = z
   .object({
-    preferWriterProfiles: z.boolean().optional(), // OTTO(agent-teams)
+    preferWriterProfiles: z.boolean().optional(), // SHASEO(agent-teams)
     providers: z.array(MutableStructuredGenerationProviderSchema).default([]),
     // COMPAT(metadataGenerationInstructions): added in v0.18.0, keep optional while older daemons omit it.
     instructions: z.string().optional(),
@@ -241,7 +241,7 @@ const MutableMetadataGenerationConfigSchema = z
 
 const MutableMetadataGenerationConfigPatchSchema = z
   .object({
-    preferWriterProfiles: z.boolean().optional(), // OTTO(agent-teams)
+    preferWriterProfiles: z.boolean().optional(), // SHASEO(agent-teams)
     providers: z.array(MutableStructuredGenerationProviderSchema).optional(),
     // COMPAT(metadataGenerationInstructions): added in v0.18.0, keep optional while older daemons omit it.
     instructions: z.string().optional(),
@@ -341,7 +341,7 @@ export const MutableDaemonConfigSchema = z
     resumePrompt: z.string().optional(),
     appendSystemPrompt: z.string().default(""),
     terminalProfiles: z.array(TerminalProfileSchema).optional(),
-    agentTeams: AgentTeams.optional(), // OTTO(agent-teams)
+    agentTeams: AgentTeams.optional(), // SHASEO(agent-teams)
     agentProfiles: z.array(AgentProfileSchema).optional(),
     skills: z.object({ selection: AgentSkillSelectionSchema.optional() }).optional(),
     pluginsEnabled: z.boolean().optional(),
@@ -354,8 +354,8 @@ export const MutableDaemonConfigSchema = z
 
 export const MutableDaemonConfigPatchSchema = z
   .object({
-    expectedProfileRoster: z.array(AgentProfileSchema).optional(), // OTTO(agent-teams): guard concurrent roster writes.
-    expectedTeamRoster: z.array(Team).optional(), // OTTO(agent-teams): compare before replacing a host roster.
+    expectedProfileRoster: z.array(AgentProfileSchema).optional(), // SHASEO(agent-teams): guard concurrent roster writes.
+    expectedTeamRoster: z.array(Team).optional(), // SHASEO(agent-teams): compare before replacing a host roster.
     relay: MutableRelayConfigSchema.partial().optional(),
     // COMPAT(legacyToolsConfig): added in v0.18.2, keep while older clients patch mcp.injectIntoAgents.
     mcp: z.object({ injectIntoAgents: z.boolean().optional() }).passthrough().optional(),
@@ -376,7 +376,7 @@ export const MutableDaemonConfigPatchSchema = z
     resumePrompt: z.string().optional(),
     appendSystemPrompt: z.string().optional(),
     terminalProfiles: z.array(TerminalProfileSchema).optional(),
-    agentTeams: AgentTeams.optional(), // OTTO(agent-teams)
+    agentTeams: AgentTeams.optional(), // SHASEO(agent-teams)
     agentProfiles: z.array(AgentProfileSchema).optional(),
     pluginsEnabled: z.boolean().optional(),
     plugins: z.record(PluginIdSchema, PluginSourceSchema).optional(),
@@ -959,7 +959,7 @@ export const AgentTimelineItemPayloadSchema: z.ZodType<AgentTimelineItem, unknow
 ]);
 
 export const AgentStreamEventPayloadSchema = z.discriminatedUnion("type", [
-  // OTTO(prompt-suggestions): transient, opt-in client delivery.
+  // SHASEO(prompt-suggestions): transient, opt-in client delivery.
   z.object({
     type: z.literal("prompt_suggestion"),
     provider: AgentProviderSchema,
@@ -1696,7 +1696,7 @@ export const FetchAgentHistoryRequestMessageSchema = z.object({
   type: z.literal("fetch_agent_history_request"),
   requestId: z.string(),
   filter: AgentDirectoryFilterSchema.optional(),
-  archiveStatus: z.enum(["active", "archived"]).optional(), // OTTO(history): filter before pagination.
+  archiveStatus: z.enum(["active", "archived"]).optional(), // SHASEO(history): filter before pagination.
   // A free-text filter over agent title, workspace name, branch, and project name.
   // With `filter.workspaceId` it matches titles only, since the other names are the same on
   // every row (hosts with `server_info.features.archivedAgentsFilter`).
@@ -2539,7 +2539,7 @@ export const SetAgentFeatureResponseMessageSchema = z.object({
  * clears them, matching the single-field RPCs above.
  */
 export const AgentConfigApplySchema = z.object({
-  ottoProfileId: z.string().optional(), // OTTO(agent-teams): validated against the host roster.
+  shaseoProfileId: z.string().optional(), // SHASEO(agent-teams): validated against the host roster.
   modelId: z.string().nullable().optional(),
   modeId: z.string().optional(),
   thinkingOptionId: z.string().nullable().optional(),
@@ -2821,7 +2821,7 @@ const CheckoutDiffCompareSchema = z.object({
   mode: z.enum(["uncommitted", "base", "all"]),
   baseRef: z.string().optional(),
   ignoreWhitespace: z.boolean().optional(),
-  includeStructuralSource: z.literal(true).optional(), // OTTO(structural-diff): explicitly requested by the active reviewer.
+  includeStructuralSource: z.literal(true).optional(), // SHASEO(structural-diff): explicitly requested by the active reviewer.
 });
 
 export const DiffEndpointSchema = z.discriminatedUnion("kind", [
@@ -2900,7 +2900,7 @@ export const CheckoutCommitRequestSchema = z.object({
   cwd: z.string(),
   message: z.string().optional(),
   addAll: z.boolean().optional(),
-  paths: z.array(z.string().min(1).max(4096)).min(1).max(5000).optional(), // OTTO(manual-commit): literal selected paths; older senders retain existing commit semantics.
+  paths: z.array(z.string().min(1).max(4096)).min(1).max(5000).optional(), // SHASEO(manual-commit): literal selected paths; older senders retain existing commit semantics.
   requestId: z.string(),
 });
 
@@ -3017,7 +3017,7 @@ export const CheckoutCommitFileDiffRequestSchema = z.object({
   cwd: z.string(),
   sha: z.string(),
   path: z.string(),
-  includeStructuralSource: z.literal(true).optional(), // OTTO(structural-diff)
+  includeStructuralSource: z.literal(true).optional(), // SHASEO(structural-diff)
   requestId: z.string(),
 });
 
@@ -3954,8 +3954,8 @@ export const SessionInboundMessageSchema = z.discriminatedUnion("type", [
   AudioPlayedMessageSchema,
   FetchAgentsRequestMessageSchema,
   FetchAgentHistoryRequestMessageSchema,
-  ...historyArchiveRequests, // OTTO(history)
-  ...chatSearchRequests, // OTTO(chat-search)
+  ...historyArchiveRequests, // SHASEO(history)
+  ...chatSearchRequests, // SHASEO(chat-search)
   ...chatShareRequests, // FORK(chat-share)
   FetchRecentProviderSessionsRequestMessageSchema,
   FetchWorkspacesRequestMessageSchema,
@@ -4070,8 +4070,8 @@ export const SessionInboundMessageSchema = z.discriminatedUnion("type", [
   SetAgentThinkingRequestMessageSchema,
   SetAgentFeatureRequestMessageSchema,
   AgentConfigApplyRequestMessageSchema,
-  MemoryRequest, // OTTO(profile-memory)
-  AuthorRequest, // OTTO(profile-authoring)
+  MemoryRequest, // SHASEO(profile-memory)
+  AuthorRequest, // SHASEO(profile-authoring)
   AgentDetachRequestMessageSchema,
   AgentRewindRequestMessageSchema,
   AgentPermissionResponseMessageSchema,
@@ -4364,38 +4364,37 @@ export const ServerInfoStatusPayloadSchema = z
     // COMPAT(providersSnapshot): added in v0.1.48, remove gating when all clients use snapshot
     features: z
       .object({
-        // OTTO(brain-host): additive capability for the host-owned Brain application bridge.
-        ottoBrain: z.boolean().optional(),
-        ottoBrainTui: z.boolean().optional(),
-        ottoBrainCommands: z.boolean().optional(),
-        ottoBrainSharing: z.boolean().optional(),
-        ottoKanban: z.boolean().optional(), // OTTO(kanban): additive built-in host bridge capability.
-        ottoBitbucket: z.boolean().optional(), // OTTO(bitbucket): named accounts and native REST forge integration.
-        shaseoConnectors: z.boolean().optional(), // FORK(shaseo-connectors)
-        ottoConnectors: z.boolean().optional(), // OTTO(connectors): host-owned authorization and shared provider catalog.
-        ottoTerminal: z.boolean().optional(), // OTTO(terminal): host-owned preferences and explicit diagnostics.
-        ottoFileHistory: z.boolean().optional(), // OTTO(file-history)
-        ottoStructuralDiff: z.boolean().optional(), // OTTO(structural-diff)
-        ottoActivity: z.boolean().optional(), // OTTO(activity) COMPAT(activity): Shaseo 0.10, remove gate after 2027-05-21.
-        ottoWorkspaceRefine: z.boolean().optional(), // OTTO(refine)
-        ottoWorkspaceLifecycle: z.boolean().optional(), // OTTO(workspace-lifecycle)
-        ottoGitFetch: z.boolean().optional(), // OTTO(git-fetch): owning-host policy and explicit workspace fetch.
-        ottoGitDiffBase: z.boolean().optional(), // OTTO(diff-base): branch-scoped parent selection.
-        ottoManualCommit: z.boolean().optional(), // OTTO(manual-commit): per-file commits and bounded console output.
-        ottoEditor: z.boolean().optional(), // OTTO(editor): host-owned language services and reviewed edit jobs.
-        ottoSpeech: z.boolean().optional(), // OTTO(speech): host speech settings and bounded playback.
-        ottoKnowledge: z.boolean().optional(), // OTTO(knowledge): daemon-owned Knowledge bridge.
-        ottoArtifacts: z.boolean().optional(), // OTTO(artifacts): daemon-owned library, generation and recovery.
-        ottoArchitecturalViews: z.boolean().optional(), // OTTO(architectural-views): additive capability; no legacy RPC fan-out.
-        ottoWorkflows: z.boolean().optional(), // OTTO(workflows): scoped durable execution; ordinary chats remain Paseo-owned.
+        // SHASEO(brain-host): additive capability for the host-owned Brain application bridge.
+        shaseoBrain: z.boolean().optional(),
+        shaseoBrainTui: z.boolean().optional(),
+        shaseoBrainCommands: z.boolean().optional(),
+        shaseoBrainSharing: z.boolean().optional(),
+        shaseoKanban: z.boolean().optional(), // SHASEO(kanban): additive built-in host bridge capability.
+        shaseoBitbucket: z.boolean().optional(), // SHASEO(bitbucket): named accounts and native REST forge integration.
+        shaseoConnectors: z.boolean().optional(), // SHASEO(connectors): host-owned authorization, shared provider catalog, Gmail and Bitwarden.
+        shaseoTerminal: z.boolean().optional(), // SHASEO(terminal): host-owned preferences and explicit diagnostics.
+        shaseoFileHistory: z.boolean().optional(), // SHASEO(file-history)
+        shaseoStructuralDiff: z.boolean().optional(), // SHASEO(structural-diff)
+        shaseoActivity: z.boolean().optional(), // SHASEO(activity) COMPAT(activity): Shaseo 0.10, remove gate after 2027-05-21.
+        shaseoWorkspaceRefine: z.boolean().optional(), // SHASEO(refine)
+        shaseoWorkspaceLifecycle: z.boolean().optional(), // SHASEO(workspace-lifecycle)
+        shaseoGitFetch: z.boolean().optional(), // SHASEO(git-fetch): owning-host policy and explicit workspace fetch.
+        shaseoGitDiffBase: z.boolean().optional(), // SHASEO(diff-base): branch-scoped parent selection.
+        shaseoManualCommit: z.boolean().optional(), // SHASEO(manual-commit): per-file commits and bounded console output.
+        shaseoEditor: z.boolean().optional(), // SHASEO(editor): host-owned language services and reviewed edit jobs.
+        shaseoSpeech: z.boolean().optional(), // SHASEO(speech): host speech settings and bounded playback.
+        shaseoKnowledge: z.boolean().optional(), // SHASEO(knowledge): daemon-owned Knowledge bridge.
+        shaseoArtifacts: z.boolean().optional(), // SHASEO(artifacts): daemon-owned library, generation and recovery.
+        shaseoArchitecturalViews: z.boolean().optional(), // SHASEO(architectural-views): additive capability; no legacy RPC fan-out.
+        shaseoWorkflows: z.boolean().optional(), // SHASEO(workflows): scoped durable execution; ordinary chats remain Paseo-owned.
         shaseoChatShare: z.boolean().optional(), // FORK(chat-share): read-only live chat shares.
-        scheduleTargets: z.boolean().optional(), // OTTO(schedules): scoped target review, execution, history and storage operations.
-        ottoContextManagement: z.boolean().optional(), // OTTO(context-management): additive host capability.
-        ottoContextStarter: z.boolean().optional(), // OTTO(context-starter): reviewed creation is separately gated.
-        ottoBrowserHistory: z.boolean().optional(), // OTTO(browser-history): additive, no history payload in core framing.
-        ottoPreview: z.boolean().optional(), // OTTO(preview): explicit workspace-scoped server lifecycle and browser binding.
-        ottoHostBrowser: z.boolean().optional(), // OTTO(browser-host): source-bound streamed host pages on the existing encrypted transport.
-        ottoKnowledgeRefinement: z.boolean().optional(), // OTTO(knowledge): scoped generation, explicit CAS apply.
+        scheduleTargets: z.boolean().optional(), // SHASEO(schedules): scoped target review, execution, history and storage operations.
+        shaseoContextManagement: z.boolean().optional(), // SHASEO(context-management): additive host capability.
+        shaseoContextStarter: z.boolean().optional(), // SHASEO(context-starter): reviewed creation is separately gated.
+        shaseoBrowserHistory: z.boolean().optional(), // SHASEO(browser-history): additive, no history payload in core framing.
+        shaseoPreview: z.boolean().optional(), // SHASEO(preview): explicit workspace-scoped server lifecycle and browser binding.
+        shaseoHostBrowser: z.boolean().optional(), // SHASEO(browser-host): source-bound streamed host pages on the existing encrypted transport.
+        shaseoKnowledgeRefinement: z.boolean().optional(), // SHASEO(knowledge): scoped generation, explicit CAS apply.
         // COMPAT(agentRequestReceipts): added in v0.8.0; remove gate after 2027-03-05.
         agentRequestReceipts: z.boolean().optional(),
         // COMPAT(workspaceRequestReceipts): added in v0.8.0; remove gate after 2027-03-07.
@@ -4548,9 +4547,9 @@ export const ServerInfoStatusPayloadSchema = z
         agentTimelinePromptIndex: z.boolean().optional(),
         // COMPAT(agentHistorySearch): added in v0.3.0, remove gate after 2027-02-07.
         agentHistorySearch: z.boolean().optional(),
-        // OTTO(history). COMPAT(historyArchiveCleanup): added in v0.10.0; remove gate after 2027-05-11.
+        // SHASEO(history). COMPAT(historyArchiveCleanup): added in v0.10.0; remove gate after 2027-05-11.
         historyArchiveCleanup: z.boolean().optional(),
-        chatContentSearch: z.boolean().optional(), // OTTO(chat-search): existing Shaseo 0.9 capability.
+        chatContentSearch: z.boolean().optional(), // SHASEO(chat-search): existing Shaseo 0.9 capability.
         // COMPAT(checkoutRefresh): added in v0.1.86, remove gate after 2026-11-29.
         checkoutRefresh: z.boolean().optional(),
         // COMPAT(workspaceMultiplicity): added in v0.1.97, drop the gate when floor >= v0.1.97
@@ -4593,8 +4592,8 @@ export const ServerInfoStatusPayloadSchema = z
         agentBackgroundWork: z.boolean().optional(),
         // COMPAT(agentBackgroundWorkStop): added after v0.15.0, remove after 2027-05-03.
         agentBackgroundWorkStop: z.boolean().optional(),
-        // OTTO(observed-subagents): additive, only the host-owned stop command.
-        ottoObservedSubagentStop: z.boolean().optional(),
+        // SHASEO(observed-subagents): additive, only the host-owned stop command.
+        shaseoObservedSubagentStop: z.boolean().optional(),
         // COMPAT(projectedSubagentTimeline): added after v0.8.0, remove gates after 2027-03-14; retain wire field.
         projectedSubagentTimeline: z.boolean().optional(),
         wholeTurnTimeline: z.boolean().optional(),
@@ -4686,9 +4685,9 @@ export const ServerInfoStatusPayloadSchema = z
         // agentProfiles to one is silently dropped. The client hides the feature
         // rather than letting a save appear to succeed.
         agentProfiles: z.boolean().optional(),
-        ottoProfileMemory: z.boolean().optional(), // COMPAT(ottoProfileMemory): added 0.10.0, remove gate after 2027-05-18.
-        ottoRolePickers: z.boolean().optional(), // COMPAT(ottoRolePickers): added 0.10.0, remove gate after 2027-05-18.
-        ottoAgentTeams: z.boolean().optional(), // OTTO(agent-teams): COMPAT(ottoAgentTeams) added in 0.10.0, remove gate after 2027-05-18.
+        shaseoProfileMemory: z.boolean().optional(), // COMPAT(shaseoProfileMemory): added 0.10.0, remove gate after 2027-05-18.
+        shaseoRolePickers: z.boolean().optional(), // COMPAT(shaseoRolePickers): added 0.10.0, remove gate after 2027-05-18.
+        shaseoAgentTeams: z.boolean().optional(), // SHASEO(agent-teams): COMPAT(shaseoAgentTeams) added in 0.10.0, remove gate after 2027-05-18.
         // COMPAT(agentConfigApply): added in v0.3.2, remove gate after 2027-02-11.
         agentConfigApply: z.boolean().optional(),
         // COMPAT(networkTunnel): added in v0.17.6, remove gate after 2027-05-26.
@@ -6715,7 +6714,7 @@ export const CheckoutCommitResponseSchema = z.object({
   payload: z.object({
     cwd: z.string(),
     success: z.boolean(),
-    consoleOutput: z.string().max(65536).optional(), // OTTO(manual-commit): old clients accept additive operation output.
+    consoleOutput: z.string().max(65536).optional(), // SHASEO(manual-commit): old clients accept additive operation output.
     error: CheckoutErrorSchema.nullable(),
     requestId: z.string(),
   }),
@@ -8518,8 +8517,8 @@ export const SessionOutboundMessageSchema = z.discriminatedUnion("type", [
   AgentStatusMessageSchema,
   FetchAgentsResponseMessageSchema,
   FetchAgentHistoryResponseMessageSchema,
-  ...historyArchiveResponses, // OTTO(history)
-  ...chatSearchResponses, // OTTO(chat-search)
+  ...historyArchiveResponses, // SHASEO(history)
+  ...chatSearchResponses, // SHASEO(chat-search)
   ...chatShareResponses, // FORK(chat-share)
   FetchRecentProviderSessionsResponseMessageSchema,
   FetchWorkspacesResponseMessageSchema,
@@ -8588,8 +8587,8 @@ export const SessionOutboundMessageSchema = z.discriminatedUnion("type", [
   SetAgentThinkingResponseMessageSchema,
   SetAgentFeatureResponseMessageSchema,
   AgentConfigApplyResponseMessageSchema,
-  MemoryResponse, // OTTO(profile-memory)
-  AuthorResponse, // OTTO(profile-authoring)
+  MemoryResponse, // SHASEO(profile-memory)
+  AuthorResponse, // SHASEO(profile-authoring)
   AgentDetachResponseMessageSchema,
   AgentRewindResponseMessageSchema,
   UpdateAgentResponseMessageSchema,

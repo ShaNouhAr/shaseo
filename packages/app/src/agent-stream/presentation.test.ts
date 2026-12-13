@@ -195,7 +195,7 @@ describe("stream presentation through installed plugins", () => {
     },
   );
 
-  // OTTO(chat-reload): use the same buffered rows before and after becoming idle.
+  // SHASEO(chat-reload): use the same buffered rows before and after becoming idle.
   it("presents the assistant card as complete when an idle chat reloads its recent rows", () => {
     const text = "A whole response\n\nwith its original paragraphs.";
     const head = hydrateStreamState([{ event: assistant(text), timestamp: new Date(1000) }]);

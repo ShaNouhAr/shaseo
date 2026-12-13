@@ -1,4 +1,4 @@
-appId: fr.shanouhar.shaseo # OTTO(identity)
+appId: fr.shanouhar.shaseo # SHASEO(identity)
 ---
 - launchApp:
     clearState: true

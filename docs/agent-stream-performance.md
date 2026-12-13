@@ -49,9 +49,9 @@ So arrival sets a _target_ and the reveal rate is derived from the backlog inste
   while text arrives, and release obsolete window caches as the reader reveals more history;
   window caches must stay bounded while their source timeline remains loaded.
 
-<!-- OTTO(action-groups): presentation-only action grouping uses the existing row and scroll owners. -->
+<!-- SHASEO(action-groups): presentation-only action grouping uses the existing row and scroll owners. -->
 
-## Otto action grouping
+## Shaseo action grouping
 
 In Detailed tool-call mode, **Group consecutive actions** collapses runs of two or
 more completed tools and reasoning into expandable summaries. Running actions stay
@@ -60,7 +60,7 @@ Messages, plans, plugin content, notifications, compaction markers and explicit
 turn boundaries separate runs. Failed actions remain inspectable and the summary
 shows their failure count. Overview mode retains Paseo's existing presentation.
 
-`packages/app/src/otto/chat/action-groups.ts` decorates the existing presentation
+`packages/app/src/shaseo/chat/action-groups.ts` decorates the existing presentation
 after plugin transforms. It groups retained history only; the live head stays
 unchanged until committed. Canonical rows, source cursors, persistence and model
 requests do not contain groups. Tail identity caches the projection during text

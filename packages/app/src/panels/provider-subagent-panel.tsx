@@ -14,7 +14,7 @@ import { useIsCompactFormFactor } from "@/constants/layout";
 import type { AgentScreenAgent } from "@/hooks/use-agent-screen-state-machine";
 import { usePaneContext } from "@/panels/pane-context";
 import { PaneSubtitle } from "@/panels/pane-subtitle";
-import { ObservedSubagentControls } from "@/otto/observed-subagents/controls"; // OTTO(observed-subagents)
+import { ObservedSubagentControls } from "@/shaseo/observed-subagents/controls"; // SHASEO(observed-subagents)
 import { definePanel, type PanelDescriptor } from "@/panels/panel-registry";
 import { providerSubagentTabLabel } from "@/panels/tab-labels";
 import { useHostRuntimeClient, useHostRuntimeIsConnected } from "@/runtime/host-runtime";
@@ -258,7 +258,7 @@ function ProviderSubagentPanel() {
   return (
     <View style={styles.container} testID="provider-subagent-panel">
       {subtitle ? <PaneSubtitle text={subtitle} testID="provider-subagent-pane-subtitle" /> : null}
-      {/* OTTO(observed-subagents) */}
+      {/* SHASEO(observed-subagents) */}
       <ObservedSubagentControls
         serverId={serverId}
         workspaceId={workspaceId}

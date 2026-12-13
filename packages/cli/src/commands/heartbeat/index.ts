@@ -35,8 +35,8 @@ const heartbeatDeleteSchema: OutputSchema<HeartbeatDeleteRow> = {
 function requireCallerAgentId(): string {
   const agentId = process.env.PASEO_AGENT_ID?.trim();
   if (!agentId) {
-    // OTTO(identity)
-    throw new Error("Heartbeat commands must run inside an Shaseo agent");
+    // SHASEO(identity)
+    throw new Error("Heartbeat commands must run inside a Shaseo agent");
   }
   return agentId;
 }

@@ -1,5 +1,5 @@
-// OTTO(identity): watch the same metadata directory used by existing Otto worktrees.
-import { OTTO_WORKTREE_METADATA_DIRECTORY } from "@getpaseo/protocol/otto/identity";
+// SHASEO(identity): watch the same metadata directory used by existing Shaseo worktrees.
+import { SHASEO_WORKTREE_METADATA_DIRECTORY } from "@getpaseo/protocol/shaseo/identity";
 
 export type GitMetadataScope = "worktree" | "common";
 
@@ -51,7 +51,7 @@ export const GIT_METADATA_EVENT_RULES = [
     id: "paseo-worktree-metadata",
     scope: "both",
     match: "exact",
-    path: `${OTTO_WORKTREE_METADATA_DIRECTORY}/worktree.json`,
+    path: `${SHASEO_WORKTREE_METADATA_DIRECTORY}/worktree.json`,
     route: "owner",
     refreshBase: true,
   },

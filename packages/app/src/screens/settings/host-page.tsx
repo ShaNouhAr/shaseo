@@ -9,8 +9,8 @@ import RotateCw from "lucide-react-native/icons/rotate-cw";
 import SquareTerminal from "lucide-react-native/icons/square-terminal";
 import Trash2 from "lucide-react-native/icons/trash";
 import type { TFunction } from "i18next";
-import { OttoTerminalSettings } from "@/otto/terminal/settings"; // OTTO(terminal)
-import { OttoGitFetchSettings } from "@/otto/workspace-git/settings"; // OTTO(git-fetch)
+import { ShaseoTerminalSettings } from "@/shaseo/terminal/settings"; // SHASEO(terminal)
+import { ShaseoGitFetchSettings } from "@/shaseo/workspace-git/settings"; // SHASEO(git-fetch)
 import { useIsFocused } from "expo-router/react-navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -800,7 +800,7 @@ function AutoArchiveMergedWorkspacesCard({ serverId }: { serverId: string }) {
     <SettingsCard testID="host-page-auto-archive-merged-workspaces-card">
       <SettingsRow
         label="Archive merged PR workspaces"
-        /* OTTO(identity) */
+        /* SHASEO(identity) */
         hint="Automatically archive clean Shaseo workspaces after their pull request is merged"
       >
         <Switch
@@ -1307,8 +1307,8 @@ export function HostTerminalsPage({ serverId }: { serverId: string }) {
         <EnableTerminalAgentHooksCard serverId={serverId} />
       </SettingsSection>
       <TerminalProfilesSection serverId={serverId} />
-      <OttoTerminalSettings serverId={serverId} />{" "}
-      {/* OTTO(terminal): extend the canonical host page, without a duplicate settings screen. */}
+      <ShaseoTerminalSettings serverId={serverId} />{" "}
+      {/* SHASEO(terminal): extend the canonical host page, without a duplicate settings screen. */}
     </View>
   );
 }

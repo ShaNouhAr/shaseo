@@ -10,9 +10,9 @@ import {
 } from "@/desktop/updates/desktop-updates";
 import { useStableEvent } from "@/hooks/use-stable-event";
 import { openExternalUrl } from "@/utils/open-external-url";
-import { OTTO_RELEASES_LATEST_URL } from "@getpaseo/protocol/otto/identity";
+import { SHASEO_RELEASES_LATEST_URL } from "@getpaseo/protocol/shaseo/identity";
 
-const FALLBACK_DOWNLOAD_URL = `${OTTO_RELEASES_LATEST_URL}`; // OTTO(identity)
+const FALLBACK_DOWNLOAD_URL = `${SHASEO_RELEASES_LATEST_URL}`; // SHASEO(identity)
 
 function RosettaCalloutDescription({ t }: { t: ReturnType<typeof useTranslation>["t"] }) {
   return (

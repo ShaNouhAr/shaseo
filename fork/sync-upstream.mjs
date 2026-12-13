@@ -1,14 +1,13 @@
 #!/usr/bin/env node
-// FORK(sync): keeps this fork current with its two upstreams.
+// FORK(sync): keeps this fork current with Paseo, its upstream.
 //
 //   paseo  https://github.com/getpaseo/paseo       stable release tags (vX.Y.Z), fetched into
 //                                                  refs/upstream-tags/paseo/* (their tag names
-//                                                  collide with Otto's own v0.9.x tags)
+//                                                  collide with older v0.9.x tags of this repository)
 //
 // Usage (from the repository root, on a clean `main`):
 //   node fork/sync-upstream.mjs status            what is new upstream (exit 10 when an update exists)
 //   node fork/sync-upstream.mjs paseo [--to vX.Y.Z]   merge the latest (or given) stable Paseo release
-//   node fork/sync-upstream.mjs otto              merge new commits from Otto's main
 //   node fork/sync-upstream.mjs continue          finish a merge after conflicts were resolved by hand
 //   node fork/sync-upstream.mjs abort             drop an unfinished sync and return to main
 // Options: --no-checks (skip install/typecheck/tests), --no-build (skip the Docker image),
@@ -26,7 +25,6 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const STATE_FILE = path.join(root, ".git", "fork-sync.json");
 const PASEO_TAG_NS = "refs/upstream-tags/paseo";
-const OTTO_REF = "refs/remotes/otto/main";
 
 import { FROZEN_PATHS } from "./frozen-paths.mjs";
 
@@ -38,7 +36,7 @@ const option = (name) => {
   return index >= 0 ? args[index + 1] : undefined;
 };
 
-// The running Otto watches this repository (it is an Otto project) and its background
+// The running Shaseo watches this repository (it is a Shaseo project) and its background
 // `git status` briefly holds .git/index.lock: a git command that meets it is retried.
 function sleepMs(ms) {
   Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
@@ -112,8 +110,8 @@ function compare(a, b) {
 }
 
 function fetchUpstreams() {
-  log("fetching paseo and otto...");
-  // Keep Paseo tags out of refs/tags: Otto and Paseo both used v0.9.x for different commits.
+  log("fetching paseo...");
+  // Keep Paseo tags out of refs/tags: this repository and Paseo both used v0.9.x for different commits.
   git(
     "fetch",
     "--quiet",
@@ -122,7 +120,6 @@ function fetchUpstreams() {
     "+refs/heads/main:refs/remotes/paseo/main",
     `+refs/tags/*:${PASEO_TAG_NS}/*`,
   );
-  git("fetch", "--quiet", "--no-tags", "otto", "+refs/heads/main:refs/remotes/otto/main");
 }
 
 function latestPaseoTag() {
@@ -135,7 +132,7 @@ function latestPaseoTag() {
 }
 
 function currentBase() {
-  return readJson("scripts/otto/paseo-base.json");
+  return readJson("scripts/shaseo/paseo-base.json");
 }
 
 function ensureCleanMain() {
@@ -312,20 +309,20 @@ function recordPaseoBase(state) {
   rootPkg.version = state.version;
   writeJson("package.json", rootPkg);
   run("node", ["scripts/sync-workspace-versions.mjs"]);
-  writeJson("scripts/otto/paseo-base.json", { version: state.version, sha: state.sha });
-  const identity = "packages/protocol/src/otto/identity.ts";
+  writeJson("scripts/shaseo/paseo-base.json", { version: state.version, sha: state.sha });
+  const identity = "packages/protocol/src/shaseo/identity.ts";
   const source = readFileSync(path.join(root, identity), "utf8");
   const next = source.replace(
-    /OTTO_PASEO_BASE_VERSION = "[^"]+"/,
-    `OTTO_PASEO_BASE_VERSION = "${state.version}"`,
+    /SHASEO_PASEO_BASE_VERSION = "[^"]+"/,
+    `SHASEO_PASEO_BASE_VERSION = "${state.version}"`,
   );
-  if (next === source && !source.includes(`OTTO_PASEO_BASE_VERSION = "${state.version}"`)) {
-    throw new Error(`could not update OTTO_PASEO_BASE_VERSION in ${identity}`);
+  if (next === source && !source.includes(`SHASEO_PASEO_BASE_VERSION = "${state.version}"`)) {
+    throw new Error(`could not update SHASEO_PASEO_BASE_VERSION in ${identity}`);
   }
   writeFileSync(path.join(root, identity), next);
 }
 
-// The checks run in their own container, never in the Otto container that hosts this repository
+// The checks run in their own container, never in the Shaseo container that hosts this repository
 // (8 GB for the daemon, its agents and whatever they run): an `npm ci` there once hit that limit
 // and its OOM killer could have picked the daemon. The repository is bind-mounted at the same path.
 const CHECK_IMAGE = "shaseo-checks:node24";
@@ -384,7 +381,7 @@ function runBoxed(cmd, cmdArgs) {
 function checks() {
   ensureCheckImage();
   runBoxed("npm", ["ci", "--no-audit", "--no-fund"]);
-  run("npm", ["run", "otto:seams:check"]);
+  run("npm", ["run", "shaseo:seams:check"]);
   run("node", ["fork/seams.mjs", "--check"]);
   runBoxed("npm", ["run", "build:server-deps"]);
   // typecheck:server, one workspace at a time; the CLI reads the server's emitted declarations,
@@ -427,10 +424,7 @@ function finalize(state) {
     .filter((line) => line && line[1] !== " ");
   if (drift.length) throw new Error(`checks modified tracked files:\n  ${drift.join("\n  ")}`);
 
-  const message =
-    state.kind === "paseo"
-      ? `Merge Paseo ${state.tag} into the fork`
-      : `Merge Otto upstream main (${state.sha.slice(0, 9)}) into the fork`;
+  const message = `Merge Paseo ${state.tag} into the fork`;
   git("commit", "-q", "--no-verify", "-m", message);
   git("checkout", "-q", "main");
   git("merge", "-q", "--ff-only", state.branch);
@@ -450,16 +444,12 @@ function status() {
   fetchUpstreams();
   const base = currentBase();
   const latest = latestPaseoTag();
-  const ottoNew = gitOk("rev-parse", "-q", "--verify", OTTO_REF)
-    ? Number(git("rev-list", "--count", `main..${OTTO_REF}`))
-    : 0;
   console.log(`Paseo base of the fork : v${base.version} (${base.sha.slice(0, 9)})`);
   console.log(`Latest stable Paseo    : ${latest ?? "?"}`);
-  console.log(`New Otto commits       : ${ottoNew}`);
   const paseoBehind = latest && compare(parseStable(latest), parseStable(`v${base.version}`)) > 0;
   if (existsSync(STATE_FILE))
     console.log(`Sync in progress       : ${readFileSync(STATE_FILE, "utf8")}`);
-  process.exit(paseoBehind || ottoNew > 0 ? 10 : 0);
+  process.exit(paseoBehind ? 10 : 0);
 }
 
 function syncPaseo() {
@@ -475,19 +465,6 @@ function syncPaseo() {
   const ref = `${PASEO_TAG_NS}/${tag}`;
   const sha = git("rev-parse", `${ref}^{commit}`);
   startMerge({ kind: "paseo", tag, ref, sha, version: tag.slice(1), branch: `sync/paseo-${tag}` });
-}
-
-function syncOtto() {
-  ensureCleanMain();
-  fetchUpstreams();
-  const count = Number(git("rev-list", "--count", `main..${OTTO_REF}`));
-  if (!count) {
-    log("Otto upstream has nothing new");
-    return;
-  }
-  const sha = git("rev-parse", OTTO_REF);
-  const version = readJson("package.json").version;
-  startMerge({ kind: "otto", ref: OTTO_REF, sha, version, branch: `sync/otto-${sha.slice(0, 9)}` });
 }
 
 function continueSync() {
@@ -509,7 +486,6 @@ function abortSync() {
 try {
   if (command === "status") status();
   else if (command === "paseo") syncPaseo();
-  else if (command === "otto") syncOtto();
   else if (command === "continue") continueSync();
   else if (command === "abort") abortSync();
   else {

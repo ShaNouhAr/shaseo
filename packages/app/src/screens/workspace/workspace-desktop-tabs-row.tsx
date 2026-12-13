@@ -1,5 +1,5 @@
-import { useHostFeature } from "@/runtime/host-features"; // OTTO(workspace-lifecycle)
-import { useMoveChatMenuAction } from "@/otto/workspace-git/lifecycle-picker"; // OTTO(workspace-lifecycle)
+import { useHostFeature } from "@/runtime/host-features"; // SHASEO(workspace-lifecycle)
+import { useMoveChatMenuAction } from "@/shaseo/workspace-git/lifecycle-picker"; // SHASEO(workspace-lifecycle)
 import { useChatShareMenuAction } from "@/fork/chat-share/share-dialog"; // FORK(chat-share)
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import React, {
@@ -97,8 +97,8 @@ import {
   useHorizontalScrollBoundary,
 } from "@/components/ui/horizontal-scroll-boundary";
 import { useSessionStore } from "@/stores/session-store";
-import { PreviewGutterMenu } from "@/otto/preview/gutter-menu"; // OTTO(preview): one play menu, optional management page last.
-import { WakeWordGutter } from "@/otto/speech/wake/button"; // OTTO(wake-word)
+import { PreviewGutterMenu } from "@/shaseo/preview/gutter-menu"; // SHASEO(preview): one play menu, optional management page last.
+import { WakeWordGutter } from "@/shaseo/speech/wake/button"; // SHASEO(wake-word)
 import { usePostUnarchiveRevealHold } from "@/screens/workspace/post-unarchive-reveal-holds";
 
 const DROPDOWN_WIDTH = 220;
@@ -1097,7 +1097,7 @@ export function WorkspaceDesktopTabsRow(props: WorkspaceDesktopTabsRowProps) {
 }
 
 function buildWorkspaceTabLayoutMetrics(input: {
-  previewMenuWidth: number; // OTTO(preview)
+  previewMenuWidth: number; // SHASEO(preview)
   focusModeEnabled: boolean;
   showPaneSplitActions: boolean;
   showPaneMaximizeAction: boolean;
@@ -1264,12 +1264,12 @@ function ResolvedWorkspaceDesktopTabsRow({
   const tabsContainerWidth = useTabRailWidth(availableWidth);
   const newTabKeys = useShortcutKeys("paseo/workspace.tab.menu.open");
 
-  const [previewMenuWidth, setPreviewMenuWidth] = useState(0); // OTTO(preview): measure the single gutter trigger with existing tab geometry.
+  const [previewMenuWidth, setPreviewMenuWidth] = useState(0); // SHASEO(preview): measure the single gutter trigger with existing tab geometry.
   const tabScrollBoundary = useHorizontalScrollBoundary();
   const { labelMeasurements, handleTabLabelLayout } = useTabLabelMeasurements(expectedTabKeys);
   const handlePreviewMenuLayout = useCallback((event: LayoutChangeEvent) => {
     setPreviewMenuWidth(event.nativeEvent.layout.width);
-  }, []); // OTTO(preview)
+  }, []); // SHASEO(preview)
 
   const layoutMetrics = useMemo(
     () =>
@@ -1545,10 +1545,10 @@ function ResolvedWorkspaceDesktopTabsRow({
           rightStyle={tabScrollBoundary.rightShadeStyle}
         />
       </View>
-      {/* OTTO(preview): the creation gutter belongs to the workspace, never the Explorer/window controls. */}
+      {/* SHASEO(preview): the creation gutter belongs to the workspace, never the Explorer/window controls. */}
       {host !== "explorer" ? (
         <View onLayout={handlePreviewMenuLayout}>
-          {/* OTTO(wake-word): include the optional listener control in the existing measured gutter. */}
+          {/* SHASEO(wake-word): include the optional listener control in the existing measured gutter. */}
           <WakeWordGutter>
             <PreviewGutterMenu serverId={normalizedServerId} workspaceId={normalizedWorkspaceId} />
           </WakeWordGutter>
@@ -1631,8 +1631,8 @@ function ResolvedDesktopTabChip({
 }) {
   const { t } = useTranslation();
   const presentation = item.presentation;
-  // COMPAT(ottoWorkspaceLifecycle): added v0.10.0; remove after 2027-05-20.
-  const canMoveChat = useHostFeature(serverId, "ottoWorkspaceLifecycle");
+  // COMPAT(shaseoWorkspaceLifecycle): added v0.10.0; remove after 2027-05-20.
+  const canMoveChat = useHostFeature(serverId, "shaseoWorkspaceLifecycle");
   const target = item.tab.target;
   const moveChat = useMoveChatMenuAction(
     serverId,
@@ -1647,7 +1647,7 @@ function ResolvedDesktopTabChip({
   const resolvedTab = useMemo(
     () =>
       buildWorkspaceDesktopTabActions({
-        onMoveChat: canMoveChat ? moveChat : undefined, // OTTO(workspace-lifecycle)
+        onMoveChat: canMoveChat ? moveChat : undefined, // SHASEO(workspace-lifecycle)
         onShareChat: shareChat, // FORK(chat-share)
         tab: item.tab,
         index,

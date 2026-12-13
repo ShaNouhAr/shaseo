@@ -28,14 +28,14 @@ files:
   - "!node_modules/@getpaseo/*/test-results/**"
 asarUnpack:
   - dist/daemon/node-entrypoint-runner.js
-  # OTTO(architectural-views): Node renderer children read their whole offline payload physically.
-  - node_modules/@getpaseo/server/dist/server/server/otto/architectural-views/vendor/archify/**/*
+  # SHASEO(architectural-views): Node renderer children read their whole offline payload physically.
+  - node_modules/@getpaseo/server/dist/server/server/shaseo/architectural-views/vendor/archify/**/*
   - node_modules/@getpaseo/server/dist/server/terminal/shell-integration/**/*
 extraResources:
-  # OTTO(editor): dotnet cannot read assemblies through app.asar; ship portable IL outside it.
+  # SHASEO(editor): dotnet cannot read assemblies through app.asar; ship portable IL outside it.
   - from: ../server/dist/dotnet-probe
     to: dotnet-probe
-  # OTTO(wake-word): verified offline detector, separate from daemon speech models.
+  # SHASEO(wake-word): verified offline detector, separate from daemon speech models.
   - from: ../expo-two-way-audio/models/wake-word
     to: wake-word
   # Preserve physical compiler inputs, including .d.ts files omitted from packaged node_modules.
@@ -80,10 +80,10 @@ linux:
   maintainer: "ShaNouhAr <https://github.com/ShaNouhAr>" # FORK(identity)
   vendor: "Shaseo"
   extraResources:
-    # OTTO(zoom-recorder): the native helper is built only on supported architectures.
+    # SHASEO(zoom-recorder): the native helper is built only on supported architectures.
     - from: resources/zoom-recorder/bin/${arch}
       to: zoom-recorder
-      filter: ["otto-zoom-recorder"]
+      filter: ["shaseo-zoom-recorder"]
     - from: bin/paseo
       to: bin/shaseo # FORK(identity)
     - from: assets/icon.png
@@ -113,10 +113,10 @@ win:
   artifactName: "Shaseo-Setup-${version}-${arch}.${ext}" # FORK(identity)
   icon: assets/icon.ico
   extraResources:
-    # OTTO(zoom-recorder): the native helper is built only on supported architectures.
+    # SHASEO(zoom-recorder): the native helper is built only on supported architectures.
     - from: resources/zoom-recorder/bin/${arch}
       to: zoom-recorder
-      filter: ["otto-zoom-recorder.exe"]
+      filter: ["shaseo-zoom-recorder.exe"]
     - from: bin/paseo.cmd
       to: bin/shaseo.cmd # FORK(identity)
   target:

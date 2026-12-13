@@ -1,5 +1,5 @@
 #!/usr/bin/env npx tsx
-// OTTO(identity): invoke Otto locally without downloading a CLI.
+// SHASEO(identity): invoke Shaseo locally without downloading a CLI.
 
 import assert from "node:assert";
 import { readFile, mkdtemp, rm } from "node:fs/promises";
@@ -30,7 +30,7 @@ try {
 
   console.log("Test 1: `paseo` runs blocking onboarding without implicit relay pairing");
   const onboard =
-    await $`PASEO_HOME=${paseoHome} PASEO_PAIRING_QR=0 npx --no-install otto`.nothrow();
+    await $`PASEO_HOME=${paseoHome} PASEO_PAIRING_QR=0 npx --no-install shaseo`.nothrow();
 
   assert.strictEqual(
     onboard.exitCode,
@@ -72,7 +72,7 @@ try {
   assert(enableRelay.stdout.includes("#offer="), "relay enable should produce a pairing offer");
 
   const noRelayOnboard =
-    await $`PASEO_HOME=${paseoHome} npx --no-install otto --no-relay`.nothrow();
+    await $`PASEO_HOME=${paseoHome} npx --no-install shaseo --no-relay`.nothrow();
   assert.strictEqual(
     noRelayOnboard.exitCode,
     0,

@@ -1,5 +1,5 @@
-import { useHostFeature } from "@/runtime/host-features"; // OTTO(workspace-lifecycle)
-import { useMoveChatMenuAction } from "@/otto/workspace-git/lifecycle-picker"; // OTTO(workspace-lifecycle)
+import { useHostFeature } from "@/runtime/host-features"; // SHASEO(workspace-lifecycle)
+import { useMoveChatMenuAction } from "@/shaseo/workspace-git/lifecycle-picker"; // SHASEO(workspace-lifecycle)
 import { useChatShareMenuAction } from "@/fork/chat-share/share-dialog"; // FORK(chat-share)
 import { workspaceTabSwitcherPopoverLayout } from "../workspace-tab-layout";
 import { memo, useCallback, useMemo, useRef, useState, type ReactElement } from "react";
@@ -258,8 +258,8 @@ function MobileWorkspaceTabOption({
     [t],
   );
   const menuTestIDBase = `workspace-tab-menu-${tab.tabId}`;
-  // COMPAT(ottoWorkspaceLifecycle): added v0.10.0; remove after 2027-05-20.
-  const canMoveChat = useHostFeature(normalizedServerId, "ottoWorkspaceLifecycle");
+  // COMPAT(shaseoWorkspaceLifecycle): added v0.10.0; remove after 2027-05-20.
+  const canMoveChat = useHostFeature(normalizedServerId, "shaseoWorkspaceLifecycle");
   const moveChat = useMoveChatMenuAction(
     normalizedServerId,
     normalizedWorkspaceId,
@@ -271,7 +271,7 @@ function MobileWorkspaceTabOption({
     tab.target.kind === "agent" ? tab.target.agentId : null,
   ); // FORK(chat-share)
   const menuEntries = buildWorkspaceTabMenuEntries({
-    onMoveChat: canMoveChat ? moveChat : undefined, // OTTO(workspace-lifecycle)
+    onMoveChat: canMoveChat ? moveChat : undefined, // SHASEO(workspace-lifecycle)
     onShareChat: shareChat, // FORK(chat-share)
     surface: "mobile",
     tab,

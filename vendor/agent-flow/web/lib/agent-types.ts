@@ -3,12 +3,12 @@
 
 export type AgentState = 'idle' | 'thinking' | 'tool_calling' | 'complete' | 'error' | 'paused' | 'waiting_permission'
 
-/** OTTO PATCH (OTTO-PATCHES.md): host-selectable silhouette for agent nodes.
+/** SHASEO PATCH (SHASEO-PATCHES.md): host-selectable silhouette for agent nodes.
  *  The whole node body (fill, glow ring, scanline clip, state ring, waiting
  *  ripples) follows one shape. `hexagon` is the historical default. */
 export type NodeShape = 'square' | 'hexagon' | 'octagon' | 'circle'
 
-/** OTTO PATCH (OTTO-PATCHES.md): how the main agent node reports context
+/** SHASEO PATCH (SHASEO-PATCHES.md): how the main agent node reports context
  *  occupancy. Upstream drew the ring AND the bar — the same number twice — so
  *  the host picks one. In `ring` mode the bar is dropped and its token label
  *  moves up into the bar's slot; in `bar` mode the ring is dropped. */
@@ -16,8 +16,8 @@ export type ContextDisplay = 'ring' | 'bar'
 
 // Context window composition — the key insight.
 //
-// OTTO PATCH (OTTO-PATCHES.md): was a fixed five-key struct
-// (systemPrompt/userMessages/toolResults/reasoning/subagentResults). Otto's
+// SHASEO PATCH (SHASEO-PATCHES.md): was a fixed five-key struct
+// (systemPrompt/userMessages/toolResults/reasoning/subagentResults). Shaseo's
 // authoritative source is the PROVIDER's own context accounting, whose category
 // list is open-ended display labels ("Messages", "MCP tools", "Memory files") and
 // differs per provider — a fixed enum could only render it by discarding or
@@ -38,18 +38,18 @@ export interface Agent {
   state: AgentState
   parentId: string | null
   tokensUsed: number
-  // OTTO PATCH (OTTO-PATCHES.md): honest lifetime token total for this agent's
+  // SHASEO PATCH (SHASEO-PATCHES.md): honest lifetime token total for this agent's
   // whole run, when the host reports one via context_update. tokensUsed is
   // context OCCUPANCY (drives the ring); totals/cost prefer this when present.
   cumulativeTokens?: number
-  // OTTO PATCH (OTTO-PATCHES.md): the REAL cost the host's provider reported
+  // SHASEO PATCH (SHASEO-PATCHES.md): the REAL cost the host's provider reported
   // for this agent's whole run, in USD. Absent means genuinely unpriceable (a
   // local model, an OpenAI-compatible endpoint with no pricing) — in which case
   // every cost surface shows nothing rather than deriving a figure from a $/M
   // rate table, which is what used to make the numbers untrustworthy.
   costUsd?: number
   tokensMax: number
-  /** OTTO PATCH: false means the provider has not reported context occupancy. */
+  /** SHASEO PATCH: false means the provider has not reported context occupancy. */
   contextKnown?: boolean
   contextBreakdown: ContextBreakdown
   toolCalls: number
@@ -66,7 +66,7 @@ export interface Agent {
   /** Model ID last reported for this agent (agent_spawn / model_detected).
    *  Drives context-window sizing and the per-family cost rate. */
   model?: string
-  /** OTTO PATCH (OTTO-PATCHES.md): the two identity colors of the Agent
+  /** SHASEO PATCH (SHASEO-PATCHES.md): the two identity colors of the Agent
    *  Personality this node was spawned from (the host's spinner glowA/glowB
    *  pair). When present, the node's `idle` state renders in these colors
    *  MUTED and its `thinking` state renders them VIVID, instead of the theme's
@@ -104,7 +104,7 @@ export interface MessageBubble {
 // Rich tool call with actual content
 export interface ToolCallNode {
   id: string
-  /** OTTO PATCH: stable provider-neutral call identity when the host supplies it. */
+  /** SHASEO PATCH: stable provider-neutral call identity when the host supplies it. */
   callId?: string
   agentId: string
   toolName: string
@@ -121,7 +121,7 @@ export interface ToolCallNode {
   opacity: number
 }
 
-/** OTTO PATCH (OTTO-PATCHES.md): failures survive the brief canvas tool-card
+/** SHASEO PATCH (SHASEO-PATCHES.md): failures survive the brief canvas tool-card
  * lifetime so the user can inspect them after the graph settles. */
 export interface FailedToolCall {
   id: string
@@ -166,7 +166,7 @@ export interface FileAttention {
   reads: number
   edits: number
   totalTokens: number   // how much context this file consumed
-  tokensKnown?: boolean // OTTO PATCH: absent per-file usage is not a measured zero
+  tokensKnown?: boolean // SHASEO PATCH: absent per-file usage is not a measured zero
   lastAccessed: number
   agents: string[]      // which agents touched this file
 }
@@ -222,7 +222,7 @@ export interface SimulationEvent {
   time: number
   type:
     | 'agent_spawn'
-    // OTTO PATCH (OTTO-PATCHES.md): relabel a node's display name in place
+    // SHASEO PATCH (SHASEO-PATCHES.md): relabel a node's display name in place
     // (e.g. the chat auto-title writer rewrites the root chat title after
     // spawn) without re-keying it — the map key / edge id stays the spawn name.
     | 'agent_rename'
@@ -239,7 +239,7 @@ export interface SimulationEvent {
     | 'permission_requested'
   payload: Record<string, unknown>
   sessionId?: string
-  /** OTTO PATCH (OTTO-PATCHES.md): set on backfilled history the user did not
+  /** SHASEO PATCH (SHASEO-PATCHES.md): set on backfilled history the user did not
    *  watch happen live (the host's attach / visibility-regain reset+replay).
    *  The simulation applies a hydrate-flagged batch to the settled end state
    *  instead of animating each event. Absent = a live event, animated. */
@@ -253,11 +253,11 @@ export interface DepthParticle {
   brightness: number
   speed: number
   depth: number
-  // OTTO PATCH (see OTTO-PATCHES.md): true for the far star layer — smaller,
+  // SHASEO PATCH (see SHASEO-PATCHES.md): true for the far star layer — smaller,
   // denser, slightly brighter stars that parallax-scroll slower than the near
   // layer. Absent/false = the historical near layer.
   far?: boolean
-  // OTTO PATCH (see OTTO-PATCHES.md): per-star twinkle — a random phase offset
+  // SHASEO PATCH (see SHASEO-PATCHES.md): per-star twinkle — a random phase offset
   // and angular speed so each star's brightness oscillates independently over
   // time. Absent = no twinkle (historical steady stars).
   twinklePhase?: number
@@ -310,7 +310,7 @@ export const ANIM = {
   dragLerp: 0.25,
   autoFitLerp: 0.06,
   dragThresholdPx: 5,
-  // OTTO: 120 -> 56. This is added to BOTH sides of each axis, so 120 meant a
+  // SHASEO: 120 -> 56. This is added to BOTH sides of each axis, so 120 meant a
   // fixed 240px of empty margin around the graph before fitting — on a small
   // graph that was most of the frame, and the nodes came out tiny.
   viewportPadding: 56,

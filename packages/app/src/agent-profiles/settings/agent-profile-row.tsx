@@ -86,7 +86,7 @@ const HIDDEN_FROM_ASSISTIVE_TECH = {
 export interface AgentProfileRowProps {
   serverId: string;
   profile: AgentProfile;
-  lessonCount?: number; // OTTO(profile-memory)
+  lessonCount?: number; // SHASEO(profile-memory)
   entries: readonly ProviderSnapshotEntry[] | undefined;
   isFirst: boolean;
   isLast: boolean;
@@ -104,7 +104,7 @@ export interface AgentProfileRowProps {
   onMoveToTop: (id: string) => void;
 }
 
-// OTTO(profile-memory): appends the stored lesson count to a summary line.
+// SHASEO(profile-memory): appends the stored lesson count to a summary line.
 function withLessonCount(labels: readonly string[], lessonCount: number | undefined): string[] {
   if (!lessonCount) return [...labels];
   return [...labels, lessonCount === 1 ? "1 lesson" : lessonCount + " lessons"];
@@ -368,7 +368,7 @@ export function AgentProfileRow({
       }),
     [entries, formatFeatureCount, profile, systemPromptLabel],
   );
-  // OTTO(profile-memory): the roster shows how many lessons each Profile remembers.
+  // SHASEO(profile-memory): the roster shows how many lessons each Profile remembers.
   const fullSummary = useMemo(
     () =>
       withLessonCount(

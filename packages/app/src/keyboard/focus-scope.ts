@@ -63,13 +63,13 @@ export function resolveKeyboardFocusScope(input: {
   ) {
     return "message-input";
   }
-  // OTTO(editor): only the source content, never a toolbar/search input.
+  // SHASEO(editor): only the source content, never a toolbar/search input.
   if (!commandCenterOpen) {
     const editor = candidates
       .find((element) => element.closest(".cm-content"))
-      ?.closest("[data-otto-editor-language]");
+      ?.closest("[data-shaseo-editor-language]");
     if (editor)
-      return editor.getAttribute("data-otto-editor-language") === "markdown"
+      return editor.getAttribute("data-shaseo-editor-language") === "markdown"
         ? "markdown-editor"
         : "code-editor";
   }

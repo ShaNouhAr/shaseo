@@ -8,18 +8,18 @@ import { formatCost } from "./canvas/draw-cost"
 
 // ─── Top Bar ────────────────────────────────────────────────────────────────
 
-// OTTO PATCH (see OTTO-PATCHES.md): the session-tab column and every control
+// SHASEO PATCH (see SHASEO-PATCHES.md): the session-tab column and every control
 // button (Files/Cost/Audio/eye AND the Timeline toggle) were pulled OUT of the
-// HUD and into the native Otto toolbar above the visualizer tab (packages/app/
+// HUD and into the native Shaseo toolbar above the visualizer tab (packages/app/
 // src/panels/visualizer-toolbar.tsx). All that remains here is the top-right
 // stats readout — still hidden by the HUD-eye like the rest of the HUD.
 export interface TopBarProps {
   agentCount: number
   totalTokens: number
-  /** OTTO PATCH: unreported usage must not appear as a measured zero. */
+  /** SHASEO PATCH: unreported usage must not appear as a measured zero. */
   tokensKnown?: boolean
   tokensPartial?: boolean
-  /** OTTO PATCH (OTTO-PATCHES.md): the graph's REAL cost — Σ of the per-agent
+  /** SHASEO PATCH (SHASEO-PATCHES.md): the graph's REAL cost — Σ of the per-agent
    * costs the host's provider reported — or null when nothing here can be
    * priced, in which case no dollar figure is shown at all. `partial` when only
    * some agents were priced, so the number renders as a floor. This replaced
@@ -27,7 +27,7 @@ export interface TopBarProps {
    * compounding multipliers (stale rate, no cache discount, wrong provider). */
   totalCostUsd?: number | null
   costIsPartial?: boolean
-  /** OTTO PATCH (OTTO-PATCHES.md): compact ("mini") layout for the PIP surface
+  /** SHASEO PATCH (SHASEO-PATCHES.md): compact ("mini") layout for the PIP surface
    * — see the split-corner note below. */
   compact?: boolean
 }
@@ -55,7 +55,7 @@ export const TopBar = memo(function TopBar({
     </span>
   )
 
-  // OTTO PATCH (OTTO-PATCHES.md): in the PIP ("mini") surface the readout is
+  // SHASEO PATCH (SHASEO-PATCHES.md): in the PIP ("mini") surface the readout is
   // split across both top corners instead of stacked in one right-hand block.
   // A ~240px-wide viewport makes the single block wrap onto two lines, which
   // eats the top of the graph; agent count pinned left + tokens pinned right

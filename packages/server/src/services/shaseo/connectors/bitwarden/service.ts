@@ -1,10 +1,10 @@
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
-import { bitwardenAction } from "@getpaseo/plugin/otto/connectors";
+import { bitwardenAction } from "@getpaseo/plugin/shaseo/connectors";
 import type { PaseoToolDefinition } from "../../../../server/agent/tools/types.js";
-import type { IntegrationAuthorizationSecrets } from "../../../otto/integrations/authorization-secrets.js";
-import { connectorToolName } from "../../../otto/connectors/tool-name.js";
-import { ConnectorError } from "../../../otto/connectors/configuration.js";
+import type { IntegrationAuthorizationSecrets } from "../../../shaseo/integrations/authorization-secrets.js";
+import { connectorToolName } from "../../../shaseo/connectors/tool-name.js";
+import { ConnectorError } from "../../../shaseo/connectors/configuration.js";
 import { Items, ops, type Operation } from "./items.js";
 import { type Runner, serverUrl } from "./cli.js";
 const scope = { integrationId: "shaseo-bitwarden", connectionId: "personal" };

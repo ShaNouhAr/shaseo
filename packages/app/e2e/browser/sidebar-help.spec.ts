@@ -1,4 +1,4 @@
-// OTTO(identity): help menus link to Otto and show its product version.
+// SHASEO(identity): help menus link to Shaseo and show its product version.
 import { expect, test, type Page } from "../support/fixtures";
 import { gotoAppShell, openSettings } from "../support/helpers/app";
 import { openSettingsSection } from "../support/helpers/settings";

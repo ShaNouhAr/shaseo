@@ -23,7 +23,7 @@ export interface WorkerTerminalInfo {
 }
 
 export interface WorkerCreateTerminalOptions {
-  ottoPreferences?: import("@getpaseo/plugin/otto/terminal").TerminalPreferences; // OTTO(terminal)
+  shaseoPreferences?: import("@getpaseo/plugin/shaseo/terminal").TerminalPreferences; // SHASEO(terminal)
   id?: string;
   cwd: string;
   workspaceId?: string;

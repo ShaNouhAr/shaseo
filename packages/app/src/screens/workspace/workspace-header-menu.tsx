@@ -35,7 +35,7 @@ import {
 } from "@getpaseo/protocol/terminal-profiles";
 import { buildSettingsHostSectionRoute } from "@/utils/host-routes";
 import type { Theme } from "@/styles/theme";
-import { VisualizerWorkspaceMenuItems } from "@/otto/visualizer/workspace-button"; // OTTO(visualizer): compact uses the same actions in its existing workspace menu.
+import { VisualizerWorkspaceMenuItems } from "@/shaseo/visualizer/workspace-button"; // SHASEO(visualizer): compact uses the same actions in its existing workspace menu.
 import {
   useWorkspaceScriptsMenuPages,
   type UseWorkspaceScriptsMenuPagesInput,
@@ -369,7 +369,7 @@ export function WorkspaceHeaderMenuMobile({
         {scriptsMenu.trigger}
         {pluginMenu.rows}
         {pluginMenu.rows.length > 0 ? <DropdownMenuSeparator /> : null}
-        {/* OTTO(visualizer) */}
+        {/* SHASEO(visualizer) */}
         <DropdownMenuLabel>Visualizer</DropdownMenuLabel>
         <VisualizerWorkspaceMenuItems
           serverId={normalizedServerId}

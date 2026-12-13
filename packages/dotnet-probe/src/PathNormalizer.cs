@@ -1,4 +1,4 @@
-namespace Otto.DotnetProbe;
+namespace Shaseo.DotnetProbe;
 
 /// <summary>
 /// Every path that leaves this process goes through here.

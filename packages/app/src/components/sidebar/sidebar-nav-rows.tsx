@@ -2,8 +2,8 @@ import { router } from "expo-router";
 import { useCallback, useMemo, useRef } from "react";
 import { View, type StyleProp, type ViewStyle } from "react-native";
 import { PluginSidebarItem } from "@/plugins/sidebar-items";
-// OTTO(sidebar-navigation): plugin shortcuts keep the two-column grid; FORK(sidebar-grid) drops empty cells.
-import { SidebarShortcutGrid } from "@/otto/sidebar/shortcut-grid";
+// SHASEO(sidebar-navigation): plugin shortcuts keep the two-column grid; FORK(sidebar-grid) drops empty cells.
+import { SidebarShortcutGrid } from "@/shaseo/sidebar/shortcut-grid";
 import { canCreateWorktreeForProjectKind } from "@/projects/host-projects";
 import { selectHostFeature } from "@/runtime/host-features";
 import { shownSidebarItems, useSidebarArrangement } from "@/sidebar-nav";

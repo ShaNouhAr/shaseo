@@ -1,6 +1,6 @@
 using Microsoft.Build.Evaluation;
 
-namespace Otto.DotnetProbe;
+namespace Shaseo.DotnetProbe;
 
 /// <summary>
 /// Per-project MSBuild <b>evaluation</b> against one warm <see cref="ProjectCollection"/>.

@@ -88,7 +88,7 @@ export interface TerminalManager {
     cols?: number;
     activityToken?: string;
     activityUrl?: string | null;
-    ottoPreferences?: import("@getpaseo/plugin/otto/terminal").TerminalPreferences; // OTTO(terminal)
+    shaseoPreferences?: import("@getpaseo/plugin/shaseo/terminal").TerminalPreferences; // SHASEO(terminal)
     baseEnv?: Record<string, string>;
     paseoCliPath?: string | null;
   }): Promise<TerminalSession>;
@@ -122,7 +122,7 @@ export interface TerminalManager {
 }
 
 export interface TerminalManagerOptions {
-  getOttoPreferences?: () => import("@getpaseo/plugin/otto/terminal").TerminalPreferences; // OTTO(terminal)
+  getShaseoPreferences?: () => import("@getpaseo/plugin/shaseo/terminal").TerminalPreferences; // SHASEO(terminal)
   getTerminalActivityUrl?: () => string | null;
 }
 
@@ -361,7 +361,7 @@ export function createTerminalManager(
       cols?: number;
       activityToken?: string;
       activityUrl?: string | null;
-      ottoPreferences?: import("@getpaseo/plugin/otto/terminal").TerminalPreferences; // OTTO(terminal)
+      shaseoPreferences?: import("@getpaseo/plugin/shaseo/terminal").TerminalPreferences; // SHASEO(terminal)
       baseEnv?: Record<string, string>;
       paseoCliPath?: string | null;
     }): Promise<LocalTerminalSession> {
@@ -402,7 +402,7 @@ export function createTerminalManager(
             ...(options.baseEnv ? { baseEnv: options.baseEnv } : {}),
             ...(options.paseoCliPath === undefined ? {} : { paseoCliPath: options.paseoCliPath }),
             activityEnv,
-            ottoPreferences: options.ottoPreferences ?? managerOptions.getOttoPreferences?.(), // OTTO(terminal)
+            shaseoPreferences: options.shaseoPreferences ?? managerOptions.getShaseoPreferences?.(), // SHASEO(terminal)
           }),
         );
       } catch (error) {

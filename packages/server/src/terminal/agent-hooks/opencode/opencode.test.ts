@@ -1,4 +1,4 @@
-// OTTO(identity): hooks invoke the installed Otto CLI.
+// SHASEO(identity): hooks invoke the installed Shaseo CLI.
 import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";

@@ -10,7 +10,7 @@ interface HostNavigationOwner {
   openWorkspace(input: NavigateToWorkspaceInput): string;
   resolveWorkspace(input: { serverId: string; workspaceId: string }): string | null;
   createBrowser(input: { initialUrl: string }): { browserId: string };
-  // OTTO(kanban): the app owns the canonical route; plugins supply identities only.
+  // SHASEO(kanban): the app owns the canonical route; plugins supply identities only.
   openProjectSettings(input: { serverId: string; projectId: string }): void;
   focusHost(serverId: string): void;
 }

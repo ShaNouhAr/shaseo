@@ -1,12 +1,12 @@
 import type { AudioCaptureStartFailure } from "@/audio";
 import { i18n } from "@/i18n/i18next";
-import type { WakeDictationStart } from "@/otto/speech/wake/dictation-session"; // OTTO(wake-word)
+import type { WakeDictationStart } from "@/shaseo/speech/wake/dictation-session"; // SHASEO(wake-word)
 
 export type DictationStatus = "idle" | "recording" | "paused" | "uploading" | "failed";
 
 export interface UseDictationOptions {
-  ottoOnPcmSegment?: (pcm: string) => void; // OTTO(wake-word): active-command silence only; idle detector audio stays native.
-  ottoOnCaptureEnd?: () => void; // OTTO(wake-word): revoke the automatic clock before an explicit confirm/cancel.
+  shaseoOnPcmSegment?: (pcm: string) => void; // SHASEO(wake-word): active-command silence only; idle detector audio stays native.
+  shaseoOnCaptureEnd?: () => void; // SHASEO(wake-word): revoke the automatic clock before an explicit confirm/cancel.
   client: import("@getpaseo/client/internal/daemon-client").DaemonClient | null;
   onTranscript: (text: string, meta: { requestId: string }) => void;
   onPartialTranscript?: (text: string, meta: { requestId: string }) => void;
@@ -28,7 +28,7 @@ export interface UseDictationResult {
   startError: AudioCaptureStartFailure | null;
   clearStartError: () => void;
   status: DictationStatus;
-  startDictation: (initial?: WakeDictationStart) => Promise<void>; // OTTO(wake-word): bounded post-detection command handoff.
+  startDictation: (initial?: WakeDictationStart) => Promise<void>; // SHASEO(wake-word): bounded post-detection command handoff.
   cancelDictation: () => Promise<void>;
   confirmDictation: () => Promise<void>;
   retryFailedDictation: () => Promise<void>;

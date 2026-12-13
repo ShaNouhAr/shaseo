@@ -1,4 +1,4 @@
-// OTTO(identity): expect Otto-facing product text.
+// SHASEO(identity): expect Shaseo-facing product text.
 import { AgentRunState, ForegroundPromptStart } from "./agent-run-state.js";
 import {
   createFinishSubscriptions,
@@ -1425,7 +1425,7 @@ describe("browser MCP tools", () => {
     expect(response.content).toEqual([
       {
         type: "text",
-        text: "This browser tool needs a workspace. Start the agent from an Shaseo workspace before calling browser_new_tab or browser_list_tabs.",
+        text: "This browser tool needs a workspace. Start the agent from a Shaseo workspace before calling browser_new_tab or browser_list_tabs.",
       },
     ]);
     expect(response.structuredContent).toEqual({
@@ -1433,7 +1433,7 @@ describe("browser MCP tools", () => {
       error: {
         code: "browser_denied",
         message:
-          "This browser tool needs a workspace. Start the agent from an Shaseo workspace before calling browser_new_tab or browser_list_tabs.",
+          "This browser tool needs a workspace. Start the agent from a Shaseo workspace before calling browser_new_tab or browser_list_tabs.",
         retryable: false,
       },
       context: { agentId: "agent-1", cwd: REPO_CWD },
@@ -7203,7 +7203,7 @@ describe("heartbeat ownership MCP tools", () => {
 
     await registeredTool(server, "delete_heartbeat").handler({ id: heartbeat.id });
 
-    expect(deleteSchedule).toHaveBeenCalledWith(heartbeat.id, { legacyOnly: true }); // OTTO(schedules): retain caller checks and queued legacy-target authority.
+    expect(deleteSchedule).toHaveBeenCalledWith(heartbeat.id, { legacyOnly: true }); // SHASEO(schedules): retain caller checks and queued legacy-target authority.
   });
 
   it("rejects another agent's heartbeat", async () => {
@@ -7860,7 +7860,7 @@ describe("agent profile listing MCP tool", () => {
           options: { fast_mode: true },
           systemPrompt: "Focus on layout, accessibility, and design tokens.",
           notes: "Use for UI work: components, layout, design tokens. Not for backend.",
-          // OTTO(agent-teams): existing Profiles with no assigned roles expose an empty role list.
+          // SHASEO(agent-teams): existing Profiles with no assigned roles expose an empty role list.
           roles: [],
         },
       ],

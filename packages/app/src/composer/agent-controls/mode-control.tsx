@@ -18,7 +18,7 @@ import { AgentControlTrigger } from "@/composer/agent-controls/control";
 import { setLiveAgentMode } from "@/composer/agent-mutations";
 import { useSessionStore } from "@/stores/session-store";
 import { useProvidersSnapshot } from "@/hooks/use-providers-snapshot";
-import { useLiveChatPreferences } from "@/otto/agent-profiles/live-preferences"; // OTTO(agent-teams)
+import { useLiveChatPreferences } from "@/shaseo/agent-profiles/live-preferences"; // SHASEO(agent-teams)
 import { mergeProviderPreferences } from "@/hooks/use-form-preferences";
 import { resolveProviderDefinition } from "@/utils/provider-definitions";
 import { useToast } from "@/contexts/toast-context";

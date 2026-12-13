@@ -1,11 +1,11 @@
 = Audit Architecture
-:description: How Otto measures, records, and proves the cost of using it - provider-agnostic token accounting, the ledger, and sub-agent roll-up.
+:description: How Shaseo measures, records, and proves the cost of using it - provider-agnostic token accounting, the ledger, and sub-agent roll-up.
 
-Otto's accounting exists to make one promise checkable: *the user can always see what
-Otto cost them, and every number shown can be traced to a real measurement.* It is
+Shaseo's accounting exists to make one promise checkable: *the user can always see what
+Shaseo cost them, and every number shown can be traced to a real measurement.* It is
 accounting, not a dashboard - no roll-ups that invent precision, no estimates dressed
 as facts, and an *honest blank* wherever a number can't be had for real. It is also
-deliberately not telemetry: everything below stays in `$OTTO_HOME`, is never reported
+deliberately not telemetry: everything below stays in `$SHASEO_HOME`, is never reported
 anywhere, and exists for the user's own audit.
 
 *Read first:* `docs/subagent-accounting.md` (the adapter guide),
@@ -17,7 +17,7 @@ anywhere, and exists for the user's own audit.
   itemized ledger, daemon-wide activity counters, per-personality counts, and the
   RPCs/UI that surface them.
 * *Outside:* provider billing truth (each provider's API is the authority on what was
-  charged; Otto records what providers report and prices only where it genuinely
+  charged; Shaseo records what providers report and prices only where it genuinely
   knows the price), quota/plan limits (the quota-fetcher service reads them, it does
   not account for them), and any network reporting (none exists, by design).
 
@@ -116,12 +116,12 @@ is diagnostic only - the residual keeps the books balanced regardless.
 
 Two kinds of sub-agent, two accounting treatments:
 
-* *Attended* sub-agents - real Otto agents spawned via the native `create_agent`
+* *Attended* sub-agents - real Shaseo agents spawned via the native `create_agent`
   tools (how orchestrating personalities and teams delegate). They get their own
   turn completions through the normal path; no special accounting exists or is
   needed. Runs started by the orchestration engine additionally bump
   `runsOrchestrated`.
-* *Observed* sub-agents - provider-managed workers with no Otto agent of their own
+* *Observed* sub-agents - provider-managed workers with no Shaseo agent of their own
   (Claude `Task` fan-out, workflow-internal agents). These ride the observed-subagent
   event stream and the contract above. Claude's two worked paths: live sidechain
   frames (tagged with the parent tool-use id) feed the accumulator directly;
@@ -194,7 +194,7 @@ behind the `activityStats` capability flag.
 8. *Additive schema only.* Counters are individually optional leaves; adding or
    retiring one is never a migration or a wire break.
 9. *Reset is atomic across both sinks* and capability-gated.
-10. *Nothing leaves the machine.* The audit trail lives in `$OTTO_HOME`
+10. *Nothing leaves the machine.* The audit trail lives in `$SHASEO_HOME`
     (`activity-stats.json`, `usage-log.json`, `stats/personality-usage.json`) and is
     served only over the daemon's own authenticated RPCs.
 

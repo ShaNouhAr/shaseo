@@ -50,8 +50,8 @@ async function playEncodedAudio(
     if (file.exists) file.delete();
   }
 }
-import { speechBackgroundPlayer } from "@/otto/speech/native-background"; // OTTO(speech)
-import { startNativeCapture } from "@/otto/speech/wake/native-capture"; // OTTO(wake-word)
+import { speechBackgroundPlayer } from "@/shaseo/speech/native-background"; // SHASEO(speech)
+import { startNativeCapture } from "@/shaseo/speech/wake/native-capture"; // SHASEO(wake-word)
 
 export function createAudioEngine(
   callbacks: AudioEngineCallbacks,

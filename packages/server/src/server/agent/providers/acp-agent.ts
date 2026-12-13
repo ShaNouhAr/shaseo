@@ -17,7 +17,7 @@ import { Readable, Writable } from "node:stream";
 import { setImmediate } from "node:timers/promises";
 
 import type { ProviderCatalogRefreshMode } from "@getpaseo/plugin/server/provider";
-import { OTTO_PRODUCT_NAME } from "@getpaseo/protocol/otto/identity"; // OTTO(identity)
+import { SHASEO_PRODUCT_NAME } from "@getpaseo/protocol/shaseo/identity"; // SHASEO(identity)
 import { resolveDaemonVersion } from "../../daemon-version.js";
 import { terminateWithTreeKill } from "../../../utils/tree-kill.js";
 import type { ProcessTerminator } from "../../../utils/tree-kill.js";
@@ -1058,9 +1058,9 @@ let cachedAcpClientInfo: { name: string; title: string; version: string } | null
 function resolveAcpClientInfo(): { name: string; title: string; version: string } {
   if (!cachedAcpClientInfo) {
     cachedAcpClientInfo = {
-      // OTTO(identity)
-      name: OTTO_PRODUCT_NAME.toLowerCase(),
-      title: OTTO_PRODUCT_NAME,
+      // SHASEO(identity)
+      name: SHASEO_PRODUCT_NAME.toLowerCase(),
+      title: SHASEO_PRODUCT_NAME,
       version: resolveDaemonVersion(import.meta.url),
     };
   }

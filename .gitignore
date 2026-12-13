@@ -100,10 +100,10 @@ app.json
 # Project-local Serena configuration and memories.
 .serena/
 
-# OTTO(scratch): scratch space for agent jobs
+# SHASEO(scratch): scratch space for agent jobs
 .tmp*/
 
-# OTTO(editor): .NET solution sidecar build outputs.
+# SHASEO(editor): .NET solution sidecar build outputs.
 packages/dotnet-probe/obj/
 packages/dotnet-probe/bin/
 !packages/app/gpui/app.json

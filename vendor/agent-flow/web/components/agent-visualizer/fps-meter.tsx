@@ -5,7 +5,7 @@ import { Z } from '@/lib/agent-types'
 import { COLORS } from '@/lib/colors'
 import { isRenderPaused, onRenderResume } from '@/lib/render-gate'
 
-// OTTO PATCH (see OTTO-PATCHES.md): host-toggleable on-screen FPS meter.
+// SHASEO PATCH (see SHASEO-PATCHES.md): host-toggleable on-screen FPS meter.
 // Counts the page's own requestAnimationFrame ticks — the same clock the canvas
 // draw loop rides — so the number reflects real render throughput. Themed with
 // the HUD holo palette (matches the top-bar toggle chrome) and pinned to the

@@ -6,7 +6,7 @@ order: 50
 category: TypeScript SDK
 ---
 
-<!-- OTTO(website): retain Shaseo public site and manual content. -->
+<!-- SHASEO(website): retain Shaseo public site and manual content. -->
 
 # TypeScript SDK
 
@@ -35,9 +35,9 @@ It listens on `ws://127.0.0.1:6868/ws`.
 ## Run an agent
 
 ```ts
-import { createOttoClient } from "@shaseo/client";
+import { createShaseoClient } from "@shaseo/client";
 
-const client = createOttoClient({ url: "ws://127.0.0.1:6868/ws" });
+const client = createShaseoClient({ url: "ws://127.0.0.1:6868/ws" });
 await client.connect();
 
 const agent = await client.agents.create({

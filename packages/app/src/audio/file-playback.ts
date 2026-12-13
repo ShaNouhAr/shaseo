@@ -1,7 +1,7 @@
-import { SpeechFileWatchdog, completeFilePlayback } from "@/otto/speech/file-watchdog"; // OTTO(speech): system pause/resume shares the existing file player.
+import { SpeechFileWatchdog, completeFilePlayback } from "@/shaseo/speech/file-watchdog"; // SHASEO(speech): system pause/resume shares the existing file player.
 export interface FilePlaybackStatus {
-  playing?: boolean; // OTTO(speech)
-  currentTime?: number; // OTTO(speech)
+  playing?: boolean; // SHASEO(speech)
+  currentTime?: number; // SHASEO(speech)
   playbackState: string;
   isLoaded: boolean;
   didJustFinish: boolean;
@@ -23,17 +23,17 @@ export function playFile(player: FilePlayer, signal: AbortSignal): Promise<numbe
     let settled = false;
     // expo-audio 1.x does not report Android decoder errors. A local file that
     // never becomes loaded must still release its queue slot and temporary file.
-    const watchdog = new SpeechFileWatchdog((error) => finish(error)); // OTTO(speech)
+    const watchdog = new SpeechFileWatchdog((error) => finish(error)); // SHASEO(speech)
     const finish = (error?: unknown, duration = 0) => {
       if (settled) return;
       settled = true;
-      watchdog.close(); // OTTO(speech)
+      watchdog.close(); // SHASEO(speech)
       signal.removeEventListener("abort", abort);
       const failure = completeFilePlayback(
         error,
         () => subscription.remove(),
         () => player.remove(),
-      ); // OTTO(speech): cleanup cannot leave the queue promise pending.
+      ); // SHASEO(speech): cleanup cannot leave the queue promise pending.
       if (failure) reject(failure);
       else resolve(duration);
     };
@@ -43,9 +43,9 @@ export function playFile(player: FilePlayer, signal: AbortSignal): Promise<numbe
         finish(new Error("Audio file could not be decoded"));
       } else if (status.didJustFinish) {
         finish(undefined, status.duration);
-      } else watchdog.update(status); // OTTO(speech)
+      } else watchdog.update(status); // SHASEO(speech)
     });
-    watchdog.start(); // OTTO(speech)
+    watchdog.start(); // SHASEO(speech)
     signal.addEventListener("abort", abort, { once: true });
     if (signal.aborted) abort();
     else {

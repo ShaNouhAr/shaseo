@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-// OTTO(identity): inspect the lock shared with Otto's server and CLI.
-import { OTTO_DAEMON_PID_FILENAME } from "@getpaseo/protocol/otto/identity";
+// SHASEO(identity): inspect the lock shared with Shaseo's server and CLI.
+import { SHASEO_DAEMON_PID_FILENAME } from "@getpaseo/protocol/shaseo/identity";
 import { app, ipcMain, powerMonitor } from "electron";
 import log from "electron-log/main";
 import {
@@ -145,8 +145,8 @@ export function isDesktopManagedDaemonRunningSync(): boolean {
   if (!ownedLaunch) return false;
   try {
     const lock = JSON.parse(
-      readFileSync(path.join(ownedLaunch.home, OTTO_DAEMON_PID_FILENAME), "utf8"),
-    ); // OTTO(identity)
+      readFileSync(path.join(ownedLaunch.home, SHASEO_DAEMON_PID_FILENAME), "utf8"),
+    ); // SHASEO(identity)
     return isSameDaemonInstance(lock, ownedLaunch.instance) && isProcessRunning(lock.pid);
   } catch {
     return false;

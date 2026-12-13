@@ -1,6 +1,6 @@
 #!/usr/bin/env npx tsx
-// OTTO(identity): restart hints use the Otto command.
-// OTTO(identity): fixtures use Otto's daemon lock filename.
+// SHASEO(identity): restart hints use the Shaseo command.
+// SHASEO(identity): fixtures use Shaseo's daemon lock filename.
 
 /**
  * Phase 2: Daemon Command Tests

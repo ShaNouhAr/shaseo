@@ -163,7 +163,7 @@ export function syncReleaseNotes(argv = process.argv.slice(2), deps = {}) {
     "--repo",
     args.repo,
     "--title",
-    `Shaseo ${targetTag}`, // OTTO(release): Shaseo's release title
+    `Shaseo ${targetTag}`, // SHASEO(release): Shaseo's release title
     "--notes-file",
     notesPath,
     "--verify-tag",

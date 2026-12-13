@@ -185,8 +185,8 @@ export class CreateAgentLifecycleDispatch {
       worktreesRoot: this.dependencies.worktreesRoot,
     });
     if (!ownership.allowed) {
-      // OTTO(identity)
-      throw new Error("Auto-created worktree is not an Shaseo-owned worktree");
+      // SHASEO(identity)
+      throw new Error("Auto-created worktree is not a Shaseo-owned worktree");
     }
 
     await archiveByScope(

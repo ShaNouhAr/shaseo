@@ -1,4 +1,4 @@
-// OTTO(architectural-views): carry the pinned offline renderer into every daemon package.
+// SHASEO(architectural-views): carry the pinned offline renderer into every daemon package.
 import { cp, mkdir, readFile, lstat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -7,7 +7,7 @@ const root = fileURLToPath(new URL("../../../", import.meta.url));
 const source = path.join(root, "vendor", "archify", "archify");
 const destination = path.join(
   root,
-  "packages/server/dist/server/server/otto/architectural-views/vendor/archify",
+  "packages/server/dist/server/server/shaseo/architectural-views/vendor/archify",
 );
 const relative = path.relative(path.join(root, "packages/server/dist"), destination);
 if (!relative || relative.startsWith("..") || path.isAbsolute(relative))
@@ -38,7 +38,7 @@ for (const entry of [
   await cp(input, path.join(destination, entry), { recursive: true });
 }
 await cp(
-  path.join(root, "vendor/archify/OTTO-PATCHES.md"),
-  path.join(destination, "OTTO-PATCHES.md"),
+  path.join(root, "vendor/archify/SHASEO-PATCHES.md"),
+  path.join(destination, "SHASEO-PATCHES.md"),
 );
 console.log("Pinned offline Archify renderer materialized in server dist");

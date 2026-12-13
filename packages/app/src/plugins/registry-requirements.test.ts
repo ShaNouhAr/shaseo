@@ -1,10 +1,10 @@
 import { getPluginClientApi } from "./client-state/api";
-// OTTO(identity): expectations follow the visible Otto command and documentation.
+// SHASEO(identity): expectations follow the visible Shaseo command and documentation.
 import { createPluginHosts } from "./hosts";
 import { afterEach, expect, it } from "vitest";
 import { DaemonClient } from "@getpaseo/client/internal/daemon-client";
 import { PluginRegistry } from "./registry";
-import { OTTO_DOCS_URL } from "@getpaseo/protocol/otto/identity";
+import { SHASEO_DOCS_URL } from "@getpaseo/protocol/shaseo/identity";
 
 const audio = { play: async () => 0 };
 
@@ -87,7 +87,7 @@ it("rejects catalogs without requirements from pre-0.8 daemons", () => {
   result.installCatalog("host", [{ id: "example", clientBundle }], { client, audio });
   expect(starts()).toBe(0);
   expect(result.getEvaluationError("host", "example")).toContain(
-    `${OTTO_DOCS_URL}/plugins/migration.md`,
+    `${SHASEO_DOCS_URL}/plugins/migration.md`,
   );
 });
 

@@ -17,7 +17,7 @@ export function truncateText(ctx: CanvasRenderingContext2D, text: string, maxWid
 export function drawTetherLine(ctx: CanvasRenderingContext2D, agent: Agent, transform: { x: number; y: number; scale: number }, canvasW: number, canvasH: number) {
   const r = agent.isMain ? NODE.radiusMain : NODE.radiusSub
 
-  // OTTO PATCH (OTTO-PATCHES.md): the detail card now pins middle-RIGHT
+  // SHASEO PATCH (SHASEO-PATCHES.md): the detail card now pins middle-RIGHT
   // (agent-detail-card.tsx), so the tether ends at the card's LEFT edge —
   // canvasW - margin - width — at its vertical center (the card is anchored so
   // its nominal center sits at canvasH/2, i.e. screenTop + height/2).
@@ -84,7 +84,7 @@ function tracePolygon(
   ctx.closePath()
 }
 
-/** OTTO PATCH (OTTO-PATCHES.md): trace the host-selected node silhouette
+/** SHASEO PATCH (SHASEO-PATCHES.md): trace the host-selected node silhouette
  *  centered at (x, y). `radius` is the circumradius (vertex/edge distance),
  *  matching `drawHexagon` so every shape occupies the same node slot.
  *  Rotations are chosen for the conventional upright look: square axis-aligned,

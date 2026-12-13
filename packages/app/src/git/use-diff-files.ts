@@ -16,7 +16,7 @@ export interface CommitDiffFilesContext {
   cwd: string;
   sha: string;
   enabled?: boolean;
-  includeStructuralSource?: boolean; // OTTO(structural-diff)
+  includeStructuralSource?: boolean; // SHASEO(structural-diff)
 }
 
 export interface CommitDiffFilesResult {

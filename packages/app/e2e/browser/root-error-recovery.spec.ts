@@ -1,4 +1,4 @@
-// OTTO(identity): match Otto product copy and documentation URLs.
+// SHASEO(identity): match Shaseo product copy and documentation URLs.
 import { createServer, type Server } from "node:http";
 import { expect, test, type Page, type TestInfo } from "@playwright/test";
 
@@ -45,7 +45,7 @@ async function openBrokenStartup(page: Page) {
       JSON.stringify({ state: { layoutByWorkspace: {} }, version: 1 }),
     );
     localStorage.setItem(
-      "otto:last-workspace-route-selection",
+      "shaseo:last-workspace-route-selection",
       JSON.stringify({ serverId: "fixture-host", workspaceId: "broken" }),
     );
   });
@@ -55,7 +55,7 @@ async function openBrokenStartup(page: Page) {
 async function readSavedWorkspaceState(page: Page) {
   return page.evaluate(() => ({
     layout: localStorage.getItem("workspace-layout-state"),
-    selection: localStorage.getItem("otto:last-workspace-route-selection"),
+    selection: localStorage.getItem("shaseo:last-workspace-route-selection"),
   }));
 }
 async function reloadToPicker(page: Page) {

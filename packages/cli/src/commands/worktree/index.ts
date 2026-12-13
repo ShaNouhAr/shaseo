@@ -6,13 +6,13 @@ import { withOutput } from "../../output/index.js";
 import { addJsonAndDaemonHostOptions } from "../../utils/command-options.js";
 
 export function createWorktreeCommand(): Command {
-  // OTTO(identity)
+  // SHASEO(identity)
   const worktree = new Command("worktree").description("Manage Shaseo-managed git worktrees");
 
   addJsonAndDaemonHostOptions(
     worktree
       .command("ls")
-      // OTTO(identity)
+      // SHASEO(identity)
       .description("List Shaseo-managed git worktrees")
       .option("--cwd <path>", "Repository directory (default: current)"),
   ).action(withOutput(runLsCommand));
@@ -20,8 +20,8 @@ export function createWorktreeCommand(): Command {
   addJsonAndDaemonHostOptions(
     worktree
       .command("create")
-      // OTTO(identity)
-      .description("Create an Shaseo-managed git worktree")
+      // SHASEO(identity)
+      .description("Create a Shaseo-managed git worktree")
       .option("--mode <mode>", "Creation mode: branch-off, checkout-branch, or checkout-pr")
       .option("--new-branch <name>", "New branch name (--mode branch-off)")
       .option(

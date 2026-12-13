@@ -129,12 +129,12 @@ import {
   useQueryHighlightRanges,
 } from "./row-state";
 import { useWorkspaceFileSearch } from "./workspace-file-search";
-import { useChatSearch } from "@/otto/history/chat-search"; // OTTO(chat-search)
+import { useChatSearch } from "@/shaseo/history/chat-search"; // SHASEO(chat-search)
 import {
   ChatMessageSearchRow,
   ChatSearchStatus,
   chatSearchLoadingLabel,
-} from "@/otto/history/message-result"; // OTTO(chat-search)
+} from "@/shaseo/history/message-result"; // SHASEO(chat-search)
 import { CommandCenterFullscreen } from "./fullscreen";
 
 const ThemedCheck = withUnistyles(Check, (theme) => ({ color: theme.colors.foreground }));
@@ -377,9 +377,9 @@ interface CommandCenterState {
   emptyText: string;
   /** Asks for the next page when the list reaches its end. */
   loadMore: (() => void) | undefined;
-  chatSearchStatus: string; // OTTO(chat-search)
-  chatSearchLoading: boolean; // OTTO(chat-search)
-  searchLoadingLabel: string; // OTTO(chat-search)
+  chatSearchStatus: string; // SHASEO(chat-search)
+  chatSearchLoading: boolean; // SHASEO(chat-search)
+  searchLoadingLabel: string; // SHASEO(chat-search)
   close(): void;
   requestClose(): void;
   select(result: CommandCenterResult): void;
@@ -534,7 +534,7 @@ function useCommandCenterState(
   const currentWorkspaceId = activeWorkspace
     ? `workspace:${activeWorkspace.serverId}:${activeWorkspace.workspaceId}`
     : null;
-  const chatSearch = useChatSearch(open && !activeSublist, query); // OTTO(chat-search): root lists only; files are a sub-list now.
+  const chatSearch = useChatSearch(open && !activeSublist, query); // SHASEO(chat-search): root lists only; files are a sub-list now.
   const chatSections = chatSearch.sections;
   const {
     entries: fileSearchEntries,
@@ -599,7 +599,7 @@ function useCommandCenterState(
     ],
   );
   const projection = useMemo(
-    // OTTO(chat-search): retained-message results follow Paseo's sections.
+    // SHASEO(chat-search): retained-message results follow Paseo's sections.
     () => projectCommandCenterRows([...sections, ...chatSections], listMetrics, listDirection),
     [chatSections, listDirection, listMetrics, sections],
   );
@@ -769,12 +769,12 @@ function useCommandCenterState(
     archivedListPending: hostListPending,
     emptyText: archivedAgents.emptyText,
     loadMore: archivedAgents.loadMore,
-    chatSearchStatus: chatSearch.status, // OTTO(chat-search)
-    chatSearchLoading: chatSearch.loading, // OTTO(chat-search)
+    chatSearchStatus: chatSearch.status, // SHASEO(chat-search)
+    chatSearchLoading: chatSearch.loading, // SHASEO(chat-search)
     searchLoadingLabel: chatSearchLoadingLabel(
       fileSearchLoading,
       t("shell.commandCenter.searchingFiles"),
-    ), // OTTO(chat-search)
+    ), // SHASEO(chat-search)
     close,
     requestClose,
     select,
@@ -1141,7 +1141,7 @@ function ResultContent({
   result: CommandCenterResult;
   backdrop: SurfaceBackdrop;
 }) {
-  if (result.kind === "message") return <ChatMessageSearchRow result={result} />; // OTTO(chat-search)
+  if (result.kind === "message") return <ChatMessageSearchRow result={result} />; // SHASEO(chat-search)
   if (result.kind === "file") {
     return <FileResultContent result={result} />;
   }
@@ -1242,7 +1242,7 @@ export function CommandCenter() {
   const empty = useMemo(
     () =>
       state.searchError ||
-      state.chatSearchLoading || // OTTO(chat-search)
+      state.chatSearchLoading || // SHASEO(chat-search)
       state.fileSearchLoading ||
       state.archivedListPending ? null : (
         <Text style={styles.emptyText} testID="command-center-empty">
@@ -1376,8 +1376,8 @@ export function CommandCenter() {
         onChangeQuery={state.setQuery}
         onSubmit={submit}
         onClose={state.close}
-        loading={state.fileSearchLoading || state.chatSearchLoading} // OTTO(chat-search)
-        loadingLabel={state.searchLoadingLabel} // OTTO(chat-search)
+        loading={state.fileSearchLoading || state.chatSearchLoading} // SHASEO(chat-search)
+        loadingLabel={state.searchLoadingLabel} // SHASEO(chat-search)
       />
     ),
     [
@@ -1408,7 +1408,7 @@ export function CommandCenter() {
           >
             {(frame) => (
               <>
-                <ChatSearchStatus message={state.chatSearchStatus} /> {/* OTTO(chat-search) */}
+                <ChatSearchStatus message={state.chatSearchStatus} /> {/* SHASEO(chat-search) */}
                 {searchError}
                 <CommandCenterRowStateProvider value={interaction}>
                   <CommandCenterPhoneResults
@@ -1454,11 +1454,11 @@ export function CommandCenter() {
                 query={state.query}
                 onChangeQuery={state.setQuery}
                 placeholder={placeholder}
-                loading={state.fileSearchLoading || state.chatSearchLoading} // OTTO(chat-search)
-                loadingLabel={state.searchLoadingLabel} // OTTO(chat-search)
+                loading={state.fileSearchLoading || state.chatSearchLoading} // SHASEO(chat-search)
+                loadingLabel={state.searchLoadingLabel} // SHASEO(chat-search)
               />
               <View style={styles.tabBar}>{scopeBar}</View>
-              <ChatSearchStatus message={state.chatSearchStatus} /> {/* OTTO(chat-search) */}
+              <ChatSearchStatus message={state.chatSearchStatus} /> {/* SHASEO(chat-search) */}
               {searchError}
               <CommandCenterRowStateProvider value={interaction}>
                 <FlatList ref={setList} {...commonListProps} />
@@ -1576,7 +1576,7 @@ function CommandCenterSearchHeader({
   onSubmit?: () => void;
   placeholder: string;
   loading: boolean;
-  loadingLabel?: string; // OTTO(chat-search)
+  loadingLabel?: string; // SHASEO(chat-search)
 }) {
   const { t } = useTranslation();
   return (
@@ -1622,7 +1622,7 @@ function CommandCenterFullscreenField({
   onSubmit: () => void;
   onClose: () => void;
   loading: boolean;
-  loadingLabel?: string; // OTTO(chat-search)
+  loadingLabel?: string; // SHASEO(chat-search)
 }) {
   const { t } = useTranslation();
   const loadingLabel = searchLoadingLabel ?? t("shell.commandCenter.searchingFiles");

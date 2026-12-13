@@ -1,7 +1,7 @@
 = Module Map
 :description: Package layering, the frontend/backend split, and the oversized-module inventory.
 
-Otto is an npm workspace monorepo of eleven packages. The split is clean at the
+Shaseo is an npm workspace monorepo of eleven packages. The split is clean at the
 package boundary: *backend* is everything the daemon process runs, *frontend* is
 everything a client renders, and the two only meet through the shared contract
 packages - never by importing each other.
@@ -77,19 +77,19 @@ checkout, git-mutation, provider, voice sub-handlers.
 
 |Agent runtime
 |`agent/agent-manager.ts`, `agent/create-agent/`, `agent/providers/`,
-`agent/tools/otto-tools.ts`, `agent/mcp-server.ts`
+`agent/tools/shaseo-tools.ts`, `agent/mcp-server.ts`
 |Providers split into two loop-ownership models: *provider-owned* loops (Claude,
 Codex, OpenCode, Pi, ACP family - the daemon streams and maps events) and
 *daemon-owned* loops (OpenAI-compatible - the daemon runs the tool rounds, injects
-the Otto catalog, compacts mid-turn, bills per round).
+the Shaseo catalog, compacts mid-turn, bills per round).
 
 |Timeline & persistence
 |`agent/agent-storage.ts`, `agent/agent-timeline-store.ts`, `timeline-append.ts`,
 `timeline-projection.ts`
-|Append-only rows keyed `{epoch, seq}`, file-backed under `$OTTO_HOME/agents/`.
+|Append-only rows keyed `{epoch, seq}`, file-backed under `$SHASEO_HOME/agents/`.
 
 |Workspace & git
-|`workspace-registry.ts`, `workspace-git-service.ts`, `otto-worktree-service.ts`,
+|`workspace-registry.ts`, `workspace-git-service.ts`, `shaseo-worktree-service.ts`,
 `checkout-diff-manager.ts`, `services/git-hosting/`, `services/github-service.ts`
 |Git hosting is provider-neutral: a resolver/router in front of GitHub and Bitbucket
 implementations.
@@ -195,7 +195,7 @@ role is intentional; the size is not.
 |4,740
 |The workspace deck: panes, tabs, layout, keyboard, drag-drop. Largest frontend file.
 
-|`agent/tools/otto-tools.ts`
+|`agent/tools/shaseo-tools.ts`
 |4,426
 |The whole tool catalog in one module - each tool is a candidate for per-domain files.
 

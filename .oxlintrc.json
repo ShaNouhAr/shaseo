@@ -8,7 +8,7 @@
     "packages/react-native-enriched-markdown/**",
     "vendor/archify/**",
     "vendor/agent-flow/**",
-    "packages/app/src/otto/workflows/canvas/vendor/drawflow.min.js"
+    "packages/app/src/shaseo/workflows/canvas/vendor/drawflow.min.js"
   ],
   "plugins": ["react", "react-perf", "unicorn", "typescript", "oxc", "import", "promise"],
   "jsPlugins": ["./scripts/oxlint/paseo-plugin.mjs"],

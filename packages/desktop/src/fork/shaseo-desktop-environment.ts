@@ -1,10 +1,10 @@
-// FORK(desktop-identity): Shaseo desktop installs next to Otto desktop. Its managed daemon gets
-// its own home and port, so it never converts, locks or listens over Otto's ~/.otto daemon and
-// both apps can run at once. OTTO_HOME (mapped just before) still wins.
+// FORK(desktop-identity): Shaseo desktop installs next to Shaseo desktop. Its managed daemon gets
+// its own home and port, so it never converts, locks or listens over Shaseo's ~/.shaseo daemon and
+// both apps can run at once. SHASEO_HOME (mapped just before) still wins.
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { OTTO_APP_BASE_URL, OTTO_APP_ORIGIN } from "@getpaseo/protocol/otto/identity";
+import { SHASEO_APP_BASE_URL, SHASEO_APP_ORIGIN } from "@getpaseo/protocol/shaseo/identity";
 
 export const SHASEO_DESKTOP_HOME = path.join(os.homedir(), ".shaseo");
 export const SHASEO_DESKTOP_LISTEN = "127.0.0.1:6869";
@@ -21,10 +21,10 @@ if (path.resolve(process.env.PASEO_HOME) === SHASEO_DESKTOP_HOME) {
       version: 1,
       daemon: {
         listen: SHASEO_DESKTOP_LISTEN,
-        cors: { allowedOrigins: [OTTO_APP_ORIGIN] },
+        cors: { allowedOrigins: [SHASEO_APP_ORIGIN] },
         relay: { enabled: false },
       },
-      app: { baseUrl: OTTO_APP_BASE_URL },
+      app: { baseUrl: SHASEO_APP_BASE_URL },
     };
     writeFileSync(configPath, `${JSON.stringify(seed, null, 2)}\n`, { mode: 0o600, flag: "wx" });
   }

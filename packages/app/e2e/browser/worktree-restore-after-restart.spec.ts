@@ -1,4 +1,4 @@
-// OTTO(storage): browser fixtures seed the physical Otto storage keys.
+// SHASEO(storage): browser fixtures seed the physical Shaseo storage keys.
 import { randomUUID } from "node:crypto";
 import { existsSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -68,10 +68,10 @@ test.describe("Worktree restore after daemon restart", () => {
     const nowIso = new Date().toISOString();
     await page.addInitScript(
       ({ host, preferences }) => {
-        localStorage.setItem("@otto:e2e", "1");
-        localStorage.setItem("@otto:daemon-registry", JSON.stringify([host]));
-        localStorage.removeItem("@otto:settings");
-        localStorage.setItem("@otto:create-agent-preferences", JSON.stringify(preferences));
+        localStorage.setItem("@shaseo:e2e", "1");
+        localStorage.setItem("@shaseo:daemon-registry", JSON.stringify([host]));
+        localStorage.removeItem("@shaseo:settings");
+        localStorage.setItem("@shaseo:create-agent-preferences", JSON.stringify(preferences));
       },
       {
         host: buildSeededHost({

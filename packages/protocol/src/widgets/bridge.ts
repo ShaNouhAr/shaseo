@@ -15,7 +15,7 @@ import { z } from "zod";
  */
 
 /** Marker on every guest→host frame, so foreign postMessage traffic is ignored. */
-export const WIDGET_BRIDGE_CHANNEL = "otto.widget.v1";
+export const WIDGET_BRIDGE_CHANNEL = "shaseo.widget.v1";
 
 /**
  * `sendPrompt` types into the user's chat. That is a privilege, so it is

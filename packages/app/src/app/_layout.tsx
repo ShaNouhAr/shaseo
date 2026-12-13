@@ -75,7 +75,7 @@ import { ProviderSettingsHost } from "@/components/provider-settings-host";
 import { WorkspaceSetupDialog } from "@/components/workspace-setup-dialog";
 import { WorkspaceShortcutTargetsSubscriber } from "@/components/workspace-shortcut-targets-subscriber";
 import { FloatingPanelPortalHost } from "@/components/ui/floating-panel-portal";
-import { VisualizerWindowHost } from "@/otto/visualizer/window-host"; // OTTO(visualizer): one window-owned PIP, outside retained workspaces.
+import { VisualizerWindowHost } from "@/shaseo/visualizer/window-host"; // SHASEO(visualizer): one window-owned PIP, outside retained workspaces.
 import { HostChooserModal, useHostChooser } from "@/hosts/host-chooser";
 import { HostConfirmationSheet } from "@/hosts/host-confirmation-sheet";
 import { ExternalProtocolPromptSheet } from "@/external-protocol";
@@ -90,7 +90,7 @@ import { isWeb } from "@/constants/platform";
 import { HorizontalScrollProvider } from "@/contexts/horizontal-scroll-context";
 import { SessionProvider } from "@/contexts/session-context";
 import { SidebarCalloutProvider } from "@/contexts/sidebar-callout-context";
-import { WorkspaceLifecyclePicker } from "@/otto/workspace-git/lifecycle-picker"; // OTTO(workspace-lifecycle)
+import { WorkspaceLifecyclePicker } from "@/shaseo/workspace-git/lifecycle-picker"; // SHASEO(workspace-lifecycle)
 import { ChatShareDialog } from "@/fork/chat-share/share-dialog"; // FORK(chat-share)
 import { ToastProvider } from "@/contexts/toast-context";
 import { WorkspaceTabCloseErrorToasts } from "@/workspace-tabs/close";
@@ -896,7 +896,7 @@ function AppShell() {
       <MobilePanelsProvider>
         <SettingsRouteEntryBridge />
         <WorkspaceLifecyclePicker />
-        {/* OTTO(workspace-lifecycle) */}
+        {/* SHASEO(workspace-lifecycle) */}
         <ChatShareDialog />
         {/* FORK(chat-share) */}
         <HorizontalScrollProvider>

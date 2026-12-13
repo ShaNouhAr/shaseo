@@ -20,13 +20,13 @@ export type PanelsConfig = Partial<{
   fileAttention: boolean
   costOverlay: boolean
   failures: boolean
-  // OTTO PATCH (OTTO-PATCHES.md): per-node stats readout overlay. Seeded from
-  // the host's `visualizerPanelStats` device-local setting so the Otto toolbar's
+  // SHASEO PATCH (SHASEO-PATCHES.md): per-node stats readout overlay. Seeded from
+  // the host's `visualizerPanelStats` device-local setting so the Shaseo toolbar's
   // "Toggle Stats" button is a config-driven follower like the other panels.
   stats: boolean
 }>
-/** OTTO PATCH (OTTO-PATCHES.md): host -> page one-shot viewport actions, driven
- * by the Otto toolbar's "Zoom to Fit" / "Restart" buttons — the imperative
+/** SHASEO PATCH (SHASEO-PATCHES.md): host -> page one-shot viewport actions, driven
+ * by the Shaseo toolbar's "Zoom to Fit" / "Restart" buttons — the imperative
  * counterparts of the panel toggles (which flow through `config.panels`). These
  * carry no state; the page just runs the action.
  *
@@ -37,10 +37,10 @@ export type PanelsConfig = Partial<{
  * the whole mock scenario fires at once against an already-advanced clock), and
  * leaving must clear the mock nodes, which `restart(true)` deliberately keeps. */
 export type ViewportCommand = 'zoom-to-fit' | 'restart' | 'cold-restart'
-/** OTTO PATCH (OTTO-PATCHES.md): the panels a page keyboard shortcut can ask
+/** SHASEO PATCH (SHASEO-PATCHES.md): the panels a page keyboard shortcut can ask
  * the host to toggle (page -> host `panel-toggle` — see `togglePanel`). */
 export type TogglablePanel = 'timeline' | 'files' | 'cost' | 'failures' | 'stats'
-/** Host-toggleable canvas render controls (OTTO PATCH, see OTTO-PATCHES.md).
+/** Host-toggleable canvas render controls (SHASEO PATCH, see SHASEO-PATCHES.md).
  * Omitted keys keep the current behavior. `bloom` is the whole-viewport blurred
  * additive pass (a soft blurry echo of the scene), `nodeGlow` the per-agent-node
  * halo sprite (distinct from `bloom` — the tight glow hugging each node), `stars`
@@ -58,12 +58,12 @@ export type RenderConfig = Partial<{
   showFps: boolean
   contextDisplay: ContextDisplay
 }>
-/** OTTO PATCH (OTTO-PATCHES.md): when the chat transcript is intentionally
+/** SHASEO PATCH (SHASEO-PATCHES.md): when the chat transcript is intentionally
  * hidden behind its Visualizer background, let the root node retain one native
  * canvas bubble containing its latest assistant reply. */
 export type LatestAssistantBubbleConfig = boolean
-/** OTTO PATCH (OTTO-PATCHES.md): auto-fit framing profile. The camera's
- * constants were tuned for a full-tab viewport; Otto's PIP renders the same
+/** SHASEO PATCH (SHASEO-PATCHES.md): auto-fit framing profile. The camera's
+ * constants were tuned for a full-tab viewport; Shaseo's PIP renders the same
  * scene into a ~260x160 box and needs its own values. Omitted keys keep the
  * tab-tuned defaults. */
 export type CameraConfig = Partial<{
@@ -71,19 +71,19 @@ export type CameraConfig = Partial<{
   autoFitMaxScale: number
 }>
 type ConfigCallback = (config: Partial<{ mode: string; autoPlay: boolean; showMockData: boolean; disable1MContext: boolean; panels: PanelsConfig; render: RenderConfig; camera: CameraConfig; soundVolume: number; hudHidden: boolean; hudBottomHidden: boolean; hudCompact: boolean; showLatestAssistantBubble: LatestAssistantBubbleConfig; paused: boolean }>) => void
-// OTTO PATCH (OTTO-PATCHES.md): `autoSelect` rides along with 'started'. The
+// SHASEO PATCH (SHASEO-PATCHES.md): `autoSelect` rides along with 'started'. The
 // host sets it false for a chat that started in the background (a queued task,
 // a schedule, an orchestration child), which must register in the session list
 // without pulling the canvas off whatever the user is looking at.
 type SessionCallback = (type: 'list' | 'started' | 'ended' | 'updated' | 'reset', data: SessionInfo[] | SessionInfo | string | { sessionId: string; label: string }, autoSelect?: boolean) => void
-/** OTTO PATCH (OTTO-PATCHES.md): host -> page session commands, driven by the
- * Otto toolbar's chats dropdown (select a chat / close a chat). The page runs
+/** SHASEO PATCH (SHASEO-PATCHES.md): host -> page session commands, driven by the
+ * Shaseo toolbar's chats dropdown (select a chat / close a chat). The page runs
  * the same selectSession / removeSession it used for its own HUD tabs. */
 type SessionCommandCallback = (command: 'select' | 'close', sessionId: string) => void
-/** OTTO PATCH (OTTO-PATCHES.md): host -> page viewport commands from the Otto
+/** SHASEO PATCH (SHASEO-PATCHES.md): host -> page viewport commands from the Shaseo
  * toolbar (zoom to fit / restart the simulation). */
 type ViewportCommandCallback = (command: ViewportCommand) => void
-/** OTTO PATCH: the page's live session state, mirrored to the host so the Otto
+/** SHASEO PATCH: the page's live session state, mirrored to the host so the Shaseo
  * toolbar can render the chats dropdown. */
 export interface SessionStateReport {
   sessions: { id: string; label: string; status: SessionInfo['status'] }[]
@@ -111,7 +111,7 @@ class VSCodeBridge {
   }
 
   private handleMessage = (e: MessageEvent) => {
-    // OTTO PATCH: the app-owned entry validates the versioned transport before
+    // SHASEO PATCH: the app-owned entry validates the versioned transport before
     // delivering to this render-only bridge. Raw window messages are ignored.
     return
   }
@@ -134,7 +134,7 @@ class VSCodeBridge {
         break
 
       case 'agent-event-batch': {
-        // OTTO PATCH (OTTO-PATCHES.md): a batch flagged `hydrate` is backfilled
+        // SHASEO PATCH (SHASEO-PATCHES.md): a batch flagged `hydrate` is backfilled
         // history (attach / visibility-regain replay). Stamp each event so the
         // simulation settles it to the end state instead of animating it.
         const hydrate = data.hydrate === true
@@ -175,7 +175,7 @@ class VSCodeBridge {
 
       case 'session-started':
         for (const cb of this.sessionListeners) {
-          // OTTO PATCH (OTTO-PATCHES.md): `select: false` = register only.
+          // SHASEO PATCH (SHASEO-PATCHES.md): `select: false` = register only.
           cb('started', data.session, data.select !== false)
         }
         break
@@ -192,8 +192,8 @@ class VSCodeBridge {
         }
         break
 
-      // OTTO PATCH (OTTO-PATCHES.md): host -> page session commands from the
-      // Otto toolbar's chats dropdown.
+      // SHASEO PATCH (SHASEO-PATCHES.md): host -> page session commands from the
+      // Shaseo toolbar's chats dropdown.
       case 'select-session':
         for (const cb of this.sessionCommandListeners) {
           cb('select', data.sessionId)
@@ -206,8 +206,8 @@ class VSCodeBridge {
         }
         break
 
-      // OTTO PATCH (OTTO-PATCHES.md): host -> page viewport command from the
-      // Otto toolbar's "Zoom to Fit" / "Restart" buttons.
+      // SHASEO PATCH (SHASEO-PATCHES.md): host -> page viewport command from the
+      // Shaseo toolbar's "Zoom to Fit" / "Restart" buttons.
       case 'viewport-command':
         for (const cb of this.viewportCommandListeners) {
           cb(data.action)
@@ -255,14 +255,14 @@ class VSCodeBridge {
     return this.subscribe(this.sessionListeners, callback)
   }
 
-  /** OTTO PATCH: subscribe to host -> page session commands (select/close a
-   * chat) from the Otto toolbar. */
+  /** SHASEO PATCH: subscribe to host -> page session commands (select/close a
+   * chat) from the Shaseo toolbar. */
   onSessionCommand(callback: SessionCommandCallback): () => void {
     return this.subscribe(this.sessionCommandListeners, callback)
   }
 
-  /** OTTO PATCH: subscribe to host -> page viewport commands (zoom to fit /
-   * restart) from the Otto toolbar. */
+  /** SHASEO PATCH: subscribe to host -> page viewport commands (zoom to fit /
+   * restart) from the Shaseo toolbar. */
   onViewportCommand(callback: ViewportCommandCallback): () => void {
     return this.subscribe(this.viewportCommandListeners, callback)
   }
@@ -273,7 +273,7 @@ class VSCodeBridge {
     this.postToExtension({ type: 'open-file', filePath, line })
   }
 
-  /** OTTO PATCH (OTTO-PATCHES.md): report the in-page mute toggle back to the
+  /** SHASEO PATCH (SHASEO-PATCHES.md): report the in-page mute toggle back to the
    * host so it can persist the preference (device-local `visualizerSoundMuted`)
    * and re-seed it on the next visualizer open. Mirrors `openFile`'s page->host
    * post; the host echoes the resulting master volume back via `config.soundVolume`. */
@@ -281,7 +281,7 @@ class VSCodeBridge {
     this.postToExtension({ type: 'sound-muted', muted })
   }
 
-  /** OTTO PATCH (OTTO-PATCHES.md): ask the host to toggle a panel's
+  /** SHASEO PATCH (SHASEO-PATCHES.md): ask the host to toggle a panel's
    * visibility. The host's settings are the source of truth for panel
    * visibility (they seed `config.panels`), so a page keyboard shortcut must
    * not flip page-local state when a host is attached — it would desync the
@@ -292,8 +292,8 @@ class VSCodeBridge {
     this.postToExtension({ type: 'panel-toggle', panel })
   }
 
-  /** OTTO PATCH (OTTO-PATCHES.md): mirror the page's live session list +
-   * selection + unseen-activity set to the host, so the Otto toolbar's chats
+  /** SHASEO PATCH (SHASEO-PATCHES.md): mirror the page's live session list +
+   * selection + unseen-activity set to the host, so the Shaseo toolbar's chats
    * dropdown can render and drive them. Emitted whenever any of these change. */
   reportSessionState(report: SessionStateReport): void {
     this.postToExtension({ type: 'session-state', ...report })

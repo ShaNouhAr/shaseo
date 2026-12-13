@@ -2,8 +2,8 @@ import type { PluginRequirements } from "./messages.js";
 import parse from "semver/functions/parse.js";
 import validRange from "semver/ranges/valid.js";
 import satisfies from "semver/functions/satisfies.js";
-// OTTO(identity): compatibility errors link to Otto's current migration guide.
-import { OTTO_DOCS_URL } from "./otto/identity.js";
+// SHASEO(identity): compatibility errors link to Shaseo's current migration guide.
+import { SHASEO_DOCS_URL } from "./shaseo/identity.js";
 
 export function validatePluginRequirements(requirements: PluginRequirements | undefined): void {
   for (const key of ["paseo", "app"] as const) {
@@ -39,7 +39,7 @@ export function assertPluginCompatibility(input: PluginCompatibilityInput): void
   if (satisfies(version, range) || satisfies(stableCore, range)) return;
   const action =
     appRange === undefined && input.requirements?.paseo === undefined
-      ? `This plugin has no requirements.paseo and targets Paseo before 0.8. Ask its author to migrate it: ${OTTO_DOCS_URL}/plugins/migration.md`
+      ? `This plugin has no requirements.paseo and targets Paseo before 0.8. Ask its author to migrate it: ${SHASEO_DOCS_URL}/plugins/migration.md`
       : `Use a compatible plugin version or update the ${input.runtime}.`;
   const subject = appRange === undefined ? "Paseo" : "Paseo app";
   throw new Error(

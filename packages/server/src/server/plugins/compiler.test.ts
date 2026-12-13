@@ -4,7 +4,7 @@ import { mkdir, mkdtemp, rm, symlink, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url"; // OTTO(preview): compile the actual built-in entry, not a synthetic substitute.
+import { fileURLToPath, pathToFileURL } from "node:url"; // SHASEO(preview): compile the actual built-in entry, not a synthetic substitute.
 import { promisify } from "node:util";
 import { afterEach, describe, expect, it } from "vitest";
 import * as zod from "zod";
@@ -21,50 +21,50 @@ const asarEsbuildDir = path.join("Resources", "app.asar", "node_modules", "esbui
 const temporaryDirectories: string[] = [];
 it("compiles the actual Visualizer tab, settings and Command Center bridge", async () => {
   const client = fileURLToPath(
-    new URL("../../../../../plugins/otto-visualizer/index.client.tsx", import.meta.url),
+    new URL("../../../../../plugins/shaseo-visualizer/index.client.tsx", import.meta.url),
   );
   const result = await compilePlugin({ client, server: null });
-  expect(result.clientBundle).toContain("@getpaseo/plugin/client/otto-visualizer");
+  expect(result.clientBundle).toContain("@getpaseo/plugin/client/shaseo-visualizer");
   expect(result.clientBundle).toContain("Open Visualizer");
   expect(result.serverBundle).toBeNull();
-}); // OTTO(visualizer)
+}); // SHASEO(visualizer)
 it("compiles the actual Architectural Views navigation and workspace bridge", async () => {
   const client = fileURLToPath(
-    new URL("../../../../../plugins/otto-architectural-views/index.client.tsx", import.meta.url),
+    new URL("../../../../../plugins/shaseo-architectural-views/index.client.tsx", import.meta.url),
   );
   const result = await compilePlugin({ client, server: null });
-  expect(result.clientBundle).toContain("@getpaseo/plugin/client/otto-architectural-views");
+  expect(result.clientBundle).toContain("@getpaseo/plugin/client/shaseo-architectural-views");
   expect(result.clientBundle).toContain("Open Architecture");
   expect(result.serverBundle).toBeNull();
-}); // OTTO(architectural-views)
+}); // SHASEO(architectural-views)
 it("compiles the real Schedules settings contribution through its client-only bridge", async () => {
   const client = fileURLToPath(
-    new URL("../../../../../plugins/otto-schedules/index.client.tsx", import.meta.url),
+    new URL("../../../../../plugins/shaseo-schedules/index.client.tsx", import.meta.url),
   );
   const result = await compilePlugin({ client, server: null });
-  expect(result.clientBundle).toContain("@getpaseo/plugin/client/otto-schedules");
+  expect(result.clientBundle).toContain("@getpaseo/plugin/client/shaseo-schedules");
   expect(result.clientBundle).toContain("Schedules");
   expect(result.serverBundle).toBeNull();
-}); // OTTO(schedules)
+}); // SHASEO(schedules)
 it("compiles the actual Artifacts navigation, workspace and settings contributions", async () => {
   const client = fileURLToPath(
-    new URL("../../../../../plugins/otto-artifacts/index.client.tsx", import.meta.url),
+    new URL("../../../../../plugins/shaseo-artifacts/index.client.tsx", import.meta.url),
   );
   const result = await compilePlugin({ client, server: null });
-  expect(result.clientBundle).toContain("@getpaseo/plugin/client/otto-artifacts");
+  expect(result.clientBundle).toContain("@getpaseo/plugin/client/shaseo-artifacts");
   expect(result.clientBundle).toContain("Open Artifacts");
   expect(result.serverBundle).toBeNull();
-}); // OTTO(artifacts)
+}); // SHASEO(artifacts)
 
 it("compiles the real Preview built-in client with its host-provided UI bridge", async () => {
   const client = fileURLToPath(
-    new URL("../../../../../plugins/otto-browser/index.client.tsx", import.meta.url),
+    new URL("../../../../../plugins/shaseo-browser/index.client.tsx", import.meta.url),
   );
   const result = await compilePlugin({ client, server: null });
   expect(result.clientBundle).toContain("Preview Servers");
-  expect(result.clientBundle).toContain("@getpaseo/plugin/client/otto-preview");
+  expect(result.clientBundle).toContain("@getpaseo/plugin/client/shaseo-preview");
   expect(result.serverBundle).toBeNull();
-}); // OTTO(preview)
+}); // SHASEO(preview)
 
 afterEach(async () => {
   await Promise.all(
@@ -266,12 +266,12 @@ describe("plugin runtime entries", () => {
     "react-native",
     "@getpaseo/plugin/client",
     "@getpaseo/plugin/client/ui",
-    "@getpaseo/plugin/client/otto-brain", // OTTO(brain-ui): keep the renderer out of server bundles.
-    "@getpaseo/plugin/client/otto-preview", // OTTO(preview): app-only UI bridge.
-    "@getpaseo/plugin/client/otto-schedules", // OTTO(schedules): no app presentation in server code.
-    "@getpaseo/plugin/client/otto-visualizer", // OTTO(visualizer): no renderer in a server plugin.
-    "@getpaseo/plugin/client/otto-widgets", // OTTO(widgets): the sandboxed renderer belongs to the app.
-    "@getpaseo/plugin/client/otto-suggested-tasks", // OTTO(suggested-tasks): chat actions belong to the app.
+    "@getpaseo/plugin/client/shaseo-brain", // SHASEO(brain-ui): keep the renderer out of server bundles.
+    "@getpaseo/plugin/client/shaseo-preview", // SHASEO(preview): app-only UI bridge.
+    "@getpaseo/plugin/client/shaseo-schedules", // SHASEO(schedules): no app presentation in server code.
+    "@getpaseo/plugin/client/shaseo-visualizer", // SHASEO(visualizer): no renderer in a server plugin.
+    "@getpaseo/plugin/client/shaseo-widgets", // SHASEO(widgets): the sandboxed renderer belongs to the app.
+    "@getpaseo/plugin/client/shaseo-suggested-tasks", // SHASEO(suggested-tasks): chat actions belong to the app.
   ])("rejects %s from server code", async (specifier) => {
     const entries = await createSplitPlugin();
     await writeFile(
@@ -285,8 +285,8 @@ describe("plugin runtime entries", () => {
     "@getpaseo/plugin/server",
     "@getpaseo/plugin/server/provider",
     "@getpaseo/plugin/server/acp",
-    "@getpaseo/plugin/server/otto-kanban", // OTTO(kanban): no host library in clients.
-    "@getpaseo/plugin/server/otto-preview", // OTTO(preview): no execution parser in clients.
+    "@getpaseo/plugin/server/shaseo-kanban", // SHASEO(kanban): no host library in clients.
+    "@getpaseo/plugin/server/shaseo-preview", // SHASEO(preview): no execution parser in clients.
   ])("rejects %s from client code", async (specifier) => {
     const entries = await createSplitPlugin();
     await writeFile(

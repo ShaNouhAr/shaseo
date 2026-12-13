@@ -1,7 +1,7 @@
 import type { ParsedDiffFile } from "@getpaseo/protocol/messages";
 import type { InlineReviewActions } from "@/review";
 import type { ReviewableDiffTarget } from "@/utils/diff-layout";
-import type { useDiffPresentation } from "@/otto/diff/preferences"; // OTTO(structural-diff)
+import type { useDiffPresentation } from "@/shaseo/diff/preferences"; // SHASEO(structural-diff)
 import type { DiffHorizontalOffsets } from "./horizontal-offsets";
 
 export interface DiffScrollState {
@@ -11,14 +11,14 @@ export interface DiffScrollState {
 
 interface DiffDocumentBaseProps {
   files: ParsedDiffFile[];
-  reviewPresentation?: ReturnType<typeof useDiffPresentation>; // OTTO(structural-diff)
+  reviewPresentation?: ReturnType<typeof useDiffPresentation>; // SHASEO(structural-diff)
   /** Scrollable space kept below the last line so a floating control never traps content. */
   contentInsetBottom?: number;
   /** Preserves vertical and per-file horizontal scroll offsets across panel unmount/remount cycles. */
   scrollStateRef?: { current: DiffScrollState };
   displayPreferences: {
     layout: "unified" | "split";
-    structural?: boolean; // OTTO(structural-diff)
+    structural?: boolean; // SHASEO(structural-diff)
     wrapLines: boolean;
     codeFontSize: number;
     monoFontFamily: string;
@@ -191,7 +191,7 @@ export interface BuildDiffDocumentModelInput {
   files: readonly ParsedDiffFile[];
   collapsedFilePaths: ReadonlySet<string>;
   layout: "unified" | "split";
-  /** OTTO(structural-diff): semantic alignment is opt-in on the split renderer. */
+  /** SHASEO(structural-diff): semantic alignment is opt-in on the split renderer. */
   structural?: boolean;
   wrapLines: boolean;
   viewportWidth: number;

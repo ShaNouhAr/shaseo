@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import type { StateStorage } from "zustand/middleware";
 import { createValidatedPersistStorage } from "./validated-persist-storage";
-// OTTO(storage): preservation must not race the next store's hydration or writes.
+// SHASEO(storage): preservation must not race the next store's hydration or writes.
 
 class MemoryStorage implements StateStorage {
   readonly values = new Map<string, string>();

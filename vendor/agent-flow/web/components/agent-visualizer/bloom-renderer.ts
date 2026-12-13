@@ -3,7 +3,7 @@
  * Takes the main canvas, extracts bright areas, blurs them,
  * and composites back with additive blending.
  *
- * OTTO PATCH (see OTTO-PATCHES.md): on light stages additive ('lighter')
+ * SHASEO PATCH (see SHASEO-PATCHES.md): on light stages additive ('lighter')
  * compositing adds brightness to an already-bright frame — it clamps toward
  * white and the glow vanishes. When the themed stage background (COLORS.void)
  * is light, composite the blurred frame with 'multiply' at reduced alpha
@@ -14,7 +14,7 @@
  */
 import { COLORS } from '@/lib/colors'
 
-// OTTO PATCH (see OTTO-PATCHES.md): fixed top-left-origin magnification of the
+// SHASEO PATCH (see SHASEO-PATCHES.md): fixed top-left-origin magnification of the
 // bloom's offset "echo" pass. Upstream drew the bloom scaled up by the display
 // devicePixelRatio (a scale-mismatch bug), which pulled a soft ghost of bright
 // elements toward the bottom-right and read as a drop-shadow along the top and
@@ -27,14 +27,14 @@ import { COLORS } from '@/lib/colors'
 // upstream screenshots but read too strong here; tuned down for a subtler edge.
 const BLOOM_ECHO_SCALE = 1.6
 
-// OTTO PATCH (see OTTO-PATCHES.md): opacity multiplier on the composited bloom
+// SHASEO PATCH (see SHASEO-PATCHES.md): opacity multiplier on the composited bloom
 // "echo" pass — how strongly the offset ghost / drop-shadow reads over the
 // crisp graph. Multiplied onto the base composite alpha (which already folds in
 // `intensity` and the light-stage factor), so lower = fainter duplicate layer.
 // 1 = full strength (the historical look).
 const BLOOM_ECHO_OPACITY = 0.7
 
-// OTTO PATCH (see OTTO-PATCHES.md): on a light stage the echo is composited with
+// SHASEO PATCH (see SHASEO-PATCHES.md): on a light stage the echo is composited with
 // 'multiply' (dark halo) instead of additive, and it read too faint. This is the
 // light-stage multiplier on the composite alpha (was folded in as a bare 0.6);
 // raised so the mirrored blur layer registers a bit more strongly on near-white
@@ -104,9 +104,9 @@ export class BloomRenderer {
     this.boxBlur(this.bloomCtx, this.tempCtx, w, h, 4)
 
     // Composite bloom over the target — additive on dark stages, a softer
-    // multiply "dark halo" on light stages (see OTTO PATCH header note).
+    // multiply "dark halo" on light stages (see SHASEO PATCH header note).
     //
-    // OTTO PATCH: reset to device-pixel space first, then draw the bloom scaled
+    // SHASEO PATCH: reset to device-pixel space first, then draw the bloom scaled
     // up from the top-left origin by a fixed `echoScale`. The caller's ctx
     // carries a scale(dpr, dpr) and sourceCanvas.width/height are physical
     // pixels, so identity space makes the composite dpr-predictable; the fixed
@@ -154,7 +154,7 @@ export class BloomRenderer {
     this.intensity = Math.max(0, Math.min(1, intensity))
   }
 
-  // OTTO PATCH: lets a host toggle flip the offset "echo" between the
+  // SHASEO PATCH: lets a host toggle flip the offset "echo" between the
   // deliberate drop-shadow (BLOOM_ECHO_SCALE) and an aligned glow (1). Clamped
   // so a bad value can't invert or wildly oversize the pass.
   setEchoScale(scale: number): void {

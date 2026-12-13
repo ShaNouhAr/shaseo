@@ -54,7 +54,7 @@ export async function createDaemonNotReadyError(
   const logPath = await readDaemonLogPath(home);
   return new DaemonInstanceError(
     "DAEMON_NOT_READY",
-    // OTTO(identity)
+    // SHASEO(identity)
     `Daemon PID ${instance.pid} remains running but is not ready for ${home}.\nLogs: ${logPath}\nStatus: shaseo daemon status --home ${JSON.stringify(home)}\nStop: shaseo daemon stop --home ${JSON.stringify(home)}`,
   );
 }
@@ -74,7 +74,7 @@ export async function waitForDaemonReady(
     if (!instance)
       throw new DaemonInstanceError(
         "DAEMON_NOT_RUNNING",
-        // OTTO(identity)
+        // SHASEO(identity)
         `Daemon is not running for ${home}. Start with: shaseo daemon start --home ${JSON.stringify(home)}`,
       );
     if (options.instance && !isSamePidLock(instance, options.instance)) {

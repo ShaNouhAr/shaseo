@@ -41,7 +41,7 @@ function homeOf(options: CommandOptions) {
 }
 
 async function applySaved(home: string, options: CommandOptions) {
-  // OTTO(identity)
+  // SHASEO(identity)
   const nextCommand = `shaseo daemon start --home ${JSON.stringify(home)}`;
   const instance = await readDaemonInstance(home);
   if (!instance?.listen)
@@ -59,7 +59,7 @@ async function applySaved(home: string, options: CommandOptions) {
       action: "saved",
       applied: false,
       message: "Saved; not applied to a running daemon",
-      // OTTO(identity)
+      // SHASEO(identity)
       nextCommand: `shaseo daemon reload --home ${JSON.stringify(home)}`,
     });
   }

@@ -7,7 +7,7 @@ import { alphaHex, formatTokens, mixHex } from '@/lib/utils'
 import { truncateText, drawNodeShape, CLAUDE_SPARK_D, OPENAI_LOGO_D, OPENAI_LOGO_VIEWBOX } from './draw-misc'
 import { getAgentGlowSprite } from './render-cache'
 
-// OTTO PATCH (OTTO-PATCHES.md): stable per-node phase in [0, 1), hashed from the
+// SHASEO PATCH (SHASEO-PATCHES.md): stable per-node phase in [0, 1), hashed from the
 // agent id. Periodic node animations (scanline sweep, orbiting dots) add this as
 // a phase offset so each node runs on its own timing instead of every node moving
 // in lockstep. Keyed off the id (not spawnTime) so nodes dispatched in the same
@@ -97,7 +97,7 @@ export function drawContextComposition(
   ctx: CanvasRenderingContext2D,
   agent: Agent,
   radius: number,
-  // OTTO PATCH (OTTO-PATCHES.md): 'bar' is upstream's segmented bar + token
+  // SHASEO PATCH (SHASEO-PATCHES.md): 'bar' is upstream's segmented bar + token
   // label beneath it; 'label' drops the bar and lifts the token label into the
   // bar's own slot, for hosts that show context as the ring instead (the ring
   // and the bar are the same number drawn twice).
@@ -245,7 +245,7 @@ function drawDepthShadow(ctx: CanvasRenderingContext2D, agent: Agent, r: number,
 }
 
 function drawAgentGlow(ctx: CanvasRenderingContext2D, agent: Agent, r: number, color: string, isHovered: boolean, isSelected: boolean, isWaiting: boolean, shape: NodeShape, fill: { a: string; b: string } | null, showGlow: boolean) {
-  // OTTO PATCH: the soft radial halo ("glow on things") is the host-toggleable
+  // SHASEO PATCH: the soft radial halo ("glow on things") is the host-toggleable
   // per-node glow (config.render.nodeGlow). Only the halo sprite is gated — the
   // ambient outer ring and the node-body fill below always draw, so a node with
   // glow off still renders fully, just without the surrounding bloom-like halo.
@@ -263,7 +263,7 @@ function drawAgentGlow(ctx: CanvasRenderingContext2D, agent: Agent, r: number, c
   ctx.lineWidth = 1
   ctx.stroke()
 
-  // Inner fill. OTTO PATCH (OTTO-PATCHES.md): a personality-backed node in its
+  // Inner fill. SHASEO PATCH (SHASEO-PATCHES.md): a personality-backed node in its
   // idle/thinking state fills with a top→bottom gradient of the personality's
   // two identity colors (already muted/vivid by resolveNodeAppearance);
   // everything else keeps the neutral dark interior. The gradient is cached and
@@ -283,7 +283,7 @@ function drawAgentGlow(ctx: CanvasRenderingContext2D, agent: Agent, r: number, c
   }
 }
 
-// OTTO PATCH: persona fill gradients keyed by color pair + quantized radius.
+// SHASEO PATCH: persona fill gradients keyed by color pair + quantized radius.
 // The node radius breathes by fractions of a pixel each frame; quantizing to
 // half-pixel buckets keeps the cache tiny while the gradient endpoints stay
 // visually indistinguishable from the exact radius. CanvasGradient objects are
@@ -306,7 +306,7 @@ function getPersonaFillGradient(ctx: CanvasRenderingContext2D, fill: { a: string
 
 function drawScanline(ctx: CanvasRenderingContext2D, agent: Agent, r: number, color: string, isHovered: boolean, isWaiting: boolean, time: number, shape: NodeShape) {
   const baseScanSpeed = agent.state === 'thinking' || isHovered || isWaiting ? ANIM.scanline.thinking : ANIM.scanline.normal
-  // OTTO PATCH: per-node phase AND per-node speed so each node's scanline runs on
+  // SHASEO PATCH: per-node phase AND per-node speed so each node's scanline runs on
   // its own timing. Phase (in px over the r*2 sweep) shifts where the line starts;
   // the speed jitter (±25%, hashed from the id) makes the up/down cadence itself
   // differ, so nodes drift apart over time instead of sweeping in lockstep.
@@ -372,7 +372,7 @@ function drawCenterIcon(ctx: CanvasRenderingContext2D, agent: Agent, r: number, 
 }
 
 function drawOrbitingParticles(ctx: CanvasRenderingContext2D, agent: Agent, r: number, color: string, time: number) {
-  // OTTO PATCH: per-node angular phase so each node's dots orbit on their own
+  // SHASEO PATCH: per-node angular phase so each node's dots orbit on their own
   // timing instead of every node's ring being rotationally in sync.
   const phaseAngle = nodePhase(agent.id) * Math.PI * 2
   for (let i = 0; i < 4; i++) {
@@ -389,7 +389,7 @@ function drawOrbitingParticles(ctx: CanvasRenderingContext2D, agent: Agent, r: n
 }
 
 function drawWaitingRipples(ctx: CanvasRenderingContext2D, agent: Agent, r: number, color: string, time: number, shape: NodeShape) {
-  // OTTO PATCH: per-node phase so waiting ripples/dots run on their own timing.
+  // SHASEO PATCH: per-node phase so waiting ripples/dots run on their own timing.
   const phase = nodePhase(agent.id)
   const phaseAngle = phase * Math.PI * 2
   // Radar ripples — 2 concentric rings expanding outward, staggered
@@ -417,7 +417,7 @@ function drawWaitingRipples(ctx: CanvasRenderingContext2D, agent: Agent, r: numb
   }
 }
 
-// OTTO(label-pulse-stability): `labelR` is the node's base radius WITHOUT the
+// SHASEO(label-pulse-stability): `labelR` is the node's base radius WITHOUT the
 // per-frame breathe pulse (see drawAgents) so the label's bounding box — both
 // its truncation width and its Y position — stays fixed while the node pulses.
 // Feeding the pulsing radius here made `truncateText` re-solve every frame, so
@@ -427,7 +427,7 @@ function drawAgentLabel(ctx: CanvasRenderingContext2D, agent: Agent, labelR: num
   ctx.font = '10px monospace'
   ctx.textAlign = 'center'
   ctx.textBaseline = 'top'
-  // OTTO PATCH (see OTTO-PATCHES.md): per-tier multiplier so sub-agent labels
+  // SHASEO PATCH (see SHASEO-PATCHES.md): per-tier multiplier so sub-agent labels
   // aren't disproportionately short just because their radius is smaller.
   const maxLabelW = labelR * (agent.isMain ? AGENT_DRAW.labelWidthMultiplier : AGENT_DRAW.labelWidthMultiplierSub)
   const agentLabel = truncateText(ctx, agent.name, maxLabelW)
@@ -450,7 +450,7 @@ function drawStatsOverlay(ctx: CanvasRenderingContext2D, agent: Agent, r: number
   ctx.fillText(`${agent.toolCalls} tools \u00B7 ${agent.timeAlive.toFixed(1)}s`, agent.x, sy + STATS_OVERLAY.textPaddingY)
 }
 
-/** OTTO PATCH (OTTO-PATCHES.md): resolve a node's accent color (border/glow/
+/** SHASEO PATCH (SHASEO-PATCHES.md): resolve a node's accent color (border/glow/
  *  scanline/brand glyph) and interior fill. A personality-backed agent
  *  (`agent.personaColor` set) tints ONLY its idle and thinking states in the
  *  personality's identity colors — muted when idle, vivid when thinking — so it
@@ -480,7 +480,7 @@ function resolveNodeAppearance(agent: Agent): NodeAppearance {
   return { accent: getStateColor(agent.state), fill: null }
 }
 
-// OTTO PATCH: the tints above are pure in (persona colors, state) and idle/
+// SHASEO PATCH: the tints above are pure in (persona colors, state) and idle/
 // thinking is the steady state, so memoize them — mixHex re-parses and
 // re-formats hex strings on every call, which is pure churn at 60fps.
 interface NodeAppearance { accent: string; fill: { a: string; b: string } | null }
@@ -493,12 +493,12 @@ export function drawAgents(
   hoveredAgentId: string | null,
   showStats: boolean,
   time: number,
-  // OTTO PATCH: host-selected node silhouette (defaults to the historical hex).
+  // SHASEO PATCH: host-selected node silhouette (defaults to the historical hex).
   shape: NodeShape = 'hexagon',
-  // OTTO PATCH: host toggle for the per-node glow halo sprite (config.render
+  // SHASEO PATCH: host toggle for the per-node glow halo sprite (config.render
   // .nodeGlow). Defaults on; gates only the soft halo, not the node body/ring.
   showNodeGlow: boolean = true,
-  // OTTO PATCH: how the MAIN agent shows context occupancy (config.render
+  // SHASEO PATCH: how the MAIN agent shows context occupancy (config.render
   // .contextDisplay). Upstream drew both the ring and the bar — the same
   // number twice. 'ring' keeps the ring and leaves only the token label under
   // the node; 'bar' keeps upstream's bar and drops the ring. Sub-agents have
@@ -521,7 +521,7 @@ export function drawAgents(
 
     const r = radius * breathe * agent.scale
     // Label radius excludes the breathe pulse so the label box doesn't oscillate
-    // (see drawAgentLabel — OTTO(label-pulse-stability)). Keep agent.scale so the
+    // (see drawAgentLabel — SHASEO(label-pulse-stability)). Keep agent.scale so the
     // label still tracks the one-time spawn/entry scale-in.
     const labelR = radius * agent.scale
 
@@ -544,7 +544,7 @@ export function drawAgents(
 
     drawAgentLabel(ctx, agent, labelR, isHovered)
 
-    // Context composition — the main agent shows the ring OR the bar (OTTO
+    // Context composition — the main agent shows the ring OR the bar (SHASEO
     // PATCH: it used to show both, which is the same value drawn twice); sub-
     // agents keep the bar.
     if (agent.state !== 'complete' || agent.opacity > 0.5) {

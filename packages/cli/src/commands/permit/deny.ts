@@ -30,7 +30,7 @@ export function createDenyCommand(connect: PermitClientConnector = connectToDaem
       const error: CommandError = {
         code: "MISSING_ARGUMENT",
         message: "Request ID is required unless --all is specified",
-        // OTTO(identity)
+        // SHASEO(identity)
         details: "Usage: shaseo permit deny <agent> <req_id> or shaseo permit deny <agent> --all",
       };
       throw error;
@@ -45,7 +45,7 @@ export function createDenyCommand(connect: PermitClientConnector = connectToDaem
         const error: CommandError = {
           code: "AGENT_NOT_FOUND",
           message: `Agent not found: ${agentIdOrPrefix}`,
-          // OTTO(identity)
+          // SHASEO(identity)
           details: 'Use "shaseo ls" to list available agents',
         };
         throw error;
@@ -99,7 +99,7 @@ export function createDenyCommand(connect: PermitClientConnector = connectToDaem
             const error: CommandError = {
               code: "PERMISSION_RESPONSE_UNCONFIRMED",
               message: `Permission response unconfirmed for request ${permission.id}: ${message}`,
-              // OTTO(identity)
+              // SHASEO(identity)
               details: 'Use "shaseo permit ls" to check whether the request is still pending',
             };
             throw error;

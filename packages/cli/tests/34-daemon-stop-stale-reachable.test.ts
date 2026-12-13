@@ -1,6 +1,6 @@
 #!/usr/bin/env npx tsx
-// OTTO(identity): invoke Otto locally without downloading a CLI.
-// OTTO(identity): fixtures use Otto's daemon lock filename.
+// SHASEO(identity): invoke Shaseo locally without downloading a CLI.
+// SHASEO(identity): fixtures use Shaseo's daemon lock filename.
 
 /**
  * Regression: `paseo daemon stop` must leave a reachable daemon alone when the

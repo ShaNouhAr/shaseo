@@ -5,7 +5,7 @@ import { createHash } from "node:crypto";
  * Electron binds `session.setProxy` per partition, so the route lives in the name,
  * and the profile keeps cookies and storage apart on that route.
  *
- *   local + default   persist:paseo-browser (Otto: persist:otto-browser)
+ *   local + default   persist:paseo-browser (Shaseo: persist:shaseo-browser)
  *   local + <slug>    persist:paseo-profile-<slug>
  *   host  + default   persist:paseo-browser-host-<16hex>
  *   host  + <slug>    persist:paseo-browser-host-<16hex>-profile-<slug>
@@ -21,8 +21,8 @@ export interface ParsedBrowserPartition {
 }
 
 export const DEFAULT_BROWSER_PROFILE_SLUG = "default";
-// OTTO(storage): reuse the installed browser profile, including cookies and sign-ins.
-export const PASEO_BROWSER_PROFILE_PARTITION = "persist:otto-browser";
+// SHASEO(storage): reuse the installed browser profile, including cookies and sign-ins.
+export const PASEO_BROWSER_PROFILE_PARTITION = "persist:shaseo-browser";
 
 const PERSIST = "persist:";
 const LOCAL_PROFILE_PREFIX = "paseo-profile-";

@@ -1,4 +1,4 @@
-// OTTO(desktop-shutdown): bound captured CLI waits during explicit development quit.
+// SHASEO(desktop-shutdown): bound captured CLI waits during explicit development quit.
 import { EventEmitter } from "node:events";
 import { PassThrough } from "node:stream";
 import { describe, expect, it, vi } from "vitest";

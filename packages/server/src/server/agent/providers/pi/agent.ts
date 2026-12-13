@@ -106,7 +106,7 @@ import {
 } from "./session-descriptor.js";
 import { modelDisplayLabel } from "../model-label.js";
 import type { PiRuntime, PiRuntimeSession, PiStartSessionInput } from "./runtime.js";
-import { createReadOnlyPiSession } from "../../../otto/context-management/pi-generation.js"; // OTTO(context-generation)
+import { createReadOnlyPiSession } from "../../../shaseo/context-management/pi-generation.js"; // SHASEO(context-generation)
 import type {
   PiAgentSessionEvent,
   PiAgentMessage,
@@ -2814,8 +2814,8 @@ export class PiRpcAgentClient implements AgentClient {
     config: AgentSessionConfig,
     launchContext?: AgentLaunchContext,
   ): Promise<AgentSession> {
-    if (launchContext?.ottoReadOnlyGeneration) {
-      // OTTO(context-generation): bypass MCP probes and executable extensions.
+    if (launchContext?.shaseoReadOnlyGeneration) {
+      // SHASEO(context-generation): bypass MCP probes and executable extensions.
       const providerOptions = PiProviderOptionsSchema.parse(config.providerOptions ?? {});
       return createReadOnlyPiSession(
         this.resolveRuntime(providerOptions.rpcTimeoutMs),
@@ -2832,7 +2832,7 @@ export class PiRpcAgentClient implements AgentClient {
           }),
       );
     }
-    return this.createInteractiveSession(config, launchContext); // OTTO(context-generation): ordinary chat startup remains unchanged.
+    return this.createInteractiveSession(config, launchContext); // SHASEO(context-generation): ordinary chat startup remains unchanged.
   }
 
   private async createInteractiveSession(

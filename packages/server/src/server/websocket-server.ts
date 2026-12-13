@@ -1,7 +1,7 @@
-import { terminalAvailable } from "./otto/terminal/capabilities.js"; // OTTO(terminal)
-import { gitFetchAvailable } from "./otto/workspace-git/capabilities.js"; // OTTO(git-fetch)
-import { activityAvailable } from "./otto/activity/capability.js"; // OTTO(activity)
-import { editorAvailable } from "./otto/editor/capabilities.js"; // OTTO(editor)
+import { terminalAvailable } from "./shaseo/terminal/capabilities.js"; // SHASEO(terminal)
+import { gitFetchAvailable } from "./shaseo/workspace-git/capabilities.js"; // SHASEO(git-fetch)
+import { activityAvailable } from "./shaseo/activity/capability.js"; // SHASEO(activity)
+import { editorAvailable } from "./shaseo/editor/capabilities.js"; // SHASEO(editor)
 import { LRUCache } from "lru-cache";
 import {
   FrameTransport,
@@ -35,19 +35,19 @@ import {
 } from "./connected-clients.js";
 import type { TunnelManager } from "./tunnels/index.js";
 import { stat } from "node:fs/promises";
-import { speechAvailable } from "./otto/speech/capabilities.js"; // OTTO(speech)
-import { ottoBrowserCapabilities } from "./otto/browser/capabilities.js"; // OTTO(browser-history)
-import { ottoArtifactsAvailable } from "./otto/artifacts/capabilities.js"; // OTTO(artifacts)
-import { architecturalViewsAvailable } from "./otto/architectural-views/capabilities.js"; // OTTO(architectural-views)
-import { ottoWorkflowsAvailable } from "./otto/workflows/capabilities.js"; // OTTO(workflows)
-import { scheduleTargetsAvailable } from "./otto/schedules/capabilities.js"; // OTTO(schedules)
-import { ottoBitbucketAvailable } from "../services/otto/bitbucket/available.js"; // OTTO(bitbucket)
-// OTTO(protocol): preserve version 0.9 clients without renaming Paseo internals.
+import { speechAvailable } from "./shaseo/speech/capabilities.js"; // SHASEO(speech)
+import { shaseoBrowserCapabilities } from "./shaseo/browser/capabilities.js"; // SHASEO(browser-history)
+import { shaseoArtifactsAvailable } from "./shaseo/artifacts/capabilities.js"; // SHASEO(artifacts)
+import { architecturalViewsAvailable } from "./shaseo/architectural-views/capabilities.js"; // SHASEO(architectural-views)
+import { shaseoWorkflowsAvailable } from "./shaseo/workflows/capabilities.js"; // SHASEO(workflows)
+import { scheduleTargetsAvailable } from "./shaseo/schedules/capabilities.js"; // SHASEO(schedules)
+import { shaseoBitbucketAvailable } from "../services/shaseo/bitbucket/available.js"; // SHASEO(bitbucket)
+// SHASEO(protocol): preserve version 0.9 clients without renaming Paseo internals.
 import {
-  encodeOttoServerMessage,
-  normalizeOttoClientMessage,
-  usesLegacyOttoRpcNames,
-} from "@getpaseo/protocol/otto/wire-compatibility";
+  encodeShaseoServerMessage,
+  normalizeShaseoClientMessage,
+  usesLegacyShaseoRpcNames,
+} from "@getpaseo/protocol/shaseo/wire-compatibility";
 import {
   createWorkspaceBaseBranchService,
   type WorkspaceBaseBranchService,
@@ -776,8 +776,8 @@ export class VoiceAssistantWebSocketServer {
   private readonly socketIdentities: Map<WebSocketLike, WebSocketConnectionIdentity> = new Map();
   private readonly externalSessionsByKey: Map<string, ReconnectableSessionConnection> = new Map();
   private readonly pluginSocketIds = new WeakMap<WebSocketLike, string>();
-  // OTTO(protocol): RPC dialect belongs to the requesting socket, not a shared session.
-  private readonly legacyOttoSockets = new WeakSet<WebSocketLike>();
+  // SHASEO(protocol): RPC dialect belongs to the requesting socket, not a shared session.
+  private readonly legacyShaseoSockets = new WeakSet<WebSocketLike>();
   private readonly pluginSocketCleanup = new WeakMap<WebSocketLike, () => void>();
   private readonly serverId: string;
   private readonly daemonVersion: string;
@@ -1625,13 +1625,13 @@ export class VoiceAssistantWebSocketServer {
   ): void {
     const prepared = this.prepareJsonDelivery(sockets, message, reportRejection);
     if (!prepared) return;
-    // OTTO(protocol): serialize the legacy RPC spelling only when that dialect was
+    // SHASEO(protocol): serialize the legacy RPC spelling only when that dialect was
     // requested. Mixed old/new sockets can share a logical session safely.
     let legacyPayload: string | undefined;
     for (const ws of prepared.sockets) {
-      const legacy = this.legacyOttoSockets.has(ws);
+      const legacy = this.legacyShaseoSockets.has(ws);
       if (legacy && legacyPayload === undefined) {
-        legacyPayload = JSON.stringify(encodeOttoServerMessage(message, true));
+        legacyPayload = JSON.stringify(encodeShaseoServerMessage(message, true));
       }
       const frame = legacy ? legacyPayload! : prepared.payload;
       const bytes = legacy ? outboundFrameByteLength(frame) : prepared.bytes;
@@ -1678,8 +1678,8 @@ export class VoiceAssistantWebSocketServer {
 
     let payload: string;
     try {
-      // OTTO(protocol): additive aliases remain parseable by both client generations.
-      payload = JSON.stringify(encodeOttoServerMessage(message));
+      // SHASEO(protocol): additive aliases remain parseable by both client generations.
+      payload = JSON.stringify(encodeShaseoServerMessage(message));
     } catch (err) {
       this.logger.warn({ err }, "ws_serialize_failed");
       return null;
@@ -2577,7 +2577,7 @@ export class VoiceAssistantWebSocketServer {
 
   private buildServerInfoStatusPayload(connection: SessionConnection): ServerInfoStatusPayload {
     const knowledgeAvailable =
-      this.pluginRuntime?.supportsBuiltinRpc?.("otto-project-knowledge") === true; // OTTO(knowledge)
+      this.pluginRuntime?.supportsBuiltinRpc?.("shaseo-project-knowledge") === true; // SHASEO(knowledge)
     const machineKind = getCachedHostMachineKind();
     const session = connection.session;
     const passwordStatus = this.passwordStore.getStatus();
@@ -2597,36 +2597,35 @@ export class VoiceAssistantWebSocketServer {
       localCredentialAuth: connection.authMethod === "local_credential",
       ...(this.serverCapabilities ? { capabilities: this.serverCapabilities } : {}),
       features: {
-        // OTTO(brain-host): no feature claim when this daemon lacks the shared controller.
-        ottoBrain: this.pluginRuntime?.supportsBuiltinRpc?.("otto-brain") === true,
-        ottoBrainTui: this.pluginRuntime?.supportsBuiltinRpc?.("otto-brain") === true,
-        ottoBrainCommands: this.pluginRuntime?.supportsBuiltinRpc?.("otto-brain") === true,
-        ottoBrainSharing: this.pluginRuntime?.supportsBuiltinRpc?.("otto-brain") === true,
-        ottoKanban: this.pluginRuntime?.supportsBuiltinRpc?.("otto-kanban") === true, // OTTO(kanban)
-        ottoBitbucket: ottoBitbucketAvailable(this.pluginRuntime), // OTTO(bitbucket)
-        shaseoConnectors: ottoBitbucketAvailable(this.pluginRuntime), // FORK(shaseo-connectors)
-        ottoConnectors: ottoBitbucketAvailable(this.pluginRuntime), // OTTO(connectors): same inert built-in owner, independent feature gate.
-        ottoTerminal: terminalAvailable(this.pluginRuntime), // OTTO(terminal)
-        ottoGitFetch: gitFetchAvailable(this.pluginRuntime), // OTTO(git-fetch)
-        ottoWorkspaceLifecycle: gitFetchAvailable(this.pluginRuntime), // OTTO(workspace-lifecycle)
-        ottoGitDiffBase: gitFetchAvailable(this.pluginRuntime), // OTTO(diff-base)
-        ottoManualCommit: true, // OTTO(manual-commit): selected-file operation is implemented by this daemon.
-        ottoEditor: editorAvailable(this.pluginRuntime), // OTTO(editor)
-        ottoSpeech: speechAvailable(this.pluginRuntime), // OTTO(speech)
-        ottoKnowledge: knowledgeAvailable, // OTTO(knowledge)
-        ottoArtifacts: ottoArtifactsAvailable(this.pluginRuntime), // OTTO(artifacts)
-        ottoArchitecturalViews: architecturalViewsAvailable(this.pluginRuntime), // OTTO(architectural-views): composed owner includes renderer assets.
-        ottoWorkflows: ottoWorkflowsAvailable(this.pluginRuntime), // OTTO(workflows)
+        // SHASEO(brain-host): no feature claim when this daemon lacks the shared controller.
+        shaseoBrain: this.pluginRuntime?.supportsBuiltinRpc?.("shaseo-brain") === true,
+        shaseoBrainTui: this.pluginRuntime?.supportsBuiltinRpc?.("shaseo-brain") === true,
+        shaseoBrainCommands: this.pluginRuntime?.supportsBuiltinRpc?.("shaseo-brain") === true,
+        shaseoBrainSharing: this.pluginRuntime?.supportsBuiltinRpc?.("shaseo-brain") === true,
+        shaseoKanban: this.pluginRuntime?.supportsBuiltinRpc?.("shaseo-kanban") === true, // SHASEO(kanban)
+        shaseoBitbucket: shaseoBitbucketAvailable(this.pluginRuntime), // SHASEO(bitbucket)
+        shaseoConnectors: shaseoBitbucketAvailable(this.pluginRuntime), // SHASEO(connectors): same inert built-in owner.
+        shaseoTerminal: terminalAvailable(this.pluginRuntime), // SHASEO(terminal)
+        shaseoGitFetch: gitFetchAvailable(this.pluginRuntime), // SHASEO(git-fetch)
+        shaseoWorkspaceLifecycle: gitFetchAvailable(this.pluginRuntime), // SHASEO(workspace-lifecycle)
+        shaseoGitDiffBase: gitFetchAvailable(this.pluginRuntime), // SHASEO(diff-base)
+        shaseoManualCommit: true, // SHASEO(manual-commit): selected-file operation is implemented by this daemon.
+        shaseoEditor: editorAvailable(this.pluginRuntime), // SHASEO(editor)
+        shaseoSpeech: speechAvailable(this.pluginRuntime), // SHASEO(speech)
+        shaseoKnowledge: knowledgeAvailable, // SHASEO(knowledge)
+        shaseoArtifacts: shaseoArtifactsAvailable(this.pluginRuntime), // SHASEO(artifacts)
+        shaseoArchitecturalViews: architecturalViewsAvailable(this.pluginRuntime), // SHASEO(architectural-views): composed owner includes renderer assets.
+        shaseoWorkflows: shaseoWorkflowsAvailable(this.pluginRuntime), // SHASEO(workflows)
         shaseoChatShare: Boolean(this.agentManager.shaseoChatShares), // FORK(chat-share)
-        scheduleTargets: scheduleTargetsAvailable(this.pluginRuntime), // OTTO(schedules): one target, history and storage API shared by app/CLI/MCP.
-        ottoFileHistory: gitFetchAvailable(this.pluginRuntime), // OTTO(file-history)
-        ottoStructuralDiff: true, // OTTO(structural-diff)
-        ottoActivity: activityAvailable(this.pluginRuntime), // OTTO(activity)
-        ottoWorkspaceRefine: knowledgeAvailable, // OTTO(refine)
-        ottoContextManagement: knowledgeAvailable, // OTTO(context-management): daemon-owned inspection and conditional edits.
-        ottoContextStarter: knowledgeAvailable, // OTTO(context-starter): reviewed root-file creation.
-        ...ottoBrowserCapabilities(this.pluginRuntime), // OTTO(browser-history)
-        ottoKnowledgeRefinement: knowledgeAvailable, // OTTO(knowledge)
+        scheduleTargets: scheduleTargetsAvailable(this.pluginRuntime), // SHASEO(schedules): one target, history and storage API shared by app/CLI/MCP.
+        shaseoFileHistory: gitFetchAvailable(this.pluginRuntime), // SHASEO(file-history)
+        shaseoStructuralDiff: true, // SHASEO(structural-diff)
+        shaseoActivity: activityAvailable(this.pluginRuntime), // SHASEO(activity)
+        shaseoWorkspaceRefine: knowledgeAvailable, // SHASEO(refine)
+        shaseoContextManagement: knowledgeAvailable, // SHASEO(context-management): daemon-owned inspection and conditional edits.
+        shaseoContextStarter: knowledgeAvailable, // SHASEO(context-starter): reviewed root-file creation.
+        ...shaseoBrowserCapabilities(this.pluginRuntime), // SHASEO(browser-history)
+        shaseoKnowledgeRefinement: knowledgeAvailable, // SHASEO(knowledge)
         connectedHosts: true,
         hostMultiplexing: true,
         // COMPAT(relayProtectedSecurity): added in v0.13.0, remove gate after 2027-04-21.
@@ -2766,8 +2765,8 @@ export class VoiceAssistantWebSocketServer {
         agentTimelinePromptIndex: true,
         // COMPAT(agentHistorySearch): added in v0.3.0, remove gate after 2027-02-07.
         agentHistorySearch: true,
-        historyArchiveCleanup: true, // OTTO(history): reviewed host archive cleanup.
-        chatContentSearch: Boolean(this.agentManager.ottoChatSearch), // OTTO(chat-search)
+        historyArchiveCleanup: true, // SHASEO(history): reviewed host archive cleanup.
+        chatContentSearch: Boolean(this.agentManager.shaseoChatSearch), // SHASEO(chat-search)
         // COMPAT(checkoutRefresh): added in v0.1.86, remove gate after 2026-11-29.
         checkoutRefresh: true,
         // COMPAT(workspaceMultiplicity): added in v0.1.97, drop the gate when floor >= v0.1.97
@@ -2812,7 +2811,7 @@ export class VoiceAssistantWebSocketServer {
         agentForkContextCursor: true,
         // COMPAT(providerSubagents): added in v0.1.107, remove gate after 2027-01-12.
         providerSubagents: true,
-        ottoObservedSubagentStop: true, // OTTO(observed-subagents)
+        shaseoObservedSubagentStop: true, // SHASEO(observed-subagents)
         // COMPAT(agentBackgroundWork): added after v0.11.0-beta.5, remove gate after 2027-04-06.
         agentBackgroundWork: true,
         // COMPAT(agentBackgroundWorkStop): added after v0.15.0, remove after 2027-05-03.
@@ -2884,9 +2883,9 @@ export class VoiceAssistantWebSocketServer {
         checkoutDiffAll: true,
         // COMPAT(agentProfiles): added in v0.3.2, remove gate after 2027-02-11.
         agentProfiles: true,
-        ottoProfileMemory: true, // OTTO(profile-memory)
-        ottoRolePickers: true, // OTTO(role-pickers)
-        ottoAgentTeams: true, // OTTO(agent-teams)
+        shaseoProfileMemory: true, // SHASEO(profile-memory)
+        shaseoRolePickers: true, // SHASEO(role-pickers)
+        shaseoAgentTeams: true, // SHASEO(agent-teams)
         // COMPAT(agentConfigApply): added in v0.3.2, remove gate after 2027-02-11.
         agentConfigApply: true,
         // COMPAT(networkTunnel): added in v0.17.6, remove gate after 2027-05-26.
@@ -3539,10 +3538,10 @@ export class VoiceAssistantWebSocketServer {
       }
 
       const parsed = JSON.parse(buffer.toString());
-      // OTTO(protocol): canonical validation still rejects malformed legacy requests.
+      // SHASEO(protocol): canonical validation still rejects malformed legacy requests.
       const parsedMessage = safeParseSkippingUnknownVariants(
         WSInboundMessageSchema,
-        normalizeOttoClientMessage(parsed),
+        normalizeShaseoClientMessage(parsed),
       );
       if (!parsedMessage.success) {
         this.handleInvalidInboundMessage({
@@ -3557,8 +3556,8 @@ export class VoiceAssistantWebSocketServer {
       }
 
       const message = parsedMessage.data;
-      // OTTO(protocol): remember the dialect only after the complete envelope validates.
-      this.rememberOttoRpcDialect(ws, parsed);
+      // SHASEO(protocol): remember the dialect only after the complete envelope validates.
+      this.rememberShaseoRpcDialect(ws, parsed);
       this.recordInboundMessageType(message.type);
       logSkippedInboundElements(log, message, parsedMessage.skipped);
 
@@ -3615,9 +3614,9 @@ export class VoiceAssistantWebSocketServer {
     }
   }
 
-  // OTTO(protocol): invoked only after full message validation succeeds.
-  private rememberOttoRpcDialect(ws: WebSocketLike, message: unknown): void {
-    if (usesLegacyOttoRpcNames(message)) this.legacyOttoSockets.add(ws);
+  // SHASEO(protocol): invoked only after full message validation succeeds.
+  private rememberShaseoRpcDialect(ws: WebSocketLike, message: unknown): void {
+    if (usesLegacyShaseoRpcNames(message)) this.legacyShaseoSockets.add(ws);
   }
 
   private hostLink(ws: WebSocketLike, connection: SessionConnection): DaemonLinkEndpoint {

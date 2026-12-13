@@ -1,4 +1,4 @@
-// OTTO(storage): browser fixtures seed the physical Otto storage keys.
+// SHASEO(storage): browser fixtures seed the physical Shaseo storage keys.
 import path from "node:path";
 import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
 import { test, expect, type Page } from "../support/fixtures";
@@ -631,8 +631,8 @@ async function setRuntimeCatalog(client: DaemonClient, count: number, cwd: strin
 async function reloadSavedDraft(page: Page) {
   await page.evaluate(() =>
     localStorage.setItem(
-      "@otto:e2e-disable-default-seed-once",
-      localStorage.getItem("@otto:e2e-seed-nonce")!,
+      "@shaseo:e2e-disable-default-seed-once",
+      localStorage.getItem("@shaseo:e2e-seed-nonce")!,
     ),
   );
   await page.reload();

@@ -6,7 +6,7 @@ import {
   withGlobalOptions,
 } from "./utils/command-options.js";
 import { resolveCliVersion } from "./version.js";
-import { OTTO_CLI_COMMAND, OTTO_PRODUCT_NAME } from "@getpaseo/protocol/otto/identity";
+import { SHASEO_CLI_COMMAND, SHASEO_PRODUCT_NAME } from "@getpaseo/protocol/shaseo/identity";
 
 const VERSION = resolveCliVersion();
 
@@ -15,7 +15,7 @@ interface CommandManifestEntry {
   readonly args: readonly string[];
   readonly description: string;
   readonly hidden?: boolean;
-  // OTTO(architectural-views): `otto view` keeps working when commands load lazily.
+  // SHASEO(architectural-views): `shaseo view` keeps working when commands load lazily.
   readonly aliases?: readonly string[];
   readonly load: () => Promise<Command>;
 }
@@ -55,7 +55,7 @@ const COMMAND_MANIFEST: readonly CommandManifestEntry[] = [
   {
     name: "import",
     args: ["<id>"],
-    description: "Import an existing provider session as an Shaseo agent", // OTTO(identity)
+    description: "Import an existing provider session as a Shaseo agent", // SHASEO(identity)
     load: async () => {
       const { addImportOptions, runImportCommand } = await import("./commands/agent/import.js");
       return addJsonAndDaemonHostOptions(addImportOptions(new Command("import"))).action(
@@ -66,13 +66,13 @@ const COMMAND_MANIFEST: readonly CommandManifestEntry[] = [
   {
     name: "clone",
     args: ["<repo>"],
-    // OTTO(identity)
-    description: "Clone a GitHub repo and register it as an Shaseo workspace",
+    // SHASEO(identity)
+    description: "Clone a GitHub repo and register it as a Shaseo workspace",
     load: async () => {
       const { runCloneCommand } = await import("./commands/clone.js");
       return addJsonAndDaemonHostOptions(
         new Command("clone")
-          .description("Clone a GitHub repo and register it as an Shaseo workspace") // OTTO(identity)
+          .description("Clone a GitHub repo and register it as a Shaseo workspace") // SHASEO(identity)
           .argument("<repo>", "GitHub repo in owner/repo format or a full git remote URL")
           .requiredOption(
             "--dir <path>",
@@ -227,7 +227,7 @@ const COMMAND_MANIFEST: readonly CommandManifestEntry[] = [
   {
     name: "daemon",
     args: [],
-    description: "Manage the Shaseo daemon", // OTTO(identity)
+    description: "Manage the Shaseo daemon", // SHASEO(identity)
     load: async () => (await import("./commands/daemon/index.js")).createDaemonCommand(),
   },
   {
@@ -284,21 +284,21 @@ const COMMAND_MANIFEST: readonly CommandManifestEntry[] = [
     description: "Manage trusted, unsandboxed plugins",
     load: async () => (await import("./commands/plugin/index.js")).createPluginCommand(),
   },
-  // OTTO(brain-cli): effects stay behind the selected daemon's existing plugin RPC channel.
+  // SHASEO(brain-cli): effects stay behind the selected daemon's existing plugin RPC channel.
   {
     name: "brain",
     args: [],
     description: "Manage Brain through the selected Shaseo daemon (including its Remote Brain)",
-    load: async () => (await import("./otto/brain/commands.js")).createOttoBrainCommand(),
+    load: async () => (await import("./shaseo/brain/commands.js")).createShaseoBrainCommand(),
   },
-  // OTTO(artifacts): explicit selected-daemon commands.
+  // SHASEO(artifacts): explicit selected-daemon commands.
   {
     name: "artifact",
     args: [],
     description: "Create and manage durable project Artifacts through their owning Shaseo daemon",
-    load: async () => (await import("./otto/artifacts/commands.js")).createArtifactsCommand(),
+    load: async () => (await import("./shaseo/artifacts/commands.js")).createArtifactsCommand(),
   },
-  // OTTO(architectural-views): same canonical host and renderer as UI/tools.
+  // SHASEO(architectural-views): same canonical host and renderer as UI/tools.
   {
     name: "architectural-view",
     aliases: ["view"],
@@ -306,14 +306,14 @@ const COMMAND_MANIFEST: readonly CommandManifestEntry[] = [
     description:
       "Author, review and publish project Architectural Views through their owning Shaseo daemon",
     load: async () =>
-      (await import("./otto/architectural-views/commands.js")).createArchitecturalViewsCommand(),
+      (await import("./shaseo/architectural-views/commands.js")).createArchitecturalViewsCommand(),
   },
-  // OTTO(workflows): same scoped daemon owner as app/MCP.
+  // SHASEO(workflows): same scoped daemon owner as app/MCP.
   {
     name: "workflow",
     args: [],
     description: "Durable AI/Graph Workflows over the selected Shaseo daemon",
-    load: async () => (await import("./otto/workflows/commands.js")).createWorkflowCommand(),
+    load: async () => (await import("./shaseo/workflows/commands.js")).createWorkflowCommand(),
   },
   {
     name: "speech",
@@ -338,13 +338,13 @@ const COMMAND_MANIFEST: readonly CommandManifestEntry[] = [
   {
     name: "worktree",
     args: [],
-    description: "Manage Shaseo-managed git worktrees", // OTTO(identity)
+    description: "Manage Shaseo-managed git worktrees", // SHASEO(identity)
     hidden: true,
     load: async () => (await import("./commands/worktree/index.js")).createWorktreeCommand(),
   },
 ];
 
-// OTTO(architectural-views): aliases resolve to their command's manifest name.
+// SHASEO(architectural-views): aliases resolve to their command's manifest name.
 const COMMAND_NAME_BY_TOKEN: ReadonlyMap<string, string> = new Map(
   COMMAND_MANIFEST.flatMap((entry) => [
     [entry.name, entry.name] as const,
@@ -358,8 +358,8 @@ function createRootProgram(): Command {
   const program = new Command();
 
   program
-    .name(OTTO_CLI_COMMAND) // OTTO(identity)
-    .description(`${OTTO_PRODUCT_NAME} CLI - control your AI coding agents from the command line`)
+    .name(SHASEO_CLI_COMMAND) // SHASEO(identity)
+    .description(`${SHASEO_PRODUCT_NAME} CLI - control your AI coding agents from the command line`)
     .version(VERSION, "-v, --version", "output the version number")
     // Global output options
     .option("-o, --format <format>", "output format: table, json, yaml", "table")
@@ -376,7 +376,7 @@ function createStubCommand(entry: CommandManifestEntry): Command {
   for (const arg of entry.args) {
     command.argument(arg);
   }
-  for (const alias of entry.aliases ?? []) command.alias(alias); // OTTO(architectural-views)
+  for (const alias of entry.aliases ?? []) command.alias(alias); // SHASEO(architectural-views)
   return command;
 }
 
@@ -433,7 +433,7 @@ export function resolveTargetCommandName(cliArgv: readonly string[]): string | n
 
     if (token === "help") {
       const next = cliArgv[index + 1];
-      return next ? (COMMAND_NAME_BY_TOKEN.get(next) ?? null) : null; // OTTO(architectural-views)
+      return next ? (COMMAND_NAME_BY_TOKEN.get(next) ?? null) : null; // SHASEO(architectural-views)
     }
     return COMMAND_NAME_BY_TOKEN.get(token) ?? null;
   }

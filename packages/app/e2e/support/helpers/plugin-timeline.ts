@@ -1,4 +1,4 @@
-// OTTO(storage): browser fixtures seed the physical Otto storage keys.
+// SHASEO(storage): browser fixtures seed the physical Shaseo storage keys.
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -189,7 +189,7 @@ export async function withTimelinePlugin(
   info.setTimeout(120_000);
   await page.addInitScript(() => {
     localStorage.setItem(
-      "@otto:app-settings",
+      "@shaseo:app-settings",
       JSON.stringify({ chatDisplay: "collapseToolCalls" }),
     );
   });

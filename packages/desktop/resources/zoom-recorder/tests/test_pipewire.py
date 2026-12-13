@@ -60,7 +60,7 @@ class PipeWireTests(unittest.TestCase):
         self.assertTrue(self.detect(graph(identity={"application.name": "ZOOM VoiceEngine"})).in_call)
 
     def test_stream_labels_alone_cannot_identify_zoom(self):
-        ep = self.detect(graph(identity={"application.process.binary": "otto-zoom-recorder"},
+        ep = self.detect(graph(identity={"application.process.binary": "shaseo-zoom-recorder"},
                                labels=("playStream", "recStream")))
         self.assertFalse(ep.in_call)
         self.assertIsNone(ep.mic_target)

@@ -1,6 +1,6 @@
 = AsciiDoc Preview Test
 :description: Exercises every construct the .adoc preview converter handles.
-:component: Otto
+:component: Shaseo
 :version: 1
 
 This file is a scratch fixture for the `.adoc` preview. Open it in the file
@@ -139,7 +139,7 @@ A table with no explicit header:
 
 == Quotes and sidebars
 
-[quote, Otto CLAUDE.md]
+[quote, Shaseo CLAUDE.md]
 ____
 A capability isn't done when one provider has it; it's done when they all do.
 ____
@@ -164,7 +164,7 @@ image::../../../../etc/passwd.png[Refused: escaping path]
 
 A remote target is never fetched by the viewer:
 
-image::https://img.shields.io/badge/otto-code-blue.svg[Remote badge, never fetched]
+image::https://img.shields.io/badge/shaseo-code-blue.svg[Remote badge, never fetched]
 
 == Deliberate degradation
 

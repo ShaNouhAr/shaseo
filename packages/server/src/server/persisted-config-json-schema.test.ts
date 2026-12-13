@@ -1,4 +1,4 @@
-// OTTO(identity): publish the current daemon schema under Otto's existing URL.
+// SHASEO(identity): publish the current daemon schema under Shaseo's existing URL.
 import { readFileSync } from "node:fs";
 import Ajv from "ajv";
 import { expect, test } from "vitest";
@@ -8,7 +8,7 @@ import { PersistedConfigSchema } from "./persisted-config.js";
 
 const publishedSchema = JSON.parse(
   readFileSync(
-    new URL("../../../website/public/schemas/otto.config.v1.json", import.meta.url),
+    new URL("../../../website/public/schemas/shaseo.config.v1.json", import.meta.url),
     "utf8",
   ),
 );
@@ -45,7 +45,7 @@ test("the published schema stays current with the daemon's configuration schema"
     unrepresentable: "any",
     io: "input",
   });
-  generated.title = "OttoConfigV1";
+  generated.title = "ShaseoConfigV1";
   expect(
     publishedSchema,
     "Run npm run generate:config-schema --workspace=@getpaseo/server",

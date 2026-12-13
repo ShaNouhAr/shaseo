@@ -59,7 +59,7 @@ export async function reloadAgent(
     const error: CommandError = {
       code: "MISSING_AGENT_ID",
       message: "Agent ID is required",
-      // OTTO(identity)
+      // SHASEO(identity)
       details: "Usage: shaseo agent reload <id-or-name>",
     };
     throw error;
@@ -73,7 +73,7 @@ export async function reloadAgent(
       const error: CommandError = {
         code: "AGENT_NOT_FOUND",
         message: `Agent not found: ${agentIdArg}`,
-        // OTTO(identity)
+        // SHASEO(identity)
         details: 'Use "shaseo ls" to list available agents',
       };
       throw error;

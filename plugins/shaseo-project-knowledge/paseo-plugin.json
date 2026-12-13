@@ -1,0 +1,5 @@
+{
+  "id": "shaseo-project-knowledge",
+  "name": "Shaseo Knowledge",
+  "requirements": { "paseo": ">=0.12.0" }
+}

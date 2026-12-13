@@ -45,13 +45,13 @@ import type {
   ScheduleExecutionResult,
   StoredSchedule,
 } from "@getpaseo/protocol/schedule/types";
-import type { ScheduleRuntimeHooks } from "../otto/schedules/types.js"; // OTTO(schedules): injected lifecycle coverage, no provider processes.
+import type { ScheduleRuntimeHooks } from "../shaseo/schedules/types.js"; // SHASEO(schedules): injected lifecycle coverage, no provider processes.
 
 interface ScheduleServiceInternals {
   executeSchedule(schedule: StoredSchedule, runId: string): Promise<ScheduleExecutionResult>;
 }
 
-// OTTO(schedules): injected storage failure retains the real persisted claim.
+// SHASEO(schedules): injected storage failure retains the real persisted claim.
 function rejectSettlementUpdates(store: ScheduleStore): ScheduleStore["update"] {
   const update = store.update.bind(store);
   return (id, updater, mutation) =>
@@ -381,7 +381,7 @@ describe("ScheduleService", () => {
       now: () => now,
       runner,
     });
-    // OTTO(schedules): since Paseo 0.21, runOnce waits until start() has recovered the schedules.
+    // SHASEO(schedules): since Paseo 0.21, runOnce waits until start() has recovered the schedules.
     await service.start();
     onTestFinished(() => service.stop());
     const created = await service.create({
@@ -454,7 +454,7 @@ describe("ScheduleService", () => {
     expect(inspected.nextRunAt).toBe("2026-01-01T00:02:00.000Z");
   });
 
-  // OTTO(schedules): extended executors must share the durable claim/finish path.
+  // SHASEO(schedules): extended executors must share the durable claim/finish path.
   test("a failed settlement publication fences later automatic and manual runs", async () => {
     const store = new ScheduleStore(join(tempDir, "schedules"), createTestLogger());
     const execute = vi.fn(async () => ({ agentId: null, output: "Effect completed" }));
@@ -474,9 +474,9 @@ describe("ScheduleService", () => {
       providerSnapshotManager: NO_UNATTENDED_SCHEDULE_POLICY,
       now: () => now,
       store,
-      otto: hooks,
+      shaseo: hooks,
     });
-    // OTTO(schedules): since Paseo 0.21, runOnce waits until start() has recovered the schedules.
+    // SHASEO(schedules): since Paseo 0.21, runOnce waits until start() has recovered the schedules.
     await service.start();
     onTestFinished(() => service.stop());
     const created = await service.create({
@@ -517,7 +517,7 @@ describe("ScheduleService", () => {
       providerSnapshotManager: NO_UNATTENDED_SCHEDULE_POLICY,
       now: () => now,
       store,
-      otto: hooks,
+      shaseo: hooks,
     });
     const created = await service.create({
       prompt: "Refresh",
@@ -548,7 +548,7 @@ describe("ScheduleService", () => {
     expect((await service.inspect(created.id)).runs).toEqual([]);
     await service.tick();
     expect(execute).toHaveBeenCalledTimes(1);
-    expect((await service.inspect(created.id)).runs[0].otto?.requestedTarget.type).toBe(
+    expect((await service.inspect(created.id)).runs[0].shaseo?.requestedTarget.type).toBe(
       "artifact-update",
     );
   });
@@ -560,13 +560,13 @@ describe("ScheduleService", () => {
       requested: (schedule) => ({ requestedTarget: schedule.target }),
       acquire: () => release,
       execute: async (input) => {
-        expect((await store.get(input.schedule.id))?.runs[0].otto?.requestedTarget).toEqual(
+        expect((await store.get(input.schedule.id))?.runs[0].shaseo?.requestedTarget).toEqual(
           input.schedule.target,
         );
         await input.stamp({
           resolved: { kind: "artifact", id: "artifact", title: "Report", revision: "a".repeat(64) },
         });
-        expect((await store.get(input.schedule.id))?.runs[0].otto?.resolved?.revision).toBe(
+        expect((await store.get(input.schedule.id))?.runs[0].shaseo?.resolved?.revision).toBe(
           "a".repeat(64),
         );
         throw new Error("Reviewed design changed");
@@ -576,7 +576,10 @@ describe("ScheduleService", () => {
         return {
           run: {
             ...run,
-            otto: { requestedTarget: run.otto!.requestedTarget, disposition: "repair_required" },
+            shaseo: {
+              requestedTarget: run.shaseo!.requestedTarget,
+              disposition: "repair_required",
+            },
           },
           pauseReason: "Review the design",
         };
@@ -592,7 +595,7 @@ describe("ScheduleService", () => {
       providerSnapshotManager: NO_UNATTENDED_SCHEDULE_POLICY,
       now: () => now,
       store,
-      otto: hooks,
+      shaseo: hooks,
     });
     const created = await service.create({
       prompt: "Update report data",
@@ -608,7 +611,7 @@ describe("ScheduleService", () => {
         designFingerprint: "a".repeat(64),
         update: { type: "data", json: "{}" },
       },
-      otto: {
+      shaseo: {
         version: 1,
         scope: { hostId: "host", projectId: "project" },
         location: "repository",
@@ -620,11 +623,11 @@ describe("ScheduleService", () => {
     const inspected = await service.inspect(created.id);
     expect(inspected.status).toBe("paused");
     expect(inspected.nextRunAt).toBeNull();
-    expect(inspected.otto?.repairReason).toBe("Review the design");
+    expect(inspected.shaseo?.repairReason).toBe("Review the design");
     expect(inspected.runs[0]).toMatchObject({
       status: "failed",
       error: "Reviewed design changed",
-      otto: { disposition: "repair_required" },
+      shaseo: { disposition: "repair_required" },
     });
     expect(release).toHaveBeenCalledTimes(1);
   });
@@ -640,7 +643,7 @@ describe("ScheduleService", () => {
       recover: (_schedule, run) => ({
         run: {
           ...run,
-          otto: { requestedTarget: run.otto!.requestedTarget, disposition: "unknown" },
+          shaseo: { requestedTarget: run.shaseo!.requestedTarget, disposition: "unknown" },
         },
         pauseReason: "Inspect the interrupted run",
       }),
@@ -654,7 +657,7 @@ describe("ScheduleService", () => {
       providerSnapshotManager: NO_UNATTENDED_SCHEDULE_POLICY,
       now: () => now,
       store,
-      otto: hooks,
+      shaseo: hooks,
     });
     const created = await service.create({
       prompt: "Review",
@@ -683,7 +686,7 @@ describe("ScheduleService", () => {
           agentId: null,
           output: null,
           error: null,
-          otto: { requestedTarget: row.target },
+          shaseo: { requestedTarget: row.target },
         },
       ],
     }));
@@ -692,7 +695,10 @@ describe("ScheduleService", () => {
     await service.tick();
     const inspected = await service.inspect(created.id);
     expect(inspected.status).toBe("paused");
-    expect(inspected.runs[0]).toMatchObject({ status: "failed", otto: { disposition: "unknown" } });
+    expect(inspected.runs[0]).toMatchObject({
+      status: "failed",
+      shaseo: { disposition: "unknown" },
+    });
     expect(execute).not.toHaveBeenCalled();
   });
 

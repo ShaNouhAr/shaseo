@@ -20,7 +20,7 @@ interface UseWorkingDiffOptions {
   workspaceId?: string;
   cwd: string;
   ignoreWhitespace: boolean;
-  includeStructuralSource?: boolean; // OTTO(structural-diff)
+  includeStructuralSource?: boolean; // SHASEO(structural-diff)
   enabled: boolean;
   queryScope?: string;
   presentation?: string;

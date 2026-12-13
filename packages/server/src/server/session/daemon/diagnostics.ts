@@ -62,7 +62,7 @@ const LOG_TAIL_MAX_BYTES = 64 * 1024;
 
 export async function collectDaemonDiagnostics(options: DaemonDiagnosticsOptions): Promise<string> {
   const sections: string[] = [
-    // OTTO(identity)
+    // SHASEO(identity)
     formatSection("Shaseo diagnostics", [
       { label: "Collected at", value: new Date().toISOString() },
       { label: "Server ID", value: options.serverId ?? "unknown" },
@@ -134,7 +134,7 @@ function collectProcessEntries(options: DaemonDiagnosticsOptions): DiagnosticEnt
     { label: "PATH", value: getEnvValue("PATH", "Path") ?? "unset" },
     { label: "Shell", value: formatDaemonShell() },
     { label: "Uptime", value: formatDurationMs(process.uptime() * 1000) },
-    // OTTO(identity)
+    // SHASEO(identity)
     { label: "Shaseo home", value: options.paseoHome },
     { label: "RSS", value: formatBytes(memory.rss) },
     {
@@ -558,7 +558,7 @@ export function redactDiagnostic(
   }
 
   return redacted
-    .replace(/(?:otto|paseo):\/\/\S+/gi, "shaseo://[redacted]") // OTTO(identity)
+    .replace(/(?:shaseo|paseo):\/\/\S+/gi, "shaseo://[redacted]") // SHASEO(identity)
     .replace(
       /([?&](?:password|token|secret|key|publicKey|daemonPublicKeyB64)=)[^&\s"']+/gi,
       "$1[redacted]",

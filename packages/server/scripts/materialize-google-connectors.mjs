@@ -1,4 +1,4 @@
-// OTTO(connectors): publisher registration enters release artifacts from CI only.
+// SHASEO(connectors): publisher registration enters release artifacts from CI only.
 // This module never fetches registration, reads a user's credentials, or prints it.
 import { mkdirSync, writeFileSync, readFileSync } from "node:fs";
 import { dirname } from "node:path";
@@ -28,14 +28,14 @@ function registrationFrom(source, json) {
 export function materializeGoogleConnectors({
   env = process.env,
   destination = new URL(
-    "../dist/server/services/otto/connectors/google/google-oauth-client.json",
+    "../dist/server/services/shaseo/connectors/google/google-oauth-client.json",
     import.meta.url,
   ),
 } = {}) {
-  const source = env.OTTO_GOOGLE_OAUTH_CLIENT_FILE;
-  const json = env.OTTO_GOOGLE_OAUTH_CLIENT_JSON;
+  const source = env.SHASEO_GOOGLE_OAUTH_CLIENT_FILE;
+  const json = env.SHASEO_GOOGLE_OAUTH_CLIENT_JSON;
   if (!source && !json) {
-    if (env.OTTO_REQUIRE_GOOGLE_OAUTH_CLIENT === "1")
+    if (env.SHASEO_REQUIRE_GOOGLE_OAUTH_CLIENT === "1")
       throw new Error("Google Connector registration is required for this release artifact.");
     return false;
   }

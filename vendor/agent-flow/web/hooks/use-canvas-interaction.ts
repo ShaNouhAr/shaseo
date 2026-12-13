@@ -13,8 +13,8 @@ interface InteractionCallbacks {
   onAgentClick: (agentId: string | null) => void
   onAgentHover: (agentId: string | null) => void
   onAgentDrag: (agentId: string, x: number, y: number) => void
-  /** OTTO PATCH (OTTO-PATCHES.md): optional — the right-click menu was removed
-   * from Otto's embed. preventDefault still fires so the browser's own menu
+  /** SHASEO PATCH (SHASEO-PATCHES.md): optional — the right-click menu was removed
+   * from Shaseo's embed. preventDefault still fires so the browser's own menu
    * stays suppressed even with no callback. */
   onContextMenu?: (e: React.MouseEvent, type: 'agent' | 'edge' | 'canvas', id?: string) => void
   onToolCallClick?: (toolCallId: string | null) => void

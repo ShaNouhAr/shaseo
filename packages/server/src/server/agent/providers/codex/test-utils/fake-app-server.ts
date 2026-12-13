@@ -254,7 +254,7 @@ export function createFakeCodexAppServer(
       };
     },
     "thread/read": () => ({ thread: { turns: [] } }),
-    "thread/turns/list": () => ({ data: [], nextCursor: null, backwardsCursor: null }), // OTTO(codex-history)
+    "thread/turns/list": () => ({ data: [], nextCursor: null, backwardsCursor: null }), // SHASEO(codex-history)
     ...handlers,
   };
   const messages: JsonObject[] = [];

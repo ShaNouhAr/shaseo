@@ -1,5 +1,0 @@
-{
-  "id": "otto-artifacts",
-  "name": "Shaseo Artifacts",
-  "requirements": { "paseo": ">=0.12.0" }
-}

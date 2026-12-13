@@ -29,80 +29,80 @@
       "source": "./src/server/provider.ts",
       "default": "./dist/server/provider.js"
     },
-    "./server/otto-openai": {
-      "types": "./dist/server/otto-openai.d.ts",
-      "source": "./src/server/otto-openai.ts",
-      "default": "./dist/server/otto-openai.js"
+    "./server/shaseo-openai": {
+      "types": "./dist/server/shaseo-openai.d.ts",
+      "source": "./src/server/shaseo-openai.ts",
+      "default": "./dist/server/shaseo-openai.js"
     },
-    "./server/otto-brain": {
-      "types": "./dist/server/otto-brain.d.ts",
-      "source": "./src/server/otto-brain.ts",
-      "default": "./dist/server/otto-brain.js"
+    "./server/shaseo-brain": {
+      "types": "./dist/server/shaseo-brain.d.ts",
+      "source": "./src/server/shaseo-brain.ts",
+      "default": "./dist/server/shaseo-brain.js"
     },
-    "./server/otto-kanban": {
-      "types": "./dist/server/otto-kanban.d.ts",
-      "source": "./src/server/otto-kanban.ts",
-      "default": "./dist/server/otto-kanban.js"
+    "./server/shaseo-kanban": {
+      "types": "./dist/server/shaseo-kanban.d.ts",
+      "source": "./src/server/shaseo-kanban.ts",
+      "default": "./dist/server/shaseo-kanban.js"
     },
-    "./server/otto-preview": {
-      "types": "./dist/server/otto-preview.d.ts",
-      "source": "./src/server/otto-preview.ts",
-      "default": "./dist/server/otto-preview.js"
+    "./server/shaseo-preview": {
+      "types": "./dist/server/shaseo-preview.d.ts",
+      "source": "./src/server/shaseo-preview.ts",
+      "default": "./dist/server/shaseo-preview.js"
     },
-    "./otto/preview": {
-      "types": "./dist/otto/preview.d.ts",
-      "source": "./src/otto/preview.ts",
-      "default": "./dist/otto/preview.js"
+    "./shaseo/preview": {
+      "types": "./dist/shaseo/preview.d.ts",
+      "source": "./src/shaseo/preview.ts",
+      "default": "./dist/shaseo/preview.js"
     },
-    "./otto/host-browser": {
-      "types": "./dist/otto/host-browser.d.ts",
-      "source": "./src/otto/host-browser.ts",
-      "default": "./dist/otto/host-browser.js"
+    "./shaseo/host-browser": {
+      "types": "./dist/shaseo/host-browser.d.ts",
+      "source": "./src/shaseo/host-browser.ts",
+      "default": "./dist/shaseo/host-browser.js"
     },
-    "./otto/kanban": {
-      "types": "./dist/otto/kanban.d.ts",
-      "source": "./src/otto/kanban.ts",
-      "default": "./dist/otto/kanban.js"
+    "./shaseo/kanban": {
+      "types": "./dist/shaseo/kanban.d.ts",
+      "source": "./src/shaseo/kanban.ts",
+      "default": "./dist/shaseo/kanban.js"
     },
-    "./otto/atlassian-settings": {
-      "types": "./dist/otto/atlassian-settings.d.ts",
-      "source": "./src/otto/atlassian-settings.ts",
-      "default": "./dist/otto/atlassian-settings.js"
+    "./shaseo/atlassian-settings": {
+      "types": "./dist/shaseo/atlassian-settings.d.ts",
+      "source": "./src/shaseo/atlassian-settings.ts",
+      "default": "./dist/shaseo/atlassian-settings.js"
     },
-    "./otto/bitbucket-connections": {
-      "types": "./dist/otto/bitbucket-connections.d.ts",
-      "source": "./src/otto/bitbucket-connections.ts",
-      "default": "./dist/otto/bitbucket-connections.js"
+    "./shaseo/bitbucket-connections": {
+      "types": "./dist/shaseo/bitbucket-connections.d.ts",
+      "source": "./src/shaseo/bitbucket-connections.ts",
+      "default": "./dist/shaseo/bitbucket-connections.js"
     },
-    "./client/otto-bitbucket": {
-      "types": "./dist/client/otto-bitbucket.d.ts",
-      "source": "./src/client/otto-bitbucket.ts",
-      "default": "./dist/client/otto-bitbucket.js"
+    "./client/shaseo-bitbucket": {
+      "types": "./dist/client/shaseo-bitbucket.d.ts",
+      "source": "./src/client/shaseo-bitbucket.ts",
+      "default": "./dist/client/shaseo-bitbucket.js"
     },
-    "./client/otto-connectors": {
-      "types": "./dist/client/otto-connectors.d.ts",
-      "source": "./src/client/otto-connectors.ts",
-      "default": "./dist/client/otto-connectors.js"
+    "./client/shaseo-connectors": {
+      "types": "./dist/client/shaseo-connectors.d.ts",
+      "source": "./src/client/shaseo-connectors.ts",
+      "default": "./dist/client/shaseo-connectors.js"
     },
-    "./otto/speech": {
-      "types": "./dist/otto/speech.d.ts",
-      "source": "./src/otto/speech.ts",
-      "default": "./dist/otto/speech.js"
+    "./shaseo/speech": {
+      "types": "./dist/shaseo/speech.d.ts",
+      "source": "./src/shaseo/speech.ts",
+      "default": "./dist/shaseo/speech.js"
     },
-    "./client/otto-speech": {
-      "types": "./dist/client/otto-speech.d.ts",
-      "source": "./src/client/otto-speech.ts",
-      "default": "./dist/client/otto-speech.js"
+    "./client/shaseo-speech": {
+      "types": "./dist/client/shaseo-speech.d.ts",
+      "source": "./src/client/shaseo-speech.ts",
+      "default": "./dist/client/shaseo-speech.js"
     },
-    "./otto/project-knowledge": {
-      "types": "./dist/otto/project-knowledge.d.ts",
-      "source": "./src/otto/project-knowledge.ts",
-      "default": "./dist/otto/project-knowledge.js"
+    "./shaseo/project-knowledge": {
+      "types": "./dist/shaseo/project-knowledge.d.ts",
+      "source": "./src/shaseo/project-knowledge.ts",
+      "default": "./dist/shaseo/project-knowledge.js"
     },
-    "./otto/openai-settings": {
-      "types": "./dist/otto/openai-settings.d.ts",
-      "source": "./src/otto/openai-settings.ts",
-      "default": "./dist/otto/openai-settings.js"
+    "./shaseo/openai-settings": {
+      "types": "./dist/shaseo/openai-settings.d.ts",
+      "source": "./src/shaseo/openai-settings.ts",
+      "default": "./dist/shaseo/openai-settings.js"
     },
     "./server/usage": {
       "types": "./dist/server/usage.d.ts",
@@ -129,140 +129,140 @@
       "source": "./src/client/ui.ts",
       "default": "./dist/client/ui.js"
     },
-    "./client/otto-brain": {
-      "types": "./dist/client/otto-brain.d.ts",
-      "source": "./src/client/otto-brain.ts",
-      "default": "./dist/client/otto-brain.js"
+    "./client/shaseo-brain": {
+      "types": "./dist/client/shaseo-brain.d.ts",
+      "source": "./src/client/shaseo-brain.ts",
+      "default": "./dist/client/shaseo-brain.js"
     },
-    "./client/otto-knowledge": {
-      "types": "./dist/client/otto-knowledge.d.ts",
-      "source": "./src/client/otto-knowledge.ts",
-      "default": "./dist/client/otto-knowledge.js"
+    "./client/shaseo-knowledge": {
+      "types": "./dist/client/shaseo-knowledge.d.ts",
+      "source": "./src/client/shaseo-knowledge.ts",
+      "default": "./dist/client/shaseo-knowledge.js"
     },
     "./client": {
       "types": "./dist/client/index.d.ts",
       "source": "./src/client/index.ts",
       "default": "./dist/client/index.js"
     },
-    "./otto/browser-history": {
-      "types": "./dist/otto/browser-history.d.ts",
-      "source": "./src/otto/browser-history.ts",
-      "default": "./dist/otto/browser-history.js"
+    "./shaseo/browser-history": {
+      "types": "./dist/shaseo/browser-history.d.ts",
+      "source": "./src/shaseo/browser-history.ts",
+      "default": "./dist/shaseo/browser-history.js"
     },
-    "./otto/context-management": {
-      "types": "./dist/otto/context-management.d.ts",
-      "source": "./src/otto/context-management.ts",
-      "default": "./dist/otto/context-management.js"
+    "./shaseo/context-management": {
+      "types": "./dist/shaseo/context-management.d.ts",
+      "source": "./src/shaseo/context-management.ts",
+      "default": "./dist/shaseo/context-management.js"
     },
-    "./client/otto-preview": {
-      "types": "./dist/client/otto-preview.d.ts",
-      "source": "./src/client/otto-preview.ts",
-      "default": "./dist/client/otto-preview.js"
+    "./client/shaseo-preview": {
+      "types": "./dist/client/shaseo-preview.d.ts",
+      "source": "./src/client/shaseo-preview.ts",
+      "default": "./dist/client/shaseo-preview.js"
     },
-    "./server/otto-browser": {
-      "types": "./dist/server/otto-browser.d.ts",
-      "source": "./src/server/otto-browser.ts",
-      "default": "./dist/server/otto-browser.js"
+    "./server/shaseo-browser": {
+      "types": "./dist/server/shaseo-browser.d.ts",
+      "source": "./src/server/shaseo-browser.ts",
+      "default": "./dist/server/shaseo-browser.js"
     },
-    "./otto/connectors": {
-      "types": "./dist/otto/connectors.d.ts",
-      "source": "./src/otto/connectors.ts",
-      "default": "./dist/otto/connectors.js"
+    "./shaseo/connectors": {
+      "types": "./dist/shaseo/connectors.d.ts",
+      "source": "./src/shaseo/connectors.ts",
+      "default": "./dist/shaseo/connectors.js"
     },
-    "./otto/artifacts": {
-      "types": "./dist/otto/artifacts.d.ts",
-      "source": "./src/otto/artifacts.ts",
-      "default": "./dist/otto/artifacts.js"
+    "./shaseo/artifacts": {
+      "types": "./dist/shaseo/artifacts.d.ts",
+      "source": "./src/shaseo/artifacts.ts",
+      "default": "./dist/shaseo/artifacts.js"
     },
-    "./otto/architectural-views": {
-      "types": "./dist/otto/architectural-views/contracts.d.ts",
-      "source": "./src/otto/architectural-views/contracts.ts",
-      "default": "./dist/otto/architectural-views/contracts.js"
+    "./shaseo/architectural-views": {
+      "types": "./dist/shaseo/architectural-views/contracts.d.ts",
+      "source": "./src/shaseo/architectural-views/contracts.ts",
+      "default": "./dist/shaseo/architectural-views/contracts.js"
     },
-    "./client/otto-artifacts": {
-      "types": "./dist/client/otto-artifacts.d.ts",
-      "source": "./src/client/otto-artifacts.ts",
-      "default": "./dist/client/otto-artifacts.js"
+    "./client/shaseo-artifacts": {
+      "types": "./dist/client/shaseo-artifacts.d.ts",
+      "source": "./src/client/shaseo-artifacts.ts",
+      "default": "./dist/client/shaseo-artifacts.js"
     },
-    "./client/otto-architectural-views": {
-      "types": "./dist/client/otto-architectural-views.d.ts",
-      "source": "./src/client/otto-architectural-views.ts",
-      "default": "./dist/client/otto-architectural-views.js"
+    "./client/shaseo-architectural-views": {
+      "types": "./dist/client/shaseo-architectural-views.d.ts",
+      "source": "./src/client/shaseo-architectural-views.ts",
+      "default": "./dist/client/shaseo-architectural-views.js"
     },
-    "./client/otto-suggested-tasks": {
-      "types": "./dist/client/otto-suggested-tasks.d.ts",
-      "source": "./src/client/otto-suggested-tasks.ts",
-      "default": "./dist/client/otto-suggested-tasks.js"
+    "./client/shaseo-suggested-tasks": {
+      "types": "./dist/client/shaseo-suggested-tasks.d.ts",
+      "source": "./src/client/shaseo-suggested-tasks.ts",
+      "default": "./dist/client/shaseo-suggested-tasks.js"
     },
-    "./otto/suggested-task": {
-      "types": "./dist/otto/suggested-task.d.ts",
-      "source": "./src/otto/suggested-task.ts",
-      "default": "./dist/otto/suggested-task.js"
+    "./shaseo/suggested-task": {
+      "types": "./dist/shaseo/suggested-task.d.ts",
+      "source": "./src/shaseo/suggested-task.ts",
+      "default": "./dist/shaseo/suggested-task.js"
     },
-    "./client/otto-widgets": {
-      "types": "./dist/client/otto-widgets.d.ts",
-      "source": "./src/client/otto-widgets.ts",
-      "default": "./dist/client/otto-widgets.js"
+    "./client/shaseo-widgets": {
+      "types": "./dist/client/shaseo-widgets.d.ts",
+      "source": "./src/client/shaseo-widgets.ts",
+      "default": "./dist/client/shaseo-widgets.js"
     },
-    "./client/otto-visualizer": {
-      "types": "./dist/client/otto-visualizer.d.ts",
-      "source": "./src/client/otto-visualizer.ts",
-      "default": "./dist/client/otto-visualizer.js"
+    "./client/shaseo-visualizer": {
+      "types": "./dist/client/shaseo-visualizer.d.ts",
+      "source": "./src/client/shaseo-visualizer.ts",
+      "default": "./dist/client/shaseo-visualizer.js"
     },
-    "./otto/terminal": {
-      "types": "./dist/otto/terminal.d.ts",
-      "source": "./src/otto/terminal.ts",
-      "default": "./dist/otto/terminal.js"
+    "./shaseo/terminal": {
+      "types": "./dist/shaseo/terminal.d.ts",
+      "source": "./src/shaseo/terminal.ts",
+      "default": "./dist/shaseo/terminal.js"
     },
-    "./otto/workspace-git": {
-      "types": "./dist/otto/workspace-git.d.ts",
-      "source": "./src/otto/workspace-git.ts",
-      "default": "./dist/otto/workspace-git.js"
+    "./shaseo/workspace-git": {
+      "types": "./dist/shaseo/workspace-git.d.ts",
+      "source": "./src/shaseo/workspace-git.ts",
+      "default": "./dist/shaseo/workspace-git.js"
     },
-    "./otto/editor-solution": {
-      "types": "./dist/otto/editor-solution.d.ts",
-      "source": "./src/otto/editor-solution.ts",
-      "default": "./dist/otto/editor-solution.js"
+    "./shaseo/editor-solution": {
+      "types": "./dist/shaseo/editor-solution.d.ts",
+      "source": "./src/shaseo/editor-solution.ts",
+      "default": "./dist/shaseo/editor-solution.js"
     },
-    "./otto/editor": {
-      "types": "./dist/otto/editor.d.ts",
-      "source": "./src/otto/editor.ts",
-      "default": "./dist/otto/editor.js"
+    "./shaseo/editor": {
+      "types": "./dist/shaseo/editor.d.ts",
+      "source": "./src/shaseo/editor.ts",
+      "default": "./dist/shaseo/editor.js"
     },
-    "./otto/editor-links": {
-      "types": "./dist/otto/editor-links.d.ts",
-      "source": "./src/otto/editor-links.ts",
-      "default": "./dist/otto/editor-links.js"
+    "./shaseo/editor-links": {
+      "types": "./dist/shaseo/editor-links.d.ts",
+      "source": "./src/shaseo/editor-links.ts",
+      "default": "./dist/shaseo/editor-links.js"
     },
-    "./otto/editor-images": {
-      "types": "./dist/otto/editor-images.d.ts",
-      "source": "./src/otto/editor-images.ts",
-      "default": "./dist/otto/editor-images.js"
+    "./shaseo/editor-images": {
+      "types": "./dist/shaseo/editor-images.d.ts",
+      "source": "./src/shaseo/editor-images.ts",
+      "default": "./dist/shaseo/editor-images.js"
     },
-    "./otto/schedules": {
-      "types": "./dist/otto/schedules/index.d.ts",
-      "source": "./src/otto/schedules/index.ts",
-      "default": "./dist/otto/schedules/index.js"
+    "./shaseo/schedules": {
+      "types": "./dist/shaseo/schedules/index.d.ts",
+      "source": "./src/shaseo/schedules/index.ts",
+      "default": "./dist/shaseo/schedules/index.js"
     },
-    "./otto/workflows": {
-      "types": "./dist/otto/workflows/index.d.ts",
-      "source": "./src/otto/workflows/index.ts",
-      "default": "./dist/otto/workflows/index.js"
+    "./shaseo/workflows": {
+      "types": "./dist/shaseo/workflows/index.d.ts",
+      "source": "./src/shaseo/workflows/index.ts",
+      "default": "./dist/shaseo/workflows/index.js"
     },
-    "./otto/workflows/judge-verdict": {
-      "types": "./dist/otto/workflows/judge-verdict.d.ts",
-      "source": "./src/otto/workflows/judge-verdict.ts",
-      "default": "./dist/otto/workflows/judge-verdict.js"
+    "./shaseo/workflows/judge-verdict": {
+      "types": "./dist/shaseo/workflows/judge-verdict.d.ts",
+      "source": "./src/shaseo/workflows/judge-verdict.ts",
+      "default": "./dist/shaseo/workflows/judge-verdict.js"
     },
-    "./client/otto-workflows": {
-      "default": "./dist/client/otto-workflows.js",
-      "source": "./src/client/otto-workflows.ts",
-      "types": "./dist/client/otto-workflows.d.ts"
+    "./client/shaseo-workflows": {
+      "default": "./dist/client/shaseo-workflows.js",
+      "source": "./src/client/shaseo-workflows.ts",
+      "types": "./dist/client/shaseo-workflows.d.ts"
     },
-    "./client/otto-schedules": {
-      "types": "./dist/client/otto-schedules.d.ts",
-      "source": "./src/client/otto-schedules.ts",
-      "default": "./dist/client/otto-schedules.js"
+    "./client/shaseo-schedules": {
+      "types": "./dist/client/shaseo-schedules.d.ts",
+      "source": "./src/client/shaseo-schedules.ts",
+      "default": "./dist/client/shaseo-schedules.js"
     },
     "./internal/lifecycle": {
       "types": "./dist/server/lifecycle.d.ts",
@@ -284,7 +284,7 @@
     "build:clean": "npm run clean && npm run build",
     "prepack": "npm run build:clean",
     "typecheck": "tsgo --noEmit && npm run typecheck:examples",
-    "typecheck:otto-fixtures": "tsgo -p tsconfig.otto-tests.json --noEmit",
+    "typecheck:shaseo-fixtures": "tsgo -p tsconfig.shaseo-tests.json --noEmit",
     "test": "vitest run",
     "typecheck:examples": "npm --prefix ../../plugin-examples/markdown-panel install --ignore-scripts --no-audit --no-fund && tsgo -p tsconfig.examples.json --noEmit"
   },

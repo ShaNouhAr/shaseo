@@ -725,7 +725,7 @@ test.describe("Workspace navigation regression", () => {
         await expectRootLayoutUnbroken(page);
       });
 
-      // OTTO(history): the fork keeps /sessions as the History screen; only the host route redirects.
+      // SHASEO(history): the fork keeps /sessions as the History screen; only the host route redirects.
       await test.step("legacy host /sessions route redirects without an error or blank screen", async () => {
         for (const legacyRoute of [`/h/${serverId}/sessions`]) {
           await page.goto(legacyRoute);

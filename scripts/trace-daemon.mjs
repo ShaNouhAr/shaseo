@@ -18,7 +18,7 @@ import { createRequire } from "node:module";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { isMainModule } from "./is-main-module.mjs";
-import { includeTracedNativeFile } from "./otto/trace-native-files.mjs"; // OTTO(nix-native): exclude only an unreachable libc variant.
+import { includeTracedNativeFile } from "./shaseo/trace-native-files.mjs"; // SHASEO(nix-native): exclude only an unreachable libc variant.
 
 const DEFAULT_REPO_ROOT = path.resolve(import.meta.dirname, "..");
 
@@ -121,7 +121,7 @@ export async function traceRuntimeClosure({
   const expanded = new Set(fileList);
   for (const pattern of additionalInputs) {
     if (pattern.includes("*")) {
-      // OTTO(editor): emit files once, not directories plus their descendants.
+      // SHASEO(editor): emit files once, not directories plus their descendants.
       // Nix payload files retain read-only modes; a second directory/file copy
       // would attempt to overwrite the already-copied immutable file.
       for await (const file of glob(pattern, { cwd: canonicalRepoRoot })) {
@@ -207,28 +207,28 @@ async function main() {
   // Files read at runtime via fs APIs rather than `require`. nft only
   // traces the module graph; data files have to be listed explicitly.
   const additionalInputs = [
-    // OTTO(editor): dynamic stdio entry points need their SDKs, stubs and payload.
+    // SHASEO(editor): dynamic stdio entry points need their SDKs, stubs and payload.
     "packages/server/dist/dotnet-probe/**",
     resolvedPackageFiles(
       repoRoot,
-      "packages/server/dist/server/server/otto/editor/lsp/registry.js",
+      "packages/server/dist/server/server/shaseo/editor/lsp/registry.js",
       "typescript-language-server",
     ),
     resolvedPackageFiles(
       repoRoot,
-      "packages/server/dist/server/server/otto/editor/lsp/registry.js",
+      "packages/server/dist/server/server/shaseo/editor/lsp/registry.js",
       "typescript",
     ),
     resolvedPackageFiles(
       repoRoot,
-      "packages/server/dist/server/server/otto/editor/lsp/registry.js",
+      "packages/server/dist/server/server/shaseo/editor/lsp/registry.js",
       "pyright",
     ),
     // Agent orchestration skill catalog loaded through filesystem paths
     "packages/server/dist/server/skills/**",
     "packages/server/dist/server/builtin-plugins/**",
-    // OTTO(architectural-views): pinned renderer children load schemas/assets by path.
-    "packages/server/dist/server/server/otto/architectural-views/vendor/archify/**",
+    // SHASEO(architectural-views): pinned renderer children load schemas/assets by path.
+    "packages/server/dist/server/server/shaseo/architectural-views/vendor/archify/**",
     // Shell integration scripts loaded by the terminal manager
     "packages/server/dist/server/terminal/shell-integration/**",
     // Silero VAD ONNX model (sherpa speech provider)
@@ -293,7 +293,7 @@ async function main() {
   }
 
   // Emit sorted, deduplicated.
-  // OTTO(nix-native): nft sees both branches of extract-zip's generated libc selector.
+  // SHASEO(nix-native): nft sees both branches of extract-zip's generated libc selector.
   const nativePlatform = {
     platform: process.platform,
     glibcVersion:

@@ -4,9 +4,9 @@ import { invokeDesktopCommand } from "@/desktop/electron/invoke";
 import { isWeb } from "@/constants/platform";
 import { i18n } from "@/i18n/i18next";
 import {
-  OTTO_PRODUCT_NAME,
-  OTTO_RELEASE_DOWNLOAD_BASE_URL,
-} from "@getpaseo/protocol/otto/identity";
+  SHASEO_PRODUCT_NAME,
+  SHASEO_RELEASE_DOWNLOAD_BASE_URL,
+} from "@getpaseo/protocol/shaseo/identity";
 
 export interface DesktopAppUpdateDownloadProgress {
   version: string | null;
@@ -53,7 +53,7 @@ export interface LocalDaemonVersionResult {
   error: string | null;
 }
 
-const RELEASE_DOWNLOAD_BASE_URL = OTTO_RELEASE_DOWNLOAD_BASE_URL; // OTTO(identity)
+const RELEASE_DOWNLOAD_BASE_URL = SHASEO_RELEASE_DOWNLOAD_BASE_URL; // SHASEO(identity)
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
@@ -245,7 +245,7 @@ export function buildMacAppleSiliconDownloadUrl(version: string | null | undefin
     return null;
   }
 
-  return `${RELEASE_DOWNLOAD_BASE_URL}/v${normalizedVersion}/${OTTO_PRODUCT_NAME}-${normalizedVersion}-arm64-unsigned.dmg`; // OTTO(identity)
+  return `${RELEASE_DOWNLOAD_BASE_URL}/v${normalizedVersion}/${SHASEO_PRODUCT_NAME}-${normalizedVersion}-arm64-unsigned.dmg`; // SHASEO(identity)
 }
 
 export function buildDaemonUpdateDiagnostics(result: LocalDaemonUpdateResult): string {

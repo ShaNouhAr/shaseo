@@ -25,8 +25,8 @@ const INBOUND_PERMISSION = {
   "hosts.route.close.request": null,
   abort_request: "workspace.write",
   "agent.config.apply.request": ["workspace.write", "hub.execute"],
-  "agent.profile.memory.request": ["daemon.manage"], // OTTO(profile-memory)
-  "agent.profile.author.request": ["daemon.manage", "hub.execute"], // OTTO(profile-authoring)
+  "agent.profile.memory.request": ["daemon.manage"], // SHASEO(profile-memory)
+  "agent.profile.author.request": ["daemon.manage", "hub.execute"], // SHASEO(profile-authoring)
   "agent.detach.request": "workspace.write",
   "agent.fork_context.request": "workspace.read",
   "agent.provider_subagents.list.request": "workspace.read",
@@ -108,11 +108,11 @@ const INBOUND_PERMISSION = {
   dictation_stream_start: "workspace.write",
   directory_suggestions_request: "workspace.read",
   fetch_agent_history_request: "workspace.read",
-  "history.archives.get_summary.request": "workspace.read", // OTTO(history)
-  "history.archives.review_clear.request": "workspace.write", // OTTO(history)
-  "history.archives.clear_reviewed.request": "workspace.write", // OTTO(history)
-  "search.chats.query.request": "workspace.read", // OTTO(chat-search)
-  "search.chats.resolve.request": "workspace.read", // OTTO(chat-search)
+  "history.archives.get_summary.request": "workspace.read", // SHASEO(history)
+  "history.archives.review_clear.request": "workspace.write", // SHASEO(history)
+  "history.archives.clear_reviewed.request": "workspace.write", // SHASEO(history)
+  "search.chats.query.request": "workspace.read", // SHASEO(chat-search)
+  "search.chats.resolve.request": "workspace.read", // SHASEO(chat-search)
   "chat.share.create.request": "access.manage", // FORK(chat-share)
   "chat.share.list.request": "access.manage", // FORK(chat-share)
   "chat.share.revoke.request": "access.manage", // FORK(chat-share)
@@ -298,8 +298,8 @@ const OUTBOUND_PERMISSION = {
   "creation.subscribe.response": "workspace.read",
   activity_log: "workspace.read",
   "agent.config.apply.response": ["workspace.write", "hub.execute"],
-  "agent.profile.memory.response": ["daemon.manage"], // OTTO(profile-memory)
-  "agent.profile.author.response": ["daemon.manage", "hub.execute"], // OTTO(profile-authoring)
+  "agent.profile.memory.response": ["daemon.manage"], // SHASEO(profile-memory)
+  "agent.profile.author.response": ["daemon.manage", "hub.execute"], // SHASEO(profile-authoring)
   "agent.detach.response": "workspace.write",
   "agent.fork_context.response": "workspace.read",
   "agent.provider_subagents.list.response": "workspace.read",
@@ -394,11 +394,11 @@ const OUTBOUND_PERMISSION = {
   dictation_stream_partial: "workspace.write",
   directory_suggestions_response: "workspace.read",
   fetch_agent_history_response: "workspace.read",
-  "history.archives.get_summary.response": "workspace.read", // OTTO(history)
-  "history.archives.review_clear.response": "workspace.write", // OTTO(history)
-  "history.archives.clear_reviewed.response": "workspace.write", // OTTO(history)
-  "search.chats.query.response": "workspace.read", // OTTO(chat-search)
-  "search.chats.resolve.response": "workspace.read", // OTTO(chat-search)
+  "history.archives.get_summary.response": "workspace.read", // SHASEO(history)
+  "history.archives.review_clear.response": "workspace.write", // SHASEO(history)
+  "history.archives.clear_reviewed.response": "workspace.write", // SHASEO(history)
+  "search.chats.query.response": "workspace.read", // SHASEO(chat-search)
+  "search.chats.resolve.response": "workspace.read", // SHASEO(chat-search)
   "chat.share.create.response": "access.manage", // FORK(chat-share)
   "chat.share.list.response": "access.manage", // FORK(chat-share)
   "chat.share.revoke.response": "access.manage", // FORK(chat-share)

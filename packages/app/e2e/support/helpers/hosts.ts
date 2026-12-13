@@ -1,4 +1,4 @@
-// OTTO(storage): browser fixtures seed the physical Otto storage keys.
+// SHASEO(storage): browser fixtures seed the physical Shaseo storage keys.
 import { expect, type Locator, type Page } from "@playwright/test";
 import { buildSettingsSectionRoute } from "@/utils/host-routes";
 import { identityForeground, type IdentityColorName } from "@/styles/identity-colors";
@@ -7,10 +7,10 @@ import { buildSeededHost } from "./daemon-registry";
 import { expectAppRoute } from "./route-assertions";
 import { clickSettingsBackToWorkspace, openClientHostSettings } from "./settings";
 
-const REGISTRY_KEY = "@otto:daemon-registry";
-const SEED_NONCE_KEY = "@otto:e2e-seed-nonce";
-const EXTRA_HOSTS_KEY = "@otto:e2e-extra-hosts";
-const DISABLE_DEFAULT_SEED_ONCE_KEY = "@otto:e2e-disable-default-seed-once";
+const REGISTRY_KEY = "@shaseo:daemon-registry";
+const SEED_NONCE_KEY = "@shaseo:e2e-seed-nonce";
+const EXTRA_HOSTS_KEY = "@shaseo:e2e-extra-hosts";
+const DISABLE_DEFAULT_SEED_ONCE_KEY = "@shaseo:e2e-disable-default-seed-once";
 
 // The multi-host UI (the command-center host label, the sidebar host filter) only renders once
 // more than one host exists. The e2e harness runs a single real daemon, so we add an extra registry

@@ -36,10 +36,10 @@ import { useKeyboardShortcutsStore } from "@/stores/keyboard-shortcuts-store";
 import { UsageMoreMenuItem, useOpenSidebarUsage, useUsageInSidebar } from "@/usage";
 import { buildSchedulesRoute } from "@/utils/host-routes";
 import {
-  OTTO_HISTORY_ICON,
-  OTTO_HISTORY_LABEL_KEY,
-  useOpenOttoHistory,
-} from "@/otto/history/sidebar-entry"; // OTTO(history)
+  SHASEO_HISTORY_ICON,
+  SHASEO_HISTORY_LABEL_KEY,
+  useOpenShaseoHistory,
+} from "@/shaseo/history/sidebar-entry"; // SHASEO(history)
 
 /** What the More sheet's rows do. The sidebar owns these. */
 export interface PhoneMoreActions {
@@ -62,7 +62,7 @@ const usageLeading = (
 );
 const addProjectLeading = <DensityIcon icon={FolderPlus} size="sm" color="foregroundMuted" />;
 const helpLeading = <DensityIcon icon={CircleHelp} size="sm" color="foregroundMuted" />;
-const historyLeading = <DensityIcon icon={OTTO_HISTORY_ICON} size="sm" color="foregroundMuted" />; // OTTO(history)
+const historyLeading = <DensityIcon icon={SHASEO_HISTORY_ICON} size="sm" color="foregroundMuted" />; // SHASEO(history)
 
 const HELP_PAGE_ID = "help";
 
@@ -100,7 +100,7 @@ export function PhoneMoreSheet({
     closeSidebar();
     router.push(buildSchedulesRoute());
   }, [closeSidebar]);
-  const openHistory = useOpenOttoHistory(closeSidebar); // OTTO(history)
+  const openHistory = useOpenShaseoHistory(closeSidebar); // SHASEO(history)
   const beforePluginNavigate = useCallback(() => {
     setOpen(false);
     closeSidebar();
@@ -148,9 +148,9 @@ export function PhoneMoreSheet({
         >
           {t("sidebar.archived.title")}
         </DropdownMenuItem>
-        {/* OTTO(history) */}
+        {/* SHASEO(history) */}
         <DropdownMenuItem testID="sidebar-sessions" leading={historyLeading} onSelect={openHistory}>
-          {t(OTTO_HISTORY_LABEL_KEY)}
+          {t(SHASEO_HISTORY_LABEL_KEY)}
         </DropdownMenuItem>
         <DropdownMenuItem
           testID="sidebar-schedules"

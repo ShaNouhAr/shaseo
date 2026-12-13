@@ -40,7 +40,7 @@ export interface BrowserShortcutMatchInput {
   shift: boolean;
 }
 
-export type BrowserReservedShortcut = "focus-url" | "reload" | "force-reload" | "find-in-page"; // OTTO(browser-actions)
+export type BrowserReservedShortcut = "focus-url" | "reload" | "force-reload" | "find-in-page"; // SHASEO(browser-actions)
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -206,7 +206,7 @@ export function classifyBrowserReservedShortcut(
     return null;
   }
   const key = input.key.toLowerCase();
-  if (!input.shift && key === "f") return "find-in-page"; // OTTO(browser-actions)
+  if (!input.shift && key === "f") return "find-in-page"; // SHASEO(browser-actions)
   if (!input.shift && key === "l") return "focus-url";
   if (key !== "r") return null;
   return input.shift ? "force-reload" : "reload";

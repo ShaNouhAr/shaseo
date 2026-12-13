@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 import { AdaptiveModalSheet, SheetHeaderSubtitle } from "@/components/adaptive-modal-sheet";
 
-import { ActivityUsageTabs } from "@/otto/activity/panel"; // OTTO(activity)
+import { ActivityUsageTabs } from "@/shaseo/activity/panel"; // SHASEO(activity)
 import { builtinSidebarNavLabelKey } from "@/sidebar-nav";
 import { useHostUsageWithControls } from "./controls";
 import { getHostPickerLabel } from "@/components/hosts/host-picker";
@@ -62,7 +62,7 @@ function HostUsageModal({
         with it. */}
       <View key={serverId} testID={`usage-host-${serverId}`}>
         <ActivityUsageTabs serverId={serverId} visible={props.visible}>
-          {/* OTTO(activity) */}
+          {/* SHASEO(activity) */}
           <UsageBody
             serverId={serverId}
             view={view}

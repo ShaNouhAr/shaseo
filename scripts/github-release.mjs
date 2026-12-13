@@ -9,7 +9,7 @@ function isNotFoundError(error) {
   return String(error?.stderr ?? "").includes("HTTP 404");
 }
 
-// OTTO(release): Otto names its releases "Otto <tag>"; drafts from before the
+// SHASEO(release): Shaseo names its releases "Shaseo <tag>"; drafts from before the
 // rename, or created under the tag name, still match so a retry finds them.
 function draftMatch(tag) {
   return `.draft == true and (.tag_name == ${JSON.stringify(tag)} or .name == ${JSON.stringify(`Shaseo ${tag}`)} or .name == ${JSON.stringify(`Paseo ${tag}`)})`;
@@ -33,7 +33,7 @@ export function getGitHubRelease(repo, tag, execFileSync = nodeExecFileSync) {
         "api",
         `repos/${repo}/releases?per_page=100`,
         "--jq",
-        `[.[] | select(${draftMatch(tag)})] | sort_by(.id)`, // OTTO(release)
+        `[.[] | select(${draftMatch(tag)})] | sort_by(.id)`, // SHASEO(release)
       ],
       {
         encoding: "utf8",
@@ -92,7 +92,7 @@ if (isMainModule(import.meta.url)) {
           "api",
           `repos/${repo}/releases?per_page=100`,
           "--jq",
-          `.[] | select((${draftMatch(tag)}) and .id != ${release.id}) | .id`, // OTTO(release)
+          `.[] | select((${draftMatch(tag)}) and .id != ${release.id}) | .id`, // SHASEO(release)
         ],
         { encoding: "utf8" },
       )

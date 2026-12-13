@@ -2756,7 +2756,7 @@ export class OmpAgentClient implements AgentClient {
   ): Promise<AgentSession> {
     const launchMode = this.resolveLaunchMode(config.modeId, config.providerOptions);
     const startInput: OmpStartSessionInput = {
-      ottoReadOnlyGeneration: launchContext?.ottoReadOnlyGeneration, // OTTO(context-generation): apply native launch policy before process start.
+      shaseoReadOnlyGeneration: launchContext?.shaseoReadOnlyGeneration, // SHASEO(context-generation): apply native launch policy before process start.
       cwd: config.cwd,
       protocolMode: "rpc-ui",
       model: config.model,
@@ -2777,7 +2777,7 @@ export class OmpAgentClient implements AgentClient {
     );
     let hostTools: OmpHostToolRouter | undefined;
     try {
-      hostTools = launchContext?.ottoReadOnlyGeneration
+      hostTools = launchContext?.shaseoReadOnlyGeneration
         ? undefined
         : await this.configureNativePaseoTools(
             runtimeSession,

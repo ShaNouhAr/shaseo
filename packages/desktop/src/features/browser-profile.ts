@@ -23,7 +23,7 @@ export const BROWSER_PROFILE_COLORS = [
 
 export type BrowserProfileColor = (typeof BROWSER_PROFILE_COLORS)[number];
 
-// OTTO(storage): legacy per-tab partitions were named after the installed default partition.
+// SHASEO(storage): legacy per-tab partitions were named after the installed default partition.
 const LEGACY_PREFIX = `${PASEO_BROWSER_PROFILE_PARTITION.slice("persist:".length)}-`;
 const LEGACY_BROWSER_ID_PATTERN =
   /^(?:[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}|\d{13,}-[0-9a-f]+)$/i;

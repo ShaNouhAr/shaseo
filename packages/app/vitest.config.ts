@@ -4,7 +4,7 @@ import path from "path";
 import fs from "fs";
 import { transformSync } from "@babel/core";
 import { build } from "esbuild";
-import { ottoBrowserTestDependencies } from "./otto-browser-test-dependencies"; // OTTO(browser-tests)
+import { shaseoBrowserTestDependencies } from "./shaseo-browser-test-dependencies"; // SHASEO(browser-tests)
 
 // Set this before Vite resolves dependencies and Vitest starts its workers.
 Object.assign(process.env, { NODE_ENV: "test" });
@@ -276,7 +276,7 @@ export default defineConfig({
     },
     // Bundle the CJS dependencies of the excluded gesture-handler package for the browser.
     include: [
-      ...ottoBrowserTestDependencies, // OTTO(browser-tests): Vitest owns scan entries; explicitly prebundle observed lazy imports.
+      ...shaseoBrowserTestDependencies, // SHASEO(browser-tests): Vitest owns scan entries; explicitly prebundle observed lazy imports.
       "react/jsx-runtime",
       "react/compiler-runtime",
       "expo-router/react-navigation",

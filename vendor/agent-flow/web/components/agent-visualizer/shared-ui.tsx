@@ -39,8 +39,8 @@ export function CloseButton({ onClick, className = '' }: CloseButtonProps) {
 
 interface PanelHeaderProps {
   children: ReactNode
-  // OTTO patch (OTTO-PATCHES.md): optional. Panels driven by an external
-  // toggle button (Files/Cost/Timeline in Otto's toolbar) render no ✕ — the
+  // SHASEO patch (SHASEO-PATCHES.md): optional. Panels driven by an external
+  // toggle button (Files/Cost/Timeline in Shaseo's toolbar) render no ✕ — the
   // toggle already closes them. Node-tethered popups still pass onClose.
   onClose?: () => void
   className?: string

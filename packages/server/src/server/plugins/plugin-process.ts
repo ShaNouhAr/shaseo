@@ -406,7 +406,7 @@ export function createPluginWorker(options: {
       iconPath: provider.icon,
       docsUrl: provider.docsUrl,
       requiresConfiguration: provider.requiresConfiguration,
-      ottoWorkflowReadMode: provider.ottoWorkflowReadMode, // OTTO(workflows): preserve an explicit harness contract across its process boundary.
+      shaseoWorkflowReadMode: provider.shaseoWorkflowReadMode, // SHASEO(workflows): preserve an explicit harness contract across its process boundary.
       catalogRefresh: provider.catalogRefresh,
       hasCatalogCacheKey: provider.getCatalogCacheKey !== undefined,
       hasStatus: provider.status !== undefined,
@@ -586,8 +586,8 @@ export function createPluginWorker(options: {
   });
 
   async function initialize(message: Extract<PluginProcessRequest, { type: "initialize" }>) {
-    // OTTO(provider-home): inherited environment is not authoritative for host storage.
-    Object.assign(process.env, ottoPluginEnvironment(message));
+    // SHASEO(provider-home): inherited environment is not authoritative for host storage.
+    Object.assign(process.env, shaseoPluginEnvironment(message));
     daemonClient = new DaemonClient({
       url: `ipc://plugin/${encodeURIComponent(message.pluginId)}`,
       clientId: createPluginClientId(message.pluginId),
@@ -1326,5 +1326,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     if (worker) for (const handler of handlers) handler(raw as PluginProcessRequest);
   });
 }
-// OTTO(provider-home): bind the Otto builtin to the daemon's actual host home.
-import { ottoPluginEnvironment } from "../otto/plugin-host-environment.js";
+// SHASEO(provider-home): bind the Shaseo builtin to the daemon's actual host home.
+import { shaseoPluginEnvironment } from "../shaseo/plugin-host-environment.js";

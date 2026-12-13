@@ -23,9 +23,9 @@ import { settleVisualState } from './simulation/settle-visual-state'
 /** ms between React state updates — canvas uses frameRef for smooth 60fps */
 const UI_THROTTLE_MS = 250
 
-// OTTO PATCH (OTTO-PATCHES.md): the host's synthetic All active picker value
+// SHASEO PATCH (SHASEO-PATCHES.md): the host's synthetic All active picker value
 // means no session filtering; every live chat remains an independent root.
-const ALL_ACTIVE_CHATS_SESSION_ID = 'otto:all-active-chats'
+const ALL_ACTIVE_CHATS_SESSION_ID = 'shaseo:all-active-chats'
 
 export function useAgentSimulation(options: UseAgentSimulationOptions = {}) {
   const { useMockData = true, externalEvents, onExternalEventsConsumed, sessionFilter, sessionFilterRef: externalFilterRef, disable1MContext = false, suppressAudioRef } = options
@@ -180,7 +180,7 @@ export function useAgentSimulation(options: UseAgentSimulationOptions = {}) {
   // Reads/writes frameRef directly. Only calls commitState when new events
   // are processed, so React only re-renders UI on structural data changes.
   const animate = useCallback((timestamp: number) => {
-    // OTTO PATCH (OTTO-PATCHES.md): stop simulating while off screen. Queued
+    // SHASEO PATCH (SHASEO-PATCHES.md): stop simulating while off screen. Queued
     // external events stay queued (see the consume guard below) and the resume
     // restarts from a zeroed clock, so the maxDeltaTime cap absorbs the gap.
     if (isRenderPaused()) { animationRef.current = 0; return }
@@ -197,7 +197,7 @@ export function useAgentSimulation(options: UseAgentSimulationOptions = {}) {
 
     // Snapshot and consume external events OUTSIDE the main processing
     // to avoid React strict mode double-invocation clearing them
-    // OTTO PATCH (OTTO-PATCHES.md): NOT while paused. The snapshot-and-consume
+    // SHASEO PATCH (SHASEO-PATCHES.md): NOT while paused. The snapshot-and-consume
     // used to run before the isPlaying check, so a paused simulation (or one
     // whose rAF was stalled — e.g. a hidden webview, where requestAnimationFrame
     // doesn't fire and frames only resume after the host's reset+replay) took
@@ -224,7 +224,7 @@ export function useAgentSimulation(options: UseAgentSimulationOptions = {}) {
     // Process events — thread state through each event
     let currentState = prev
     const newEvents: SimulationEvent[] = []
-    // OTTO PATCH (OTTO-PATCHES.md): true once this frame processed any
+    // SHASEO PATCH (SHASEO-PATCHES.md): true once this frame processed any
     // hydrate-flagged (backfilled) event — its structure is applied but the
     // frame is then settled to the end state (no spawn/tool bursts) and audio
     // is suppressed. Backfill and live never share a frame (the host tags the
@@ -250,7 +250,7 @@ export function useAgentSimulation(options: UseAgentSimulationOptions = {}) {
     // Process captured external events (snapshotted outside the main
     // processing to avoid React strict mode double-invocation issues)
     if (capturedEvents) {
-      // OTTO PATCH (OTTO-PATCHES.md): a live event must not skip the unread
+      // SHASEO PATCH (SHASEO-PATCHES.md): a live event must not skip the unread
       // suffix of a restored or scrubbed event log when eventIndex is moved to
       // the tail below. Apply that suffix before the newly arrived events.
       if (!useMockData) {
@@ -300,7 +300,7 @@ export function useAgentSimulation(options: UseAgentSimulationOptions = {}) {
       mockScenarioEndTime: MOCK_SCENARIO.length > 0 ? MOCK_SCENARIO[MOCK_SCENARIO.length - 1].time : 0,
     })
 
-    // OTTO PATCH (OTTO-PATCHES.md): a hydrate frame lands at the settled end
+    // SHASEO PATCH (SHASEO-PATCHES.md): a hydrate frame lands at the settled end
     // state — drop the transient tool cards / bubbles / particles the replayed
     // history produced (settled node opacities keep the canvas's frame-diff
     // effect detector from firing spawn bursts) and mute the sounds those
@@ -465,7 +465,7 @@ export function useAgentSimulation(options: UseAgentSimulationOptions = {}) {
   const restoreSnapshot = useCallback((snapshot: { simState: SimulationState; blockId: number }) => {
     blockIdCounter.current = snapshot.blockId
     let restored = snapshot.simState
-    // OTTO PATCH (OTTO-PATCHES.md): review/seek is component-level state. A
+    // SHASEO PATCH (SHASEO-PATCHES.md): review/seek is component-level state. A
     // snapshot saved mid-review must be settled at its live end before a tab
     // switch restores it, or old events play beneath a LIVE label.
     if (!useMockData && restored.eventIndex < restored.eventLog.length) {
@@ -484,7 +484,7 @@ export function useAgentSimulation(options: UseAgentSimulationOptions = {}) {
     setTimeout(() => syncForceSimulation(restored.agents, restored.edges), 0)
   }, [syncForceSimulation, commitState, useMockData, processEventWithContext])
 
-  // OTTO PATCH (OTTO-PATCHES.md): regular Visualizer surfaces deliberately
+  // SHASEO PATCH (SHASEO-PATCHES.md): regular Visualizer surfaces deliberately
   // suppress every transient chat bubble. The focused chat background is the
   // narrow exception: when its transcript is hidden, the root AI retains one
   // *native canvas* bubble with its latest assistant reply. Derive it from the

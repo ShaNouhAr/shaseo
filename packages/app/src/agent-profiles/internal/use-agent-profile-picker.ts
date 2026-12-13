@@ -1,6 +1,6 @@
-import { useHostFeature } from "@/runtime/host-features"; // OTTO(agent-teams)
-import { chatterChoices } from "@/otto/agent-profiles/chat-choices";
-import { activeTeam } from "@getpaseo/protocol/otto/agent-teams"; // OTTO(agent-teams)
+import { useHostFeature } from "@/runtime/host-features"; // SHASEO(agent-teams)
+import { chatterChoices } from "@/shaseo/agent-profiles/chat-choices";
+import { activeTeam } from "@getpaseo/protocol/shaseo/agent-teams"; // SHASEO(agent-teams)
 import { useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { mergeCreateAgentSelectionPreferences } from "@/create-agent-preferences/preferences";
@@ -20,7 +20,7 @@ import {
 import { selectApplicableProfiles } from "./applicable-profiles";
 import { buildAgentProfileTags } from "./profile-summary";
 import { useAgentProfiles } from "./use-agent-profiles";
-import { chatProfileLabels } from "@/otto/chat/identity/profile-binding"; // OTTO(chat-profile): only accepted Profile selections change persisted appearance.
+import { chatProfileLabels } from "@/shaseo/chat/identity/profile-binding"; // SHASEO(chat-profile): only accepted Profile selections change persisted appearance.
 
 /** The draft composer owns profile application as one state transition. */
 export interface DraftAgentProfileControls {
@@ -98,7 +98,7 @@ function stageProviderSwitch(
   return true;
 }
 
-// OTTO(agent-teams): an Otto Profile keeps its own mode; it is never silently swapped.
+// SHASEO(agent-teams): a Shaseo Profile keeps its own mode; it is never silently swapped.
 function reconcileForChat(
   extended: boolean,
   resolved: MaterializedAgentProfile,
@@ -115,7 +115,7 @@ export function useAgentProfilePicker(
 ): AgentProfilePicker | null {
   const { serverId, availableProviders, target } = input;
   const { t } = useTranslation();
-  const extended = useHostFeature(serverId, "ottoAgentTeams"); // OTTO(agent-teams)
+  const extended = useHostFeature(serverId, "shaseoAgentTeams"); // SHASEO(agent-teams)
   const { profiles, teams, isSupported } = useAgentProfiles(serverId);
   // Profiles are host config, so their labels read from the host-wide catalog
   // rather than a workspace's. That is also the key the settings section uses,
@@ -130,11 +130,11 @@ export function useAgentProfilePicker(
       return [];
     }
     const visible = selectApplicableProfiles(profiles, availableProviders);
-    // OTTO(agent-teams): Team-aware choices on Otto hosts.
+    // SHASEO(agent-teams): Team-aware choices on Shaseo hosts.
     if (!extended) return visible;
     const team = activeTeam(teams);
     const chatters = chatterChoices(team, visible).choices;
-    // A Paseo Profile with no Otto role metadata is still an explicit choice outside a Team.
+    // A Paseo Profile with no Shaseo role metadata is still an explicit choice outside a Team.
     return team ? chatters : [...chatters, ...visible.filter((p) => p.roles === undefined)];
   }, [availableProviders, extended, isSupported, profiles, teams]);
 
@@ -204,7 +204,7 @@ export function useAgentProfilePicker(
       }
       const resolved = materializeAgentProfile(profile);
 
-      if (extended && resolved.chatProfile) resolved.chatProfile.hostBinding = true; // OTTO(agent-teams)
+      if (extended && resolved.chatProfile) resolved.chatProfile.hostBinding = true; // SHASEO(agent-teams)
       if (target.kind === "draft") {
         target.controls.applyProfile(resolved);
         return;
@@ -225,7 +225,7 @@ export function useAgentProfilePicker(
       void applyLiveAgentConfig({
         serverId,
         agentId: target.agentId,
-        config: extended ? { ottoProfileId: profile.id } : toAgentConfigApply(reconciled),
+        config: extended ? { shaseoProfileId: profile.id } : toAgentConfigApply(reconciled),
         expectedProvider: target.currentProvider ?? undefined,
       })
         .then(async (notice) => {
@@ -233,7 +233,7 @@ export function useAgentProfilePicker(
             await client.updateAgent(target.agentId, {
               labels: chatProfileLabels(reconciled.chatProfile),
             });
-          if (!extended) persistSelection(reconciled); // OTTO(agent-teams): an existing chat never seeds a new one.
+          if (!extended) persistSelection(reconciled); // SHASEO(agent-teams): an existing chat never seeds a new one.
           return showProviderNoticeToast(toast, notice);
         })
         .catch((error) => {

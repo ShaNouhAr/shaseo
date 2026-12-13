@@ -47,7 +47,7 @@ const ThemedNavIcon = withUnistyles(NavIcon);
 
 function navItemIcon(item: SidebarNavItem): NavIconComponent {
   if (item.kind === "builtin") return builtinSidebarNavIcon(item.id);
-  // OTTO(sidebar-icons): modern and legacy contributions share feature metadata.
+  // SHASEO(sidebar-icons): modern and legacy contributions share feature metadata.
   return item.group.icon ? pluginIconComponent(item.group.icon) : PLUGIN_ICON;
 }
 

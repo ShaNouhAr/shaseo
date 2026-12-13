@@ -83,7 +83,7 @@ const StyledDiffDocument = withUnistyles(ThemedDiffDocument, (theme) => ({
 }));
 
 export function DiffDocument(props: DiffDocumentProps) {
-  // OTTO(structural-diff): both presentations share the same review surface.
+  // SHASEO(structural-diff): both presentations share the same review surface.
   const review = props.reviewPresentation;
   const structural = review?.presentation === "structural";
   const displayPreferences = useMemo(

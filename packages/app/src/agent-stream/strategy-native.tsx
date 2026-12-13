@@ -480,7 +480,7 @@ function NativeStreamViewport(props: StreamRenderInput & { strategy: StreamStrat
 
   useEffect(() => {
     const handle: StreamViewportHandle = {
-      // OTTO(action-groups): FlatList keeps the visible row; the controller stops requesting offset zero.
+      // SHASEO(action-groups): FlatList keeps the visible row; the controller stops requesting offset zero.
       holdReadingPosition: () => {
         clearPendingUserScrollEnd();
         bottomAnchorController.detachByUser();

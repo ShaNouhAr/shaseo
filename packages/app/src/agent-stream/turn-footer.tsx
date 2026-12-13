@@ -18,9 +18,9 @@ import {
 } from "@/components/message";
 import type { TurnFooterHost } from "./layout";
 import { AssistantForkMenu } from "@/components/assistant-fork-menu";
-import { ChatSpinner } from "@/otto/chat/identity/spinner"; // OTTO(chat-identity): replace the dotted grid with the released plasma ring.
+import { ChatSpinner } from "@/shaseo/chat/identity/spinner"; // SHASEO(chat-identity): replace the dotted grid with the released plasma ring.
 import { useRetainedPanelActive } from "@/components/retained-panel";
-import type { SpinnerColors } from "@/otto/chat/identity/palette";
+import type { SpinnerColors } from "@/shaseo/chat/identity/palette";
 
 export const TURN_FOOTER_BOTTOM_SPACING = SPACING[8];
 // Every footer variant (running, completed with Copy, completed with only its duration) gets

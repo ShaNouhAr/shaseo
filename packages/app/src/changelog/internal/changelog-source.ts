@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { parseChangelog, type ChangelogRelease } from "./parse-changelog";
-import { OTTO_CHANGELOG_RAW_URL } from "@getpaseo/protocol/otto/identity";
+import { SHASEO_CHANGELOG_RAW_URL } from "@getpaseo/protocol/shaseo/identity";
 
-const CHANGELOG_URL = OTTO_CHANGELOG_RAW_URL; // OTTO(identity)
+const CHANGELOG_URL = SHASEO_CHANGELOG_RAW_URL; // SHASEO(identity)
 
 export type ChangelogState =
   | { status: "loading" }

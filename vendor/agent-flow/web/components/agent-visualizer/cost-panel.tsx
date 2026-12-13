@@ -1,6 +1,6 @@
 'use client'
 
-// OTTO patch (OTTO-PATCHES.md): a DOM re-implementation of the top-right cost
+// SHASEO patch (SHASEO-PATCHES.md): a DOM re-implementation of the top-right cost
 // summary that used to be drawn on the canvas (drawCostSummaryPanel in
 // canvas/draw-cost.ts). It mirrors FileAttentionPanel's glass-card layout,
 // fonts, width, and top-right anchor so the mutually-exclusive Files/Cost pair
@@ -19,7 +19,7 @@ interface CostPanelProps {
   toolCalls: Map<string, ToolCallNode>
 }
 
-// OTTO PATCH: prefer each agent's honest lifetime total (cumulativeTokens) over
+// SHASEO PATCH: prefer each agent's honest lifetime total (cumulativeTokens) over
 // context occupancy — matches the old canvas panel and the on-node cost pills.
 const agentTokens = (a: Agent) => a.cumulativeTokens ?? a.tokensUsed
 
@@ -28,7 +28,7 @@ export function CostPanel({ visible, agents, toolCalls }: CostPanelProps) {
 
   const agentList = Array.from(agents.values())
 
-  // OTTO PATCH (OTTO-PATCHES.md): `cost` is the host's REAL reported figure or
+  // SHASEO PATCH (SHASEO-PATCHES.md): `cost` is the host's REAL reported figure or
   // null — never tokens × a rate. Rows sort by tokens rather than cost so an
   // unpriced agent (local model) still ranks by the work it actually did
   // instead of sinking to the bottom as a phantom $0.
@@ -45,7 +45,7 @@ export function CostPanel({ visible, agents, toolCalls }: CostPanelProps) {
   const costIsPartial = pricedRows.length > 0 && pricedRows.length < agentBreakdown.length
   const maxTokens = Math.max(...agentBreakdown.map(a => a.tokens ?? 0), Number.EPSILON)
 
-  // OTTO PATCH: only an explicitly reported per-tool count enters this map.
+  // SHASEO PATCH: only an explicitly reported per-tool count enters this map.
   // The canonical adapter never estimates counts or prices from payload length.
   const toolMap = new Map<string, number>()
   for (const tc of toolCalls.values()) {
@@ -136,7 +136,7 @@ export function CostPanel({ visible, agents, toolCalls }: CostPanelProps) {
                     }}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="otto-code text-[9px] font-mono truncate" style={{ color: heatColor, maxWidth: 160 }}>
+                      <span className="shaseo-code text-[9px] font-mono truncate" style={{ color: heatColor, maxWidth: 160 }}>
                         {t.name}
                       </span>
                       <span className="text-[9px] font-mono" style={{ color: COLORS.textMuted }}>

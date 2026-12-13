@@ -3,8 +3,8 @@ import { cp, mkdir, readdir, rm, stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { precompressAssets } from "./precompress-assets.mjs";
-// OTTO(build): npm is a .cmd wrapper on Windows; invoke its JS entry point safely.
-import { npmCommand } from "./otto/npm-command.mjs";
+// SHASEO(build): npm is a .cmd wrapper on Windows; invoke its JS entry point safely.
+import { npmCommand } from "./shaseo/npm-command.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
@@ -36,7 +36,7 @@ function run(command, args, options) {
 
 async function exportBrowserWebApp() {
   console.log("Exporting browser web app...");
-  const invocation = npmCommand(["run", "build:web", "--workspace=@getpaseo/app"]); // OTTO(build)
+  const invocation = npmCommand(["run", "build:web", "--workspace=@getpaseo/app"]); // SHASEO(build)
   await run(invocation.command, invocation.args, {
     cwd: REPO_ROOT,
   });

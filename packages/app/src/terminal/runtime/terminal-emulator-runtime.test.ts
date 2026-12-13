@@ -597,8 +597,8 @@ describe("terminal-emulator-runtime", () => {
 
     runtime.setFont({ fontFamily: "  Menlo  ", fontSize: 18 });
 
-    // OTTO(terminal-fonts): retain the selected face before the bundled symbol fallback.
-    expect(terminal.options?.fontFamily).toBe("Menlo, OttoNerdSymbols, monospace");
+    // SHASEO(terminal-fonts): retain the selected face before the bundled symbol fallback.
+    expect(terminal.options?.fontFamily).toBe("Menlo, ShaseoNerdSymbols, monospace");
     expect(terminal.options?.fontSize).toBe(18);
     expect(fitAndEmitResize).toHaveBeenCalledWith({
       forceRefresh: true,

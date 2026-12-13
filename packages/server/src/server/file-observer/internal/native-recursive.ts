@@ -763,7 +763,7 @@ class NativeRecursiveBackend implements ObservationBackend {
       })
       .catch((error: unknown) => {
         if (isMissingPathError(error)) {
-          // OTTO(observer-delete): consume the same inventory as audits. Otherwise a missing
+          // SHASEO(observer-delete): consume the same inventory as audits. Otherwise a missing
           // classification reports a delete but leaves the next shallow scan to report it again.
           this.removeSubtree(path, true);
           return;

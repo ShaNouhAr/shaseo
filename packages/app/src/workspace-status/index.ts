@@ -3,7 +3,7 @@ import { useCreateFlowStore, type PendingCreateAttempt } from "@/stores/create-f
 import { useSessionStore, type WorkspaceDescriptor } from "@/stores/session-store";
 import type { WorkspaceAgentActivity } from "@/utils/workspace-agent-activity";
 import { resolveWorkspaceMapKeyByIdentity } from "@/utils/workspace-identity";
-import { workspaceStatusPriority } from "@/otto/chat/identity/workspace-activity"; // OTTO(chat-identity)
+import { workspaceStatusPriority } from "@/shaseo/chat/identity/workspace-activity"; // SHASEO(chat-identity)
 
 interface EffectiveWorkspaceStatus {
   status: WorkspaceDescriptor["status"];
@@ -16,7 +16,7 @@ export function deriveEffectiveWorkspaceStatus(input: {
   pendingCreateAttempts?: Record<string, PendingCreateAttempt>;
   workspaceAgentActivity?: ReadonlyMap<string, WorkspaceAgentActivity>;
 }): EffectiveWorkspaceStatus {
-  // OTTO(chat-identity): another chat's newer activity cannot mask a pending question/error.
+  // SHASEO(chat-identity): another chat's newer activity cannot mask a pending question/error.
   const rootActivity = input.workspaceAgentActivity?.get(input.workspace.id);
   if (
     rootActivity &&

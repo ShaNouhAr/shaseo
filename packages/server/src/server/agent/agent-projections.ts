@@ -496,7 +496,7 @@ function buildSerializableConfig(config: AgentSessionConfig): SerializableAgentC
   if (config.toolPolicy) {
     serializable.toolPolicy = structuredClone(config.toolPolicy);
   }
-  if (config.ottoProfile) serializable.ottoProfile = config.ottoProfile; // OTTO(agent-teams)
+  if (config.shaseoProfile) serializable.shaseoProfile = config.shaseoProfile; // SHASEO(agent-teams)
   if (config.systemPrompt) {
     serializable.systemPrompt = config.systemPrompt;
   }

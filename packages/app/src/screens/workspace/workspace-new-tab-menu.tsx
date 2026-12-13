@@ -24,7 +24,7 @@ import {
   ARTIFACT_MENU_PAGE,
   isArtifactMenuItem,
   useArtifactMenuPages,
-} from "@/otto/artifacts/workspace-menu"; // OTTO(artifacts): choose a concrete document before opening a workspace tab.
+} from "@/shaseo/artifacts/workspace-menu"; // SHASEO(artifacts): choose a concrete document before opening a workspace tab.
 
 const mutedColorMapping = (theme: Theme) => ({ color: theme.colors.foregroundMuted });
 
@@ -77,7 +77,7 @@ function WorkspaceNewTabMenuItem({
       >
         Artifacts
       </DropdownMenuSubTrigger>
-    ); // OTTO(artifacts)
+    ); // SHASEO(artifacts)
 
   return (
     <DropdownMenuItem
@@ -121,7 +121,7 @@ export function WorkspaceNewTabMenuContent({
     serverId,
     groups.flatMap((group) => group.items).find((item) => isArtifactMenuItem(item.id)),
     paneId,
-  ); // OTTO(artifacts)
+  ); // SHASEO(artifacts)
 
   return (
     <DropdownMenuContent

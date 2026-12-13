@@ -42,6 +42,6 @@ What the direct-endpoint path adds is optionality: models that run entirely on y
 ## See also
 
 - [Providers](/docs/providers), how Shaseo's provider model works in general.
-- [Custom providers](/docs/custom-providers#openai-compatible-local-models), the full config reference, including scoping Shaseo's tools with `ottoToolGroups`.
+- [Custom providers](/docs/custom-providers#openai-compatible-local-models), the full config reference, including scoping Shaseo's tools with `shaseoToolGroups`.
 - [Preview](/docs/preview), the dev-server and browser-verification toolset local models can drive through Shaseo's injected tools.
 - [Supported providers](/docs/supported-providers), the full provider list.

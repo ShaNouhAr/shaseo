@@ -1,4 +1,4 @@
-// OTTO(storage): browser fixtures seed the physical Otto storage keys.
+// SHASEO(storage): browser fixtures seed the physical Shaseo storage keys.
 import path from "node:path";
 import type { Locator, Page } from "@playwright/test";
 import { expect, test } from "../support/fixtures";
@@ -51,7 +51,7 @@ import { installUsageReportsFixture } from "../support/helpers/usage-reports";
 import { claudeAndCodexReports } from "../support/helpers/usage-sidebar-item";
 import { daemonWsRoutePattern } from "../support/helpers/daemon-port";
 
-const APP_SETTINGS_KEY = "@otto:app-settings";
+const APP_SETTINGS_KEY = "@shaseo:app-settings";
 
 /** Set PASEO_QA_SCREENSHOT_DIR to keep QA screenshots of each state. */
 async function qaScreenshot(page: Page, name: string, area?: Locator) {
@@ -117,7 +117,7 @@ async function expectPopoverBeside(page: Page, text: string, row: Locator, elsew
   const otherBox = await boxOf(elsewhere);
   expect(popover.x).toBeGreaterThanOrEqual(rowBox.x + rowBox.width);
   expect(Math.abs(popover.y - rowBox.y)).toBeLessThan(40);
-  // OTTO(sidebar): density changes row spacing. The popup must be nearer its own row.
+  // SHASEO(sidebar): density changes row spacing. The popup must be nearer its own row.
   expect(Math.abs(popover.y - rowBox.y)).toBeLessThan(Math.abs(popover.y - otherBox.y));
 }
 

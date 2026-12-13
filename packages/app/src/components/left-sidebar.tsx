@@ -75,15 +75,15 @@ import {
 import { RetainedPanelActivity } from "@/components/retained-panel";
 import { useSidebarViewStore } from "@/stores/sidebar-view-store";
 import { PluginSidebarItem } from "@/plugins/sidebar-items";
-// OTTO(brain-ui): use the existing icon line instead of a separate Brain footer row.
-import { isOttoFooterIcon, OttoSidebarFooterIcons } from "@/otto/sidebar/footer-icons";
-// OTTO(sidebar-content): collapse padding when plugin components render no rows.
-import { OttoSidebarFooterContent } from "@/otto/sidebar/footer-content";
+// SHASEO(brain-ui): use the existing icon line instead of a separate Brain footer row.
+import { isShaseoFooterIcon, ShaseoSidebarFooterIcons } from "@/shaseo/sidebar/footer-icons";
+// SHASEO(sidebar-content): collapse padding when plugin components render no rows.
+import { ShaseoSidebarFooterContent } from "@/shaseo/sidebar/footer-content";
 import {
-  OTTO_HISTORY_ICON,
-  OTTO_HISTORY_LABEL_KEY,
-  useOpenOttoHistory,
-} from "@/otto/history/sidebar-entry"; // OTTO(history)
+  SHASEO_HISTORY_ICON,
+  SHASEO_HISTORY_LABEL_KEY,
+  useOpenShaseoHistory,
+} from "@/shaseo/history/sidebar-entry"; // SHASEO(history)
 import {
   builtinSidebarNavIcon,
   builtinSidebarNavLabelKey,
@@ -645,8 +645,8 @@ function DesktopSidebarTopChrome({
   newWorkspaceLabel: string;
 }) {
   const hasTopLeftWindowControls = useHasWindowChromeObstruction("top-left");
-  const { t } = useTranslation(); // OTTO(history)
-  const historyLabel = t(OTTO_HISTORY_LABEL_KEY);
+  const { t } = useTranslation(); // SHASEO(history)
+  const historyLabel = t(SHASEO_HISTORY_LABEL_KEY);
   const setCommandCenterOpen = useKeyboardShortcutsStore((state) => state.setCommandCenterOpen);
   const searchKeys = useShortcutKeys(builtinSidebarNavShortcutAction("search"));
   const newWorkspaceKeys = useShortcutKeys(builtinSidebarNavShortcutAction("new-workspace"));
@@ -654,7 +654,7 @@ function DesktopSidebarTopChrome({
     setCommandCenterOpen(true);
   }, [setCommandCenterOpen]);
   const handleNewWorkspace = useOpenNewWorkspace(closeSidebar);
-  const handleHistory = useOpenOttoHistory(closeSidebar); // OTTO(history)
+  const handleHistory = useOpenShaseoHistory(closeSidebar); // SHASEO(history)
   const showSidebarToggle = !hasTopLeftWindowControls && (isDocked || active);
 
   return (
@@ -666,12 +666,12 @@ function DesktopSidebarTopChrome({
         <View style={styles.chromeSpacer} />
         {DEV_BUILD_LABEL ? <DevBuildBadge label={DEV_BUILD_LABEL} /> : null}
         <View style={styles.topBarActions}>
-          {/* OTTO(history) */}
+          {/* SHASEO(history) */}
           <TopBarIconButton
             onPress={handleHistory}
             testID="sidebar-sessions"
             label={historyLabel}
-            icon={OTTO_HISTORY_ICON}
+            icon={SHASEO_HISTORY_ICON}
           />
           <TopBarIconButton
             onPress={handleSearch}
@@ -884,8 +884,8 @@ export function SidebarFooter({
             />
           ) : null}
           {isInline("usage") ? <SidebarUsageIcon label={labels.usage} /> : null}
-          <OttoSidebarFooterIcons onBeforeNavigate={onBeforeNavigate} />{" "}
-          {/* OTTO(sidebar-navigation) */}
+          <ShaseoSidebarFooterIcons onBeforeNavigate={onBeforeNavigate} />{" "}
+          {/* SHASEO(sidebar-navigation) */}
           {isInline("hosts") ? (
             <SidebarFooterHostPicker
               label={labels.hosts}
@@ -956,15 +956,15 @@ function SidebarFooterRows({ onBeforeNavigate }: { onBeforeNavigate?: () => void
   const { arrangement } = useSidebarArrangement("wide");
   const rowsRef = useRef<View | null>(null);
   const visibleItems = shownSidebarItems(arrangement.footer).filter(
-    (item) => !isOttoFooterIcon(item), // OTTO(sidebar-navigation)
+    (item) => !isShaseoFooterIcon(item), // SHASEO(sidebar-navigation)
   );
   if (visibleItems.length === 0) return null;
   return (
-    <OttoSidebarFooterContent
+    <ShaseoSidebarFooterContent
       rowsRef={rowsRef}
       knownContent={visibleItems.some((item) => item.kind !== "plugin")}
     >
-      {/* OTTO(sidebar-content) */}
+      {/* SHASEO(sidebar-content) */}
       {visibleItems.map((item) => {
         if (item.kind === "plugin") {
           return (
@@ -980,7 +980,7 @@ function SidebarFooterRows({ onBeforeNavigate }: { onBeforeNavigate?: () => void
         const Row = FOOTER_BUILTIN_ROWS[item.id];
         return <Row key={item.key} />;
       })}
-    </OttoSidebarFooterContent>
+    </ShaseoSidebarFooterContent>
   );
 }
 

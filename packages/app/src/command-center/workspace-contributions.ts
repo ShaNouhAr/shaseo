@@ -1,5 +1,5 @@
 import { actionsWithoutPrimary, type GitAction, type GitActions } from "@/git/policy";
-import { workspaceGitCommands } from "@/otto/workspace-git/commands"; // OTTO(git-fetch)
+import { workspaceGitCommands } from "@/shaseo/workspace-git/commands"; // SHASEO(git-fetch)
 import type { WorkspaceTabTarget } from "@/workspace-tabs/model";
 import type { ShortcutKey } from "@/utils/format-shortcut";
 import type { CommandCenterContribution, CommandCenterIcon } from "./contributions";

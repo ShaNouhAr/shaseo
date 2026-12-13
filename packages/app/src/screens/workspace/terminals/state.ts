@@ -85,7 +85,7 @@ export function collectStandaloneTerminalIds(input: {
   return input.terminals
     .filter(
       (terminal) => !input.scriptTerminalIds.has(terminal.id) && !isEditorTerminal(terminal.id),
-    ) // OTTO(editor): file-owned PTYs stay in their file tab.
+    ) // SHASEO(editor): file-owned PTYs stay in their file tab.
     .map((terminal) => terminal.id);
 }
 
@@ -119,4 +119,4 @@ export function upsertCreatedTerminalPayload(input: {
     requestId: input.current?.requestId ?? `terminal-create-${input.terminal.id}`,
   };
 }
-import { isEditorTerminal } from "@getpaseo/plugin/otto/editor"; // OTTO(editor)
+import { isEditorTerminal } from "@getpaseo/plugin/shaseo/editor"; // SHASEO(editor)

@@ -207,7 +207,7 @@ export function TimelinePanel({ visible, timelineEntries, currentTime }: Timelin
       style={{ maxWidth: POPUP.controlBarMaxWidth }}
     >
       <div className="glass-card relative">
-        {/* OTTO patch (OTTO-PATCHES.md): no ✕ — the Timeline toolbar toggle
+        {/* SHASEO patch (SHASEO-PATCHES.md): no ✕ — the Timeline toolbar toggle
             closes this panel. */}
         <PanelHeader>
           <span className="text-[10px] font-mono tracking-wider" style={{ color: COLORS.textPrimary }}>

@@ -6,7 +6,7 @@ order: 35
 category: Browser
 ---
 
-<!-- OTTO(website): retain Shaseo public site and manual content. -->
+<!-- SHASEO(website): retain Shaseo public site and manual content. -->
 
 # Browser automation
 

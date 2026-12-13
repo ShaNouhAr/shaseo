@@ -188,7 +188,7 @@ export async function runAttachCommand(
 ): Promise<void> {
   if (!id) {
     console.error("Error: Agent ID required");
-    // OTTO(identity)
+    // SHASEO(identity)
     console.error("Usage: shaseo attach <id>");
     process.exit(1);
   }
@@ -199,7 +199,7 @@ export async function runAttachCommand(
     const fetchResult = await client.fetchAgent({ agentId: id });
     if (!fetchResult) {
       console.error(`Error: No agent found matching: ${id}`);
-      // OTTO(identity)
+      // SHASEO(identity)
       console.error("Use `shaseo ls` to list available agents");
       await client.close();
       process.exit(1);

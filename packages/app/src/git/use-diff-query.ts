@@ -20,7 +20,7 @@ interface UseCheckoutDiffQueryOptions {
   mode: "uncommitted" | "base" | "all";
   baseRef?: string;
   ignoreWhitespace?: boolean;
-  includeStructuralSource?: boolean; // OTTO(structural-diff)
+  includeStructuralSource?: boolean; // SHASEO(structural-diff)
   enabled?: boolean;
   queryScope?: string;
 }

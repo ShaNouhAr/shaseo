@@ -81,7 +81,7 @@ export interface HostPickerOptionProps {
   active: boolean;
   onPress: () => void;
   testID?: string;
-  description?: string; // OTTO(history): optional metadata for this use of the picker.
+  description?: string; // SHASEO(history): optional metadata for this use of the picker.
 }
 
 export function HostPickerOption({
@@ -92,7 +92,7 @@ export function HostPickerOption({
   active,
   onPress,
   testID,
-  description, // OTTO(history)
+  description, // SHASEO(history)
 }: HostPickerOptionProps): ReactElement {
   const status = useHostRuntimeConnectionStatus(serverId);
   const detectedMachineKind = useSessionStore(
@@ -135,9 +135,9 @@ export function HostPickerOption({
               {label}
             </Text>
           </View>
-          {/* OTTO(history): a use's own metadata replaces the connection line. */}
+          {/* SHASEO(history): a use's own metadata replaces the connection line. */}
           {description ? (
-            <Text style={styles.ottoDescription} numberOfLines={1}>
+            <Text style={styles.shaseoDescription} numberOfLines={1}>
               {description}
             </Text>
           ) : (
@@ -158,13 +158,13 @@ function AllHostsOption({
   selected,
   onPress,
   testID,
-  description, // OTTO(history)
+  description, // SHASEO(history)
 }: {
   active: boolean;
   selected?: boolean;
   onPress: () => void;
   testID?: string;
-  description?: string; // OTTO(history)
+  description?: string; // SHASEO(history)
 }): ReactElement {
   const { t } = useTranslation();
   const [hovered, setHovered] = useState(false);
@@ -191,7 +191,7 @@ function AllHostsOption({
         <View style={styles.leadingRailSlot}>
           <ThemedServer size={LEADING_RAIL_SIZE} uniProps={mutedIconMapping} />
         </View>
-        {/* OTTO(history): a use's own metadata sits under the label. */}
+        {/* SHASEO(history): a use's own metadata sits under the label. */}
         {description ? (
           <View style={styles.hostBody}>
             <View style={styles.hostHeaderRow}>
@@ -199,7 +199,7 @@ function AllHostsOption({
                 {label}
               </Text>
             </View>
-            <Text style={styles.ottoDescription} numberOfLines={1}>
+            <Text style={styles.shaseoDescription} numberOfLines={1}>
               {description}
             </Text>
           </View>
@@ -319,7 +319,7 @@ export interface HostPickerProps {
   desktopMinWidth?: number;
   addHostTestID?: string;
   hostOptionTestID?: (serverId: string) => string;
-  optionDescriptions?: Readonly<Record<string, string>>; // OTTO(history)
+  optionDescriptions?: Readonly<Record<string, string>>; // SHASEO(history)
   children: ReactNode;
 }
 
@@ -343,7 +343,7 @@ export function HostPicker({
   desktopMinWidth = DEFAULT_DESKTOP_MIN_WIDTH,
   addHostTestID,
   hostOptionTestID,
-  optionDescriptions, // OTTO(history)
+  optionDescriptions, // SHASEO(history)
   children,
 }: HostPickerProps): ReactElement {
   const { t } = useTranslation();
@@ -431,7 +431,7 @@ export function HostPicker({
             selected={selected}
             onPress={onPress}
             testID={hostOptionTestID?.(option.id)}
-            description={optionDescriptions?.[option.id]} // OTTO(history)
+            description={optionDescriptions?.[option.id]} // SHASEO(history)
           />
         );
       }
@@ -469,7 +469,7 @@ export function HostPicker({
           active={active}
           onPress={onPress}
           testID={hostOptionTestID?.(option.id)}
-          description={optionDescriptions?.[option.id]} // OTTO(history)
+          description={optionDescriptions?.[option.id]} // SHASEO(history)
         />
       );
     },
@@ -478,7 +478,7 @@ export function HostPicker({
       appearanceByServerId,
       firstActionOptionId,
       hostOptionTestID,
-      optionDescriptions, // OTTO(history)
+      optionDescriptions, // SHASEO(history)
       manageHostsAction,
       orderedHosts.length,
     ],
@@ -599,8 +599,8 @@ const styles = StyleSheet.create((theme) => ({
     lineHeight: 18,
     color: theme.colors.foreground,
   },
-  // OTTO(history): metadata line, styled like the connection line it replaces.
-  ottoDescription: {
+  // SHASEO(history): metadata line, styled like the connection line it replaces.
+  shaseoDescription: {
     fontSize: theme.fontSize.sm,
     lineHeight: 16,
     color: theme.colors.foregroundMuted,

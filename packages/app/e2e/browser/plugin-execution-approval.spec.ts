@@ -191,7 +191,7 @@ test("lets Settings -> General toggle bypass client plugin approval, persists ac
       await expect(row).toContainText("Run plugins without asking");
       await expect(row).not.toContainText("Unsafe");
       await expect(row).toContainText(
-        // OTTO(identity)
+        // SHASEO(identity)
         "Any connected host can run plugin code inside Shaseo and reach your other hosts",
       );
       await expectPluginExecutionBypass(page, false);

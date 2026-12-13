@@ -447,7 +447,7 @@ async function resolveEntryPaths(directory: string): Promise<{
   const legacyEntry = await findEntry(directory, ["index.ts", "index.tsx"]);
   if (legacyEntry) {
     throw new Error(
-      // OTTO(identity)
+      // SHASEO(identity)
       "This plugin was made for a plugin API older than Paseo v0.8 and cannot run in Shaseo. Ask its author to update it. Plugin authors can follow the migration guide: https://github.com/ShaNouhAr/shaseo/blob/main/public-docs/plugins/migration.md",
     );
   }

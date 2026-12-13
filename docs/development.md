@@ -1,4 +1,4 @@
-<!-- OTTO(dev-isolation): Otto homes, ports, and entry points override Paseo defaults. -->
+<!-- SHASEO(dev-isolation): Shaseo homes, ports, and entry points override Paseo defaults. -->
 
 # Development
 
@@ -18,7 +18,7 @@ npm run dev:desktop
 On Windows, use `npm run dev:win:desktop` for desktop development. The desktop
 launchers manage their Electron-flavored Metro and desktop-managed daemon.
 
-<!-- OTTO(dev-review): commands and their state belong to the selected checkout. -->
+<!-- SHASEO(dev-review): commands and their state belong to the selected checkout. -->
 
 Run commands from the checkout or worktree you intend to test. Check its directory,
 branch and revision before launching:
@@ -49,18 +49,18 @@ The web and desktop dev launchers pass the current Git branch to Metro as
 `EXPO_PUBLIC_PASEO_DEV_BUILD_LABEL`. The expanded desktop sidebar shows it in
 the titlebar row. Production builds leave the variable unset and show no label.
 
-`npm run dev` is only a shorthand for `npm run dev:server`. Keep `127.0.0.1:6868` for the packaged app and production-style `~/.otto` state.
+`npm run dev` is only a shorthand for `npm run dev:server`. Keep `127.0.0.1:6868` for the packaged app and production-style `~/.shaseo` state.
 
-<!-- OTTO(metro-resources): keep the fork's resource policy separate from upstream Metro configuration. -->
+<!-- SHASEO(metro-resources): keep the fork's resource policy separate from upstream Metro configuration. -->
 
 ### Metro file-handle pressure
 
-The Otto-owned `packages/app/otto/metro-resource-policy.cjs` extends Expo's
+The Shaseo-owned `packages/app/shaseo/metro-resource-policy.cjs` extends Expo's
 existing exclusions. Checkout scratch directories, package runtime homes,
 coverage, Playwright traces and exported app copies are excluded from Metro's
 source map. Compiled workspace dependencies remain visible. Windows uses at most
 two Metro workers; smaller explicit budgets and other platforms retain their
-existing setting. This bounds transform pressure without changing installed Otto,
+existing setting. This bounds transform pressure without changing installed Shaseo,
 system limits or dependency sources.
 
 An `EMFILE` error means the process could not open another file. If the stack
@@ -99,35 +99,35 @@ The flake exposes `packages.<system>.desktop` on Linux and macOS:
 nix build .#desktop
 ```
 
-Linux produces the `otto-desktop` launcher and desktop entry. macOS produces
-`Applications/Otto.app` plus the `otto-desktop` launcher. Both use the nixpkgs
+Linux produces the `shaseo-desktop` launcher and desktop entry. macOS produces
+`Applications/Shaseo.app` plus the `shaseo-desktop` launcher. Both use the nixpkgs
 Electron runtime and the checkout's built daemon, client, and renderer rather
 than downloading a published desktop release.
 
 ### PASEO_HOME
 
-`OTTO_*` settings map to the corresponding `PASEO_*` readers. The shell and Windows
+`SHASEO_*` settings map to the corresponding `PASEO_*` readers. The shell and Windows
 launchers share the checkout-local home and dev port. Explicit homes are honored
 without seeding their configuration. `npm run dev:win` uses the Windows launcher;
 `npm run cli -- ...` selects the native wrapper automatically.
 
 `PASEO_HOME` is the directory that holds runtime state (agents, worktrees, workspace config, sockets, daemon log). Resolution rules:
 
-- The **server itself** (e.g. when launched by the desktop app or `npm run start`) defaults to `~/.otto` (see `packages/server/src/server/paseo-home.ts`).
-- **Repo dev scripts** default to `$ROOT/packages/desktop/.dev/otto-home`, where `$ROOT` is the current checkout or worktree root. This keeps all dev state scoped to the checkout instead of the packaged desktop app.
-- **`npm run cli -- ...`** runs through the same dev-home wrapper as the dev scripts, so the in-repo CLI automatically targets the current checkout's `packages/desktop/.dev/otto-home` and configured dev daemon endpoint.
-- **Paseo-created worktrees** seed `$PASEO_WORKTREE_PATH/packages/desktop/.dev/otto-home` from `$PASEO_SOURCE_CHECKOUT_PATH/packages/desktop/.dev/otto-home` by copying durable JSON metadata. Runtime files like pid files, sockets, and logs are not copied.
+- The **server itself** (e.g. when launched by the desktop app or `npm run start`) defaults to `~/.shaseo` (see `packages/server/src/server/paseo-home.ts`).
+- **Repo dev scripts** default to `$ROOT/packages/desktop/.dev/shaseo-home`, where `$ROOT` is the current checkout or worktree root. This keeps all dev state scoped to the checkout instead of the packaged desktop app.
+- **`npm run cli -- ...`** runs through the same dev-home wrapper as the dev scripts, so the in-repo CLI automatically targets the current checkout's `packages/desktop/.dev/shaseo-home` and configured dev daemon endpoint.
+- **Paseo-created worktrees** seed `$PASEO_WORKTREE_PATH/packages/desktop/.dev/shaseo-home` from `$PASEO_SOURCE_CHECKOUT_PATH/packages/desktop/.dev/shaseo-home` by copying durable JSON metadata. Runtime files like pid files, sockets, and logs are not copied.
 - **This repo's worktree setup** also best-effort seeds `packages/app/ios` and the newest `.dev/ios-build` entry from the source checkout so iOS simulator services can reuse native project and Xcode cache state when it is safe enough to do so.
 
 Override knobs:
 
 ```bash
-PASEO_HOME=~/.otto-blue npm run dev          # explicit home
+PASEO_HOME=~/.shaseo-blue npm run dev          # explicit home
 PASEO_DEV_SEED_HOME=/path/to/home npm run dev # seed from a different source home
 PASEO_DEV_RESET_HOME=1 npm run dev            # clear and reseed the derived worktree home
 ```
 
-<!-- OTTO(dev-isolation): both launchers select the checkout-local listener. -->
+<!-- SHASEO(dev-isolation): both launchers select the checkout-local listener. -->
 
 ### Daemon endpoints
 
@@ -136,7 +136,7 @@ PASEO_DEV_RESET_HOME=1 npm run dev            # clear and reseed the derived wor
 - Root checkout Expo: `http://localhost:8081`.
 - Shell desktop dev Expo: first free port from `8082` through `8089`.
 - Windows desktop dev Expo: first free port from `8081` through `8085`.
-- Windows repo dev commands also use `localhost:6788` by default; explicit `OTTO_*`/`PASEO_*` overrides are honored.
+- Windows repo dev commands also use `localhost:6788` by default; explicit `SHASEO_*`/`PASEO_*` overrides are honored.
 
 In Paseo-managed worktree services, use the injected service environment rather than hardcoded root checkout ports.
 
@@ -176,7 +176,7 @@ npm run ios        # → expo run:ios (packages/app): builds and launches the ap
 
 `expo run:ios` starts its own Metro and gives you the normal Simulator.app window (full speed, native touch, no stream).
 
-**Pointing the app at a daemon.** The client resolves its local daemon from `EXPO_PUBLIC_LOCAL_DAEMON` (`packages/app/src/runtime/host-runtime.ts`); when unset it falls back to `localhost:6868`, the production `~/.otto` daemon. To target a worktree's dev daemon instead, set it on the build command:
+**Pointing the app at a daemon.** The client resolves its local daemon from `EXPO_PUBLIC_LOCAL_DAEMON` (`packages/app/src/runtime/host-runtime.ts`); when unset it falls back to `localhost:6868`, the production `~/.shaseo` daemon. To target a worktree's dev daemon instead, set it on the build command:
 
 ```bash
 EXPO_PUBLIC_LOCAL_DAEMON=localhost:${PASEO_SERVICE_DAEMON_PORT} npm run ios   # worktree daemon running as a Paseo service
@@ -694,7 +694,7 @@ install.
 
 ## CLI reference
 
-Use `npm run cli` to run the in-repo CLI from source (`npx tsx packages/cli/src/index.ts`). The script wraps the CLI with `scripts/dev-home.sh`, so it automatically uses this checkout's `packages/desktop/.dev/otto-home` and dev daemon endpoint unless you pass an explicit override. The globally installed `paseo` binary on macOS is a symlink into the installed Paseo desktop app, not this checkout — use it to drive the desktop's built-in daemon, but use `npm run cli` when you want to talk to the CLI you are editing.
+Use `npm run cli` to run the in-repo CLI from source (`npx tsx packages/cli/src/index.ts`). The script wraps the CLI with `scripts/dev-home.sh`, so it automatically uses this checkout's `packages/desktop/.dev/shaseo-home` and dev daemon endpoint unless you pass an explicit override. The globally installed `paseo` binary on macOS is a symlink into the installed Paseo desktop app, not this checkout — use it to drive the desktop's built-in daemon, but use `npm run cli` when you want to talk to the CLI you are editing.
 
 Canonical automation uses `paseo project create/ls/rename/delete`, `paseo workspace create/ls/rename/archive`, `paseo heartbeat create/update/delete`, and the full `paseo schedule` group. MCP heartbeat automation is intentionally smaller: create and delete only. Detach remains an explicit user lifecycle action rather than an agent tool. `paseo run --new-workspace local|worktree` composes workspace creation with agent creation. The old `paseo worktree` and `paseo run --worktree` forms are hidden compatibility aliases.
 

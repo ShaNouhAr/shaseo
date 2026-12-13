@@ -1,4 +1,4 @@
-// OTTO(storage): browser fixtures seed the physical Otto storage keys.
+// SHASEO(storage): browser fixtures seed the physical Shaseo storage keys.
 import type { Locator } from "@playwright/test";
 import { test, expect } from "../support/fixtures";
 import { gateSecondToolCall } from "../support/helpers/tool-call-gate";
@@ -42,7 +42,7 @@ test("measures an overview heading that becomes loading after its idle mount", a
   test.setTimeout(120_000);
   await page.addInitScript(() => {
     localStorage.setItem(
-      "@otto:app-settings",
+      "@shaseo:app-settings",
       JSON.stringify({ chatDisplay: "collapseToolCalls" }),
     );
   });

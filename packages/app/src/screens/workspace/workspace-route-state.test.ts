@@ -1,4 +1,4 @@
-// OTTO(identity): test the installed Otto identity.
+// SHASEO(identity): test the installed Shaseo identity.
 import { describe, expect, it } from "vitest";
 import type { WorkspaceDescriptor } from "@/stores/session-store";
 import type { WorkspaceRecoveryModel } from "@/workspace-recovery/model";

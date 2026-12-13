@@ -1,5 +1,5 @@
-// oxlint-disable-next-line import/no-unassigned-import -- OTTO(environment): map OTTO_* onto PASEO_* first.
-import "@getpaseo/protocol/otto/apply-environment";
+// oxlint-disable-next-line import/no-unassigned-import -- SHASEO(environment): map SHASEO_* onto PASEO_* first.
+import "@getpaseo/protocol/shaseo/apply-environment";
 import { appendFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
 import { initializeEnvironmentProxy } from "./network/index.js";
@@ -10,7 +10,7 @@ import { createRootLogger } from "./logger.js";
 import type { DaemonLifecycleIntent } from "./bootstrap.js";
 import { getProcessDiagnostics } from "./process-diagnostics.js";
 
-process.title = "Shaseo Daemon"; // OTTO(identity)
+process.title = "Shaseo Daemon"; // SHASEO(identity)
 
 type SupervisorLifecycleMessage =
   | {

@@ -6,7 +6,7 @@ order: 1
 category: Getting started
 ---
 
-<!-- OTTO(website): retain Shaseo public site and manual content. -->
+<!-- SHASEO(website): retain Shaseo public site and manual content. -->
 
 # Getting started
 
@@ -26,7 +26,7 @@ For headless machines, dev boxes, or any setup where you want the daemon running
 # the `shaseo` CLI ships in the Docker image and with the desktop app (Settings > CLI);
 # from source: fork/build-image.sh packs it as shaseo-cli-<version>.tgz, then
 npm install -g ./shaseo-cli-<version>.tgz
-otto
+shaseo
 ```
 
 Shaseo starts the daemon locally, then asks whether to enable the end-to-end encrypted relay and print a pairing QR code. If you decline, enter the daemon address manually over TCP, Tailscale, or another VPN.
@@ -40,12 +40,12 @@ Configuration and local state live under `SHASEO_HOME` (defaults to `~/.shaseo`)
 For servers, dev boxes, NAS devices, or homelab hosts, run the official image:
 
 ```bash
-docker run -d --name otto \
+docker run -d --name shaseo \
   -p 6868:6868 \
   -e SHASEO_PASSWORD=change-me \
-  -v "$PWD/otto-home:/home/otto" \
+  -v "$PWD/shaseo-home:/home/shaseo" \
   -v "$PWD:/workspace" \
-  ghcr.io/draek2077/otto:latest
+  ghcr.io/draek2077/shaseo:latest
 ```
 
 Then open `http://localhost:6868`.

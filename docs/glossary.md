@@ -40,7 +40,7 @@ Authoritative terminology. UI label wins. Don't invent synonyms; use what's here
 - **Hook** — A plugin lifecycle handler registered with `server.addHook`, named `subject.operation.position` with `before` or `after`; each hook declares whether Paseo waits. See [hooks](../public-docs/plugins/hooks.md).
 - **Usage source** — Plugin registration that discovers accounts and fetches plan usage. Code: `UsageSourceRegistration` (`packages/plugin/src/server/usage.ts`).
 - **Report ID** — Stable daemon-composed identity for one source account: `<sourceId>:<accountKey>`. The source owns the account key; clients treat the whole ID as opaque. Code: `UsageReportEntry.id` (`packages/protocol/src/messages.ts`).
-<!-- OTTO(usage-button): the composer usage ring opens an anchored popup on every form factor. -->
+<!-- SHASEO(usage-button): the composer usage ring opens an anchored popup on every form factor. -->
 
 - **Usage report** — A source's normalized usage for one account, including status and optional windows, balances, and details. Its entry carries the Report ID, account label, and fetch time. Each report renders as one card in the Usage modal, in host Settings, and in an agent's context window popup, which shows only the account that agent runs under, without pins. Click or tap the circular Usage Ring before the model picker to open the popup; hovering shows only a short tooltip. The popup supports Refresh on every form factor. Code: `UsageReport` (`packages/plugin/src/server/usage.ts`), `UsageCard` (`packages/app/src/usage/card.tsx`), `AgentUsage` (`packages/app/src/usage/agent-usage.tsx`).
 - **Check usage** — Host-wide switch in Usage Settings, on by default. Turning it off stops login discovery and vendor requests on that host for every device. Usage shows an off state with **Turn on**; the sidebar summary and agent usage sections disappear.
@@ -67,9 +67,9 @@ Authoritative terminology. UI label wins. Don't invent synonyms; use what's here
 - **Conflict** — Two distinct senses; do NOT use the bare word in UI copy without qualifying which: (a) **stale-write conflict** on `paseo.json` ("Config changed on disk", code `stale_project_config`, `packages/app/src/screens/project-settings-screen.tsx:593`); (b) **git merge conflict** (no current UI string).
 - **Product discussion** — Where non-bug product talk goes: [GitHub Discussions](https://github.com/getpaseo/paseo/discussions) and `#product` in Discord. Covers workflows, features, and product direction. The container term; the ask inside it is always a **workflow** — what you're doing, how you do it today, where Paseo gets in the way. Issues are bugs only. Forbidden: "Feature request" as a Paseo surface, label, or invitation; the phrase is only used when answering someone who arrived with it. Don't invent "feature discussion", "idea", or "workflow thread" as synonyms. See [CONTRIBUTING.md](../CONTRIBUTING.md).
 
-<!-- OTTO(knowledge): product label; stable API and storage identifiers remain unchanged. -->
+<!-- SHASEO(knowledge): product label; stable API and storage identifiers remain unchanged. -->
 
-- **Knowledge**: The project-scoped Markdown records, roots, review tools, and settings. Use "Knowledge" in navigation, headings, workspace actions, and commands; use "Open Knowledge" for its opening action. Internal `otto-project-knowledge` identifiers and existing storage paths remain unchanged.
+- **Knowledge**: The project-scoped Markdown records, roots, review tools, and settings. Use "Knowledge" in navigation, headings, workspace actions, and commands; use "Open Knowledge" for its opening action. Internal `shaseo-project-knowledge` identifiers and existing storage paths remain unchanged.
 
 ## Inconsistencies (documented, not papered over)
 

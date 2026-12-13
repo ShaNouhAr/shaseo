@@ -16,12 +16,12 @@ import type { WidgetPayload } from "./types.js";
  * No network. At all.
  *
  * Claude's widget host permits five public CDNs plus Google Fonts, which is
- * what makes its `chart` module's Chart.js/D3 vocabulary work. Otto does not
+ * what makes its `chart` module's Chart.js/D3 vocabulary work. Shaseo does not
  * follow it, for three reasons that all point the same way:
  *
  *   1. A widget rendered on a phone over the relay cannot reach a daemon-local
  *      asset origin, so any "serve it ourselves" scheme degrades in exactly the
- *      case Otto exists for.
+ *      case Shaseo exists for.
  *   2. Inlining a library per widget puts 200-400KB into the timeline on every
  *      call, re-sent on every backfill.
  *   3. A model-authored fragment may be reflecting content the model read from
@@ -37,7 +37,7 @@ const WIDGET_CSP =
   "object-src 'none'; base-uri 'none'; form-action 'none'";
 
 /** Host→guest handshake that hands over the web transport's MessagePort. */
-export const WIDGET_PORT_HANDSHAKE = "otto.widget.port.v1";
+export const WIDGET_PORT_HANDSHAKE = "shaseo.widget.port.v1";
 
 const BASE_RULES = `
 *, *::before, *::after { box-sizing: border-box; }
@@ -112,8 +112,8 @@ function buildBootstrap(widgetId: string): string {
     var text = JSON.stringify(payload);
     // Electron: a preload on the guest's own session exposes exactly this one
     // function and nothing else (no ipcRenderer, no node).
-    if (window.__ottoWidgetHost && typeof window.__ottoWidgetHost.post === "function") {
-      window.__ottoWidgetHost.post(text);
+    if (window.__shaseoWidgetHost && typeof window.__shaseoWidgetHost.post === "function") {
+      window.__shaseoWidgetHost.post(text);
       return true;
     }
     // Native: react-native-webview's injected bridge.

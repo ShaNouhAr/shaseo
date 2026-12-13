@@ -285,7 +285,7 @@ Plugin UI runs on desktop and mobile across multiple themes: color every `Text` 
 `theme.colors.foreground` or `theme.colors.foregroundMuted`, and size layout from `layout.compact`.
 See `public-docs/plugins/reference.md`.
 
-<!-- OTTO(plugin-activity): preserve app-owned visibility at plugin demand boundaries. -->
+<!-- SHASEO(plugin-activity): preserve app-owned visibility at plugin demand boundaries. -->
 
 Screen surface props include optional `active`, supplied by the app from its
 existing visibility and retained-panel owners. A plugin with background work
@@ -490,9 +490,9 @@ Command Center callbacks use the selected host's existing `PaseoApi` for normal 
 They use typed plugin RPC only for plugin-specific backend work. Surface and panel navigation
 belongs to the app; plugins do not receive Expo Router or workspace-layout store access.
 
-<!-- OTTO(kanban): canonical Project Settings navigation. -->
+<!-- SHASEO(kanban): canonical Project Settings navigation. -->
 
-Otto's `navigation.openProjectSettings({ projectId, serverId? })` opens the same canonical
+Shaseo's `navigation.openProjectSettings({ projectId, serverId? })` opens the same canonical
 Project Settings route as the app. An omitted host selects the rendering installation's host;
 plugins pass project identities rather than filesystem paths. Check method availability before
 rendering the action on clients predating this navigation capability.

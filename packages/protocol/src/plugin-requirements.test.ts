@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-// OTTO(identity): the API range stays Paseo; migration help belongs to Otto.
+// SHASEO(identity): the API range stays Paseo; migration help belongs to Shaseo.
 import { assertPluginCompatibility, validatePluginRequirements } from "./plugin-requirements.js";
 
 describe.each(["daemon", "app"] as const)("plugin requirements on %s", (runtime) => {

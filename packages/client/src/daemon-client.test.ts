@@ -1527,7 +1527,7 @@ test("advertises client capabilities in hello", async () => {
       hello_rejection: true,
       evolvable_hello_rejection: true,
       background_agents: true,
-      otto_prompt_suggestions: true, // OTTO(prompt-suggestions)
+      shaseo_prompt_suggestions: true, // SHASEO(prompt-suggestions)
       browser_host: {
         supportedCommands: ["list_tabs"],
         hostKind: "desktop app",

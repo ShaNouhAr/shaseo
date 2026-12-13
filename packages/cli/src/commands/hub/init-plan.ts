@@ -26,7 +26,7 @@ export interface HubInitScaffold {
 }
 
 export function hubLoginResumeCommand(step: "connect" | "init", origin: string): string {
-  // OTTO(identity)
+  // SHASEO(identity)
   return step === "connect" ? `shaseo hub connect ${origin}` : "shaseo hub init";
 }
 

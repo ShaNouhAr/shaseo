@@ -415,7 +415,7 @@ export async function runLogsCommand(
 ): Promise<AgentLogsResult> {
   if (!id) {
     console.error("Error: Agent ID required");
-    // OTTO(identity)
+    // SHASEO(identity)
     console.error("Usage: shaseo agent logs <id>");
     process.exit(1);
   }
@@ -427,7 +427,7 @@ export async function runLogsCommand(
     const fetchResult = await client.fetchAgent({ agentId: id });
     if (!fetchResult) {
       console.error(`Error: No agent found matching: ${id}`);
-      // OTTO(identity)
+      // SHASEO(identity)
       console.error("Use `shaseo ls` to list available agents");
       await client.close();
       process.exit(1);

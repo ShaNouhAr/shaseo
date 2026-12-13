@@ -20,8 +20,8 @@ import { useStoreWithEqualityFn } from "zustand/traditional";
 import { AdaptiveModalSheet, type SheetHeader } from "@/components/adaptive-modal-sheet";
 import { ComboboxItem } from "@/components/ui/combobox";
 import { Button } from "@/components/ui/button";
-import { useRolePicker } from "@/otto/agent-profiles/use-role-picker"; // OTTO(schedule-profiles)
-import type { AgentProfilePickerRow } from "@/agent-profiles"; // OTTO(schedule-profiles)
+import { useRolePicker } from "@/shaseo/agent-profiles/use-role-picker"; // SHASEO(schedule-profiles)
+import type { AgentProfilePickerRow } from "@/agent-profiles"; // SHASEO(schedule-profiles)
 import { CombinedModelSelector } from "@/components/combined-model-selector";
 import { HostStatusIcon } from "@/hosts/host-status-icon";
 import { createControlGeometry, type ControlSize } from "@/components/ui/control-geometry";
@@ -344,7 +344,7 @@ function OpenScheduleFormSheet({
         prompt: state.prompt.trim(),
         ...(state.submitCadence ? { cadence: state.submitCadence } : {}),
         newAgentConfig: {
-          agentProfile: explicitBinding(state.agentProfile), // OTTO(schedule-profiles)
+          agentProfile: explicitBinding(state.agentProfile), // SHASEO(schedule-profiles)
           provider,
           model: state.selectedModel || null,
           modeId: state.selectedMode || null,
@@ -367,7 +367,7 @@ function OpenScheduleFormSheet({
       target: {
         type: "new-agent",
         config: {
-          agentProfile: state.agentProfile, // OTTO(schedule-profiles)
+          agentProfile: state.agentProfile, // SHASEO(schedule-profiles)
           provider,
           cwd,
           model: state.selectedModel || undefined,
@@ -574,12 +574,12 @@ interface ScheduleTargetFieldsProps {
   agentTargetLabel: string | null;
   controlSize: ControlSize;
   mutationServerId: string;
-  // OTTO(schedules): the owned target editor binds host/project once, while reusing
+  // SHASEO(schedules): the owned target editor binds host/project once, while reusing
   // Paseo's canonical provider, permission, thinking, isolation and archive controls.
   scopeLocked?: boolean;
 }
 
-// OTTO(schedules): a scoped target editor already owns these two selectors.
+// SHASEO(schedules): a scoped target editor already owns these two selectors.
 function scheduleScopeDisclosure(state: ScheduleFormState, locked: boolean) {
   return {
     host: !locked && (state.mode === "edit" || state.hosts.length > 1),
@@ -649,7 +649,7 @@ export function ScheduleTargetFields({
     },
     [model],
   );
-  // OTTO(schedule-profiles): reuse the native model picker and keep only selection intent in the form.
+  // SHASEO(schedule-profiles): reuse the native model picker and keep only selection intent in the form.
   const applyRole = useCallback(
     (id: string, row: AgentProfilePickerRow) => model.setModel(row.provider, row.modelId, id),
     [model],
@@ -732,7 +732,7 @@ export function ScheduleTargetFields({
     }): ReactNode => {
       const displayLabel = roleLabel
         ? selectedModelLabel
-        : (state.selectedModelDisplay?.label ?? selectedModelLabel); // OTTO(schedule-profiles)
+        : (state.selectedModelDisplay?.label ?? selectedModelLabel); // SHASEO(schedule-profiles)
       return (
         <SelectFieldTrigger
           label={displayLabel}
@@ -799,7 +799,7 @@ export function ScheduleTargetFields({
           <CombinedModelSelector
             roleSelectionLabel={roleLabel}
             onApplyProfile={picker?.applyProfile}
-            profiles={picker} // OTTO(schedule-profiles)
+            profiles={picker} // SHASEO(schedule-profiles)
             providers={state.modelSelectorProviders}
             selectedProvider={state.selectedProvider ?? ""}
             selectedModel={state.selectedModel}

@@ -90,7 +90,7 @@ function firstRow(): HTMLElement {
   return row!;
 }
 
-// OTTO(visualizer): the docked sidebar is window layout, not a transient layer. Portaled
+// SHASEO(visualizer): the docked sidebar is window layout, not a transient layer. Portaled
 // into the fixed overlay root it was content-sized (footer pushed off-screen) and its
 // full-width host captured the clicks meant for the desktop window controls.
 it("renders the docked sidebar inside the window layout, not the overlay root", async () => {

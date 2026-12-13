@@ -84,7 +84,7 @@ import { usePanelStore } from "@/stores/panel-store";
 import { useBlockMobilePanelOpenGestures } from "@/mobile-panels/provider";
 import { useSessionStore } from "@/stores/session-store";
 import { toXtermTheme } from "@/utils/to-xterm-theme";
-import { useTerminalFonts } from "@/otto/terminal/use-fonts"; // OTTO(terminal-fonts)
+import { useTerminalFonts } from "@/shaseo/terminal/use-fonts"; // SHASEO(terminal-fonts)
 import TerminalEmulator, { type TerminalEmulatorHandle } from "./terminal-emulator";
 import { TerminalFloatingCopyAction, TerminalPasteAction } from "./terminal-copy-paste-actions";
 import {
@@ -100,7 +100,7 @@ import {
   type TerminalRendererReadyChange,
 } from "@/utils/terminal-renderer-readiness";
 import { useAppSettings } from "@/hooks/use-settings";
-import { terminalLinkCandidate, createTerminalPathOpener } from "@/otto/terminal/paths"; // OTTO(terminal-paths)
+import { terminalLinkCandidate, createTerminalPathOpener } from "@/shaseo/terminal/paths"; // SHASEO(terminal-paths)
 import type {
   TerminalLocalFileLinkSource,
   TerminalLocalFileLinkTarget,
@@ -110,13 +110,13 @@ import { shouldRouteWorkspaceUrlToProxiedBrowser } from "@/desktop/browser/proxy
 import { openExternalUrl } from "@/utils/open-external-url";
 
 interface TerminalPaneProps {
-  onExit?: () => void; // OTTO(editor): file-owned PTYs reuse this stream's exit event.
+  onExit?: () => void; // SHASEO(editor): file-owned PTYs reuse this stream's exit event.
   serverId: string;
   cwd: string;
   terminalId: string;
   isWorkspaceFocused: boolean;
   isPaneFocused: boolean;
-  onOpenDirectory: (path: string) => void; // OTTO(terminal-paths)
+  onOpenDirectory: (path: string) => void; // SHASEO(terminal-paths)
   onOpenFileExplorer: () => void;
   onOpenWorkspaceFile: (request: WorkspaceFileOpenRequest) => void;
   onOpenBrowserUrl?: (url: string) => void;
@@ -273,17 +273,17 @@ export function TerminalPane({
   isWorkspaceFocused,
   isPaneFocused,
   onOpenFileExplorer,
-  onOpenDirectory, // OTTO(terminal-paths)
+  onOpenDirectory, // SHASEO(terminal-paths)
   onOpenWorkspaceFile,
   onOpenBrowserUrl,
-  onExit, // OTTO(editor)
+  onExit, // SHASEO(editor)
 }: TerminalPaneProps) {
   const { t } = useTranslation();
   const retainedPanelActive = useRetainedPanelActive();
   const isAppActivelyVisible = useAppActivelyVisible();
   const { theme } = useUnistyles();
   const { settings } = useAppSettings();
-  const [terminalFontsReady, terminalFontError] = useTerminalFonts(); // OTTO(terminal-fonts)
+  const [terminalFontsReady, terminalFontError] = useTerminalFonts(); // SHASEO(terminal-fonts)
   const xtermTheme = useMemo(() => toXtermTheme(theme.colors.terminal), [theme]);
   const {
     foreground: terminalForeground,
@@ -639,7 +639,7 @@ export function TerminalPane({
   const handleStreamExit = useStableEvent((exitedTerminalId: string) => {
     if (terminalIdRef.current === exitedTerminalId) emulatorRef.current?.clear();
     setModifiers({ ...EMPTY_MODIFIERS });
-    if (terminalIdRef.current === exitedTerminalId) onExit?.(); // OTTO(editor)
+    if (terminalIdRef.current === exitedTerminalId) onExit?.(); // SHASEO(editor)
   });
 
   useEffect(() => {
@@ -1096,7 +1096,7 @@ export function TerminalPane({
   const handleInputModeChange = useCallback((state: TerminalInputModeState) => {
     inputModeRef.current = state;
   }, []);
-  // OTTO(terminal-paths): reuse canonical workspace path/Explorer rules, with no filesystem lookup on hover.
+  // SHASEO(terminal-paths): reuse canonical workspace path/Explorer rules, with no filesystem lookup on hover.
   const [terminalLinkError, setTerminalLinkError] = useState<string | null>(null);
   const terminalPaths = useMemo(
     () =>
@@ -1264,7 +1264,7 @@ export function TerminalPane({
       <FileDropZone style={styles.outputContainer}>
         <TerminalFileDropSink onFiles={handleDroppedFiles} />
         <View style={styles.terminalGestureContainer}>
-          {/* OTTO(terminal-fonts): attach after font loading so xterm measures the final fallback. */}
+          {/* SHASEO(terminal-fonts): attach after font loading so xterm measures the final fallback. */}
           {terminalFontsReady || terminalFontError ? (
             <TerminalEmulator
               ref={emulatorRef}
@@ -1325,13 +1325,13 @@ export function TerminalPane({
           </View>
         ) : null}
       </FileDropZone>
-      {/* OTTO(terminal-fonts): a failed asset does not hide the working terminal. */}
+      {/* SHASEO(terminal-fonts): a failed asset does not hide the working terminal. */}
       {terminalFontError ? (
         <Text style={styles.statusError}>
           Terminal symbol font could not load. Reopen this terminal to retry.
         </Text>
       ) : null}
-      {/* OTTO(terminal-paths) */}
+      {/* SHASEO(terminal-paths) */}
       {terminalLinkError ? <Text style={styles.statusError}>{terminalLinkError}</Text> : null}
 
       {streamError ? (
